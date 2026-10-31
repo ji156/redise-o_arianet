@@ -80,7 +80,7 @@ export const BUSINESS = {
  * penaliza como doorway pages.
  */
 export const AREAS_INTRO = {
-  label: { es: '(ZONA / 07)', en: '(AREA / 07)', eu: '(EREMUA / 07)' },
+  label: { es: '(ZONA / 06)', en: '(AREA / 06)', eu: '(EREMUA / 06)' },
   h2: { es: 'DÓNDE TRABAJAMOS', en: 'WHERE WE WORK', eu: 'NON EGITEN DUGU LAN' },
   para: {
     es: 'Somos un estudio de Irún y trabajamos en remoto: con Gipuzkoa, que es nuestra casa, y con toda España.',
@@ -225,7 +225,6 @@ export const NAV = {
     { href: '#servicios', label: { es: 'SERVICIOS', en: 'SERVICES', eu: 'ZERBITZUAK' } },
     { href: '#proyectos', label: { es: 'QUÉ INCLUYE', en: 'WHAT YOU GET', eu: 'ZER SARTZEN DEN' } },
     { href: '#proceso', label: { es: 'PROCESO', en: 'PROCESS', eu: 'PROZESUA' } },
-    { href: '#trabajo', label: { es: 'TRABAJO', en: 'WORK', eu: 'LANA' } },
     { href: '#tarifas', label: { es: 'TARIFAS', en: 'PRICING', eu: 'TARIFAK' } },
     { href: '#faq', label: { es: 'FAQ', en: 'FAQ', eu: 'FAQ' } },
   ],
@@ -269,7 +268,7 @@ export const HERO = {
     eu: 'Zure lehiakideek kopiatu nahiko dituzten webak eraikitzen ditugu. Brandinga, web orriak eta online dendak, hutsetik diseinatuak. Tarifa laua 29 €/hilabetetik aurrera, iraunkortasunik gabe.',
   },
   ctaStart: { es: 'EMPEZAR PROYECTO →', en: 'START A PROJECT →', eu: 'PROIEKTUA HASI →' },
-  ctaWork: { es: 'VER TRABAJO', en: 'SEE WORK', eu: 'LANA IKUSI' },
+  ctaPricing: { es: 'VER TARIFAS', en: 'SEE PRICING', eu: 'TARIFAK IKUSI' },
 };
 
 /** Índice del hero (columna izquierda). */
@@ -294,7 +293,10 @@ export const marquee: Bi[] = [
   { es: 'Mantenimiento', en: 'Maintenance', eu: 'Mantentze-lanak' },
 ];
 
-/** Trabajo realizado. */
+/**
+ * Trabajo realizado. Sección retirada de la portada (Home.astro) hasta tener
+ * proyectos de cliente suficientes; datos, componente e imágenes se conservan.
+ */
 export const WORK_INTRO = {
   label: { es: '(TRABAJO / 04)', en: '(WORK / 04)', eu: '(LANA / 04)' },
   h2: { es: 'ALGUNOS PROYECTOS', en: 'SOME PROJECTS', eu: 'PROIEKTU BATZUK' },
@@ -837,12 +839,12 @@ export const serviceDetails: ServiceDetail[] = [
         },
       },
     ],
-    example: {
-      name: 'King of Spain',
-      url: 'https://kingofspain.org',
-      image: '/work/king-of-spain.jpg',
+    example: null,
+    exampleNote: {
+      es: 'Aún no tenemos un caso de UX/UI de cliente que enseñar — si quieres ser el primero, hablamos.',
+      en: "We don't have a client UX/UI case to show yet — if you want to be the first, let's talk.",
+      eu: 'Oraindik ez dugu bezero baten UX/UI kasurik erakusteko — lehena izan nahi baduzu, hitz egin dezagun.',
     },
-    exampleNote: { es: '', en: '' },
   },
   {
     slug: 'apps-moviles',
@@ -937,12 +939,12 @@ export const serviceDetails: ServiceDetail[] = [
         },
       },
     ],
-    example: {
-      name: 'Mejores Purificadores',
-      url: 'https://mejorespurificadores.com',
-      image: '/work/mejores-purificadores.jpg',
+    example: null,
+    exampleNote: {
+      es: 'Aún no tenemos un caso de SEO de cliente que enseñar — si quieres ser el primero, hablamos.',
+      en: "We don't have a client SEO case to show yet — if you want to be the first, let's talk.",
+      eu: 'Oraindik ez dugu bezero baten SEO kasurik erakusteko — lehena izan nahi baduzu, hitz egin dezagun.',
     },
-    exampleNote: { es: '', en: '' },
   },
   {
     slug: 'mantenimiento',
@@ -1202,7 +1204,7 @@ export const steps: { num: string; title: Bi; desc: Bi }[] = [
 
 /** Tarifas. */
 export const TARIFAS_INTRO = {
-  label: { es: '(TARIFAS / 05)', en: '(PRICING / 05)', eu: '(TARIFAK / 05)' },
+  label: { es: '(TARIFAS / 04)', en: '(PRICING / 04)', eu: '(TARIFAK / 04)' },
   h2: { es: 'TARIFAS PLANAS', en: 'FLAT-RATE PLANS', eu: 'TARIFA LAUAK' },
   para: {
     es: 'Una cuota fija al mes. Hosting, SSL y mantenimiento — todo dentro. Sin facturas raras.',
@@ -1396,7 +1398,7 @@ export const plans: {
 
 /** FAQ. */
 export const FAQ_INTRO = {
-  label: { es: '(FAQ / 06)', en: '(FAQ / 06)', eu: '(FAQ / 06)' },
+  label: { es: '(FAQ / 05)', en: '(FAQ / 05)', eu: '(FAQ / 05)' },
   h2: { es: 'PREGUNTAS\nFRECUENTES', en: 'FREQUENTLY\nASKED', eu: 'OHIKO\nGALDERAK' },
   para: {
     es: 'Lo que casi todo el mundo nos pregunta antes de empezar. ¿Te queda otra duda? Escríbenos.',
@@ -1680,7 +1682,7 @@ export const EMPEZAR = {
 
 /** CTA final. */
 export const CTA = {
-  label: { es: '(CONTACTO / 08)', en: '(CONTACT / 08)', eu: '(KONTAKTUA / 08)' },
+  label: { es: '(CONTACTO / 07)', en: '(CONTACT / 07)', eu: '(KONTAKTUA / 07)' },
   h2: { es: '¿HABLAMOS?', en: "LET'S TALK?", eu: 'HITZ EGINGO DUGU?' },
   para: {
     es: 'Cuéntanos dónde estás y a dónde quieres llegar. Te respondemos en menos de 24 horas.',
@@ -2174,7 +2176,6 @@ export const FOOTER = {
       { href: '#servicios', label: { es: 'Servicios', en: 'Services', eu: 'Zerbitzuak' } },
       { href: '#proyectos', label: { es: 'Qué incluye', en: 'What you get', eu: 'Zer sartzen den' } },
       { href: '#proceso', label: { es: 'Proceso', en: 'Process', eu: 'Prozesua' } },
-      { href: '#trabajo', label: { es: 'Trabajo', en: 'Work', eu: 'Lana' } },
       { href: '#tarifas', label: { es: 'Tarifas', en: 'Pricing', eu: 'Tarifak' } },
       { href: '#faq', label: { es: 'FAQ', en: 'FAQ', eu: 'FAQ' } },
     ],
