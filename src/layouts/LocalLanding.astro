@@ -96,7 +96,7 @@ const siblings = (isSector ? sectorPages : localPages).filter((p) => p.slug !== 
     </nav>
 
     <section class="loc__hero">
-      <h1 class="loc__h1">
+      <h1 class:list={['loc__h1', { 'loc__h1--long': isSector }]}>
         <span class="loc__line">{t(page.h1.line1, lang)}</span>
         <span class="loc__line loc__line--glow">{t(page.h1.line2, lang)}</span>
       </h1>
@@ -182,6 +182,12 @@ const siblings = (isSector ? sectorPages : localPages).filter((p) => p.slug !== 
     font-weight: 900;
     letter-spacing: -0.05em;
     line-height: 0.95;
+  }
+  /* Landings por sector: sus titulares son más largos que «Diseño web en X»,
+     así que bajan de cuerpo para caber en dos o tres líneas en escritorio y no
+     desbordar en pantallas de 320 px. */
+  .loc__h1--long {
+    font-size: clamp(40px, 6.4vw, 88px);
   }
   .loc__line {
     display: block;
