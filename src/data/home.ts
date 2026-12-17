@@ -11,7 +11,8 @@
  * genéricos, sin avisos.
  */
 import type { Bi, Lang } from './i18n.ts';
-import { t } from './i18n.ts';
+import { sectorPath, t } from './i18n.ts';
+import { sectorPages } from './copy.ts';
 
 export const HOME = {
   seo: {
@@ -509,6 +510,28 @@ const SECTORS: Record<Lang, [string, string, string][]> = {
   eu: [['Klinikak', 'health', 'Hitzorduak, oroigarriak eta pazienteen zalantzak edozein ordutan artatuta.'], ['Jatetxeak', 'food', 'WhatsApp bidezko erreserbak, taldeak eta iritziei erantzunak, zerbitzua gelditu gabe.'], ['Bulegoak', 'law', 'Dokumentuak sailkatuta, erantzun-zirriborroak eta epeak kontrolpean.'], ['Higiezinak', 'home', 'Interesdunak berehala artatuta, kontaktuak iragazita eta bisitak agendan.'], ['Dendak', 'shop', 'Eskaerak, itzulketak eta bidalketak eskuzko lanik gabe konponduta.'], ['Industria', 'gear', 'Aurrekontuak, lan-parteak eta barne-txostenak minutu gutxitan.']],
 };
 
+/**
+ * Landing de /sectores/ que corresponde a cada tarjeta de sector, por su icono
+ * (que es el mismo en los tres idiomas).
+ *
+ * La tarjeta sólo se convierte en enlace cuando la landing existe en
+ * `sectorPages` (copy.ts): clínicas, inmobiliarias y despachos están ya
+ * apuntados aquí y se enlazarán solos el día que se publique su página.
+ */
+const SECTOR_SLUGS: Record<string, string> = {
+  food: 'restaurantes',
+  health: 'clinicas',
+  home: 'inmobiliarias',
+  law: 'despachos',
+};
+
+/** Enlace de una tarjeta de sector, o '' si no lleva. Sólo en castellano. */
+const sectorHref = (icon: string, lang: Lang): string => {
+  const slug = SECTOR_SLUGS[icon];
+  if (lang !== 'es' || !slug || !sectorPages.some((p) => p.slug === slug)) return '';
+  return sectorPath(slug);
+};
+
 /** Paquete JSON que se inyecta en la portada para el idioma dado. */
 export function homeData(lang: Lang) {
   const tpl = (x: Tpl) => {
@@ -548,7 +571,10 @@ export function homeData(lang: Lang) {
     },
     chat: CHAT[lang],
     tasks: TASKS[lang],
-    sectors: SECTORS[lang],
+    // [nombre, icono, descripción, enlace a su landing o '']
+    sectors: SECTORS[lang].map(
+      ([name, icon, desc]) => [name, icon, desc, sectorHref(icon, lang)] as [string, string, string, string],
+    ),
   };
 }
 

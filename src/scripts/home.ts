@@ -544,14 +544,24 @@ export function initHome(): void {
     if (shapeKey === 'sector') setShape('sector', true);
   };
   sectors.forEach((s, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
+    // Con landing propia (s[3]) la tarjeta es un enlace con el mismo aspecto:
+    // al pasar por encima o enfocarla se comporta igual, y el clic navega.
+    const f = () => { sAuto = false; pick(i); };
+    let b: HTMLElement;
+    if (s[3]) {
+      const a = document.createElement('a');
+      a.href = s[3];
+      b = a;
+    } else {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.addEventListener('click', f);
+      b = btn;
+    }
     b.className = 'sbtn';
     b.textContent = s[0];
-    const f = () => { sAuto = false; pick(i); };
     b.addEventListener('mouseenter', f);
     b.addEventListener('focus', f);
-    b.addEventListener('click', f);
     sl.append(b);
   });
   pick(0);
