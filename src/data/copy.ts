@@ -1852,7 +1852,7 @@ export const localPages: LocalPage[] = [
       line2: { es: 'en San Sebastián' },
     },
     intro: {
-      es: 'Diseñamos y programamos páginas web para negocios de Donostia-San Sebastián: bares y restaurantes, comercios, clínicas, despachos y pymes. Somos un estudio de Irún, a veinte minutos, y trabajamos en remoto. No tenemos oficina en la ciudad y no lo escondemos: tu web la diseñamos contigo por videollamada, email y WhatsApp, sin que tengas que cerrar el negocio para una reunión.',
+      es: 'Diseñamos y programamos páginas web para negocios de Donostia-San Sebastián: bares y restaurantes, comercios, clínicas, despachos y pymes. Somos un estudio de Irún, a veinte minutos, y trabajamos a tu ritmo: tu web la diseñamos contigo por videollamada, email o WhatsApp, sin que tengas que cerrar el negocio para una reunión. Y si prefieres vernos en persona, nos acercamos.',
     },
     blocks: [
       {
@@ -1910,12 +1910,6 @@ export const localPages: LocalPage[] = [
       'Tolosa',
     ],
     faqs: [
-      {
-        q: { es: '¿Tenéis oficina en San Sebastián?' },
-        a: {
-          es: 'No. Somos un estudio de Irún que trabaja en remoto con negocios de Donostia y del resto de España. Preferimos decirlo claro antes que poner una dirección en el centro que no es real. Todo el proyecto se lleva por videollamada, email y WhatsApp.',
-        },
-      },
       {
         q: { es: '¿Cuánto tarda en estar lista una web?' },
         a: {
