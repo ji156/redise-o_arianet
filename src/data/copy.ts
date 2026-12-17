@@ -580,9 +580,9 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     example: null,
     exampleNote: {
-      es: 'Aún no tenemos un caso de branding público — si quieres ser el primero, hablamos.',
-      en: "We don't have a public branding case yet — if you want to be the first, let's talk.",
-      eu: 'Oraindik ez dugu branding kasu publikorik — lehena izan nahi baduzu, hitz egin dezagun.',
+      es: 'Cada marca se diseña a medida. Cuéntanos qué hace distinto a tu negocio y te proponemos por dónde empezar.',
+      en: "Every brand is custom-designed. Tell us what makes your business different and we'll suggest where to start.",
+      eu: 'Marka bakoitza neurrira diseinatzen da. Kontaiguzu zerk egiten duen zure negozioa desberdin eta nondik hasi proposatuko dizugu.',
     },
   },
   {
@@ -720,9 +720,9 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     example: null,
     exampleNote: {
-      es: 'Aún no tenemos una landing propia que enseñar — muy pronto.',
-      en: "We don't have our own landing example to show yet — coming soon.",
-      eu: 'Oraindik ez dugu geure landing orririk erakusteko — oso laster.',
+      es: 'Cada landing se diseña a medida. Cuéntanos qué quieres conseguir con ella y te proponemos por dónde empezar.',
+      en: "Every landing page is custom-designed. Tell us what you want it to achieve and we'll suggest where to start.",
+      eu: 'Landing orri bakoitza neurrira diseinatzen da. Kontaiguzu zer lortu nahi duzun harekin eta nondik hasi proposatuko dizugu.',
     },
   },
   {
@@ -772,9 +772,9 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     example: null,
     exampleNote: {
-      es: 'Aún no tenemos un caso de UX/UI de cliente que enseñar — si quieres ser el primero, hablamos.',
-      en: "We don't have a client UX/UI case to show yet — if you want to be the first, let's talk.",
-      eu: 'Oraindik ez dugu bezero baten UX/UI kasurik erakusteko — lehena izan nahi baduzu, hitz egin dezagun.',
+      es: 'Cada interfaz se diseña a medida. Cuéntanos qué producto tienes entre manos y te proponemos por dónde empezar.',
+      en: "Every interface is custom-designed. Tell us about the product you're working on and we'll suggest where to start.",
+      eu: 'Interfaze bakoitza neurrira diseinatzen da. Kontaiguzu zer produktu duzun esku artean eta nondik hasi proposatuko dizugu.',
     },
   },
   {
@@ -824,9 +824,9 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     example: null,
     exampleNote: {
-      es: 'Todavía no tenemos una app publicada que enseñar. Preferimos decirlo antes que rellenar esto con capturas de otro.',
-      en: "We don't have a published app to show yet. We'd rather say so than fill this with someone else's screenshots.",
-      eu: 'Oraindik ez dugu argitaratutako apprik erakusteko. Nahiago dugu hori esan, atal hau beste baten pantaila-argazkiz bete baino.',
+      es: 'Cada app se desarrolla a medida. Cuéntanos tu idea y te proponemos por dónde empezar.',
+      en: "Every app is custom-built. Tell us your idea and we'll suggest where to start.",
+      eu: 'App bakoitza neurrira garatzen da. Kontaiguzu zure ideia eta nondik hasi proposatuko dizugu.',
     },
   },
   {
@@ -872,9 +872,9 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     example: null,
     exampleNote: {
-      es: 'Aún no tenemos un caso de SEO de cliente que enseñar — si quieres ser el primero, hablamos.',
-      en: "We don't have a client SEO case to show yet — if you want to be the first, let's talk.",
-      eu: 'Oraindik ez dugu bezero baten SEO kasurik erakusteko — lehena izan nahi baduzu, hitz egin dezagun.',
+      es: 'Cada estrategia de SEO se plantea a medida. Cuéntanos a quién quieres llegar y te proponemos por dónde empezar.',
+      en: "Every SEO strategy is tailored. Tell us who you want to reach and we'll suggest where to start.",
+      eu: 'SEO estrategia bakoitza neurrira planteatzen da. Kontaiguzu norengana iritsi nahi duzun eta nondik hasi proposatuko dizugu.',
     },
   },
   {
@@ -916,9 +916,9 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     example: null,
     exampleNote: {
-      es: 'Es un servicio continuo, no un proyecto puntual — por eso no lleva un ejemplo cerrado.',
-      en: "It's an ongoing service, not a one-off project — that's why it has no single example.",
-      eu: 'Zerbitzu jarraitua da, ez proiektu puntual bat — horregatik ez du adibide itxirik.',
+      es: 'El mantenimiento se ajusta a la web que tienes. Cuéntanos cómo está la tuya y te proponemos por dónde empezar.',
+      en: "Maintenance is tailored to the website you have. Tell us what state yours is in and we'll suggest where to start.",
+      eu: 'Mantentze-lanak duzun webaren arabera egokitzen dira. Kontaiguzu zurea nola dagoen eta nondik hasi proposatuko dizugu.',
     },
   },
 ];
