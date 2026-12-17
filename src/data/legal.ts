@@ -341,9 +341,9 @@ export const legalDocs: LegalDoc[] = [
       eu: 'Titularrak eskaintzen dituen web diseinu eta garapen zerbitzuen kontratazioa arautzen duten baldintza orokorrak.',
     },
     updated: {
-      es: 'Última actualización: 29 de septiembre de 2026',
-      en: 'Last updated: 29 September 2026',
-      eu: 'Azken eguneratzea: 2026ko irailaren 29a',
+      es: 'Última actualización: 17 de diciembre de 2026',
+      en: 'Last updated: 17 December 2026',
+      eu: 'Azken eguneratzea: 2026ko abenduaren 17a',
     },
     sections: [
       {
@@ -359,9 +359,9 @@ export const legalDocs: LegalDoc[] = [
             eu: `Baldintza hauek ${LEGAL.titular} sozietateak ${LEGAL.web} webgunearen bidez ematen dituen zerbitzuak arautzen dituzte; sozietateak ${LEGAL.nif.eu} IFZ du eta egoitza ${LEGAL.domicilio} helbidean (aurrerantzean, «${BRAND}»).`,
           },
           {
-            es: `${BRAND} ofrece servicios de branding, diseño y desarrollo de páginas web, tiendas online, aplicaciones y mantenimiento, bajo una cuota fija mensual (tarifa plana) según el plan contratado. Los servicios están dirigidos a empresas y profesionales.`,
-            en: `${BRAND} provides branding, design and development of websites, online stores and applications, and maintenance services, for a fixed monthly fee (flat rate) according to the plan contracted. The services are intended for businesses and professionals.`,
-            eu: `${BRAND}ek branding, web orrien, online denden eta aplikazioen diseinu eta garapen, eta mantentze-lan zerbitzuak eskaintzen ditu, hileroko kuota finko baten truke (tarifa laua), kontratatutako planaren arabera. Zerbitzuak enpresei eta profesionalei zuzenduta daude.`,
+            es: `${BRAND} ofrece servicios de branding, diseño y desarrollo de páginas web, tiendas online, aplicaciones y mantenimiento. El alcance y el precio de cada proyecto se recogen en la propuesta que acepta el cliente. Los servicios están dirigidos a empresas y profesionales.`,
+            en: `${BRAND} provides branding, design and development of websites, online stores and applications, and maintenance services. The scope and price of each project are set out in the proposal accepted by the client. The services are intended for businesses and professionals.`,
+            eu: `${BRAND}ek branding, web orrien, online denden eta aplikazioen diseinu eta garapen, eta mantentze-lan zerbitzuak eskaintzen ditu. Proiektu bakoitzaren irismena eta prezioa bezeroak onartzen duen proposamenean jasotzen dira. Zerbitzuak enpresei eta profesionalei zuzenduta daude.`,
           },
         ],
       },
@@ -373,23 +373,23 @@ export const legalDocs: LegalDoc[] = [
         },
         paragraphs: [
           {
-            es: 'Cada proyecto puede contar con una propuesta o condiciones particulares aceptadas por escrito por el cliente (plan, cuota, alcance, fases u otros acuerdos). En caso de discrepancia, prevalecerán las condiciones particulares, salvo que las condiciones generales sean más beneficiosas para el cliente.',
-            en: 'Each project may have a proposal or specific terms accepted in writing by the client (plan, fee, scope, phases or other agreements). In the event of any discrepancy, the specific terms will prevail, unless the general terms are more favourable to the client.',
-            eu: 'Proiektu bakoitzak bezeroak idatziz onartutako proposamen bat edo baldintza partikularrak izan ditzake (plana, kuota, irismena, faseak edo beste akordio batzuk). Desadostasunik izanez gero, baldintza partikularrak nagusituko dira, baldintza orokorrak bezeroarentzat onuragarriagoak izan ezean.',
+            es: 'Cada proyecto puede contar con una propuesta o condiciones particulares aceptadas por escrito por el cliente (alcance, precio, forma de pago, fases u otros acuerdos). En caso de discrepancia, prevalecerán las condiciones particulares, salvo que las condiciones generales sean más beneficiosas para el cliente.',
+            en: 'Each project may have a proposal or specific terms accepted in writing by the client (scope, price, payment method, phases or other agreements). In the event of any discrepancy, the specific terms will prevail, unless the general terms are more favourable to the client.',
+            eu: 'Proiektu bakoitzak bezeroak idatziz onartutako proposamen bat edo baldintza partikularrak izan ditzake (irismena, prezioa, ordaintzeko modua, faseak edo beste akordio batzuk). Desadostasunik izanez gero, baldintza partikularrak nagusituko dira, baldintza orokorrak bezeroarentzat onuragarriagoak izan ezean.',
           },
         ],
       },
       {
         heading: {
-          es: '3. Qué incluye la cuota',
-          en: '3. What the fee includes',
-          eu: '3. Zer sartzen den kuotan',
+          es: '3. Qué incluye el servicio',
+          en: '3. What the service includes',
+          eu: '3. Zer sartzen den zerbitzuan',
         },
         paragraphs: [
           {
-            es: 'La cuota mensual incluye, según el plan contratado:',
-            en: 'The monthly fee includes, according to the plan contracted:',
-            eu: 'Hileroko kuotak honako hauek hartzen ditu barne, kontratatutako planaren arabera:',
+            es: 'El servicio incluye, según lo acordado en la propuesta:',
+            en: 'The service includes, as agreed in the proposal:',
+            eu: 'Zerbitzuak honako hauek hartzen ditu barne, proposamenean adostutakoaren arabera:',
           },
           {
             list: [
@@ -409,29 +409,29 @@ export const legalDocs: LegalDoc[] = [
                 eu: 'Mantentze-lan teknikoak, eguneratzeak eta segurtasun-kopiak.',
               },
               {
-                es: 'Soporte por los canales indicados en cada plan.',
-                en: 'Support through the channels indicated in each plan.',
-                eu: 'Laguntza, plan bakoitzean adierazitako kanalen bidez.',
+                es: 'Soporte por los canales indicados en la propuesta.',
+                en: 'Support through the channels set out in the proposal.',
+                eu: 'Laguntza, proposamenean adierazitako kanalen bidez.',
               },
               {
-                es: 'El número de cambios mensuales indicado en cada plan.',
-                en: 'The number of monthly changes indicated in each plan.',
-                eu: 'Plan bakoitzean adierazitako hileko aldaketa kopurua.',
+                es: 'Los cambios de contenido indicados en la propuesta.',
+                en: 'The content changes set out in the proposal.',
+                eu: 'Proposamenean adierazitako eduki-aldaketak.',
               },
             ],
           },
           {
-            es: `Las características concretas de cada plan son las publicadas en ${LEGAL.web} en el momento de la contratación, o las indicadas en las condiciones particulares.`,
-            en: `The specific features of each plan are those published on ${LEGAL.web} at the time of contracting, or those set out in the specific terms.`,
-            eu: `Plan bakoitzaren ezaugarri zehatzak kontratazioaren unean ${LEGAL.web} webgunean argitaratutakoak dira, edo baldintza partikularretan adierazitakoak.`,
+            es: 'Las características concretas de cada servicio son las indicadas en la propuesta o en las condiciones particulares.',
+            en: 'The specific features of each service are those set out in the proposal or in the specific terms.',
+            eu: 'Zerbitzu bakoitzaren ezaugarri zehatzak proposamenean edo baldintza partikularretan adierazitakoak dira.',
           },
         ],
       },
       {
         heading: {
-          es: '4. Qué no incluye la cuota',
-          en: '4. What the fee does not include',
-          eu: '4. Zer ez den sartzen kuotan',
+          es: '4. Qué no incluye el servicio',
+          en: '4. What the service does not include',
+          eu: '4. Zer ez den sartzen zerbitzuan',
         },
         paragraphs: [
           {
@@ -457,9 +457,9 @@ export const legalDocs: LegalDoc[] = [
                 eu: 'Produktuen edo edukien hasierako karga edo karga masiboa.',
               },
               {
-                es: 'La gestión de campañas de publicidad, email marketing, redes sociales o marketplaces (la cuota incluye, en su caso, la conexión técnica con estas herramientas, no su gestión).',
-                en: 'The management of advertising campaigns, email marketing, social media or marketplaces (the fee includes, where applicable, the technical connection with these tools, not their management).',
-                eu: 'Publizitate-kanpainen, email marketinaren, sare sozialen edo marketplaceen kudeaketa (kuotak, hala badagokio, tresna horiekiko konexio teknikoa hartzen du barne, ez horien kudeaketa).',
+                es: 'La gestión de campañas de publicidad, email marketing, redes sociales o marketplaces (el servicio incluye, en su caso, la conexión técnica con estas herramientas, no su gestión).',
+                en: 'The management of advertising campaigns, email marketing, social media or marketplaces (the service includes, where applicable, the technical connection with these tools, not their management).',
+                eu: 'Publizitate-kanpainen, email marketinaren, sare sozialen edo marketplaceen kudeaketa (zerbitzuak, hala badagokio, tresna horiekiko konexio teknikoa hartzen du barne, ez horien kudeaketa).',
               },
               {
                 es: 'El desarrollo de nuevas funcionalidades no incluidas en el alcance acordado.',
@@ -498,9 +498,9 @@ export const legalDocs: LegalDoc[] = [
             eu: '«Aldaketa-eskaeratzat» hartzen da bezeroak eskaera berean batera bidaltzen dituen elkarrekin lotutako aldaketen multzoa. Eskaera bakoitza aldaketa bakar gisa zenbatzen da, betiere guztira ordubeteko lana gainditzen ez badu; gainditzen badu, soberakina aparte aurrekontuztatuko da.',
           },
           {
-            es: 'Los cambios no utilizados en un mes no se acumulan para meses posteriores. En los planes con tienda online, la gestión del catálogo que el cliente realiza desde su propio panel no cuenta como cambio.',
-            en: 'Changes not used in a given month do not carry over to later months. On plans with an online store, catalogue management carried out by the client from their own panel does not count as a change.',
-            eu: 'Hilabete batean erabili ez diren aldaketak ez dira hurrengo hilabeteetarako metatzen. Online denda duten planetan, bezeroak bere paneletik egiten duen katalogoaren kudeaketa ez da aldaketatzat hartzen.',
+            es: 'Los cambios incluidos se cuentan por el periodo indicado en la propuesta y, si no se utilizan, no se acumulan para periodos posteriores. En las tiendas online, la gestión del catálogo que el cliente realiza desde su propio panel no cuenta como cambio.',
+            en: 'Included changes are counted over the period set out in the proposal and, if not used, do not carry over to later periods. For online stores, catalogue management carried out by the client from their own panel does not count as a change.',
+            eu: 'Barne hartutako aldaketak proposamenean adierazitako aldiaren arabera zenbatzen dira eta, erabiltzen ez badira, ez dira hurrengo aldietarako metatzen. Online dendetan, bezeroak bere paneletik egiten duen katalogoaren kudeaketa ez da aldaketatzat hartzen.',
           },
         ],
       },
@@ -535,20 +535,20 @@ export const legalDocs: LegalDoc[] = [
       },
       {
         heading: {
-          es: '7. Tarifas y pagos',
-          en: '7. Fees and payments',
-          eu: '7. Tarifak eta ordainketak',
+          es: '7. Precio y pagos',
+          en: '7. Price and payments',
+          eu: '7. Prezioa eta ordainketak',
         },
         paragraphs: [
           {
-            es: 'La cuota se factura mensualmente por adelantado, mediante domiciliación bancaria o tarjeta, desde la publicación de la web o, si esta se retrasa por causas imputables al cliente, a los 60 días de la fecha de inicio del proyecto definida en el punto 6, salvo que las condiciones particulares indiquen otra cosa. Los precios publicados no incluyen IVA.',
-            en: 'The fee is billed monthly in advance, by direct debit or card, from the publication of the website or, if publication is delayed for reasons attributable to the client, from 60 days after the project start date defined in section 6, unless the specific terms state otherwise. Published prices do not include VAT.',
-            eu: 'Kuota hilero eta aurretiaz fakturatzen da, banku-helbideratze edo txartel bidez, weba argitaratzen denetik aurrera edo, argitalpena bezeroari egotz dakizkiokeen arrazoiengatik atzeratzen bada, 6. puntuan zehaztutako proiektuaren hasiera-datatik 60 egunera, baldintza partikularrek bestelakorik adierazi ezean. Argitaratutako prezioek ez dute BEZa barne hartzen.',
+            es: 'El precio del servicio, su periodicidad y la forma de pago son los indicados en la propuesta aceptada por el cliente. Los importes periódicos se facturan por adelantado, mediante domiciliación bancaria o tarjeta, desde la publicación de la web o, si esta se retrasa por causas imputables al cliente, a los 60 días de la fecha de inicio del proyecto definida en el punto 6, salvo que las condiciones particulares indiquen otra cosa. Los precios no incluyen IVA.',
+            en: 'The price of the service, its frequency and the payment method are those set out in the proposal accepted by the client. Recurring amounts are billed in advance, by direct debit or card, from the publication of the website or, if publication is delayed for reasons attributable to the client, from 60 days after the project start date defined in section 6, unless the specific terms state otherwise. Prices do not include VAT.',
+            eu: 'Zerbitzuaren prezioa, haren aldizkakotasuna eta ordaintzeko modua bezeroak onartutako proposamenean adierazitakoak dira. Aldizkako zenbatekoak aurretiaz fakturatzen dira, banku-helbideratze edo txartel bidez, weba argitaratzen denetik aurrera edo, argitalpena bezeroari egotz dakizkiokeen arrazoiengatik atzeratzen bada, 6. puntuan zehaztutako proiektuaren hasiera-datatik 60 egunera, baldintza partikularrek bestelakorik adierazi ezean. Prezioek ez dute BEZa barne hartzen.',
           },
           {
-            es: `Algunos planes pueden incluir una cuota de alta única, según las tarifas vigentes. Esta cuota remunera los trabajos iniciales de puesta en marcha (análisis, configuración, diseño inicial y alta de la infraestructura) y no es reembolsable una vez aceptada la propuesta. ${BRAND} puede ofrecer promociones que eximan de ella durante un periodo limitado.`,
-            en: `Some plans may include a one-time setup fee, according to current pricing. This fee pays for the initial setup work (analysis, configuration, initial design and provisioning of the infrastructure) and is non-refundable once the proposal has been accepted. ${BRAND} may offer promotions that waive it for a limited period.`,
-            eu: `Plan batzuek hasierako kuota bakar bat izan dezakete, indarrean dauden tarifen arabera. Kuota horrek abian jartzeko hasierako lanak ordaintzen ditu (analisia, konfigurazioa, hasierako diseinua eta azpiegituraren alta), eta ez da itzulgarria proposamena onartu ondoren. ${BRAND}ek kuota horretatik denbora mugatu batez salbuesten duten promozioak eskain ditzake.`,
+            es: 'Si la propuesta incluye un pago inicial por los trabajos de puesta en marcha (análisis, configuración, diseño inicial y preparación de la infraestructura), ese pago no es reembolsable una vez aceptada la propuesta.',
+            en: 'If the proposal includes an initial payment for the start-up work (analysis, configuration, initial design and provisioning of the infrastructure), that payment is non-refundable once the proposal has been accepted.',
+            eu: 'Proposamenak abian jartzeko hasierako lanengatik (analisia, konfigurazioa, hasierako diseinua eta azpiegitura prestatzea) hasierako ordainketa bat jasotzen badu, ordainketa hori ez da itzulgarria proposamena onartu ondoren.',
           },
           {
             es: `${BRAND} puede actualizar sus precios comunicándolo al cliente con al menos 30 días de antelación. Si el cliente no está de acuerdo, puede cancelar el servicio antes de que se aplique el nuevo precio.`,
@@ -561,9 +561,9 @@ export const legalDocs: LegalDoc[] = [
         heading: { es: '8. Impago', en: '8. Non-payment', eu: '8. Ez-ordaintzea' },
         paragraphs: [
           {
-            es: `Si una cuota no se abona a su vencimiento, ${BRAND} lo comunicará al cliente. Si el pago no se regulariza en los 15 días siguientes a esa comunicación, ${BRAND} podrá suspender el servicio hasta que se abonen las cantidades pendientes, y resolver el contrato si el impago se mantiene durante más de 30 días.`,
-            en: `If a fee is not paid when due, ${BRAND} will notify the client. If payment is not settled within 15 days of that notice, ${BRAND} may suspend the service until the outstanding amounts are paid, and terminate the contract if the non-payment continues for more than 30 days.`,
-            eu: `Kuota bat mugaegunean ordaintzen ez bada, ${BRAND}ek bezeroari jakinaraziko dio. Jakinarazpen horren ondorengo 15 egunetan ordainketa erregularizatzen ez bada, ${BRAND}ek zerbitzua eten ahal izango du zor diren zenbatekoak ordaindu arte, eta kontratua suntsiarazi, ez-ordaintzeak 30 egun baino gehiago irauten badu.`,
+            es: `Si un pago no se abona a su vencimiento, ${BRAND} lo comunicará al cliente. Si el pago no se regulariza en los 15 días siguientes a esa comunicación, ${BRAND} podrá suspender el servicio hasta que se abonen las cantidades pendientes, y resolver el contrato si el impago se mantiene durante más de 30 días.`,
+            en: `If a payment is not made when due, ${BRAND} will notify the client. If payment is not settled within 15 days of that notice, ${BRAND} may suspend the service until the outstanding amounts are paid, and terminate the contract if the non-payment continues for more than 30 days.`,
+            eu: `Ordainketa bat mugaegunean egiten ez bada, ${BRAND}ek bezeroari jakinaraziko dio. Jakinarazpen horren ondorengo 15 egunetan ordainketa erregularizatzen ez bada, ${BRAND}ek zerbitzua eten ahal izango du zor diren zenbatekoak ordaindu arte, eta kontratua suntsiarazi, ez-ordaintzeak 30 egun baino gehiago irauten badu.`,
           },
         ],
       },
@@ -571,9 +571,9 @@ export const legalDocs: LegalDoc[] = [
         heading: { es: '9. Dominio', en: '9. Domain', eu: '9. Domeinua' },
         paragraphs: [
           {
-            es: `El dominio no está incluido en la cuota. Su registro es un pago independiente cuyo importe depende del nombre y la extensión elegidos. ${BRAND} puede gestionar su compra por cuenta del cliente; en ese caso, el dominio se registrará a nombre del cliente siempre que sea técnicamente posible, y seguirá las condiciones de su registrador.`,
-            en: `The domain is not included in the fee. Its registration is a separate payment whose amount depends on the chosen name and extension. ${BRAND} may handle its purchase on behalf of the client; in that case, the domain will be registered in the client’s name whenever technically possible, and will be subject to the terms of its registrar.`,
-            eu: `Domeinua ez dago kuotan sartuta. Haren erregistroa ordainketa independente bat da, eta zenbatekoa aukeratutako izenaren eta luzapenaren araberakoa da. ${BRAND}ek bezeroaren kontura kudea dezake haren erosketa; kasu horretan, domeinua bezeroaren izenean erregistratuko da, teknikoki posible den guztietan, eta bere erregistratzailearen baldintzei jarraituko die.`,
+            es: `El dominio no está incluido en el precio del servicio. Su registro es un pago independiente cuyo importe depende del nombre y la extensión elegidos. ${BRAND} puede gestionar su compra por cuenta del cliente; en ese caso, el dominio se registrará a nombre del cliente siempre que sea técnicamente posible, y seguirá las condiciones de su registrador.`,
+            en: `The domain is not included in the price of the service. Its registration is a separate payment whose amount depends on the chosen name and extension. ${BRAND} may handle its purchase on behalf of the client; in that case, the domain will be registered in the client’s name whenever technically possible, and will be subject to the terms of its registrar.`,
+            eu: `Domeinua ez dago zerbitzuaren prezioan sartuta. Haren erregistroa ordainketa independente bat da, eta zenbatekoa aukeratutako izenaren eta luzapenaren araberakoa da. ${BRAND}ek bezeroaren kontura kudea dezake haren erosketa; kasu horretan, domeinua bezeroaren izenean erregistratuko da, teknikoki posible den guztietan, eta bere erregistratzailearen baldintzei jarraituko die.`,
           },
           {
             es: `Las renovaciones del dominio corren a cargo del cliente. ${BRAND} no responde de la pérdida del dominio si el cliente no paga o no autoriza la renovación después de los avisos. Al finalizar el servicio, ${BRAND} facilitará al cliente el código de transferencia del dominio o realizará las actuaciones necesarias para permitir su traslado a otro proveedor, cuando proceda.`,
@@ -590,9 +590,9 @@ export const legalDocs: LegalDoc[] = [
         },
         paragraphs: [
           {
-            es: `Las tiendas online pueden utilizar servicios de terceros, como pasarelas de pago (por ejemplo, Stripe o Redsys), transportistas o herramientas externas. Sus comisiones y tarifas las factura directamente cada proveedor al cliente y no forman parte de la cuota, salvo que las condiciones particulares indiquen otra cosa. ${BRAND} no es responsable del funcionamiento, las caídas ni los cambios de condiciones de estos servicios.`,
-            en: `Online stores may use third-party services, such as payment gateways (for example, Stripe or Redsys), carriers or external tools. Their commissions and fees are billed directly by each provider to the client and are not part of the fee, unless the specific terms state otherwise. ${BRAND} is not responsible for the operation, outages or changes in terms of these services.`,
-            eu: `Online dendek hirugarrenen zerbitzuak erabil ditzakete, hala nola ordainketa-pasabideak (adibidez, Stripe edo Redsys), garraiolariak edo kanpoko tresnak. Horien komisioak eta tarifak hornitzaile bakoitzak zuzenean fakturatzen dizkio bezeroari, eta ez dira kuotaren parte, baldintza partikularrek bestelakorik adierazi ezean. ${BRAND} ez da zerbitzu horien funtzionamenduaren, erorketen edo baldintza-aldaketen erantzule.`,
+            es: `Las tiendas online pueden utilizar servicios de terceros, como pasarelas de pago (por ejemplo, Stripe o Redsys), transportistas o herramientas externas. Sus comisiones y tarifas las factura directamente cada proveedor al cliente y no forman parte del precio del servicio, salvo que las condiciones particulares indiquen otra cosa. ${BRAND} no es responsable del funcionamiento, las caídas ni los cambios de condiciones de estos servicios.`,
+            en: `Online stores may use third-party services, such as payment gateways (for example, Stripe or Redsys), carriers or external tools. Their commissions and fees are billed directly by each provider to the client and are not part of the price of the service, unless the specific terms state otherwise. ${BRAND} is not responsible for the operation, outages or changes in terms of these services.`,
+            eu: `Online dendek hirugarrenen zerbitzuak erabil ditzakete, hala nola ordainketa-pasabideak (adibidez, Stripe edo Redsys), garraiolariak edo kanpoko tresnak. Horien komisioak eta tarifak hornitzaile bakoitzak zuzenean fakturatzen dizkio bezeroari, eta ez dira zerbitzuaren prezioaren parte, baldintza partikularrek bestelakorik adierazi ezean. ${BRAND} ez da zerbitzu horien funtzionamenduaren, erorketen edo baldintza-aldaketen erantzule.`,
           },
         ],
       },
@@ -604,14 +604,14 @@ export const legalDocs: LegalDoc[] = [
         },
         paragraphs: [
           {
-            es: 'El servicio no está sujeto a un periodo mínimo de permanencia. El cliente podrá cancelarlo en cualquier momento mediante comunicación escrita con al menos 30 días de antelación.',
-            en: 'The service is not subject to a minimum commitment period. The client may cancel it at any time by written notice given at least 30 days in advance.',
-            eu: 'Zerbitzuak ez du gutxieneko iraunkortasun-aldirik. Bezeroak edozein unetan utzi ahal izango du bertan behera, gutxienez 30 egun lehenago idatziz jakinarazita.',
+            es: 'El cliente podrá cancelar el servicio en cualquier momento mediante comunicación escrita con al menos 30 días de antelación, salvo que las condiciones particulares establezcan una duración distinta.',
+            en: 'The client may cancel the service at any time by written notice given at least 30 days in advance, unless the specific terms set a different duration.',
+            eu: 'Bezeroak edozein unetan utzi ahal izango du zerbitzua bertan behera, gutxienez 30 egun lehenago idatziz jakinarazita, baldintza partikularrek bestelako iraupenik ezarri ezean.',
           },
           {
-            es: 'El servicio se mantiene y se factura hasta el final del periodo de preaviso. Las cuotas ya abonadas no se reembolsan, salvo que legalmente corresponda o se acuerde expresamente otra cosa.',
-            en: 'The service is maintained and billed until the end of the notice period. Fees already paid are not refunded, unless required by law or expressly agreed otherwise.',
-            eu: 'Zerbitzua aurreabisu-aldia amaitu arte mantentzen eta fakturatzen da. Dagoeneko ordaindutako kuotak ez dira itzultzen, legez hala badagokio edo berariaz bestelakorik adosten bada izan ezik.',
+            es: 'El servicio se mantiene y se factura hasta el final del periodo de preaviso. Los importes ya abonados no se reembolsan, salvo que legalmente corresponda o se acuerde expresamente otra cosa.',
+            en: 'The service is maintained and billed until the end of the notice period. Amounts already paid are not refunded, unless required by law or expressly agreed otherwise.',
+            eu: 'Zerbitzua aurreabisu-aldia amaitu arte mantentzen eta fakturatzen da. Dagoeneko ordaindutako zenbatekoak ez dira itzultzen, legez hala badagokio edo berariaz bestelakorik adosten bada izan ezik.',
           },
           {
             es: 'Si el cliente cancela durante el desarrollo, antes de la publicación de la web, no tendrá derecho a recibir los trabajos realizados.',
@@ -653,9 +653,9 @@ export const legalDocs: LegalDoc[] = [
             eu: 'Liburutegiak, tipografiak, stock irudiak eta lizentzia propioa duten beste elementu batzuk hirugarrenenak dira, eta dagozkien lizentziek arautzen dituzte.',
           },
           {
-            es: `Las licencias de terceros necesarias que aporta ${BRAND} están incluidas en la cuota mientras el servicio esté activo. Al finalizar el servicio, el cliente deberá adquirir las suyas propias si las necesita.`,
-            en: `The necessary third-party licences provided by ${BRAND} are included in the fee while the service is active. When the service ends, the client must acquire their own if they need them.`,
-            eu: `${BRAND}ek ematen dituen hirugarrenen beharrezko lizentziak kuotan sartuta daude zerbitzua aktibo dagoen bitartean. Zerbitzua amaitzean, bezeroak bereak eskuratu beharko ditu, behar baditu.`,
+            es: `Las licencias de terceros necesarias que aporta ${BRAND} están incluidas en el precio del servicio mientras el servicio esté activo. Al finalizar el servicio, el cliente deberá adquirir las suyas propias si las necesita.`,
+            en: `The necessary third-party licences provided by ${BRAND} are included in the price of the service while the service is active. When the service ends, the client must acquire their own if they need them.`,
+            eu: `${BRAND}ek ematen dituen hirugarrenen beharrezko lizentziak zerbitzuaren prezioan sartuta daude zerbitzua aktibo dagoen bitartean. Zerbitzua amaitzean, bezeroak bereak eskuratu beharko ditu, behar baditu.`,
           },
           {
             es: `${BRAND} podrá mencionar el proyecto y mostrarlo en su portfolio, salvo que el cliente se oponga por escrito.`,
@@ -749,9 +749,9 @@ export const legalDocs: LegalDoc[] = [
             eu: `${BRAND} ez da bere kontroletik kanpoko gorabeheren erantzule izango, hala nola hirugarrenen hornitzaileen edo zerbitzuen hutsegiteena, eraso informatikoena (betiere ${BRAND}ek dagozkion segurtasun-neurriak aplikatu baditu) edo ezinbesteko kasuena.`,
           },
           {
-            es: `En ningún caso ${BRAND} responderá del lucro cesante, la pérdida de ventas, de clientes o de oportunidades de negocio. La responsabilidad total de ${BRAND} derivada del servicio se limitará, como máximo, al importe de las cuotas abonadas por el cliente en los 12 meses anteriores al hecho que la origine. Estas limitaciones no se aplican en caso de dolo o culpa grave.`,
-            en: `In no event will ${BRAND} be liable for loss of profit, or loss of sales, customers or business opportunities. The total liability of ${BRAND} arising from the service will be limited, at most, to the amount of the fees paid by the client in the 12 months preceding the event giving rise to it. These limitations do not apply in cases of wilful misconduct or gross negligence.`,
-            eu: `${BRAND}ek ez du inola ere erantzungo lortu gabeko irabaziagatik, ezta salmenten, bezeroen edo negozio-aukeren galeragatik ere. Zerbitzutik eratorritako ${BRAND}en erantzukizun osoa, gehienez ere, erantzukizuna sorrarazi duen gertakariaren aurreko 12 hilabeteetan bezeroak ordaindutako kuoten zenbatekora mugatuko da. Muga horiek ez dira aplikatzen dolo edo erru larriko kasuetan.`,
+            es: `En ningún caso ${BRAND} responderá del lucro cesante, la pérdida de ventas, de clientes o de oportunidades de negocio. La responsabilidad total de ${BRAND} derivada del servicio se limitará, como máximo, al importe abonado por el cliente en los 12 meses anteriores al hecho que la origine. Estas limitaciones no se aplican en caso de dolo o culpa grave.`,
+            en: `In no event will ${BRAND} be liable for loss of profit, or loss of sales, customers or business opportunities. The total liability of ${BRAND} arising from the service will be limited, at most, to the amount paid by the client in the 12 months preceding the event giving rise to it. These limitations do not apply in cases of wilful misconduct or gross negligence.`,
+            eu: `${BRAND}ek ez du inola ere erantzungo lortu gabeko irabaziagatik, ezta salmenten, bezeroen edo negozio-aukeren galeragatik ere. Zerbitzutik eratorritako ${BRAND}en erantzukizun osoa, gehienez ere, erantzukizuna sorrarazi duen gertakariaren aurreko 12 hilabeteetan bezeroak ordaindutako zenbatekora mugatuko da. Muga horiek ez dira aplikatzen dolo edo erru larriko kasuetan.`,
           },
         ],
       },
