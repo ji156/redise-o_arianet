@@ -2208,7 +2208,7 @@ export const sectorPages: LocalPage[] = [
     blocks: [
       {
         num: '01',
-        title: { es: 'Una web que llena mesas' },
+        title: { es: 'Fotos, carta y reserva a un toque' },
         body: {
           es: 'Quien busca dónde comer mira tres cosas antes de decidir: fotos, carta y cómo reservar. Si alguna falla, pasa al siguiente. Diseñamos tu web para que esas tres cosas estén a un toque en el móvil: fotos que transmiten cómo es tu cocina, la carta siempre actualizada con precios y alérgenos, y un botón de reserva visible en cada pantalla. Sin PDF que no se lee en el móvil y sin menús escondidos.',
         },
@@ -2217,7 +2217,7 @@ export const sectorPages: LocalPage[] = [
         num: '02',
         title: { es: 'Reservas directas, sin comisiones' },
         body: {
-          es: 'Las plataformas de reservas traen clientes, pero se quedan una parte de cada cubierto y de tus datos. Con una web propia bien posicionada y reserva directa, cada vez más clientes reservan contigo sin intermediarios. Integramos el sistema de reservas que ya usas o te ayudamos a elegir uno, y lo conectamos con tu web y tu WhatsApp.',
+          es: 'Las plataformas de reservas traen clientes, pero se quedan una parte de cada cubierto y de tus datos. Con una web propia y reserva directa, quien quiera reservar contigo puede hacerlo sin intermediarios. Integramos el sistema de reservas que ya usas o te ayudamos a elegir uno, y lo conectamos con tu web y tu WhatsApp.',
         },
       },
       {
@@ -2238,14 +2238,14 @@ export const sectorPages: LocalPage[] = [
         num: '05',
         title: { es: 'Que te encuentren cuando buscan dónde comer' },
         body: {
-          es: 'La mayoría de los clientes nuevos llegan desde Google y Google Maps. Preparamos tu web para el posicionamiento local: datos de empresa coherentes con tu ficha de Google, una página que carga rápido en el móvil y textos que responden a lo que la gente busca en tu zona, como el tipo de cocina, el barrio o si tienes terraza.',
+          es: 'Muchos clientes nuevos buscan dónde comer en Google y Google Maps. Preparamos tu web para el posicionamiento local: datos de empresa coherentes con tu ficha de Google, una página que carga rápido en el móvil y textos que responden a lo que la gente busca en tu zona, como el tipo de cocina, el barrio o si tienes terraza.',
         },
       },
       {
         num: '06',
         title: { es: 'Reseñas atendidas sin perder tiempo' },
         body: {
-          es: 'Responder a las reseñas mejora tu imagen y tu posición en el mapa, pero pocas veces hay tiempo. El agente puede preparar respuestas a las reseñas nuevas con el tono de tu casa, para que tú solo las revises y las publiques. Tú siempre tienes la última palabra.',
+          es: 'Responder a las reseñas cuida tu imagen, pero pocas veces hay tiempo. El agente puede preparar respuestas a las reseñas nuevas con el tono de tu casa, para que tú solo las revises y las publiques. Tú siempre tienes la última palabra.',
         },
       },
     ],
