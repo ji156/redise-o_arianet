@@ -129,6 +129,8 @@
 .sd {
   /* Color del negocio de ejemplo y de su resplandor; cada sector pone el suyo. */
   --ac: #b8462c;
+  /* El mismo color cuando es texto sobre el fondo gris claro; algunos sectores lo oscurecen. */
+  --ac-ink: var(--ac);
   --tint: 184, 70, 44;
   display: flex;
   flex-direction: column;
@@ -486,7 +488,7 @@
 }
 .sd .s2 .try {
   font: 500 12px var(--font-body);
-  color: var(--ac);
+  color: var(--ac-ink);
   text-align: center;
   animation: sd-pl 1.6s infinite;
 }
@@ -556,7 +558,7 @@
   margin-top: 8px;
   background: none;
   border: 0;
-  color: var(--ac);
+  color: var(--ac-ink);
   font: 600 13px var(--font-body);
   cursor: pointer;
   min-height: 40px;
@@ -1058,13 +1060,19 @@
   display: flex;
 }
 
-/* ---------- color de cada sector (en la maqueta iba en style="--ac") ---------- */
+/* ---------- color de cada sector (en la maqueta iba en style="--ac") ----------
+   Verde, ámbar y naranja van algo más oscuros que en la maqueta, con el mismo
+   tono: lo justo para que el texto blanco encima tenga contraste AA (4,5:1), y
+   --ac-ink para que lo tenga el texto de ese color sobre el fondo gris claro.
+   El resplandor (--tint) conserva el color original. */
 .sd[data-sd='clinicas'] {
-  --ac: #138a72;
+  --ac: #12866e;
+  --ac-ink: #127f69;
   --tint: 19, 138, 114;
 }
 .sd[data-sd='inmobiliarias'] {
-  --ac: #c27a1a;
+  --ac: #a66816;
+  --ac-ink: #9f6415;
   --tint: 194, 122, 26;
 }
 .sd[data-sd='despachos'] {
@@ -1076,8 +1084,8 @@
   --tint: 160, 82, 45;
 }
 .sd[data-sd='industria'] {
-  /* Naranja oscurecido lo justo para que el texto blanco tenga contraste AA (4,5:1). */
   --ac: #ac651f;
+  --ac-ink: #a4611d;
   --tint: 217, 130, 43;
 }
 /* En estos sectores la etiqueta «Ejemplo» va dentro de la barra de estado. */
