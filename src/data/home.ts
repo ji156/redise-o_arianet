@@ -47,9 +47,9 @@ export const HOME = {
       eu: 'Negozio bakoitzari, bere weba.',
     },
     sub: {
-      es: 'Descríbenos tu negocio y te enseñamos un primer boceto en segundos. La web de verdad la diseñamos contigo, a medida.',
-      en: "Describe your business and we'll show you a first sketch in seconds. The real website, we design with you, made to measure.",
-      eu: 'Deskribatu zure negozioa eta lehen zirriborro bat erakutsiko dizugu segundo gutxitan. Benetako weba zurekin batera diseinatzen dugu, neurrira.',
+      es: 'Cuéntanos qué negocio tienes y te enseñamos una idea de por dónde podría ir. Después nos sentamos contigo y diseñamos tu web de verdad, pieza a pieza.',
+      en: "Tell us about your business and we'll show you a first idea of where it could go. Then we sit down with you and design your real website, piece by piece.",
+      eu: 'Kontaiguzu zer negozio duzun eta nondik joan litekeen ideia bat erakutsiko dizugu. Gero zurekin eseri eta zure benetako webgunea diseinatuko dugu, piezaz pieza.',
     },
     placeholder: {
       es: 'Ej.: una web para mi peluquería Lola en Bilbao',
