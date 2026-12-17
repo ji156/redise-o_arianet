@@ -496,7 +496,6 @@ export type ServiceDetail = {
   slug: string;
   intro: Bi;
   bullets: { title: Bi; desc: Bi }[];
-  example: { name: string; url: string; image: string } | null;
   exampleNote: Bi;
 };
 
@@ -534,7 +533,6 @@ export const serviceDetails: ServiceDetail[] = [
         },
       },
     ],
-    example: null,
     exampleNote: {
       es: 'Cada agente se diseña a medida. Cuéntanos qué te quita tiempo y te proponemos por dónde empezar.',
       en: 'Every agent is custom-built. Tell us what eats up your time and we will suggest where to start.',
@@ -578,7 +576,6 @@ export const serviceDetails: ServiceDetail[] = [
         },
       },
     ],
-    example: null,
     exampleNote: {
       es: 'Cada marca se diseña a medida. Cuéntanos qué hace distinto a tu negocio y te proponemos por dónde empezar.',
       en: "Every brand is custom-designed. Tell us what makes your business different and we'll suggest where to start.",
@@ -622,7 +619,6 @@ export const serviceDetails: ServiceDetail[] = [
         },
       },
     ],
-    example: null,
     exampleNote: {
       es: 'Cada web se diseña a medida. Cuéntanos tu negocio y te enseñamos por dónde iría.',
       en: "Every website is custom-designed. Tell us about your business and we'll show you where it could go.",
@@ -674,7 +670,6 @@ export const serviceDetails: ServiceDetail[] = [
         },
       },
     ],
-    example: null,
     exampleNote: {
       es: 'Cada web se diseña a medida. Cuéntanos tu negocio y te enseñamos por dónde iría.',
       en: "Every website is custom-designed. Tell us about your business and we'll show you where it could go.",
@@ -718,7 +713,6 @@ export const serviceDetails: ServiceDetail[] = [
         },
       },
     ],
-    example: null,
     exampleNote: {
       es: 'Cada landing se diseña a medida. Cuéntanos qué quieres conseguir con ella y te proponemos por dónde empezar.',
       en: "Every landing page is custom-designed. Tell us what you want it to achieve and we'll suggest where to start.",
@@ -770,7 +764,6 @@ export const serviceDetails: ServiceDetail[] = [
         },
       },
     ],
-    example: null,
     exampleNote: {
       es: 'Cada interfaz se diseña a medida. Cuéntanos qué producto tienes entre manos y te proponemos por dónde empezar.',
       en: "Every interface is custom-designed. Tell us about the product you're working on and we'll suggest where to start.",
@@ -822,7 +815,6 @@ export const serviceDetails: ServiceDetail[] = [
         },
       },
     ],
-    example: null,
     exampleNote: {
       es: 'Cada app se desarrolla a medida. Cuéntanos tu idea y te proponemos por dónde empezar.',
       en: "Every app is custom-built. Tell us your idea and we'll suggest where to start.",
@@ -870,7 +862,6 @@ export const serviceDetails: ServiceDetail[] = [
         },
       },
     ],
-    example: null,
     exampleNote: {
       es: 'Cada estrategia de SEO se plantea a medida. Cuéntanos a quién quieres llegar y te proponemos por dónde empezar.',
       en: "Every SEO strategy is tailored. Tell us who you want to reach and we'll suggest where to start.",
@@ -914,7 +905,6 @@ export const serviceDetails: ServiceDetail[] = [
         },
       },
     ],
-    example: null,
     exampleNote: {
       es: 'El mantenimiento se ajusta a la web que tienes. Cuéntanos cómo está la tuya y te proponemos por dónde empezar.',
       en: "Maintenance is tailored to the website you have. Tell us what state yours is in and we'll suggest where to start.",
@@ -928,8 +918,6 @@ export const SERVICE_PAGE = {
   back: { es: '← Volver al inicio', en: '← Back to home', eu: '← Hasierara itzuli' },
   index: { es: 'Servicios', en: 'Services', eu: 'Zerbitzuak' },
   includes: { es: 'Qué incluye', en: "What's included", eu: 'Zer sartzen den' },
-  example: { es: 'Ejemplo real', en: 'Real example', eu: 'Benetako adibidea' },
-  visitSite: { es: 'Ver sitio →', en: 'Visit site →', eu: 'Gunea ikusi →' },
   cta: {
     es: '¿Hablamos de tu proyecto? →',
     en: "Let's talk about your project →",

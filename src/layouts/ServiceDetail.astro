@@ -61,26 +61,7 @@ const schema = [
         }
       </div>
 
-      {
-        detail.example && (
-          <h2 class="svc__h2" data-reveal>{t(SERVICE_PAGE.example, lang)}</h2>
-        )
-      }
-      {
-        detail.example ? (
-          <a href={detail.example.url} target="_blank" rel="noopener noreferrer" class="svc__example" data-reveal>
-            <div class="svc__example-media">
-              <img src={detail.example.image} alt={detail.example.name} width="1200" height="675" class="svc__example-img" loading="lazy" />
-            </div>
-            <div class="svc__example-body">
-              <span class="svc__example-name">{detail.example.name}</span>
-              <span class="svc__example-cta">{t(SERVICE_PAGE.visitSite, lang)}</span>
-            </div>
-          </a>
-        ) : (
-          <p class="svc__no-example" data-reveal>{t(detail.exampleNote, lang)}</p>
-        )
-      }
+      <p class="svc__no-example" data-reveal>{t(detail.exampleNote, lang)}</p>
 
       <div class="svc__end" data-reveal>
         <a href={startPath(lang)} class="btn btn--blue">{t(SERVICE_PAGE.cta, lang)}</a>
@@ -174,33 +155,6 @@ const schema = [
     color: var(--mute);
     line-height: 1.5;
     font-size: 15px;
-  }
-  .svc__example {
-    display: block;
-    border-radius: var(--r-lg);
-    overflow: hidden;
-    border: 1px solid var(--edge);
-    text-decoration: none;
-    background: var(--surface);
-    transition: transform 0.3s, box-shadow 0.3s;
-  }
-  .svc__example:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 30px 80px -30px rgba(44, 73, 224, 0.6);
-  }
-  .svc__example-img {
-    width: 100%;
-    height: auto;
-  }
-  .svc__example-body {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 18px 22px;
-    font-weight: 600;
-  }
-  .svc__example-cta {
-    color: var(--glow);
   }
   .svc__no-example {
     margin-top: 64px;
