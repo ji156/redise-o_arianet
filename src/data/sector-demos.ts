@@ -22,6 +22,18 @@ const HOME3: Photo = ['home-3', 400, 266];
 /** Mensaje del chat: aviso del sistema, visitante o agente. */
 export type Msg = ['sys' | 'u' | 'a', string];
 
+/** Origen de un contacto de la bandeja, con el rótulo de su etiqueta. */
+export const ORIGINS = { web: 'Web', w: 'WhatsApp', p: 'Portal', ig: 'Instagram', m: 'Email' };
+export type Origin = keyof typeof ORIGINS;
+
+/** Pestañas de la bandeja cuando la escena no define las suyas. */
+export const INBOX_TABS: [label: string, origin: Origin | ''][] = [
+  ['Todos', ''],
+  ['Web', 'web'],
+  ['WhatsApp', 'w'],
+  ['Portales', 'p'],
+];
+
 /** Fila de opciones de una escena de cita: etiqueta, opciones y la elegida al empezar. */
 type Pick = { l: string; o: string[]; d: number };
 
@@ -43,8 +55,25 @@ export type Scene =
   | { k: 'booking'; cap: string; title: string; sub: string; rows: Pick[]; btn: string; done: string; lines: [string, string] }
   /** El agente en WhatsApp: conversación inicial y tres preguntas para probar. */
   | { k: 'chat'; cap: string; av: string; name: string; intro: Msg[]; extra: [question: string, answer: Msg[]][] }
-  /** Recordatorio en la pantalla de bloqueo, con confirmar o cambiar. */
-  | { k: 'notif'; cap: string; time: string; date: string; from: string; msg: string; alt: string[]; okText: string; movedText: string }
+  /**
+   * Aviso en la pantalla de bloqueo, con confirmar o cambiar. `ok`, `chg` y
+   * `altL` son los textos de los dos botones y de la lista de alternativas; si
+   * faltan, valen los de una cita («Confirmar», «Cambiar cita», «Huecos libres:»).
+   */
+  | {
+      k: 'notif';
+      cap: string;
+      time: string;
+      date: string;
+      from: string;
+      msg: string;
+      ok?: string;
+      chg?: string;
+      altL?: string;
+      alt: string[];
+      okText: string;
+      movedText: string;
+    }
   /** La ficha del negocio en el mapa al buscar. */
   | { k: 'map'; cap: string; q: string; img: Photo; name: string; sub: string; open: string; acts: string[] }
   /** Normas del agente: [norma, activa, bloqueada, aclaración]. */
@@ -58,8 +87,18 @@ export type Scene =
       groups: { f: 'h' | 'p' | 'tz'; o: [label: string, v: number][] }[];
       items: { img: Photo; t: string; d: string; h: number; p: number; tz: number }[];
     }
-  /** Bandeja común de contactos. `s`: origen (w WhatsApp, p portal, web). */
-  | { k: 'inbox'; cap: string; title: string; sub: string; items: { n: string; s: 'w' | 'p' | 'web'; x: string; e: string }[] }
+  /**
+   * Bandeja común de contactos. `s`: origen de cada uno. `tabs`: pestañas como
+   * [rótulo, origen que filtra] ('' = todos); si faltan, las de `INBOX_TABS`.
+   */
+  | {
+      k: 'inbox';
+      cap: string;
+      title: string;
+      sub: string;
+      tabs?: [label: string, origin: Origin | ''][];
+      items: { n: string; s: Origin; x: string; e: string }[];
+    }
   /**
    * Expediente con los documentos recibidos y los que faltan. Cada documento
    * lleva cómo se nombra dentro del mensaje (con su artículo) y si es plural;

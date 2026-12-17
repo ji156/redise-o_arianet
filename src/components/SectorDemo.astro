@@ -22,7 +22,7 @@
 import '../styles/sector-demo.css';
 import SectorDemoMap from './SectorDemoMap.astro';
 import type { SectorDemoId } from '../data/copy.ts';
-import { SECTOR_DEMO_DATA, type Photo } from '../data/sector-demos.ts';
+import { INBOX_TABS, ORIGINS, SECTOR_DEMO_DATA, type Photo } from '../data/sector-demos.ts';
 
 interface Props {
   demo: SectorDemoId;
@@ -34,13 +34,6 @@ const data = SECTOR_DEMO_DATA[demo];
 const src = (p: Photo) => `/demo/${p[0]}.jpg`;
 /** Escenas con fondo oscuro arriba: la barra de estado va en blanco. */
 const LIGHT_BAR = ['build', 'chat', 'notif'];
-const ORIGIN = { web: 'Web', w: 'WhatsApp', p: 'Portal' };
-const TABS: [label: string, key: string][] = [
-  ['Todos', ''],
-  ['Web', 'web'],
-  ['WhatsApp', 'w'],
-  ['Portales', 'p'],
-];
 ---
 
 {
@@ -369,14 +362,14 @@ const TABS: [label: string, key: string][] = [
                     <p>{sc.msg}</p>
                     <div class="acts" data-sd-acts>
                       <button type="button" data-sd-yes>
-                        Confirmar
+                        {sc.ok ?? 'Confirmar'}
                       </button>
                       <button type="button" data-sd-chg>
-                        Cambiar cita
+                        {sc.chg ?? 'Cambiar cita'}
                       </button>
                     </div>
                     <div class="alt" data-sd-alt>
-                      <p>Huecos libres:</p>
+                      <p>{sc.altL ?? 'Huecos libres:'}</p>
                       {sc.alt.map((a) => (
                         <button type="button">{a}</button>
                       ))}
@@ -478,7 +471,7 @@ const TABS: [label: string, key: string][] = [
                     <small>{sc.sub}</small>
                   </div>
                   <div class="tabs" data-sd-tabs>
-                    {TABS.map(([label, key], n) => (
+                    {(sc.tabs ?? INBOX_TABS).map(([label, key], n) => (
                       <button type="button" class:list={[n === 0 && 'on']} aria-pressed={n === 0 ? 'true' : 'false'} data-s={key}>
                         {label}
                       </button>
@@ -489,7 +482,7 @@ const TABS: [label: string, key: string][] = [
                       <li data-s={it.s}>
                         <div>
                           {it.n}
-                          <span class:list={[it.s !== 'web' && it.s]}>{ORIGIN[it.s]}</span>
+                          <span class:list={[it.s !== 'web' && it.s]}>{ORIGINS[it.s]}</span>
                         </div>
                         <p>{it.x}</p>
                         <em>{it.e}</em>
