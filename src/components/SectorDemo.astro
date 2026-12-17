@@ -1,0 +1,257 @@
+---
+/**
+ * Demo interactiva de una landing por sector: un móvil con seis escenas, una
+ * por bloque de texto. LocalLanding lo coloca en la columna fija; el script
+ * (scripts/sector-demo.ts) cambia de escena según el bloque que se lee.
+ *
+ * Es un EJEMPLO con un negocio ficticio, y así se rotula en la pantalla y en el
+ * pie de cada escena. `data-nosnippet` evita que Google use estos textos en los
+ * resultados: el contenido que posiciona es el de los bloques, no éste.
+ *
+ * Sin nada inline (CSP): estilos en styles/sector-demo.css y posiciones y
+ * retardos en clases. Sin JS queda visible la escena 1, ya montada.
+ *
+ * Para añadir otro sector: su valor en `SectorDemoId` (copy.ts), su marcado
+ * aquí y sus escenas en `DEMOS` (sector-demo.ts).
+ */
+import '../styles/sector-demo.css';
+import type { SectorDemoId } from '../data/copy.ts';
+
+interface Props {
+  demo: SectorDemoId;
+}
+
+const { demo } = Astro.props;
+
+const PIN = 'M11 0C5 0 0 5 0 11c0 8 11 19 11 19s11-11 11-19C22 5 17 0 11 0z';
+---
+
+{
+  demo === 'restaurantes' && (
+    <div
+      class="sd"
+      data-sd="restaurantes"
+      data-nosnippet
+      role="group"
+      aria-label="Demostración con un restaurante de ejemplo"
+    >
+      <div class="phone">
+        <div class="notch" />
+        <div class="screen">
+          <div class="sb l" data-sd-bar aria-hidden="true">
+            <span>21:34</span>
+            <span>●●● 5G</span>
+          </div>
+          <div class="badge">Ejemplo</div>
+
+          {/* 1 · la web del restaurante, montándose pieza a pieza */}
+          <div class="sc s1 on go">
+            <div class="hero1 bp">
+              <img src="/demo/rest-hero.jpg" alt="" width="576" height="660" loading="lazy" decoding="async" />
+            </div>
+            <div class="hd bp">
+              <span>Casa Martina</span>
+              <i />
+            </div>
+            <div class="tt bp">Cocina de mercado</div>
+            <div class="rb bp">Reservar mesa</div>
+            <div class="info bp">
+              <span>Abierto hoy</span>
+              <span>Terraza</span>
+              <span>Sin gluten</span>
+            </div>
+            <div class="ct bp">La carta</div>
+            <div class="dish dish-a bp">
+              <img src="/demo/rest-1.jpg" alt="" width="108" height="108" loading="lazy" decoding="async" />
+              <div>
+                Para compartir<small>Alérgenos marcados en cada plato</small>
+              </div>
+            </div>
+            <div class="dish dish-b bp">
+              <img src="/demo/rest-2.jpg" alt="" width="108" height="108" loading="lazy" decoding="async" />
+              <div>
+                Ensalada de temporada<small>Cambia cada semana</small>
+              </div>
+            </div>
+            <div class="fab bp">Reservar · Hoy 21:30</div>
+          </div>
+
+          {/* 2 · reserva directa */}
+          <div class="sc app s2">
+            <div class="ah">
+              Reservar mesa<small>Casa Martina · reserva directa</small>
+            </div>
+            <div class="box">
+              <div class="card">
+                <p class="lbl">Día</p>
+                <div class="row" data-sd-day>
+                  <button type="button" class="pill on" aria-pressed="true">Hoy</button>
+                  <button type="button" class="pill" aria-pressed="false">Mañana</button>
+                  <button type="button" class="pill" aria-pressed="false">Sábado</button>
+                </div>
+              </div>
+              <div class="card step2">
+                <div>
+                  <p class="lbl">Personas</p>
+                  <b data-sd-n aria-live="polite">2</b>
+                </div>
+                <div class="row">
+                  <button type="button" data-sd-minus aria-label="Menos personas">−</button>
+                  <button type="button" data-sd-plus aria-label="Más personas">+</button>
+                </div>
+              </div>
+              <div class="card">
+                <p class="lbl">Hora</p>
+                <div class="row" data-sd-hour>
+                  <button type="button" class="pill" aria-pressed="false">13:30</button>
+                  <button type="button" class="pill" aria-pressed="false">14:00</button>
+                  <button type="button" class="pill on" aria-pressed="true">21:00</button>
+                  <button type="button" class="pill" aria-pressed="false">21:30</button>
+                </div>
+              </div>
+              <button type="button" class="rgo" data-sd-go>Confirmar reserva</button>
+              <div class="try">Pruébalo: toca y reserva</div>
+            </div>
+            <div class="done" data-sd-done aria-live="polite">
+              <div class="ok">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              </div>
+              <h3>Mesa reservada</h3>
+              <p data-sd-sum />
+              <span class="wa">Confirmación enviada por WhatsApp</span>
+              <p>Directo con el restaurante, sin intermediarios.</p>
+              <button type="button" data-sd-back>Hacer otra reserva</button>
+            </div>
+          </div>
+
+          {/* 3 · el agente en WhatsApp */}
+          <div class="sc s3">
+            <div class="wh">
+              <div class="av" aria-hidden="true">CM</div>
+              <div>
+                <b>Casa Martina</b>
+                <small>Agente de IA · en línea</small>
+              </div>
+            </div>
+            <div class="ms" data-sd-ms aria-live="polite" />
+            <div class="qs" data-sd-qs>
+              <p>Pregúntale tú:</p>
+            </div>
+          </div>
+
+          {/* 4 · carta en cuatro idiomas con filtro de alérgenos */}
+          <div class="sc app s4">
+            <div class="ah">
+              <span data-sd-ct>Carta</span>
+              <small data-sd-cs>Actualizada hoy</small>
+            </div>
+            <div class="lang" data-sd-lang>
+              <button type="button" class="on" aria-pressed="true">ES</button>
+              <button type="button" aria-pressed="false">EN</button>
+              <button type="button" aria-pressed="false">FR</button>
+              <button type="button" aria-pressed="false">EU</button>
+            </div>
+            <div class="al">
+              <p class="lbl" data-sd-all>Ocultar platos con:</p>
+              <div class="row" data-sd-al />
+            </div>
+            <ul data-sd-list />
+          </div>
+
+          {/* 5 · búsqueda en el mapa */}
+          <div class="sc s5">
+            <div class="map">
+              <svg viewBox="0 0 288 618" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="288" height="618" fill="#e8ecef" />
+                <rect x="190" y="120" width="120" height="140" rx="10" fill="#cfe6c7" />
+                <rect x="-20" y="380" width="110" height="90" rx="10" fill="#cfe6c7" />
+                <path d="M-10 520 C80 470 160 560 300 500 L300 640 L-10 640Z" fill="#b9d7f0" />
+                <g stroke="#fff" stroke-linecap="round" fill="none">
+                  <path d="M-10 210 L300 170" stroke-width="14" />
+                  <path d="M110 -10 L150 640" stroke-width="12" />
+                  <path d="M-10 330 L300 360" stroke-width="9" />
+                  <path d="M220 -10 L250 640" stroke-width="7" />
+                  <path d="M40 -10 L20 640" stroke-width="6" />
+                  <path d="M-10 90 L300 60" stroke-width="6" />
+                  <path d="M-10 450 L300 430" stroke-width="6" />
+                </g>
+              </svg>
+            </div>
+            {['pin-a', 'pin-b', 'pin-c'].map((c) => (
+              <div class:list={['pin', c]} aria-hidden="true">
+                <svg viewBox="0 0 22 30">
+                  <path d={PIN} fill="#8a94a6" />
+                  <circle cx="11" cy="11" r="4" fill="#fff" />
+                </svg>
+              </div>
+            ))}
+            <div class="pin me" aria-hidden="true">
+              <svg viewBox="0 0 22 30">
+                <path d={PIN} fill="#b8462c" />
+                <circle cx="11" cy="11" r="4.5" fill="#fff" />
+              </svg>
+            </div>
+            <div class="q">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-4-4" />
+              </svg>
+              <span data-sd-q />
+              <span class="cur" aria-hidden="true" />
+            </div>
+            <div class="card5">
+              <img class="ph" src="/demo/rest-hero.jpg" alt="" width="536" height="168" loading="lazy" decoding="async" />
+              <b>Casa Martina</b>
+              <small>Cocina de mercado · Terraza · Centro</small>
+              <small>
+                <span class="op">Abierto</span> · Cierra a las 23:30
+              </small>
+              <div class="acts">
+                <span>Reservar</span>
+                <span>Web</span>
+                <span>Cómo llegar</span>
+              </div>
+            </div>
+          </div>
+
+          {/* 6 · reseñas: el agente prepara, el dueño revisa y publica */}
+          <div class="sc app s6">
+            <div class="ah">
+              Reseñas<small>Casa Martina · panel del restaurante</small>
+            </div>
+            <div class="rv">
+              <div class="who">
+                <i aria-hidden="true">L</i>
+                <div>
+                  Laura
+                  <div class="st" role="img" aria-label="5 estrellas">★★★★★</div>
+                </div>
+                <span class="new">Nueva</span>
+              </div>
+              <p>
+                Las croquetas, espectaculares, y el servicio muy atento aunque estaba lleno. Volveremos con la familia.
+              </p>
+            </div>
+            <div class="dr" data-sd-dr>
+              <div class="tag" data-sd-tag aria-live="polite">El agente ha preparado una respuesta</div>
+              <div class="tx" data-sd-tx role="textbox" aria-multiline="true" aria-label="Borrador de respuesta" />
+            </div>
+            <div class="bt" data-sd-bt>
+              <button type="button" data-sd-ed>Editar</button>
+              <button type="button" class="pub" data-sd-pub>Publicar</button>
+            </div>
+            <div class="pubd" data-sd-ok role="status">Publicada por ti. La última palabra siempre es tuya.</div>
+          </div>
+        </div>
+      </div>
+      <p class="cap">
+        <b>Ejemplo.</b> <span data-sd-cap>Así podría verse tu web en el móvil</span>
+      </p>
+    </div>
+  )
+}
+
+<script>
+  import { initSectorDemo } from '../scripts/sector-demo.ts';
+  initSectorDemo();
+</script>

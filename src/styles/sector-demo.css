@@ -1,0 +1,1045 @@
+/* Demo interactiva de las landings por sector: columna de bloques + móvil fijo
+   que cambia de escena. Sólo la importa SectorDemo.astro, así que no llega a
+   las landings locales.
+
+   Hoja global (no «scoped») a propósito: parte del contenido lo crea
+   scripts/sector-demo.ts y no llevaría el atributo de ámbito de Astro. Todo va
+   bajo los prefijos .sd / .sd-* para no chocar con el resto del sitio.
+
+   Sin JS: el texto se ve entero y, en escritorio, el móvil queda con la escena
+   1 fija. La clase .sd-live la pone el script al arrancar. */
+
+/* ---------- disposición ---------- */
+.sd-scrolly {
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  gap: clamp(28px, 5vw, 64px);
+}
+.sd-step {
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 0;
+  transition: opacity 0.6s;
+}
+.sd-live .sd-step {
+  opacity: 0.28;
+}
+.sd-live .sd-step.on {
+  opacity: 1;
+}
+.sd-step__num {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--glow);
+  margin-bottom: 14px;
+}
+.sd-step__title {
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+.sd-step__body {
+  margin-top: 20px;
+  color: #c5c9da;
+  line-height: 1.6;
+  font-size: 17px;
+}
+.sd-slot {
+  display: none;
+}
+.sd-stage {
+  position: sticky;
+  top: var(--nav-h);
+  height: calc(100vh - var(--nav-h));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+.sd-pips {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+.sd-live .sd-pips {
+  display: flex;
+}
+.sd-pips button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.sd-pips button.on {
+  height: 30px;
+  background: var(--glow);
+  box-shadow: 0 0 14px var(--glow);
+}
+
+/* ---------- móvil ---------- */
+.sd {
+  --tint: 184, 70, 44;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+}
+.sd-stage .sd {
+  transform: scale(var(--sc, 1));
+}
+.sd .phone {
+  width: 310px;
+  height: 640px;
+  border-radius: 50px;
+  background: #0b0c12;
+  padding: 11px;
+  position: relative;
+  box-shadow:
+    0 0 0 2px #2a2d3a,
+    0 0 0 9px #11131b,
+    0 50px 120px -30px rgba(var(--tint), 0.65);
+  transition: box-shadow 1s;
+  flex: none;
+}
+.sd .screen {
+  position: absolute;
+  inset: 11px;
+  border-radius: 40px;
+  overflow: hidden;
+  background: #fff;
+  color: #141414;
+  font-family: var(--font-body);
+  text-align: left;
+}
+.sd .notch {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 96px;
+  height: 27px;
+  margin-left: -48px;
+  border-radius: 20px;
+  background: #000;
+  z-index: 9;
+}
+.sd .sb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  padding: 13px 26px 0;
+  display: flex;
+  justify-content: space-between;
+  font: 600 13px var(--font-body);
+  z-index: 8;
+  pointer-events: none;
+}
+.sd .sb.l {
+  color: #fff;
+}
+.sd .badge {
+  position: absolute;
+  top: 50px;
+  right: 12px;
+  z-index: 9;
+  font: 600 11px var(--font-body);
+  background: rgba(10, 12, 20, 0.82);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+.sd .cap {
+  font-size: 14px;
+  color: var(--mute);
+  text-align: center;
+  min-height: 22px;
+  max-width: 320px;
+}
+.sd .cap b {
+  color: #fff;
+  font-weight: 600;
+}
+.sd .sc {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(24px) scale(0.98);
+  transition:
+    opacity 0.5s,
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    visibility 0.5s;
+  overflow: hidden;
+}
+.sd .sc.on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.sd .bp {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.55s,
+    transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1.15);
+}
+.sd .sc.go .bp {
+  opacity: 1;
+  transform: none;
+}
+.sd button {
+  font-family: inherit;
+}
+.sd :focus-visible {
+  outline: 3px solid #2c49e0;
+  outline-offset: 2px;
+}
+.sd .s3 :focus-visible {
+  outline-color: #fff;
+}
+
+/* ---------- 1 · web ---------- */
+.sd .s1 {
+  background: #f7f2ea;
+  font-family: Georgia, serif;
+}
+/* Retardos de montaje, pieza a pieza (en la maqueta iban en style="--d"). */
+.sd .s1 .bp:nth-child(2) { transition-delay: 0.25s; }
+.sd .s1 .bp:nth-child(3) { transition-delay: 0.55s; }
+.sd .s1 .bp:nth-child(4) { transition-delay: 0.85s; }
+.sd .s1 .bp:nth-child(5) { transition-delay: 1.1s; }
+.sd .s1 .bp:nth-child(6) { transition-delay: 1.35s; }
+.sd .s1 .bp:nth-child(7) { transition-delay: 1.55s; }
+.sd .s1 .bp:nth-child(8) { transition-delay: 1.75s; }
+.sd .s1 .bp:nth-child(9) { transition-delay: 2.1s; }
+.sd .s1 .hero1 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 330px;
+  background: #222;
+}
+.sd .s1 .hero1 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sd .s1 .hero1::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.15) 40%, rgba(0, 0, 0, 0.7));
+}
+.sd .s1 .hd {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 18px;
+  z-index: 3;
+  color: #fff;
+  font: italic 18px Georgia, serif;
+}
+.sd .s1 .hd i {
+  width: 20px;
+  height: 2px;
+  background: #fff;
+  box-shadow:
+    0 6px #fff,
+    0 -6px #fff;
+}
+.sd .s1 .tt {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 178px;
+  z-index: 2;
+  color: #fff;
+  font: italic 31px/1.05 Georgia, serif;
+}
+.sd .s1 .rb {
+  position: absolute;
+  left: 20px;
+  top: 270px;
+  z-index: 2;
+  background: #b8462c;
+  color: #fff;
+  font: 600 13px var(--font-body);
+  padding: 10px 18px;
+  border-radius: 999px;
+}
+.sd .s1 .info {
+  position: absolute;
+  top: 346px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  font: 500 11px var(--font-body);
+  color: #6b5a48;
+}
+.sd .s1 .info span {
+  background: #ece2d3;
+  padding: 5px 9px;
+  border-radius: 999px;
+}
+.sd .s1 .ct {
+  position: absolute;
+  top: 390px;
+  left: 20px;
+  font: italic 20px Georgia, serif;
+  color: #2b2118;
+}
+.sd .s1 .dish {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font: 500 13px var(--font-body);
+  color: #2b2118;
+}
+.sd .s1 .dish-a { top: 428px; }
+.sd .s1 .dish-b { top: 494px; }
+.sd .s1 .dish img {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ccc;
+  flex: none;
+}
+.sd .s1 .dish small {
+  display: block;
+  color: #8a7a68;
+  font-size: 11px;
+}
+.sd .s1 .fab {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  background: #2b2118;
+  color: #fff;
+  text-align: center;
+  font: 600 14px var(--font-body);
+  padding: 13px;
+  border-radius: 16px;
+}
+
+/* ---------- aspecto de «app» común ---------- */
+.sd .app {
+  background: #f5f6fa;
+}
+.sd .ah {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  right: 0;
+  padding: 10px 20px 12px;
+  font: 700 20px var(--font-display);
+  letter-spacing: -0.02em;
+}
+.sd .ah small {
+  display: block;
+  font: 500 12px var(--font-body);
+  color: #777;
+  letter-spacing: 0;
+}
+.sd .lbl {
+  font: 600 12px var(--font-body);
+  color: #666;
+  margin: 0 0 8px;
+}
+.sd .row {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.sd .pill {
+  border: 1px solid #dcdee8;
+  background: #fff;
+  color: #222;
+  border-radius: 12px;
+  min-height: 40px;
+  padding: 0 12px;
+  font: 600 13px var(--font-body);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.sd .pill.on {
+  background: #141414;
+  color: #fff;
+  border-color: #141414;
+}
+
+/* ---------- 2 · reserva ---------- */
+.sd .s2 .box {
+  position: absolute;
+  top: 110px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.sd .s2 .card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+.sd .step2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sd .step2 b {
+  font: 700 22px var(--font-display);
+}
+.sd .step2 button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #dcdee8;
+  background: #fff;
+  font: 600 20px var(--font-body);
+  cursor: pointer;
+  color: #222;
+}
+.sd .s2 .rgo {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: #b8462c;
+  color: #fff;
+  font: 600 15px var(--font-body);
+  cursor: pointer;
+}
+.sd .s2 .try {
+  font: 500 12px var(--font-body);
+  color: #b8462c;
+  text-align: center;
+  animation: sd-pl 1.6s infinite;
+}
+@keyframes sd-pl {
+  50% {
+    opacity: 0.4;
+  }
+}
+.sd .done {
+  position: absolute;
+  inset: 0;
+  background: #f5f6fa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  gap: 10px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s;
+}
+.sd .done.on {
+  opacity: 1;
+  visibility: visible;
+}
+.sd .done .ok {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #1f9d55;
+  display: grid;
+  place-items: center;
+  transform: scale(0.5);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1.4);
+}
+.sd .done.on .ok {
+  transform: none;
+}
+.sd .done .ok svg {
+  width: 34px;
+  height: 34px;
+  stroke: #fff;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sd .done h3 {
+  font: 800 22px var(--font-display);
+  letter-spacing: -0.03em;
+  color: #141414;
+}
+.sd .done p {
+  font-size: 14px;
+  color: #555;
+}
+.sd .done .wa {
+  font-size: 12px;
+  background: #e7f6ec;
+  color: #1f7a45;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.sd .done button {
+  margin-top: 8px;
+  background: none;
+  border: 0;
+  color: #b8462c;
+  font: 600 13px var(--font-body);
+  cursor: pointer;
+  min-height: 40px;
+}
+
+/* ---------- 3 · chat ---------- */
+.sd .s3 {
+  background: #0e1512;
+  color: #e9edef;
+}
+.sd .s3 .wh {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 50px 16px 12px;
+  background: #1a2520;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.sd .s3 .av {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #b8462c;
+  display: grid;
+  place-items: center;
+  font: 700 13px var(--font-body);
+  color: #fff;
+  flex: none;
+}
+.sd .s3 .wh b {
+  font-size: 15px;
+  display: block;
+}
+.sd .s3 .wh small {
+  font-size: 11px;
+  color: #7fd3a5;
+}
+.sd .s3 .ms {
+  position: absolute;
+  top: 100px;
+  left: 0;
+  right: 0;
+  bottom: 152px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 7px;
+  overflow: hidden;
+}
+.sd .m {
+  max-width: 82%;
+  padding: 8px 11px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.38;
+  animation: sd-pop 0.4s cubic-bezier(0.2, 0.8, 0.2, 1.2);
+}
+@keyframes sd-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+}
+.sd .m.u {
+  align-self: flex-end;
+  background: #1f5c45;
+  border-top-right-radius: 3px;
+}
+.sd .m.a {
+  align-self: flex-start;
+  background: #22302a;
+  border-top-left-radius: 3px;
+}
+.sd .m.sys {
+  align-self: center;
+  background: rgba(111, 134, 255, 0.18);
+  color: #c9d1ff;
+  font-size: 11px;
+  border-radius: 999px;
+  padding: 5px 11px;
+}
+.sd .typing {
+  display: inline-flex;
+  gap: 3px;
+}
+.sd .typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9fb3a9;
+  animation: sd-td 1s infinite;
+}
+.sd .typing i:nth-child(2) { animation-delay: 0.15s; }
+.sd .typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes sd-td {
+  50% {
+    transform: translateY(-3px);
+    opacity: 0.4;
+  }
+}
+.sd .s3 .qs {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
+}
+.sd .s3 .qs.on {
+  opacity: 1;
+  visibility: visible;
+}
+.sd .s3 .qs p {
+  margin: 0 0 2px;
+  font-size: 11px;
+  color: #8a9a92;
+  text-align: center;
+}
+.sd .s3 .qs button {
+  background: #1a2520;
+  border: 1px solid #2e4038;
+  color: #d5f0e2;
+  border-radius: 12px;
+  min-height: 30px;
+  padding: 5px 10px;
+  font: 500 12px var(--font-body);
+  cursor: pointer;
+  text-align: left;
+}
+.sd .s3 .qs button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---------- 4 · carta ---------- */
+.sd .s4 .lang {
+  position: absolute;
+  top: 100px;
+  left: 16px;
+  right: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  background: #e6e8f0;
+  padding: 4px;
+  border-radius: 14px;
+}
+.sd .s4 .lang button {
+  border: 0;
+  background: none;
+  border-radius: 10px;
+  min-height: 36px;
+  font: 700 13px var(--font-body);
+  color: #555;
+  cursor: pointer;
+}
+.sd .s4 .lang button.on {
+  background: #fff;
+  color: #141414;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.sd .s4 .al {
+  position: absolute;
+  top: 156px;
+  left: 16px;
+  right: 16px;
+}
+.sd .s4 .al .row {
+  gap: 5px;
+}
+.sd .s4 .al .pill {
+  min-height: 32px;
+  font-size: 11px;
+  padding: 0 9px;
+  border-radius: 999px;
+}
+.sd .s4 .al .pill.on {
+  background: #b8462c;
+  border-color: #b8462c;
+}
+.sd .s4 ul {
+  position: absolute;
+  top: 266px;
+  left: 16px;
+  right: 16px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sd .s4 li {
+  background: #fff;
+  border-radius: 12px;
+  padding: 7px 12px;
+  line-height: 1.35;
+  transition:
+    opacity 0.35s,
+    filter 0.35s;
+}
+.sd .s4 li b {
+  display: block;
+  font-size: 13px;
+}
+.sd .s4 li small {
+  font-size: 11px;
+  color: #8a7a68;
+}
+.sd .s4 li.off {
+  opacity: 0.28;
+  filter: grayscale(1);
+}
+.sd .s4 li.off b {
+  text-decoration: line-through;
+}
+
+/* ---------- 5 · mapa ---------- */
+.sd .s5 {
+  background: #e8ecef;
+}
+.sd .s5 .map {
+  position: absolute;
+  inset: 0;
+}
+.sd .s5 .map svg {
+  width: 100%;
+  height: 100%;
+}
+.sd .s5 .q {
+  position: absolute;
+  top: 52px;
+  left: 12px;
+  right: 12px;
+  background: #fff;
+  border-radius: 999px;
+  padding: 12px 16px;
+  font: 500 13px var(--font-body);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #222;
+  min-height: 44px;
+  z-index: 2;
+}
+.sd .s5 .q svg {
+  width: 16px;
+  height: 16px;
+  stroke: #777;
+  fill: none;
+  stroke-width: 2.4;
+  flex: none;
+}
+.sd .s5 .q .cur {
+  display: inline-block;
+  width: 2px;
+  height: 15px;
+  background: #1a73e8;
+  animation: sd-bl 1s steps(1) infinite;
+}
+@keyframes sd-bl {
+  50% {
+    opacity: 0;
+  }
+}
+.sd .pin {
+  position: absolute;
+  transform: translate(-50%, -100%) scale(0);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1.5);
+}
+.sd .pin svg {
+  width: 22px;
+  height: 30px;
+  display: block;
+}
+.sd .pin.me svg {
+  width: 34px;
+  height: 46px;
+  filter: drop-shadow(0 6px 10px rgba(184, 70, 44, 0.5));
+}
+/* Posición y retardo de cada pin (en la maqueta iban en style=""). */
+.sd .pin-a { left: 62px; top: 250px; transition-delay: 0.3s; }
+.sd .pin-b { left: 210px; top: 310px; transition-delay: 0.42s; }
+.sd .pin-c { left: 90px; top: 150px; transition-delay: 0.52s; }
+.sd .pin.me { left: 146px; top: 262px; transition-delay: 0.2s; }
+.sd .s5.found .pin {
+  transform: translate(-50%, -100%) scale(1);
+}
+.sd .s5 .card5 {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  background: #fff;
+  border-radius: 22px;
+  padding: 14px;
+  box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.15);
+  transform: translateY(110%);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: 0.7s;
+}
+.sd .s5.found .card5 {
+  transform: none;
+}
+.sd .card5 .ph {
+  width: 100%;
+  height: 84px;
+  border-radius: 12px;
+  object-fit: cover;
+  margin-bottom: 10px;
+  background: #ccc;
+}
+.sd .card5 b {
+  font: 700 17px var(--font-display);
+  display: block;
+}
+.sd .card5 small {
+  display: block;
+  font-size: 12px;
+  color: #666;
+  margin-top: 2px;
+}
+.sd .card5 .op {
+  color: #1f8a4c;
+  font-weight: 600;
+}
+.sd .card5 .acts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+.sd .card5 .acts span {
+  font: 600 12px var(--font-body);
+  text-align: center;
+  padding: 9px 0;
+  border-radius: 999px;
+  background: #eef2fb;
+  color: #1a4fb8;
+}
+.sd .card5 .acts span:first-child {
+  background: #b8462c;
+  color: #fff;
+}
+
+/* ---------- 6 · reseñas ---------- */
+.sd .s6 .rv {
+  position: absolute;
+  top: 104px;
+  left: 14px;
+  right: 14px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+.sd .rv .who {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font: 600 13px var(--font-body);
+}
+.sd .rv .who i {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #8e7cc3;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-style: normal;
+  font-size: 13px;
+}
+.sd .rv .st {
+  color: #f4b400;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+.sd .rv p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #333;
+}
+.sd .rv .new {
+  font: 700 10px var(--font-body);
+  color: #fff;
+  background: #b8462c;
+  padding: 3px 7px;
+  border-radius: 999px;
+  margin-left: auto;
+}
+.sd .s6 .dr {
+  position: absolute;
+  top: 262px;
+  left: 14px;
+  right: 14px;
+  background: #eef1ff;
+  border: 1.5px dashed #8ea0ff;
+  border-radius: 18px;
+  padding: 14px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: all 0.5s;
+}
+.sd .s6 .dr.on {
+  opacity: 1;
+  transform: none;
+}
+.sd .dr .tag {
+  font: 700 11px var(--font-body);
+  color: #3a4fd0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sd .dr .tag::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3a4fd0;
+  animation: sd-pl 1.4s infinite;
+}
+.sd .dr .tx {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #1d2440;
+  min-height: 118px;
+  border-radius: 8px;
+}
+.sd .dr .tx[contenteditable='true'] {
+  background: #fff;
+  padding: 6px;
+  box-shadow: inset 0 0 0 1px #c7cffa;
+}
+.sd .s6 .bt {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
+}
+.sd .s6 .bt.on {
+  opacity: 1;
+  visibility: visible;
+}
+.sd .s6 .bt button {
+  min-height: 46px;
+  border-radius: 14px;
+  border: 1px solid #d4d8e6;
+  background: #fff;
+  font: 600 14px var(--font-body);
+  color: #222;
+  cursor: pointer;
+}
+.sd .s6 .bt button.pub {
+  background: #141414;
+  color: #fff;
+  border-color: #141414;
+}
+.sd .s6 .pubd {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 18px;
+  min-height: 46px;
+  border-radius: 14px;
+  background: #e7f6ec;
+  color: #1f7a45;
+  font: 600 13px var(--font-body);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 10px;
+}
+.sd .s6 .pubd.on {
+  display: flex;
+}
+
+/* ---------- por debajo de 900 px: el móvil va bajo cada bloque ---------- */
+@media (max-width: 899px) {
+  .sd-scrolly {
+    display: block;
+  }
+  .sd-stage {
+    display: none;
+  }
+  .sd-step {
+    min-height: 0;
+    padding: 56px 0 0;
+  }
+  .sd-live .sd-step {
+    opacity: 1;
+  }
+  /* Altura fija: al mover el móvil de un hueco a otro no salta el diseño. */
+  .sd-live .sd-slot {
+    display: flex;
+    justify-content: center;
+    height: 600px;
+    margin-top: 26px;
+  }
+  .sd-slot .sd {
+    transform: scale(0.88);
+    transform-origin: top center;
+  }
+}
+
+/* ---------- sin animaciones: todo en su estado final ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sd *,
+  .sd *::before,
+  .sd *::after,
+  .sd-step,
+  .sd-pips button {
+    animation: none !important;
+    transition: none !important;
+  }
+}

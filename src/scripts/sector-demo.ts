@@ -1,0 +1,446 @@
+/**
+ * Demo interactiva de las landings por sector (ver components/SectorDemo.astro).
+ *
+ * Dos partes:
+ *  - El motor, común a todos los sectores: decide qué bloque se está leyendo,
+ *    activa su escena, mueve el móvil y cancela los temporizadores pendientes.
+ *  - Las escenas de cada sector, registradas en `DEMOS`. Hoy sólo restaurantes.
+ *
+ * Nada de HTML con atributos `style` (la CSP lo prohíbe): lo dinámico se aplica
+ * con `element.style` y con clases. El marcado fijo lo sirve Astro; aquí sólo
+ * se crea lo que cambia (burbujas del chat, platos de la carta).
+ */
+
+type Scene = () => void;
+
+type Demo = {
+  /** Pie de cada escena, tras la etiqueta «Ejemplo.». */
+  caps: string[];
+  /** Color (r,g,b) del resplandor del móvil en cada escena. */
+  tints: string[];
+  /** Escenas con fondo oscuro arriba: la barra de estado va en blanco. */
+  lightBar: number[];
+  starts: Scene[];
+};
+
+type Ctx = {
+  /** Busca dentro del móvil por atributo `data-sd-<nombre>`. */
+  el: <T extends HTMLElement = HTMLElement>(name: string) => T;
+  scenes: HTMLElement[];
+  /** Espera cancelable: si se cambia de bloque, no llega a resolverse. */
+  wait: (ms: number) => Promise<void>;
+  /** El visitante prefiere no ver animaciones. */
+  rm: boolean;
+};
+
+const mk = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = '') => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+};
+
+/** Marca como elegido un botón de un grupo (clase y `aria-pressed`). */
+const choose = (group: HTMLElement, chosen: Element) =>
+  Array.from(group.children).forEach((b) => {
+    b.classList.toggle('on', b === chosen);
+    b.setAttribute('aria-pressed', String(b === chosen));
+  });
+
+/* ------------------------------------------------------------------------
+ * Restaurantes — restaurante ficticio «Casa Martina»
+ * --------------------------------------------------------------------- */
+function restaurantes({ el, scenes, wait, rm }: Ctx): Demo {
+  /* 1 · la web se monta pieza a pieza (los retardos están en el CSS) */
+  const s1 = () => {
+    const s = scenes[0];
+    s.classList.remove('go');
+    void s.offsetWidth;
+    requestAnimationFrame(() => s.classList.add('go'));
+  };
+
+  /* 2 · reserva */
+  let n = 2;
+  const day = el('day');
+  const hour = el('hour');
+  const count = el('n');
+  const done = el('done');
+  const pickOne = (row: HTMLElement) =>
+    row.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button');
+      if (b) choose(row, b);
+    });
+  pickOne(day);
+  pickOne(hour);
+  const setN = (v: number) => {
+    n = Math.max(1, Math.min(12, v));
+    count.textContent = String(n);
+  };
+  el('minus').addEventListener('click', () => setN(n - 1));
+  el('plus').addEventListener('click', () => setN(n + 1));
+  el('go').addEventListener('click', () => {
+    const d = day.querySelector('.on')?.textContent ?? '';
+    const h = hour.querySelector('.on')?.textContent ?? '';
+    el('sum').textContent = `${d} · ${h} · ${n} ${n === 1 ? 'persona' : 'personas'}`;
+    done.classList.add('on');
+  });
+  el('back').addEventListener('click', () => done.classList.remove('on'));
+  const s2 = () => {};
+
+  /* 3 · WhatsApp */
+  type Msg = [kind: 'sys' | 'u' | 'a', text: string];
+  const ms = el('ms');
+  const qs = el('qs');
+  const intro: Msg[] = [
+    ['sys', 'Sábado · sala llena'],
+    ['u', 'Hola! ¿Tenéis mesa para 6 este sábado a las 21:30?'],
+    ['a', '¡Hola! Sí, nos queda una mesa para 6 a las 21:30. ¿A nombre de quién la apunto?'],
+    ['u', 'Mikel'],
+    ['a', 'Hecho, Mikel: sábado a las 21:30, 6 personas. El mismo día te llegará un recordatorio.'],
+    ['sys', 'Reserva añadida a la agenda'],
+  ];
+  const extra: [string, Msg[]][] = [
+    [
+      '¿Tenéis opciones sin gluten?',
+      [['a', 'Sí. En la carta marcamos los platos sin gluten y la cocina puede adaptar varios. Si me dices qué necesitáis, lo dejo anotado en la reserva.']],
+    ],
+    [
+      '¿Dónde se puede aparcar?',
+      [['a', 'Hay un parking público a tres minutos andando. Te mando la ubicación y cómo llegar desde allí.']],
+    ],
+    [
+      'Somos 14, es una cena de empresa',
+      [
+        ['a', '¡Qué bien! Los grupos grandes los confirma el equipo del restaurante. Te lo dejo anotado y mañana por la mañana te escriben.'],
+        ['sys', 'Anotado para que lo revise el restaurante'],
+      ],
+    ],
+  ];
+  const bubble = (kind: string, text: string) => {
+    ms.append(mk('div', `m ${kind}`, text));
+    while (ms.children.length > 9) ms.firstElementChild?.remove();
+  };
+  const say = async (list: Msg[]) => {
+    for (const [kind, text] of list) {
+      if (kind === 'a') {
+        const typing = mk('div', 'm a');
+        const dots = mk('span', 'typing');
+        dots.append(mk('i'), mk('i'), mk('i'));
+        typing.append(dots);
+        typing.setAttribute('aria-hidden', 'true');
+        ms.append(typing);
+        await wait(1100);
+        typing.remove();
+      } else {
+        await wait(kind === 'sys' ? 400 : 900);
+      }
+      bubble(kind, text);
+    }
+  };
+  const asks = extra.map(([q, answer]) => {
+    const b = mk('button', '', q);
+    b.type = 'button';
+    b.addEventListener('click', () => {
+      b.disabled = true;
+      bubble('u', q);
+      void say(answer);
+    });
+    qs.append(b);
+    return b;
+  });
+  const s3 = async () => {
+    ms.replaceChildren();
+    qs.classList.remove('on');
+    asks.forEach((b) => (b.disabled = false));
+    await wait(500);
+    await say(intro);
+    await wait(500);
+    qs.classList.add('on');
+  };
+
+  /* 4 · carta: ES / EN / FR / EU y filtro de alérgenos */
+  const L = [
+    ['Carta', 'Actualizada hoy', 'Ocultar platos con:'],
+    ['Menu', 'Updated today', 'Hide dishes with:'],
+    ['Carte', 'Mise à jour aujourd’hui', 'Masquer les plats avec :'],
+    ['Karta', 'Gaur eguneratua', 'Ezkutatu hau duten platerak:'],
+  ];
+  const AL: Record<string, string[]> = {
+    g: ['Gluten', 'Gluten', 'Gluten', 'Glutena'],
+    l: ['Lácteos', 'Dairy', 'Lait', 'Esnekiak'],
+    f: ['Frutos secos', 'Nuts', 'Fruits à coque', 'Fruitu lehorrak'],
+    p: ['Pescado', 'Fish', 'Poisson', 'Arraina'],
+    h: ['Huevo', 'Egg', 'Œuf', 'Arrautza'],
+  };
+  const DISHES: [string[], string][] = [
+    [['Croquetas de jamón', 'Ham croquettes', 'Croquettes au jambon', 'Urdaiazpiko kroketak'], 'glh'],
+    [['Txipirones en su tinta', 'Baby squid in ink', 'Chipirons à l’encre', 'Txipiroiak bere tintan'], 'p'],
+    [['Ensalada de tomate y nueces', 'Tomato and walnut salad', 'Salade de tomates aux noix', 'Tomate eta intxaur entsalada'], 'f'],
+    [['Merluza a la plancha', 'Grilled hake', 'Merlu à la plancha', 'Legatza plantxan'], 'p'],
+    [['Tarta de queso', 'Cheesecake', 'Gâteau au fromage', 'Gazta tarta'], 'glh'],
+  ];
+  const langs = el('lang');
+  const allergens = el('al');
+  const list = el('list');
+  const hide = new Set<string>();
+  let lg = 0;
+  let touched = false;
+  const carta = () => {
+    el('ct').textContent = L[lg][0];
+    el('cs').textContent = L[lg][1];
+    el('all').textContent = L[lg][2];
+    allergens.replaceChildren(
+      ...Object.keys(AL).map((a) => {
+        const b = mk('button', hide.has(a) ? 'pill on' : 'pill', AL[a][lg]);
+        b.type = 'button';
+        b.dataset.a = a;
+        b.setAttribute('aria-pressed', String(hide.has(a)));
+        return b;
+      }),
+    );
+    list.replaceChildren(
+      ...DISHES.map(([name, al]) => {
+        const li = mk('li', [...al].some((a) => hide.has(a)) ? 'off' : '');
+        li.append(mk('b', '', name[lg]), mk('small', '', [...al].map((a) => AL[a][lg]).join(' · ')));
+        return li;
+      }),
+    );
+  };
+  const setLang = (i: number) => {
+    lg = i;
+    choose(langs, langs.children[i]);
+    carta();
+  };
+  langs.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (b) setLang(Array.from(langs.children).indexOf(b));
+  });
+  allergens.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest('button')?.dataset.a;
+    if (!a) return;
+    if (!hide.delete(a)) hide.add(a);
+    carta();
+    // El botón se ha vuelto a crear: devuelve el foco al mismo alérgeno.
+    allergens.querySelector<HTMLElement>(`[data-a="${a}"]`)?.focus();
+  });
+  // En cuanto el visitante toca algo, deja de cambiar de idioma sola.
+  [langs, allergens].forEach((g) =>
+    ['pointerdown', 'keydown'].forEach((ev) => g.addEventListener(ev, () => (touched = true))),
+  );
+  carta();
+  const s4 = async () => {
+    if (rm) return;
+    for (const i of [1, 2, 3, 0]) {
+      await wait(1500);
+      if (touched) return;
+      setLang(i);
+    }
+  };
+
+  /* 5 · búsqueda en el mapa */
+  const s5 = async () => {
+    const s = scenes[4];
+    const q = el('q');
+    s.classList.remove('found');
+    q.textContent = '';
+    await wait(500);
+    for (const c of 'restaurante con terraza cerca') {
+      q.textContent += c;
+      await wait(55);
+    }
+    await wait(400);
+    s.classList.add('found');
+  };
+
+  /* 6 · reseñas: el agente prepara un borrador y el dueño decide */
+  const reply =
+    '¡Gracias, Laura! Nos alegra mucho que disfrutarais de las croquetas, y se lo diremos al equipo de sala, que aquella noche lo dio todo. Os esperamos con la familia cuando queráis.';
+  const tx = el('tx');
+  const tag = el('tag');
+  const draft = el('dr');
+  const buttons = el('bt');
+  const published = el('ok');
+  const edit = el<HTMLButtonElement>('ed');
+  const editable = (on: boolean) => {
+    tx.contentEditable = String(on);
+    edit.textContent = on ? 'Hecho' : 'Editar';
+  };
+  edit.addEventListener('click', () => {
+    const on = !tx.isContentEditable;
+    editable(on);
+    if (on) tx.focus();
+  });
+  el('pub').addEventListener('click', () => {
+    editable(false);
+    buttons.classList.remove('on');
+    published.classList.add('on');
+    tag.textContent = 'Respuesta publicada';
+  });
+  const s6 = async () => {
+    [draft, buttons, published].forEach((e) => e.classList.remove('on'));
+    tx.textContent = '';
+    editable(false);
+    tag.textContent = 'El agente está preparando una respuesta…';
+    await wait(700);
+    draft.classList.add('on');
+    await wait(500);
+    if (rm) tx.textContent = reply;
+    else
+      for (const word of reply.split(' ')) {
+        tx.textContent += (tx.textContent ? ' ' : '') + word;
+        await wait(70);
+      }
+    tag.textContent = 'Borrador listo · esperando tu revisión';
+    buttons.classList.add('on');
+  };
+
+  return {
+    caps: [
+      'Así podría verse tu web en el móvil',
+      'Reserva directa desde tu web',
+      'Tu agente atiende el WhatsApp a las 21:34',
+      'La carta en cuatro idiomas, con alérgenos',
+      'Tu ficha cuando buscan dónde comer',
+      'El agente prepara, tú publicas',
+    ],
+    tints: ['184,70,44', '111,134,255', '37,170,110', '214,150,60', '26,115,232', '142,124,195'],
+    lightBar: [0, 2],
+    starts: [s1, s2, s3, s4, s5, s6],
+  };
+}
+
+/** Escenas por sector. La clave es el `data-sd` del móvil (campo `demo` de la página). */
+const DEMOS: Record<string, (ctx: Ctx) => Demo> = { restaurantes };
+
+/* ------------------------------------------------------------------------
+ * Motor
+ * --------------------------------------------------------------------- */
+export function initSectorDemo(): void {
+  const wrap = document.querySelector<HTMLElement>('[data-sd-scrolly]');
+  const phone = wrap?.querySelector<HTMLElement>('[data-sd]');
+  const stage = wrap?.querySelector<HTMLElement>('[data-sd-stage]');
+  const build = phone && DEMOS[phone.dataset.sd ?? ''];
+  if (!wrap || !phone || !stage || !build) return;
+
+  const steps = Array.from(wrap.querySelectorAll<HTMLElement>('[data-sd-step]'));
+  const slots = steps.map((s) => s.querySelector<HTMLElement>('[data-sd-slot]')!);
+  const pips = Array.from(wrap.querySelectorAll<HTMLButtonElement>('[data-sd-pips] button'));
+  const scenes = Array.from(phone.querySelectorAll<HTMLElement>('.sc'));
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mob = matchMedia('(max-width: 899px)');
+  const el = <T extends HTMLElement = HTMLElement>(name: string) =>
+    phone.querySelector<T>(`[data-sd-${name}]`)!;
+
+  // Temporizadores de la escena en curso. Al cambiar de bloque se cancelan, y
+  // las esperas pendientes no se resuelven: la escena anterior se queda ahí.
+  const timers = new Set<number>();
+  const wait = (ms: number) =>
+    new Promise<void>((ok) => {
+      const id = window.setTimeout(() => {
+        timers.delete(id);
+        ok();
+      }, rm ? 0 : ms);
+      timers.add(id);
+    });
+  const cancel = () => {
+    timers.forEach((id) => clearTimeout(id));
+    timers.clear();
+  };
+
+  const demo = build({ el, scenes, wait, rm });
+  const bar = el('bar');
+  const cap = el('cap');
+  let cur = -1;
+
+  const show = (i: number) => {
+    if (i === cur) return;
+    cur = i;
+    cancel();
+    steps.forEach((s, k) => s.classList.toggle('on', k === i));
+    pips.forEach((b, k) => {
+      b.classList.toggle('on', k === i);
+      if (k === i) b.setAttribute('aria-current', 'step');
+      else b.removeAttribute('aria-current');
+    });
+    if (mob.matches) slots[i].append(phone);
+    scenes.forEach((s, k) => {
+      s.classList.toggle('on', k === i);
+      if (k !== i) s.classList.remove('go');
+    });
+    cap.textContent = demo.caps[i];
+    bar.classList.toggle('l', demo.lightBar.includes(i));
+    phone.style.setProperty('--tint', demo.tints[i]);
+    demo.starts[i]();
+  };
+
+  /** Bloque que se está leyendo, según la posición de scroll. */
+  const pick = () => {
+    const h = innerHeight;
+    const box = wrap.getBoundingClientRect();
+    // Hasta que la sección no entra en pantalla no arranca nada: así la
+    // primera escena se anima cuando se ve, no al cargar la página.
+    if (box.top > h || box.bottom < 0) return;
+    let best = 0;
+    if (mob.matches) {
+      // Móvil: el hueco más cercano al centro de la pantalla.
+      let nearest = Infinity;
+      slots.forEach((s, k) => {
+        const r = s.getBoundingClientRect();
+        const d = Math.abs(r.top + r.height / 2 - h / 2);
+        if (d < nearest) {
+          nearest = d;
+          best = k;
+        }
+      });
+    } else {
+      // Escritorio: el último bloque cuyo borde superior pasó media pantalla.
+      steps.forEach((s, k) => {
+        if (s.getBoundingClientRect().top < h * 0.5) best = k;
+      });
+    }
+    show(best);
+  };
+
+  /** El móvil vive en la columna fija (escritorio) o en el hueco del bloque activo. */
+  const place = () => {
+    if (!mob.matches) stage.prepend(phone);
+    else if (cur >= 0) slots[cur].append(phone);
+  };
+  /** Encoge el móvil para que quepa entero en pantallas bajas. */
+  const fit = () => wrap.style.setProperty('--sc', Math.min(1, (innerHeight - 110) / 690).toFixed(3));
+
+  pips.forEach((b, i) =>
+    b.addEventListener('click', () =>
+      steps[i].scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'center' }),
+    ),
+  );
+
+  let ticking = false;
+  addEventListener(
+    'scroll',
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        pick();
+      });
+    },
+    { passive: true },
+  );
+  addEventListener('resize', () => {
+    fit();
+    place();
+    pick();
+  });
+  mob.addEventListener('change', () => {
+    place();
+    cur = -1;
+    pick();
+  });
+
+  wrap.classList.add('sd-live');
+  fit();
+  place();
+  pick();
+}
