@@ -19,18 +19,22 @@ cambios se agrupan por fecha, a partir del historial de Git.
 - Landing de San Sebastián reescrita, sin las menciones a no tener oficina.
 - La portada presenta el boceto de web como una idea para inspirarse, no como
   algo generado: textos, botón y mensajes nuevos en los tres idiomas.
-- Las tarjetas Restaurantes, Clínicas, Inmobiliarias y Despachos de la portada
-  enlazan a su landing, solo en castellano.
+- Las seis tarjetas de sectores de la portada enlazan a su landing, solo en
+  castellano.
+- Descripciones de las tarjetas Tiendas e Industria de la portada, más
+  prudentes, en los tres idiomas.
 
 ### Añadido
 - Servicio «Agentes de IA y automatización».
 - Landings por sector en `/sectores/`, solo en castellano y de ámbito
-  nacional: restaurantes, clínicas, inmobiliarias y despachos. Cada una lleva
-  seis bloques, preguntas frecuentes y datos estructurados, y entra en el
-  sitemap.
+  nacional: restaurantes, clínicas, inmobiliarias, despachos, tiendas e
+  industria. Cada una lleva seis bloques, preguntas frecuentes y datos
+  estructurados, y entra en el sitemap.
 - Demo interactiva en las landings por sector: un móvil con seis escenas que
   cambia según el bloque que se lee, con un negocio ficticio rotulado como
   «Ejemplo». Incluye un aviso bajo la cabecera y una nota que lo aclara.
+- En la demo de industria, dos escenas propias: el parte de trabajo dictado
+  por voz y el resumen semanal que se revisa antes de enviarlo.
 
 ### Corregido
 - Titular de las landings por sector, más pequeño para que no se corte en
@@ -41,6 +45,11 @@ cambios se agrupan por fecha, a partir del historial de Git.
   los bloques.
 - El mensaje del expediente en la demo de despachos concuerda con los
   documentos que faltan.
+- En la demo de industria, el agente ya no da por hecho un pedido nuevo: lo
+  pasa a una persona del equipo.
+- La foto de la tienda de ejemplo va recortada para que no se lea un rótulo.
+- Colores de las demos de clínicas, inmobiliarias e industria algo más
+  oscuros, para que el texto cumpla el contraste AA.
 
 ### Eliminado
 - Precios y «sin permanencia» de todo lo visible.
