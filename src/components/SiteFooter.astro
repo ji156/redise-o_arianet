@@ -1,5 +1,5 @@
 ---
-/** Pie común (rediseño oscuro): servicios, zonas, legal y contacto. */
+/** Pie común (rediseño oscuro): servicios, legal y contacto. */
 import { BRAND, BUSINESS, CONTACT, FOOTER, services } from '../data/copy.ts';
 import { SITE } from '../data/site.ts';
 import { langOf, legalPath, servicePath, startPath, t } from '../data/i18n.ts';
@@ -22,10 +22,6 @@ const year = new Date().getFullYear();
     <nav class="sf__col" aria-label={t(SITE.footer.services, lang)}>
       <span class="sf__h">{t(SITE.footer.services, lang)}</span>
       {services.map((s) => <a href={servicePath(s.slug, lang)}>{t(s.title, lang)}</a>)}
-    </nav>
-    <nav class="sf__col" aria-label={t(SITE.footer.areas, lang)}>
-      <span class="sf__h">{t(SITE.footer.areas, lang)}</span>
-      {FOOTER.areaCol.links.map((l) => <a href={l.href}>{t(l.label, lang)}</a>)}
     </nav>
     <div class="sf__col">
       <span class="sf__h">{t(SITE.footer.contact, lang)}</span>
@@ -54,7 +50,7 @@ const year = new Date().getFullYear();
   }
   .sf__top {
     display: grid;
-    grid-template-columns: 1.4fr repeat(3, 1fr);
+    grid-template-columns: 1.4fr repeat(2, 1fr);
     gap: 40px;
     max-width: 1280px;
     margin: 0 auto;
