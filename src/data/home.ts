@@ -522,6 +522,8 @@ const SECTOR_SLUGS: Record<string, string> = {
   health: 'clinicas',
   home: 'inmobiliarias',
   law: 'despachos',
+  shop: 'tiendas',
+  gear: 'industria',
 };
 
 /** Enlace de una tarjeta de sector, o '' si no lleva. Sólo en castellano. */
