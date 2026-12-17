@@ -666,9 +666,47 @@ export const legalDocs: LegalDoc[] = [
       },
       {
         heading: {
-          es: '13. Obligaciones del cliente',
-          en: '13. Client obligations',
-          eu: '13. Bezeroaren betebeharrak',
+          es: '13. Proyectos a precio cerrado',
+          en: '13. Fixed-price projects',
+          eu: '13. Prezio itxiko proiektuak',
+        },
+        paragraphs: [
+          {
+            es: 'Cuando la propuesta establezca un precio cerrado por el diseño y desarrollo de la web, en lugar de un servicio de pago periódico, se aplicarán estas reglas, que prevalecen sobre los puntos 11 y 12 en lo que los contradigan:',
+            en: 'Where the proposal sets a fixed price for the design and development of the website, instead of a service paid periodically, the following rules apply and prevail over sections 11 and 12 wherever they conflict:',
+            eu: 'Proposamenak webaren diseinu eta garapenerako prezio itxi bat ezartzen duenean, aldizkako ordainketako zerbitzu baten ordez, arau hauek aplikatuko dira, eta 11. eta 12. puntuen gainetik nagusituko dira, haiekin kontraesanean dauden guztian:',
+          },
+          {
+            list: [
+              {
+                es: `Una vez abonado el precio completo, el cliente podrá usar la web sin límite de tiempo y alojarla con el proveedor que elija. Si lo solicita, ${BRAND} le entregará los ficheros necesarios para publicarla.`,
+                en: `Once the full price has been paid, the client may use the website without any time limit and host it with the provider of their choice. On request, ${BRAND} will hand over the files needed to publish it.`,
+                eu: `Prezio osoa ordaindu ondoren, bezeroak denbora-mugarik gabe erabili ahal izango du weba, eta berak aukeratzen duen hornitzailearekin ostatatu. Hala eskatzen badu, ${BRAND}ek weba argitaratzeko beharrezko fitxategiak emango dizkio.`,
+              },
+              {
+                es: `${BRAND} conserva la titularidad de sus plantillas, componentes y herramientas propias, y podrá reutilizarlos en otros proyectos. El cliente recibe sobre ellos una licencia de uso no exclusiva e indefinida, limitada a esa web, y no podrá revenderlos ni cederlos por separado.`,
+                en: `${BRAND} retains ownership of its own templates, components and tools, and may reuse them in other projects. The client receives a non-exclusive, perpetual licence to use them, limited to that website, and may not resell or transfer them separately.`,
+                eu: `${BRAND}ek bere txantiloi, osagai eta tresna propioen titulartasuna gordetzen du, eta beste proiektu batzuetan berrerabili ahal izango ditu. Bezeroak horien gaineko erabilera-lizentzia ez-esklusibo eta mugagabea jasotzen du, web horretara mugatua, eta ezin izango ditu aparte birsaldu edo laga.`,
+              },
+              {
+                es: 'El alojamiento, el mantenimiento, el soporte y los cambios de contenido no están incluidos en el precio cerrado. El cliente podrá contratarlos como servicio periódico en las condiciones de la propuesta y cancelarlos conforme al punto 11. Esa cancelación no afecta a su derecho a seguir usando la web.',
+                en: 'Hosting, maintenance, support and content changes are not included in the fixed price. The client may contract them as a periodic service under the terms of the proposal and cancel them in accordance with section 11. That cancellation does not affect their right to keep using the website.',
+                eu: 'Ostatatzea, mantentze-lanak, laguntza eta eduki-aldaketak ez daude prezio itxian sartuta. Bezeroak aldizkako zerbitzu gisa kontratatu ahal izango ditu, proposamenaren baldintzetan, eta 11. puntuaren arabera utzi bertan behera. Uzte horrek ez dio eragiten weba erabiltzen jarraitzeko duen eskubideari.',
+              },
+              {
+                es: 'Hasta el pago completo del precio, el cliente no adquiere ningún derecho sobre los trabajos realizados.',
+                en: 'Until the price has been paid in full, the client acquires no rights over the work carried out.',
+                eu: 'Prezio osoa ordaindu arte, bezeroak ez du eskubiderik eskuratzen egindako lanen gainean.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: {
+          es: '14. Obligaciones del cliente',
+          en: '14. Client obligations',
+          eu: '14. Bezeroaren betebeharrak',
         },
         paragraphs: [
           {
@@ -709,9 +747,9 @@ export const legalDocs: LegalDoc[] = [
       },
       {
         heading: {
-          es: '14. Protección de datos',
-          en: '14. Data protection',
-          eu: '14. Datuen babesa',
+          es: '15. Protección de datos',
+          en: '15. Data protection',
+          eu: '15. Datuen babesa',
         },
         paragraphs: [
           {
@@ -728,9 +766,9 @@ export const legalDocs: LegalDoc[] = [
       },
       {
         heading: {
-          es: '15. Disponibilidad y responsabilidad',
-          en: '15. Availability and liability',
-          eu: '15. Erabilgarritasuna eta erantzukizuna',
+          es: '16. Disponibilidad y responsabilidad',
+          en: '16. Availability and liability',
+          eu: '16. Erabilgarritasuna eta erantzukizuna',
         },
         paragraphs: [
           {
@@ -757,9 +795,9 @@ export const legalDocs: LegalDoc[] = [
       },
       {
         heading: {
-          es: '16. Modificación de las condiciones',
-          en: '16. Changes to these terms',
-          eu: '16. Baldintzen aldaketa',
+          es: '17. Modificación de las condiciones',
+          en: '17. Changes to these terms',
+          eu: '17. Baldintzen aldaketa',
         },
         paragraphs: [
           {
@@ -771,9 +809,9 @@ export const legalDocs: LegalDoc[] = [
       },
       {
         heading: {
-          es: '17. Legislación y jurisdicción',
-          en: '17. Governing law and jurisdiction',
-          eu: '17. Legeria eta jurisdikzioa',
+          es: '18. Legislación y jurisdicción',
+          en: '18. Governing law and jurisdiction',
+          eu: '18. Legeria eta jurisdikzioa',
         },
         paragraphs: [
           {
