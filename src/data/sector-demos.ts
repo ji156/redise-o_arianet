@@ -18,7 +18,8 @@ const HOME: Photo = ['home-hero', 700, 464];
 const HOME1: Photo = ['home-1', 400, 297];
 const HOME2: Photo = ['home-2', 400, 266];
 const HOME3: Photo = ['home-3', 400, 266];
-const SHOP: Photo = ['shop-hero', 700, 467];
+// Recorte de shop-hero.jpg que deja fuera una prenda con un rótulo legible.
+const SHOP: Photo = ['shop-hero-crop', 580, 295];
 const SHOP1: Photo = ['shop-1', 360, 540];
 const SHOP4: Photo = ['shop-4', 360, 540];
 const IND: Photo = ['ind-hero', 700, 467];
