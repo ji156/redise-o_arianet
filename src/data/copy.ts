@@ -1738,6 +1738,18 @@ export const SECTOR_DEMO_TEXT: Partial<Record<SectorDemoId, { hint: string; note
     hint: 'Baja y míralo funcionando en un restaurante de ejemplo',
     note: 'Las escenas de esta página son un ejemplo con un restaurante ficticio. La web y el agente de tu restaurante los diseñamos contigo.',
   },
+  clinicas: {
+    hint: 'Baja y míralo funcionando en una clínica de ejemplo',
+    note: 'Las escenas de esta página son un ejemplo con un negocio ficticio. La web y el agente de tu clínica los diseñamos contigo.',
+  },
+  inmobiliarias: {
+    hint: 'Baja y míralo funcionando en una inmobiliaria de ejemplo',
+    note: 'Las escenas de esta página son un ejemplo con un negocio ficticio. La web y el agente de tu inmobiliaria los diseñamos contigo.',
+  },
+  despachos: {
+    hint: 'Baja y míralo funcionando en un despacho de ejemplo',
+    note: 'Las escenas de esta página son un ejemplo con un negocio ficticio. La web y el agente de tu despacho los diseñamos contigo.',
+  },
 };
 
 export type LocalPage = {
@@ -2293,6 +2305,333 @@ export const sectorPages: LocalPage[] = [
         q: { es: '¿Cuánto cuesta?' },
         a: {
           es: 'Depende de lo que necesites. Nos cuentas cómo funciona tu restaurante y te preparamos un presupuesto cerrado y por escrito, sin compromiso.',
+        },
+      },
+    ],
+  },
+  {
+    slug: 'clinicas',
+    label: 'Clínicas',
+    demo: 'clinicas',
+    area: 'España',
+    seo: {
+      title: 'Página web y agente de IA para clínicas | arianet',
+      description:
+        'Webs para clínicas dentales, de fisioterapia y estética con cita online, recordatorios y un agente de IA que atiende el WhatsApp. Para toda España.',
+    },
+    h1: {
+      line1: { es: 'Webs y agentes de IA' },
+      line2: { es: 'para clínicas' },
+    },
+    intro: {
+      es: 'Diseñamos webs y agentes de IA para clínicas dentales, de fisioterapia y de estética de toda España.',
+    },
+    blocks: [
+      {
+        num: '01',
+        title: { es: 'Una web que transmite confianza' },
+        body: {
+          es: 'Antes de pedir cita, un paciente quiere saber quién le va a atender, qué tratamientos ofreces y cómo es la clínica por dentro. Diseñamos tu web para responder a eso en pocos segundos: fotos reales del equipo y de las instalaciones, cada tratamiento explicado con palabras sencillas y un botón para pedir cita siempre a mano. Nada de textos genéricos que podrían ser de cualquier clínica.',
+        },
+      },
+      {
+        num: '02',
+        title: { es: 'Cita online a cualquier hora' },
+        body: {
+          es: 'Mucha gente busca clínica por la noche o el fin de semana, cuando nadie puede coger el teléfono. Con la cita online, el paciente elige tratamiento, día y hora desde el móvil y recibe la confirmación al momento. Conectamos la web con la agenda o el programa de gestión que ya usas, o te ayudamos a elegir uno, para que no tengas que apuntar nada dos veces.',
+        },
+      },
+      {
+        num: '03',
+        title: { es: 'Un agente de IA que atiende el WhatsApp mientras estás en consulta' },
+        body: {
+          es: 'Con las manos ocupadas no se puede contestar el WhatsApp. Un agente de IA puede hacerlo por ti: da citas y las cambia, explica qué incluye una primera visita, responde si trabajas con una aseguradora y cuenta cómo llegar. Nunca da diagnósticos ni consejo médico. Si alguien tiene dolor o una urgencia, avisa a tu equipo para que le llame.',
+        },
+      },
+      {
+        num: '04',
+        title: { es: 'Recordatorios para que nadie olvide su cita' },
+        body: {
+          es: 'Una cita olvidada es una hora perdida. El sistema envía un recordatorio por WhatsApp el día antes, y el paciente puede confirmar o pedir otro hueco con un toque. Si alguien cancela, la hora vuelve a quedar libre en la agenda para otro paciente, sin que tengas que hacer llamadas.',
+        },
+      },
+      {
+        num: '05',
+        title: { es: 'Que te encuentren en tu ciudad y en tu barrio' },
+        body: {
+          es: 'Quien busca dentista, fisio o clínica estética casi siempre busca cerca de casa. Preparamos tu web para el posicionamiento local: datos coherentes con tu ficha de Google, una página para cada tratamiento importante y textos que responden a lo que la gente busca de verdad, como el tratamiento, el barrio o si abres por la tarde.',
+        },
+      },
+      {
+        num: '06',
+        title: { es: 'Datos de salud protegidos y trato humano' },
+        body: {
+          es: 'En una clínica, la privacidad no es opcional. Configuramos la web y el agente para cumplir la normativa de protección de datos, con la información guardada en servidores europeos y sin pedir más datos de los necesarios. Tú decides qué puede contestar el agente y qué pasa siempre a una persona de tu equipo.',
+        },
+      },
+    ],
+    nearbyLabel: { es: 'Lo que puede hacer tu agente' },
+    nearby: [
+      'Dar y cambiar citas',
+      'Recordatorios por WhatsApp',
+      'Primera visita',
+      'Aseguradoras',
+      'Urgencias al equipo',
+      'Cómo llegar',
+    ],
+    faqs: [
+      {
+        q: { es: '¿El agente puede dar consejos médicos?' },
+        a: {
+          es: 'No. Responde a lo organizativo: citas, horarios, qué incluye una visita o cómo llegar. Cualquier pregunta sobre síntomas o tratamientos concretos la pasa a tu equipo para que conteste un profesional.',
+        },
+      },
+      {
+        q: { es: '¿Se conecta con mi programa de gestión?' },
+        a: {
+          es: 'Depende del programa. Muchos permiten conectar la agenda con la web; si el tuyo no lo permite, te proponemos una alternativa sencilla. Lo revisamos contigo antes de empezar.',
+        },
+      },
+      {
+        q: { es: '¿Cumple con la protección de datos?' },
+        a: {
+          es: 'Sí. Configuramos la web y el agente para cumplir el RGPD, con servidores en Europa, textos legales adaptados a una clínica y solo los datos imprescindibles para dar la cita.',
+        },
+      },
+      {
+        q: { es: '¿Trabajáis con clínicas fuera del País Vasco?' },
+        a: {
+          es: 'Sí. Trabajamos en remoto con clínicas de toda España. Todo se lleva por videollamada, email y WhatsApp.',
+        },
+      },
+      {
+        q: { es: '¿Puedo empezar solo con la web?' },
+        a: {
+          es: 'Sí. Muchas clínicas empiezan con la web y la cita online, y añaden el agente o los recordatorios cuando ven dónde se les va el tiempo.',
+        },
+      },
+      {
+        q: { es: '¿Cuánto cuesta?' },
+        a: {
+          es: 'Depende de lo que necesites. Nos cuentas cómo funciona tu clínica y te preparamos un presupuesto cerrado y por escrito, sin compromiso.',
+        },
+      },
+    ],
+  },
+  {
+    slug: 'inmobiliarias',
+    label: 'Inmobiliarias',
+    demo: 'inmobiliarias',
+    area: 'España',
+    seo: {
+      title: 'Página web y agente de IA para inmobiliarias | arianet',
+      description:
+        'Webs para inmobiliarias con buscador de viviendas, visitas agendadas y un agente de IA que responde a los interesados por WhatsApp. Para toda España.',
+    },
+    h1: {
+      line1: { es: 'Webs y agentes de IA' },
+      line2: { es: 'para inmobiliarias' },
+    },
+    intro: {
+      es: 'Diseñamos webs y agentes de IA para inmobiliarias y agencias de toda España.',
+    },
+    blocks: [
+      {
+        num: '01',
+        title: { es: 'Una web que enseña bien cada vivienda' },
+        body: {
+          es: 'Quien busca casa decide en segundos si un anuncio merece una visita. Diseñamos tu web para que cada vivienda luzca: fotos grandes, los datos importantes a la vista (metros, habitaciones, planta, gastos), la ubicación en el mapa y un botón claro para pedir información. Tu marca, no la de un portal.',
+        },
+      },
+      {
+        num: '02',
+        title: { es: 'Un buscador que filtra de verdad' },
+        body: {
+          es: 'Zona, precio, habitaciones, terraza, garaje. El buscador de tu web tiene que responder como el cliente piensa, y hacerlo rápido en el móvil. Además, quien no encuentra lo que busca puede dejar sus preferencias y recibir un aviso cuando entre una vivienda que encaja.',
+        },
+      },
+      {
+        num: '03',
+        title: { es: 'Un agente de IA que responde a los interesados al momento' },
+        body: {
+          es: 'Un interesado que pregunta por un piso a las diez de la noche y no recibe respuesta hasta el día siguiente probablemente ya haya escrito a otras agencias. Un agente de IA le contesta al momento con los datos de la vivienda: si sigue disponible, los gastos, si admite mascotas. Y le hace las preguntas que tú harías para saber si es un comprador serio. Las ofertas y las negociaciones siempre pasan a tu equipo.',
+        },
+      },
+      {
+        num: '04',
+        title: { es: 'Visitas agendadas sin llamadas de ida y vuelta' },
+        body: {
+          es: 'Cuadrar una visita puede costar cinco llamadas. El agente ofrece los huecos libres de la agenda de tu comercial, confirma la visita, envía la ubicación y recuerda la cita el mismo día. Tu equipo llega a cada visita sabiendo qué busca esa persona.',
+        },
+      },
+      {
+        num: '05',
+        title: { es: 'Que te encuentren quienes quieren vender' },
+        body: {
+          es: 'Para tener viviendas que vender, los propietarios tienen que encontrarte. Preparamos tu web para el posicionamiento local en las zonas donde trabajas y añadimos una página para propietarios con un formulario sencillo para pedir valoración. La valoración la hace siempre tu equipo, en persona. La web solo les pone fácil contactar contigo.',
+        },
+      },
+      {
+        num: '06',
+        title: { es: 'Todos los contactos en un solo sitio' },
+        body: {
+          es: 'Los interesados llegan por la web, por WhatsApp, por los portales y por teléfono. Reunimos los contactos en un mismo sitio, con su origen y lo que han preguntado, para que nadie se quede sin respuesta. Cuando los portales que usas lo permiten, conectamos también sus avisos.',
+        },
+      },
+    ],
+    nearbyLabel: { es: 'Lo que puede hacer tu agente' },
+    nearby: [
+      'Responder por WhatsApp',
+      'Datos de cada vivienda',
+      'Filtrar interesados',
+      'Agendar visitas',
+      'Recordatorios de visita',
+      'Captar propietarios',
+    ],
+    faqs: [
+      {
+        q: { es: '¿El agente negocia precios u ofertas?' },
+        a: {
+          es: 'No. Informa de los datos de la vivienda y agenda visitas. Las ofertas, contraofertas y cualquier negociación pasan siempre a tu equipo.',
+        },
+      },
+      {
+        q: { es: '¿Puedo seguir publicando en los portales?' },
+        a: {
+          es: 'Sí. Tu web no sustituye a los portales: te da un sitio propio con tu marca, donde los contactos son tuyos. Si tu programa inmobiliario lo permite, sincronizamos las viviendas para no publicarlas dos veces.',
+        },
+      },
+      {
+        q: { es: '¿Se conecta con mi programa inmobiliario?' },
+        a: {
+          es: 'Muchos programas permiten exportar las viviendas a una web. Revisamos el tuyo antes de empezar y te decimos qué se puede automatizar.',
+        },
+      },
+      {
+        q: { es: '¿Trabajáis con inmobiliarias fuera del País Vasco?' },
+        a: {
+          es: 'Sí. Trabajamos en remoto con agencias de toda España, por videollamada, email y WhatsApp.',
+        },
+      },
+      {
+        q: { es: '¿Puedo empezar solo con la web?' },
+        a: {
+          es: 'Sí. Puedes empezar con la web y el buscador, y añadir el agente cuando veas cuántos mensajes se quedan sin contestar.',
+        },
+      },
+      {
+        q: { es: '¿Cuánto cuesta?' },
+        a: {
+          es: 'Depende de lo que necesites. Nos cuentas cómo trabaja tu agencia y te preparamos un presupuesto cerrado y por escrito, sin compromiso.',
+        },
+      },
+    ],
+  },
+  {
+    slug: 'despachos',
+    label: 'Despachos',
+    demo: 'despachos',
+    area: 'España',
+    seo: {
+      title: 'Página web y agente de IA para asesorías y despachos | arianet',
+      description:
+        'Webs para asesorías, gestorías y despachos de abogados con primera consulta online, recogida de documentos y un agente de IA que atiende lo de siempre. Toda España.',
+    },
+    h1: {
+      line1: { es: 'Webs y agentes de IA' },
+      line2: { es: 'para despachos' },
+    },
+    intro: {
+      es: 'Diseñamos webs y agentes de IA para asesorías, gestorías y despachos de abogados de toda España.',
+    },
+    blocks: [
+      {
+        num: '01',
+        title: { es: 'Una web que da confianza antes de la primera llamada' },
+        body: {
+          es: 'Nadie elige asesor o abogado a la ligera. Tu web tiene que dejar claro qué haces, para quién y cómo trabajas: áreas explicadas sin jerga, el equipo con nombre y cara, y una forma sencilla de pedir una primera consulta. Una web seria y cuidada dice mucho de cómo vas a llevar los asuntos de tu cliente.',
+        },
+      },
+      {
+        num: '02',
+        title: { es: 'Primera consulta sin llamadas perdidas' },
+        body: {
+          es: 'Un formulario guiado pregunta lo justo: si es particular, autónomo o empresa, de qué tema se trata y cuándo le viene bien. El cliente elige hueco en tu agenda y recibe la confirmación con la lista de lo que tiene que traer. Tú llegas a la reunión sabiendo de qué va.',
+        },
+      },
+      {
+        num: '03',
+        title: { es: 'Un agente de IA que contesta lo de siempre' },
+        body: {
+          es: 'Horarios, plazos generales, qué documentos hacen falta para la renta, cómo enviar una factura. Un agente de IA responde a esas preguntas repetidas por WhatsApp o por la web, con tus datos y tus normas. No da asesoramiento sobre casos concretos: cuando una consulta lo necesita, la pasa a la persona adecuada del despacho y lo deja anotado.',
+        },
+      },
+      {
+        num: '04',
+        title: { es: 'Documentación y plazos sin perseguir a nadie' },
+        body: {
+          es: 'Buena parte del trabajo de un despacho es esperar papeles. El agente sabe qué documentos faltan en cada expediente, se los pide al cliente por WhatsApp o email, le recuerda los plazos y le permite enviarlos de forma segura. Tú solo revisas cuando todo está completo.',
+        },
+      },
+      {
+        num: '05',
+        title: { es: 'Que te encuentren cuando buscan asesor o abogado' },
+        body: {
+          es: 'Quien busca asesoría o abogado suele buscar por tema y por ciudad: "asesoría para autónomos en Valencia", "abogado laboralista cerca". Preparamos tu web para el posicionamiento local, con una página para cada área que trabajas y textos que responden a esas búsquedas, coherentes con tu ficha de Google.',
+        },
+      },
+      {
+        num: '06',
+        title: { es: 'Confidencialidad desde el diseño' },
+        body: {
+          es: 'La información de tus clientes está protegida por el secreto profesional y por la normativa de protección de datos. Configuramos la web y el agente para respetarlo: servidores en Europa, acceso solo para quien lo necesita y ninguna conversación usada para otros fines. Tú decides qué puede contestar el agente y qué no.',
+        },
+      },
+    ],
+    nearbyLabel: { es: 'Lo que puede hacer tu agente' },
+    nearby: [
+      'Responder dudas frecuentes',
+      'Pedir documentación',
+      'Avisar de plazos',
+      'Agendar consultas',
+      'Derivar al profesional',
+      'Recibir facturas',
+    ],
+    faqs: [
+      {
+        q: { es: '¿El agente da asesoramiento legal o fiscal?' },
+        a: {
+          es: 'No. Responde a dudas generales y organizativas. Cualquier consulta sobre un caso concreto la pasa a un profesional del despacho.',
+        },
+      },
+      {
+        q: { es: '¿Es seguro enviar documentos por la web?' },
+        a: {
+          es: 'Sí. Los documentos se envían por una conexión cifrada y se guardan en servidores europeos, con acceso solo para tu equipo.',
+        },
+      },
+      {
+        q: { es: '¿Funciona para asesorías y para abogados?' },
+        a: {
+          es: 'Sí. La estructura es la misma: explicar bien tus áreas, facilitar la primera consulta y quitarte trabajo repetitivo. Lo adaptamos a cómo trabaja tu despacho.',
+        },
+      },
+      {
+        q: { es: '¿Trabajáis con despachos fuera del País Vasco?' },
+        a: {
+          es: 'Sí. Trabajamos en remoto con despachos de toda España, por videollamada, email y WhatsApp.',
+        },
+      },
+      {
+        q: { es: '¿Puedo empezar solo con la web?' },
+        a: {
+          es: 'Sí. Muchos despachos empiezan con la web y la primera consulta online, y añaden el agente cuando ven cuánto tiempo se les va en lo repetitivo.',
+        },
+      },
+      {
+        q: { es: '¿Cuánto cuesta?' },
+        a: {
+          es: 'Depende de lo que necesites. Nos cuentas cómo trabaja tu despacho y te preparamos un presupuesto cerrado y por escrito, sin compromiso.',
         },
       },
     ],
