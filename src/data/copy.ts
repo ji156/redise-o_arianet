@@ -2203,7 +2203,7 @@ export const sectorPages: LocalPage[] = [
       line2: { es: 'para restaurantes' },
     },
     intro: {
-      es: 'Diseñamos webs para restaurantes y bares que llenan mesas, y agentes de IA que contestan reservas y preguntas por WhatsApp mientras tú estás en el servicio. Trabajamos en remoto con restaurantes de toda España desde nuestro estudio en Irún.',
+      es: 'Diseñamos webs y agentes de IA para restaurantes y bares de toda España.',
     },
     blocks: [
       {
