@@ -3,9 +3,9 @@
  *
  * Sustituye al `public/sitemap.xml` escrito a mano, que había que acordarse de
  * actualizar cada vez que se añadía una página — y que ya no incluía ni las
- * landings locales. Ahora las rutas salen de `services`, `localPages` y la
- * lista de idiomas publicados: añadir un servicio, una zona o un idioma lo mete
- * en el sitemap sin tocar nada más.
+ * landings locales. Ahora las rutas salen de `services`, `localPages`,
+ * `sectorPages` y la lista de idiomas publicados: añadir un servicio, una
+ * zona, un sector o un idioma lo mete en el sitemap sin tocar nada más.
  *
  * Cada URL declara sus versiones en otros idiomas con `xhtml:link`, que es el
  * equivalente en sitemap de los `hreflang` del <head>. Google acepta cualquiera
@@ -16,13 +16,14 @@
  * no como un dato de confianza.
  */
 import type { APIRoute } from 'astro';
-import { SITE_URL, localPages, services } from '../data/copy.ts';
+import { SITE_URL, localPages, sectorPages, services } from '../data/copy.ts';
 import {
   LANGS,
   homePath,
   legalAlternates,
   legalPath,
   localPath,
+  sectorPath,
   serviceAlternates,
   servicePath,
   startPath,
@@ -62,6 +63,13 @@ const entries: Entry[] = [
   // alternativas de idioma.
   ...localPages.map((p) => ({
     path: localPath(p.slug),
+    changefreq: 'monthly',
+    priority: '0.9',
+  })),
+
+  // Landings por sector: ámbito nacional y también sólo en castellano.
+  ...sectorPages.map((p) => ({
+    path: sectorPath(p.slug),
     changefreq: 'monthly',
     priority: '0.9',
   })),
