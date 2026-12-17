@@ -60,8 +60,20 @@ export type Scene =
     }
   /** Bandeja común de contactos. `s`: origen (w WhatsApp, p portal, web). */
   | { k: 'inbox'; cap: string; title: string; sub: string; items: { n: string; s: 'w' | 'p' | 'web'; x: string; e: string }[] }
-  /** Expediente con los documentos recibidos y los que faltan. */
-  | { k: 'docs'; cap: string; title: string; sub: string; client: string; items: [name: string, received: boolean][]; msg: string };
+  /**
+   * Expediente con los documentos recibidos y los que faltan. Cada documento
+   * lleva cómo se nombra dentro del mensaje (con su artículo) y si es plural;
+   * `msg` es el mensaje cuando falta uno solo en singular y cuando faltan varios.
+   */
+  | {
+      k: 'docs';
+      cap: string;
+      title: string;
+      sub: string;
+      client: string;
+      items: [name: string, received: boolean, phrase: string, plural: boolean][];
+      msg: { one: string; many: string };
+    };
 
 export type SectorDemoData = {
   /** Nombre accesible del móvil. */
@@ -364,12 +376,15 @@ export const SECTOR_DEMO_DATA: Partial<Record<SectorDemoId, SectorDemoData>> = {
         sub: 'Asesoría Romero · Renta',
         client: 'Renta · Marta Gil',
         items: [
-          ['DNI', true],
-          ['Datos fiscales', true],
-          ['Recibos del alquiler', false],
-          ['Certificado del plan de pensiones', false],
+          ['DNI', true, 'el DNI', false],
+          ['Datos fiscales', true, 'los datos fiscales', true],
+          ['Recibos del alquiler', false, 'los recibos del alquiler', true],
+          ['Certificado del plan de pensiones', false, 'el certificado del plan de pensiones', false],
         ],
-        msg: 'Hola, Marta. Para terminar tu renta solo nos faltan los {d}. Puedes enviarlos por aquí o subirlos de forma segura en este enlace.',
+        msg: {
+          one: 'Hola, Marta. Para terminar tu renta solo nos falta {d}. Puedes enviarlo por aquí o subirlo de forma segura en este enlace.',
+          many: 'Hola, Marta. Para terminar tu renta solo nos faltan {d}. Puedes enviarlos por aquí o subirlos de forma segura en este enlace.',
+        },
       },
       {
         k: 'map',

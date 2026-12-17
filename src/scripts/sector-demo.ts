@@ -253,9 +253,16 @@ const docs = (s: HTMLElement): Scene => {
     state();
   });
   send.addEventListener('click', () => {
-    const names = missing().map((li) => (li.dataset.n ?? '').toLowerCase());
-    if (!names.length) return;
-    msg.textContent = (s.dataset.msg ?? '').replace('{d}', names.join(' y '));
+    const left = missing();
+    if (!left.length) return;
+    // Cada documento trae su artículo; el verbo concuerda con lo que falta.
+    const names = left.map((li) => li.dataset.n ?? '');
+    const last = names.pop();
+    const many = left.length > 1 || !!left[0].dataset.pl;
+    msg.textContent = ((many ? s.dataset.many : s.dataset.one) ?? '').replace(
+      '{d}',
+      names.length ? `${names.join(', ')} y ${last}` : `${last}`,
+    );
     msg.classList.add('on');
     send.textContent = 'Recordatorio enviado';
   });

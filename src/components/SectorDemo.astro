@@ -501,7 +501,7 @@ const TABS: [label: string, key: string][] = [
 
             /* expediente: documentos recibidos y pendientes */
             return (
-              <div class:list={['sc app dc', on]} data-k="docs" data-cap={sc.cap} data-bar={bar} data-msg={sc.msg}>
+              <div class:list={['sc app dc', on]} data-k="docs" data-cap={sc.cap} data-bar={bar} data-one={sc.msg.one} data-many={sc.msg.many}>
                 <div class="ah">
                   {sc.title}
                   <small>{sc.sub}</small>
@@ -514,8 +514,8 @@ const TABS: [label: string, key: string][] = [
                   </div>
                 </div>
                 <ul data-sd-docs>
-                  {sc.items.map(([name, received]) => (
-                    <li class:list={[received && 'ok']} data-n={name}>
+                  {sc.items.map(([name, received, phrase, plural]) => (
+                    <li class:list={[received && 'ok']} data-n={phrase} data-pl={plural ? '1' : undefined}>
                       <button type="button">
                         <span class="ck" />
                         {name}
