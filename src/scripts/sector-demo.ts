@@ -184,6 +184,7 @@ function restaurantes({ el, scenes, wait, rm }: Ctx): Demo {
   const list = el('list');
   const hide = new Set<string>();
   let lg = 0;
+  // En cuanto el visitante toca algo, la carta deja de cambiar de idioma sola.
   let touched = false;
   const carta = () => {
     el('ct').textContent = L[lg][0];
@@ -213,20 +214,19 @@ function restaurantes({ el, scenes, wait, rm }: Ctx): Demo {
   };
   langs.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest('button');
-    if (b) setLang(Array.from(langs.children).indexOf(b));
+    if (!b) return;
+    touched = true;
+    setLang(Array.from(langs.children).indexOf(b));
   });
   allergens.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest('button')?.dataset.a;
     if (!a) return;
+    touched = true;
     if (!hide.delete(a)) hide.add(a);
     carta();
     // El botón se ha vuelto a crear: devuelve el foco al mismo alérgeno.
     allergens.querySelector<HTMLElement>(`[data-a="${a}"]`)?.focus();
   });
-  // En cuanto el visitante toca algo, deja de cambiar de idioma sola.
-  [langs, allergens].forEach((g) =>
-    ['pointerdown', 'keydown'].forEach((ev) => g.addEventListener(ev, () => (touched = true))),
-  );
   carta();
   const s4 = async () => {
     if (rm) return;
