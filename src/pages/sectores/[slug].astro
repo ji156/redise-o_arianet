@@ -1,8 +1,10 @@
 ---
 // Landings por sector (/sectores/restaurantes/…). Sólo en castellano: reutilizan
-// el layout de las landings locales con `kind="sector"`.
+// el layout de las landings locales con `kind="sector"`. Si la página declara
+// una demo ya implementada, se le pasa el móvil interactivo en el slot `demo`.
 import LocalLanding from '../../layouts/LocalLanding.astro';
-import { sectorPages } from '../../data/copy.ts';
+import SectorDemo from '../../components/SectorDemo.astro';
+import { SECTOR_DEMOS_READY, sectorPages } from '../../data/copy.ts';
 
 export function getStaticPaths() {
   return sectorPages.map((page) => ({
@@ -12,6 +14,9 @@ export function getStaticPaths() {
 }
 
 const { page } = Astro.props;
+const demo = page.demo && SECTOR_DEMOS_READY.includes(page.demo) ? page.demo : undefined;
 ---
 
-<LocalLanding page={page} kind="sector" />
+<LocalLanding page={page} kind="sector">
+  {demo && <SectorDemo slot="demo" demo={demo} />}
+</LocalLanding>

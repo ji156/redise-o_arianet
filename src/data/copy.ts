@@ -1726,6 +1726,9 @@ export const CTA = {
  */
 export type SectorDemoId = 'restaurantes' | 'clinicas' | 'inmobiliarias' | 'despachos';
 
+/** Demos que ya tienen escenas. Al implementar una nueva, añadirla aquí. */
+export const SECTOR_DEMOS_READY: SectorDemoId[] = ['restaurantes'];
+
 export type LocalPage = {
   slug: string;
   /** Nombre corto para las migas de pan. Si falta, se usa el H1 entero. */

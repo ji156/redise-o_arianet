@@ -21,6 +21,7 @@ import {
   BRAND,
   LOCAL_PAGE,
   localPages,
+  SECTOR_DEMOS_READY,
   sectorPages,
   services,
   type LocalPage,
@@ -74,6 +75,12 @@ const schema = [
 
 // Las otras zonas (o los otros sectores), enlazadas al final: enlazado lateral
 // entre landings hermanas en vez de dejarlas colgando sólo del pie.
+// Demo interactiva (sólo sectores): la página la pasa en el slot `demo`. Con
+// ella, los bloques van en una columna y el móvil en otra fija; sin ella, la
+// rejilla de tarjetas de siempre.
+const hasDemo =
+  isSector && !!page.demo && SECTOR_DEMOS_READY.includes(page.demo) && Astro.slots.has('demo');
+
 const siblings = (isSector ? sectorPages : localPages).filter((p) => p.slug !== page.slug);
 ---
 
@@ -104,17 +111,41 @@ const siblings = (isSector ? sectorPages : localPages).filter((p) => p.slug !== 
       <a href={startPath(lang)} class="btn btn--blue loc__cta">{t(LOCAL_PAGE.cta, lang)}</a>
     </section>
 
-    <section class="loc__blocks">
-      {
-        page.blocks.map((b) => (
-          <article class="loc__block" data-reveal>
-            <span class="loc__block-num">{b.num}</span>
-            <h2 class="loc__block-title">{t(b.title, lang)}</h2>
-            <p class="loc__block-body">{t(b.body, lang)}</p>
-          </article>
-        ))
-      }
-    </section>
+    {
+      hasDemo ? (
+        /* Estilos en styles/sector-demo.css; comportamiento en scripts/sector-demo.ts.
+           Cada bloque lleva un hueco vacío: por debajo de 900 px el móvil se
+           mueve al del bloque que se está leyendo. */
+        <section class="sd-scrolly" data-sd-scrolly>
+          <div class="sd-steps">
+            {page.blocks.map((b) => (
+              <article class="sd-step" data-sd-step>
+                <span class="sd-step__num">{b.num}</span>
+                <h2 class="sd-step__title">{t(b.title, lang)}</h2>
+                <p class="sd-step__body">{t(b.body, lang)}</p>
+                <div class="sd-slot" data-sd-slot />
+              </article>
+            ))}
+          </div>
+          <aside class="sd-stage" data-sd-stage>
+            <slot name="demo" />
+            <div class="sd-pips" data-sd-pips>
+              {page.blocks.map((b) => <button type="button" aria-label={`Ir al bloque ${b.num}`} />)}
+            </div>
+          </aside>
+        </section>
+      ) : (
+        <section class="loc__blocks">
+          {page.blocks.map((b) => (
+            <article class="loc__block" data-reveal>
+              <span class="loc__block-num">{b.num}</span>
+              <h2 class="loc__block-title">{t(b.title, lang)}</h2>
+              <p class="loc__block-body">{t(b.body, lang)}</p>
+            </article>
+          ))}
+        </section>
+      )
+    }
 
     <section class="loc__section" data-reveal>
       <h2 class="loc__h2">{t(LOCAL_PAGE.servicesTitle, lang)}</h2>
