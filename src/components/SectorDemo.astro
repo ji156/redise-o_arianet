@@ -11,19 +11,36 @@
  * Sin nada inline (CSP): estilos en styles/sector-demo.css y posiciones y
  * retardos en clases. Sin JS queda visible la escena 1, ya montada.
  *
- * Para añadir otro sector: su valor en `SectorDemoId` (copy.ts), su marcado
- * aquí y sus escenas en `DEMOS` (sector-demo.ts).
+ * Restaurantes tiene su marcado propio, más abajo. Clínicas, inmobiliarias y
+ * despachos se pintan a partir de los datos de data/sector-demos.ts: cada
+ * escena es de un tipo (`k`) y lleva en atributos `data-*` lo que el script
+ * necesita (pie, búsqueda, mensajes), de modo que el JS no carga esos textos.
+ *
+ * Para añadir otro sector: su valor en `SectorDemoId` y en `SECTOR_DEMOS_READY`
+ * (copy.ts), sus escenas en data/sector-demos.ts y su color en el CSS.
  */
 import '../styles/sector-demo.css';
+import SectorDemoMap from './SectorDemoMap.astro';
 import type { SectorDemoId } from '../data/copy.ts';
+import { SECTOR_DEMO_DATA, type Photo } from '../data/sector-demos.ts';
 
 interface Props {
   demo: SectorDemoId;
 }
 
 const { demo } = Astro.props;
+const data = SECTOR_DEMO_DATA[demo];
 
-const PIN = 'M11 0C5 0 0 5 0 11c0 8 11 19 11 19s11-11 11-19C22 5 17 0 11 0z';
+const src = (p: Photo) => `/demo/${p[0]}.jpg`;
+/** Escenas con fondo oscuro arriba: la barra de estado va en blanco. */
+const LIGHT_BAR = ['build', 'chat', 'notif'];
+const ORIGIN = { web: 'Web', w: 'WhatsApp', p: 'Portal' };
+const TABS: [label: string, key: string][] = [
+  ['Todos', ''],
+  ['Web', 'web'],
+  ['WhatsApp', 'w'],
+  ['Portales', 'p'],
+];
 ---
 
 {
@@ -160,58 +177,13 @@ const PIN = 'M11 0C5 0 0 5 0 11c0 8 11 19 11 19s11-11 11-19C22 5 17 0 11 0z';
 
           {/* 5 · búsqueda en el mapa */}
           <div class="sc s5">
-            <div class="map">
-              <svg viewBox="0 0 288 618" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <rect width="288" height="618" fill="#e8ecef" />
-                <rect x="190" y="120" width="120" height="140" rx="10" fill="#cfe6c7" />
-                <rect x="-20" y="380" width="110" height="90" rx="10" fill="#cfe6c7" />
-                <path d="M-10 520 C80 470 160 560 300 500 L300 640 L-10 640Z" fill="#b9d7f0" />
-                <g stroke="#fff" stroke-linecap="round" fill="none">
-                  <path d="M-10 210 L300 170" stroke-width="14" />
-                  <path d="M110 -10 L150 640" stroke-width="12" />
-                  <path d="M-10 330 L300 360" stroke-width="9" />
-                  <path d="M220 -10 L250 640" stroke-width="7" />
-                  <path d="M40 -10 L20 640" stroke-width="6" />
-                  <path d="M-10 90 L300 60" stroke-width="6" />
-                  <path d="M-10 450 L300 430" stroke-width="6" />
-                </g>
-              </svg>
-            </div>
-            {['pin-a', 'pin-b', 'pin-c'].map((c) => (
-              <div class:list={['pin', c]} aria-hidden="true">
-                <svg viewBox="0 0 22 30">
-                  <path d={PIN} fill="#8a94a6" />
-                  <circle cx="11" cy="11" r="4" fill="#fff" />
-                </svg>
-              </div>
-            ))}
-            <div class="pin me" aria-hidden="true">
-              <svg viewBox="0 0 22 30">
-                <path d={PIN} fill="#b8462c" />
-                <circle cx="11" cy="11" r="4.5" fill="#fff" />
-              </svg>
-            </div>
-            <div class="q">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <path d="M20 20l-4-4" />
-              </svg>
-              <span data-sd-q />
-              <span class="cur" aria-hidden="true" />
-            </div>
-            <div class="card5">
-              <img class="ph" src="/demo/rest-hero.jpg" alt="" width="536" height="168" loading="lazy" decoding="async" />
-              <b>Casa Martina</b>
-              <small>Cocina de mercado · Terraza · Centro</small>
-              <small>
-                <span class="op">Abierto</span> · Cierra a las 23:30
-              </small>
-              <div class="acts">
-                <span>Reservar</span>
-                <span>Web</span>
-                <span>Cómo llegar</span>
-              </div>
-            </div>
+            <SectorDemoMap
+              img={['/demo/rest-hero.jpg', 536, 168]}
+              name="Casa Martina"
+              sub="Cocina de mercado · Terraza · Centro"
+              open="Cierra a las 23:30"
+              acts={['Reservar', 'Web', 'Cómo llegar']}
+            />
           </div>
 
           {/* 6 · reseñas: el agente prepara, el dueño revisa y publica */}
@@ -246,6 +218,323 @@ const PIN = 'M11 0C5 0 0 5 0 11c0 8 11 19 11 19s11-11 11-19C22 5 17 0 11 0z';
       </div>
       <p class="cap">
         <b>Ejemplo.</b> <span data-sd-cap>Así podría verse tu web en el móvil</span>
+      </p>
+    </div>
+  )
+}
+
+{
+  data && (
+    <div class="sd" data-sd={demo} data-nosnippet role="group" aria-label={data.label}>
+      <div class="phone">
+        <div class="notch" />
+        <div class="screen">
+          <div class="sb l" data-sd-bar>
+            <span aria-hidden="true">{data.time}</span>
+            <span class="badge">Ejemplo</span>
+          </div>
+
+          {data.scenes.map((sc, i) => {
+            const on = i === 0 && 'on go';
+            const bar = LIGHT_BAR.includes(sc.k) ? 'l' : '';
+
+            /* la web del negocio, montándose pieza a pieza */
+            if (sc.k === 'build')
+              return (
+                <div class:list={['sc bld', on]} data-k="build" data-cap={sc.cap} data-bar={bar}>
+                  <div class="hero1 bp">
+                    <img src={src(sc.img)} alt="" width={sc.img[1]} height={sc.img[2]} loading="lazy" decoding="async" />
+                  </div>
+                  <div class="hd bp">
+                    <span>{sc.name}</span>
+                    <i />
+                  </div>
+                  <div class="tt bp">{sc.title}</div>
+                  <div class="rb bp">{sc.btn}</div>
+                  <div class="info bp">
+                    {sc.pills.map((p) => (
+                      <span>{p}</span>
+                    ))}
+                  </div>
+                  <div class="ct bp">{sc.sec}</div>
+                  {sc.rows.map(([title, sub, img], n) => (
+                    <div class:list={['rowi bp', `r${n + 1}`]}>
+                      {img ? (
+                        <img src={src(img)} alt="" width={img[1]} height={img[2]} loading="lazy" decoding="async" />
+                      ) : (
+                        <i />
+                      )}
+                      <div>
+                        {title}
+                        <small>{sub}</small>
+                      </div>
+                    </div>
+                  ))}
+                  <div class="fab bp">{sc.fab}</div>
+                </div>
+              );
+
+            /* cita, visita o consulta */
+            if (sc.k === 'booking')
+              return (
+                <div class:list={['sc app s2 bk', on]} data-k="booking" data-cap={sc.cap} data-bar={bar}>
+                  <div class="ah">
+                    {sc.title}
+                    <small>{sc.sub}</small>
+                  </div>
+                  <div class="box">
+                    {sc.rows.map((r) => (
+                      <div class="card">
+                        <p class="lbl">{r.l}</p>
+                        <div class="row" data-sd-pick>
+                          {r.o.map((o, n) => (
+                            <button type="button" class:list={['pill', n === r.d && 'on']} aria-pressed={n === r.d ? 'true' : 'false'}>
+                              {o}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                    <button type="button" class="rgo" data-sd-go>
+                      {sc.btn}
+                    </button>
+                    <div class="try">Pruébalo: elige y confirma</div>
+                  </div>
+                  <div class="done" data-sd-done aria-live="polite">
+                    <div class="ok">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                      </svg>
+                    </div>
+                    <h3>{sc.done}</h3>
+                    <p data-sd-sum />
+                    <span class="wa">{sc.lines[0]}</span>
+                    <p>{sc.lines[1]}</p>
+                    <button type="button" data-sd-back>
+                      Volver a empezar
+                    </button>
+                  </div>
+                </div>
+              );
+
+            /* el agente en WhatsApp */
+            if (sc.k === 'chat')
+              return (
+                <div
+                  class:list={['sc s3', on]}
+                  data-k="chat"
+                  data-cap={sc.cap}
+                  data-bar={bar}
+                  data-chat={JSON.stringify([sc.intro, sc.extra])}
+                >
+                  <div class="wh">
+                    <div class="av" aria-hidden="true">
+                      {sc.av}
+                    </div>
+                    <div>
+                      <b>{sc.name}</b>
+                      <small>Agente de IA · en línea</small>
+                    </div>
+                  </div>
+                  <div class="ms" data-sd-ms aria-live="polite" />
+                  <div class="qs" data-sd-qs>
+                    <p>Pregúntale tú:</p>
+                  </div>
+                </div>
+              );
+
+            /* recordatorio en la pantalla de bloqueo */
+            if (sc.k === 'notif')
+              return (
+                <div
+                  class:list={['sc nt', on]}
+                  data-k="notif"
+                  data-cap={sc.cap}
+                  data-bar={bar}
+                  data-ok={sc.okText}
+                  data-moved={sc.movedText}
+                >
+                  <div class="clock" aria-hidden="true">
+                    {sc.time}
+                  </div>
+                  <div class="date" aria-hidden="true">
+                    {sc.date}
+                  </div>
+                  <div class="card" data-sd-card>
+                    <small>
+                      <span>WhatsApp</span>
+                      <span>ahora</span>
+                    </small>
+                    <b>{sc.from}</b>
+                    <p>{sc.msg}</p>
+                    <div class="acts" data-sd-acts>
+                      <button type="button" data-sd-yes>
+                        Confirmar
+                      </button>
+                      <button type="button" data-sd-chg>
+                        Cambiar cita
+                      </button>
+                    </div>
+                    <div class="alt" data-sd-alt>
+                      <p>Huecos libres:</p>
+                      {sc.alt.map((a) => (
+                        <button type="button">{a}</button>
+                      ))}
+                    </div>
+                  </div>
+                  <div class="res" data-sd-res aria-live="polite" />
+                </div>
+              );
+
+            /* la ficha en el mapa */
+            if (sc.k === 'map')
+              return (
+                <div class:list={['sc s5', on]} data-k="map" data-cap={sc.cap} data-bar={bar} data-q={sc.q}>
+                  <SectorDemoMap
+                    img={[src(sc.img), sc.img[1], sc.img[2]]}
+                    name={sc.name}
+                    sub={sc.sub}
+                    open={sc.open}
+                    acts={sc.acts}
+                  />
+                </div>
+              );
+
+            /* normas del agente, con interruptores */
+            if (sc.k === 'rules')
+              return (
+                <div class:list={['sc app rl', on]} data-k="rules" data-cap={sc.cap} data-bar={bar}>
+                  <div class="ah">
+                    {sc.title}
+                    <small>{sc.sub}</small>
+                  </div>
+                  <div class="list">
+                    {sc.items.map(([rule, active, locked, hint]) => (
+                      <div class="it">
+                        <div>
+                          {rule}
+                          <small>{hint}</small>
+                        </div>
+                        <button
+                          type="button"
+                          class="tg"
+                          role="switch"
+                          aria-checked={active ? 'true' : 'false'}
+                          aria-label={rule}
+                          disabled={locked}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                  <div class="foot">{sc.foot}</div>
+                </div>
+              );
+
+            /* buscador de viviendas con filtros */
+            if (sc.k === 'filter')
+              return (
+                <div class:list={['sc app fl', on]} data-k="filter" data-cap={sc.cap} data-bar={bar}>
+                  <div class="ah">
+                    {sc.title}
+                    <small>{sc.sub}</small>
+                  </div>
+                  <div class="fs">
+                    {sc.groups.map((g) => (
+                      <div class="row" data-sd-f={g.f}>
+                        {g.o.map(([label, v], n) => (
+                          <button type="button" class:list={['pill', n === 0 && 'on']} aria-pressed={n === 0 ? 'true' : 'false'} data-v={v}>
+                            {label}
+                          </button>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                  <div class="cnt" data-sd-cnt aria-live="polite">
+                    {sc.items.length} viviendas
+                  </div>
+                  <ul>
+                    {sc.items.map((it) => (
+                      <li data-h={it.h} data-p={it.p} data-tz={it.tz}>
+                        <img src={src(it.img)} alt="" width={it.img[1]} height={it.img[2]} loading="lazy" decoding="async" />
+                        <div>
+                          <b>{it.t}</b>
+                          <small>{it.d}</small>
+                        </div>
+                      </li>
+                    ))}
+                    <li class="none" data-sd-none hidden>
+                      Sin resultados. Te avisamos cuando entre una.
+                    </li>
+                  </ul>
+                </div>
+              );
+
+            /* bandeja común de contactos */
+            if (sc.k === 'inbox')
+              return (
+                <div class:list={['sc app ib', on]} data-k="inbox" data-cap={sc.cap} data-bar={bar}>
+                  <div class="ah">
+                    {sc.title}
+                    <small>{sc.sub}</small>
+                  </div>
+                  <div class="tabs" data-sd-tabs>
+                    {TABS.map(([label, key], n) => (
+                      <button type="button" class:list={[n === 0 && 'on']} aria-pressed={n === 0 ? 'true' : 'false'} data-s={key}>
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                  <ul>
+                    {sc.items.map((it) => (
+                      <li data-s={it.s}>
+                        <div>
+                          {it.n}
+                          <span class:list={[it.s !== 'web' && it.s]}>{ORIGIN[it.s]}</span>
+                        </div>
+                        <p>{it.x}</p>
+                        <em>{it.e}</em>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+
+            /* expediente: documentos recibidos y pendientes */
+            return (
+              <div class:list={['sc app dc', on]} data-k="docs" data-cap={sc.cap} data-bar={bar} data-msg={sc.msg}>
+                <div class="ah">
+                  {sc.title}
+                  <small>{sc.sub}</small>
+                </div>
+                <div class="cl">
+                  <b>{sc.client}</b>
+                  <small data-sd-st aria-live="polite" />
+                  <div class="bar">
+                    <i data-sd-fill />
+                  </div>
+                </div>
+                <ul data-sd-docs>
+                  {sc.items.map(([name, received]) => (
+                    <li class:list={[received && 'ok']} data-n={name}>
+                      <button type="button">
+                        <span class="ck" />
+                        {name}
+                        <small>{received ? 'Recibido' : 'Falta'}</small>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <div class="msg" data-sd-msg aria-live="polite" />
+                <button type="button" class="send" data-sd-send>
+                  Pedir lo que falta por WhatsApp
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      <p class="cap">
+        <b>Ejemplo.</b> <span data-sd-cap>{data.scenes[0].cap}</span>
       </p>
     </div>
   )

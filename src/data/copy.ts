@@ -1720,14 +1720,13 @@ export const CTA = {
  */
 /**
  * Demos interactivas disponibles para las landings por sector (el móvil con
- * escenas de components/SectorDemo.astro). Los cuatro sectores previstos están
- * ya en el tipo, pero sólo `restaurantes` tiene escenas: una página con un
- * valor aún sin implementar se pinta sin demo, como una landing normal.
+ * escenas de components/SectorDemo.astro). Una página con un valor que no esté
+ * en `SECTOR_DEMOS_READY` se pinta sin demo, como una landing normal.
  */
 export type SectorDemoId = 'restaurantes' | 'clinicas' | 'inmobiliarias' | 'despachos';
 
 /** Demos que ya tienen escenas. Al implementar una nueva, añadirla aquí. */
-export const SECTOR_DEMOS_READY: SectorDemoId[] = ['restaurantes'];
+export const SECTOR_DEMOS_READY: SectorDemoId[] = ['restaurantes', 'clinicas', 'inmobiliarias', 'despachos'];
 
 /**
  * Textos que acompañan a cada demo fuera del móvil: el aviso bajo la cabecera,

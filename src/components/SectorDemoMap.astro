@@ -1,0 +1,72 @@
+---
+/**
+ * Escena del mapa de la demo por sector: al buscar, aparecen los pines y sube
+ * la ficha del negocio de ejemplo. La comparten todos los sectores; la búsqueda
+ * la escribe scripts/sector-demo.ts en `data-sd-q`.
+ */
+interface Props {
+  /** Foto de la ficha: ruta, ancho y alto. */
+  img: [src: string, width: number, height: number];
+  name: string;
+  sub: string;
+  open: string;
+  acts: string[];
+}
+
+const { img, name, sub, open, acts } = Astro.props;
+
+const PIN = 'M11 0C5 0 0 5 0 11c0 8 11 19 11 19s11-11 11-19C22 5 17 0 11 0z';
+---
+
+<div class="map">
+  <svg viewBox="0 0 288 618" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="288" height="618" fill="#e8ecef"></rect>
+    <rect x="190" y="120" width="120" height="140" rx="10" fill="#cfe6c7"></rect>
+    <rect x="-20" y="380" width="110" height="90" rx="10" fill="#cfe6c7"></rect>
+    <path d="M-10 520 C80 470 160 560 300 500 L300 640 L-10 640Z" fill="#b9d7f0"></path>
+    <g stroke="#fff" stroke-linecap="round" fill="none">
+      <path d="M-10 210 L300 170" stroke-width="14"></path>
+      <path d="M110 -10 L150 640" stroke-width="12"></path>
+      <path d="M-10 330 L300 360" stroke-width="9"></path>
+      <path d="M220 -10 L250 640" stroke-width="7"></path>
+      <path d="M40 -10 L20 640" stroke-width="6"></path>
+      <path d="M-10 90 L300 60" stroke-width="6"></path>
+      <path d="M-10 450 L300 430" stroke-width="6"></path>
+    </g>
+  </svg>
+</div>
+{
+  ['pin-a', 'pin-b', 'pin-c'].map((c) => (
+    <div class:list={['pin', c]} aria-hidden="true">
+      <svg viewBox="0 0 22 30">
+        <path d={PIN} fill="#8a94a6" />
+        <circle cx="11" cy="11" r="4" fill="#fff" />
+      </svg>
+    </div>
+  ))
+}
+<div class="pin me" aria-hidden="true">
+  <svg viewBox="0 0 22 30">
+    <path d={PIN}></path>
+    <circle cx="11" cy="11" r="4.5" fill="#fff"></circle>
+  </svg>
+</div>
+<div class="q">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="11" cy="11" r="7"></circle>
+    <path d="M20 20l-4-4"></path>
+  </svg>
+  <span data-sd-q></span>
+  <span class="cur" aria-hidden="true"></span>
+</div>
+<div class="card5">
+  <img class="ph" src={img[0]} alt="" width={img[1]} height={img[2]} loading="lazy" decoding="async" />
+  <b>{name}</b>
+  <small>{sub}</small>
+  <small>
+    <span class="op">Abierto</span> · {open}
+  </small>
+  <div class="acts">
+    {acts.map((a) => <span>{a}</span>)}
+  </div>
+</div>

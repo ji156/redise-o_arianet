@@ -1,0 +1,400 @@
+/**
+ * Escenas de las demos por sector que se pintan a partir de datos: clínicas,
+ * inmobiliarias y despachos. (La de restaurantes tiene su marcado propio en
+ * components/SectorDemo.astro.)
+ *
+ * Todo es un EJEMPLO con negocios ficticios. SectorDemo.astro recorre estas
+ * escenas y sirve el marcado; scripts/sector-demo.ts les da vida leyendo del
+ * propio HTML lo que necesita, así que estos datos no viajan en el JS.
+ */
+import type { SectorDemoId } from './copy.ts';
+
+/** Foto de public/demo: nombre del fichero (sin extensión), ancho y alto reales. */
+export type Photo = [file: string, width: number, height: number];
+
+const CLIN: Photo = ['clin-hero', 700, 468];
+const GEN: Photo = ['gen-hero', 800, 534];
+const HOME: Photo = ['home-hero', 700, 464];
+const HOME1: Photo = ['home-1', 400, 297];
+const HOME2: Photo = ['home-2', 400, 266];
+const HOME3: Photo = ['home-3', 400, 266];
+
+/** Mensaje del chat: aviso del sistema, visitante o agente. */
+export type Msg = ['sys' | 'u' | 'a', string];
+
+/** Fila de opciones de una escena de cita: etiqueta, opciones y la elegida al empezar. */
+type Pick = { l: string; o: string[]; d: number };
+
+export type Scene =
+  /** La web del negocio, montándose pieza a pieza. */
+  | {
+      k: 'build';
+      cap: string;
+      img: Photo;
+      name: string;
+      title: string;
+      btn: string;
+      pills: string[];
+      sec: string;
+      rows: [title: string, sub: string, img?: Photo][];
+      fab: string;
+    }
+  /** Cita, visita o consulta: se eligen opciones y se confirma. */
+  | { k: 'booking'; cap: string; title: string; sub: string; rows: Pick[]; btn: string; done: string; lines: [string, string] }
+  /** El agente en WhatsApp: conversación inicial y tres preguntas para probar. */
+  | { k: 'chat'; cap: string; av: string; name: string; intro: Msg[]; extra: [question: string, answer: Msg[]][] }
+  /** Recordatorio en la pantalla de bloqueo, con confirmar o cambiar. */
+  | { k: 'notif'; cap: string; time: string; date: string; from: string; msg: string; alt: string[]; okText: string; movedText: string }
+  /** La ficha del negocio en el mapa al buscar. */
+  | { k: 'map'; cap: string; q: string; img: Photo; name: string; sub: string; open: string; acts: string[] }
+  /** Normas del agente: [norma, activa, bloqueada, aclaración]. */
+  | { k: 'rules'; cap: string; title: string; sub: string; items: [string, boolean, boolean, string][]; foot: string }
+  /** Buscador de viviendas con filtros. `f`: campo; `v`: mínimo (h, tz) o máximo (p); 0 = sin filtro. */
+  | {
+      k: 'filter';
+      cap: string;
+      title: string;
+      sub: string;
+      groups: { f: 'h' | 'p' | 'tz'; o: [label: string, v: number][] }[];
+      items: { img: Photo; t: string; d: string; h: number; p: number; tz: number }[];
+    }
+  /** Bandeja común de contactos. `s`: origen (w WhatsApp, p portal, web). */
+  | { k: 'inbox'; cap: string; title: string; sub: string; items: { n: string; s: 'w' | 'p' | 'web'; x: string; e: string }[] }
+  /** Expediente con los documentos recibidos y los que faltan. */
+  | { k: 'docs'; cap: string; title: string; sub: string; client: string; items: [name: string, received: boolean][]; msg: string };
+
+export type SectorDemoData = {
+  /** Nombre accesible del móvil. */
+  label: string;
+  /** Hora de la barra de estado. */
+  time: string;
+  scenes: Scene[];
+};
+
+export const SECTOR_DEMO_DATA: Partial<Record<SectorDemoId, SectorDemoData>> = {
+  /* ---------------------------------------------------------------------
+   * Clínicas — «Clínica Dental Velasco»
+   * ------------------------------------------------------------------ */
+  clinicas: {
+    label: 'Demostración con una clínica de ejemplo',
+    time: '19:02',
+    scenes: [
+      {
+        k: 'build',
+        cap: 'Así podría verse la web de tu clínica en el móvil',
+        img: CLIN,
+        name: 'Clínica Dental Velasco',
+        title: 'Tu sonrisa, en buenas manos',
+        btn: 'Pedir cita',
+        pills: ['Abierto hasta las 20:00', 'Primera visita'],
+        sec: 'Tratamientos',
+        rows: [
+          ['Revisión y limpieza', 'Unos 45 minutos'],
+          ['Ortodoncia invisible', 'Primera visita de estudio'],
+        ],
+        fab: 'Pedir cita · Hoy 18:30',
+      },
+      {
+        k: 'booking',
+        cap: 'Cita online a cualquier hora',
+        title: 'Pedir cita',
+        sub: 'Clínica Dental Velasco · cita online',
+        rows: [
+          { l: 'Tratamiento', o: ['Revisión', 'Limpieza', 'Ortodoncia'], d: 1 },
+          { l: 'Día', o: ['Mañana', 'Jueves', 'Viernes'], d: 1 },
+          { l: 'Hora', o: ['10:00', '17:00', '18:30'], d: 1 },
+        ],
+        btn: 'Confirmar cita',
+        done: 'Cita confirmada',
+        lines: ['Recordatorio el día antes por WhatsApp', 'Si te surge algo, puedes cambiarla desde el mismo mensaje.'],
+      },
+      {
+        k: 'chat',
+        cap: 'Tu agente atiende el WhatsApp mientras estás en consulta',
+        av: 'CV',
+        name: 'Clínica Dental Velasco',
+        intro: [
+          ['sys', 'Martes · 11:20 · en consulta'],
+          ['u', 'Hola, ¿tenéis hueco esta semana para una limpieza?'],
+          ['a', '¡Hola! Sí: el jueves a las 17:00 o el viernes a las 10:30. ¿Cuál te viene mejor?'],
+          ['u', 'El jueves'],
+          ['a', 'Hecho, Lucía: limpieza el jueves a las 17:00 con Marta. El día antes te llegará un recordatorio.'],
+          ['sys', 'Cita añadida a la agenda'],
+        ],
+        extra: [
+          [
+            '¿Trabajáis con mi seguro?',
+            [['a', 'Trabajamos con varias aseguradoras. Dime cuál tienes y te confirmo antes de la cita qué está cubierto.']],
+          ],
+          [
+            '¿Hay aparcamiento cerca?',
+            [['a', 'Sí, hay un parking público a dos minutos, en la misma calle. Te mando la ubicación.']],
+          ],
+          [
+            'Me duele mucho una muela',
+            [
+              ['a', 'Siento que estés así. He avisado al equipo para que te llamen en cuanto termine la consulta en curso y te busquen un hueco hoy.'],
+              ['sys', 'Urgencia avisada al equipo'],
+            ],
+          ],
+        ],
+      },
+      {
+        k: 'notif',
+        cap: 'Recordatorio el día antes, con un toque para confirmar',
+        time: '19:02',
+        date: 'miércoles, 16 de diciembre',
+        from: 'Clínica Dental Velasco',
+        msg: 'Hola, Lucía. Te recordamos tu cita de mañana jueves a las 17:00 (limpieza). ¿Nos confirmas?',
+        alt: ['Viernes 10:30', 'Lunes 18:00'],
+        okText: 'Cita confirmada. La clínica lo ve en su agenda al momento.',
+        movedText: 'Cita cambiada a {h}. La hora del jueves queda libre para otro paciente.',
+      },
+      {
+        k: 'map',
+        cap: 'Tu ficha cuando buscan clínica cerca',
+        q: 'dentista abierto por la tarde',
+        img: CLIN,
+        name: 'Clínica Dental Velasco',
+        sub: 'Clínica dental · Ortodoncia · Centro',
+        open: 'Cierra a las 20:00',
+        acts: ['Pedir cita', 'Web', 'Cómo llegar'],
+      },
+      {
+        k: 'rules',
+        cap: 'Tú decides qué contesta el agente',
+        title: 'Normas del agente',
+        sub: 'Clínica Dental Velasco · lo decide la clínica',
+        items: [
+          ['Dar y cambiar citas', true, false, 'Con la agenda de la clínica'],
+          ['Explicar la primera visita', true, false, 'Qué incluye y cuánto dura'],
+          ['Responder sobre aseguradoras', true, false, 'Con la lista que tú mantienes'],
+          ['Hablar de síntomas o diagnósticos', false, true, 'Nunca: siempre pasa a un profesional'],
+          ['Avisar al equipo de urgencias', true, true, 'Siempre activo'],
+        ],
+        foot: 'Datos guardados en servidores de la UE, conforme al RGPD',
+      },
+    ],
+  },
+
+  /* ---------------------------------------------------------------------
+   * Inmobiliarias — «Inmobiliaria Castillo»
+   * ------------------------------------------------------------------ */
+  inmobiliarias: {
+    label: 'Demostración con una inmobiliaria de ejemplo',
+    time: '9:41',
+    scenes: [
+      {
+        k: 'build',
+        cap: 'Así podría verse la web de tu inmobiliaria en el móvil',
+        img: HOME,
+        name: 'Inmobiliaria Castillo',
+        title: 'Tu próxima casa, sin perder tiempo',
+        btn: 'Ver viviendas',
+        pills: ['Venta', 'Alquiler', 'Obra nueva'],
+        sec: 'Novedades',
+        rows: [
+          ['Piso de 3 hab. · Centro', '95 m² · 3.º con ascensor', HOME1],
+          ['Ático con terraza', '70 m² · terraza de 20 m²', HOME2],
+        ],
+        fab: 'Pedir información',
+      },
+      {
+        k: 'filter',
+        cap: 'Un buscador que filtra de verdad',
+        title: 'Viviendas',
+        sub: 'Inmobiliaria Castillo · buscador',
+        groups: [
+          { f: 'h', o: [['Todas', 0], ['2+ hab.', 2], ['3+ hab.', 3]] },
+          { f: 'p', o: [['Todos los precios', 0], ['Hasta 250.000 €', 250000], ['Hasta 350.000 €', 350000]] },
+          { f: 'tz', o: [['Con o sin terraza', 0], ['Con terraza', 1]] },
+        ],
+        items: [
+          { img: HOME1, t: 'Piso de 3 hab. · Centro', d: '95 m² · 289.000 €', h: 3, p: 289000, tz: 0 },
+          { img: HOME2, t: 'Ático con terraza', d: '70 m² · 2 hab. · 245.000 €', h: 2, p: 245000, tz: 1 },
+          { img: HOME3, t: 'Casa con jardín', d: '160 m² · 4 hab. · 420.000 €', h: 4, p: 420000, tz: 1 },
+          { img: HOME, t: 'Chalet con piscina', d: '240 m² · 5 hab. · 690.000 €', h: 5, p: 690000, tz: 1 },
+          { img: HOME1, t: 'Estudio reformado', d: '38 m² · 1 hab. · 149.000 €', h: 1, p: 149000, tz: 0 },
+        ],
+      },
+      {
+        k: 'chat',
+        cap: 'Tu agente responde a los interesados al momento',
+        av: 'IC',
+        name: 'Inmobiliaria Castillo',
+        intro: [
+          ['sys', 'Domingo · 22:10'],
+          ['u', 'Hola, ¿sigue disponible el piso de 3 habitaciones del centro?'],
+          ['a', '¡Hola! Sí, sigue disponible: 95 m², tercer piso con ascensor y 85 € de comunidad. ¿Lo buscas para vivir o para invertir?'],
+          ['u', 'Para vivir, somos una pareja con un niño'],
+          ['a', 'Perfecto, encaja bien: tiene colegio a cinco minutos. ¿Te gustaría verlo esta semana?'],
+          ['sys', 'Interesado: para vivir · familia'],
+        ],
+        extra: [
+          [
+            '¿Admite mascotas?',
+            [['a', 'El propietario acepta mascotas pequeñas. Si tienes un perro grande, lo consulto con él y te digo.']],
+          ],
+          [
+            '¿Necesito la hipoteca aprobada para verlo?',
+            [['a', 'No hace falta para visitarlo. Si quieres, te ponemos en contacto con un asesor hipotecario de confianza.']],
+          ],
+          [
+            'Quiero hacer una oferta',
+            [
+              ['a', 'Las ofertas las lleva Laura directamente. Le paso tus datos y te llama mañana a primera hora.'],
+              ['sys', 'Oferta pasada a Laura'],
+            ],
+          ],
+        ],
+      },
+      {
+        k: 'booking',
+        cap: 'Visitas agendadas sin llamadas',
+        title: 'Agendar visita',
+        sub: 'Piso de 3 hab. · Centro · con Laura',
+        rows: [
+          { l: 'Día', o: ['Jueves', 'Viernes', 'Sábado'], d: 0 },
+          { l: 'Hora', o: ['10:00', '12:00', '18:00', '19:30'], d: 2 },
+        ],
+        btn: 'Confirmar visita',
+        done: 'Visita confirmada',
+        lines: ['Ubicación enviada por WhatsApp', 'Laura te recordará la visita el mismo día.'],
+      },
+      {
+        k: 'booking',
+        cap: 'Página para propietarios que quieren vender',
+        title: '¿Quieres vender?',
+        sub: 'Inmobiliaria Castillo · valoración en persona',
+        rows: [
+          { l: 'Tipo de vivienda', o: ['Piso', 'Casa', 'Local'], d: 0 },
+          { l: 'Habitaciones', o: ['1', '2', '3', '4+'], d: 2 },
+          { l: '¿Cuándo te llamamos?', o: ['Mañana', 'Tarde'], d: 1 },
+        ],
+        btn: 'Quiero que me llaméis',
+        done: 'Solicitud recibida',
+        lines: ['Laura te llama hoy', 'La valoración la hacemos siempre en persona, en tu casa.'],
+      },
+      {
+        k: 'inbox',
+        cap: 'Todos los contactos en un solo sitio',
+        title: 'Contactos de hoy',
+        sub: 'Inmobiliaria Castillo · bandeja común',
+        items: [
+          { n: 'Andrea P.', s: 'w', x: 'Pregunta por el piso del centro. Para vivir, familia.', e: 'Visita el jueves a las 18:00' },
+          { n: 'Sergio M.', s: 'p', x: 'Interesado en el ático con terraza desde un portal.', e: 'El agente le ha enviado los datos' },
+          { n: 'Carmen R.', s: 'web', x: 'Quiere vender una casa de 4 habitaciones.', e: 'Laura la llama esta tarde' },
+          { n: 'Luis G.', s: 'w', x: 'Quiere hacer una oferta por el piso del centro.', e: 'Pasado a Laura' },
+        ],
+      },
+    ],
+  },
+
+  /* ---------------------------------------------------------------------
+   * Despachos — «Asesoría Romero»
+   * ------------------------------------------------------------------ */
+  despachos: {
+    label: 'Demostración con un despacho de ejemplo',
+    time: '9:41',
+    scenes: [
+      {
+        k: 'build',
+        cap: 'Así podría verse la web de tu despacho en el móvil',
+        img: GEN,
+        name: 'Asesoría Romero',
+        title: 'Fiscal, laboral y jurídico, sin rodeos',
+        btn: 'Pedir primera consulta',
+        pills: ['Autónomos', 'Empresas', 'Particulares'],
+        sec: 'Áreas',
+        rows: [
+          ['Fiscal y contable', 'Impuestos, renta, contabilidad'],
+          ['Laboral', 'Nóminas, contratos, despidos'],
+        ],
+        fab: 'Pedir primera consulta',
+      },
+      {
+        k: 'booking',
+        cap: 'Primera consulta sin llamadas perdidas',
+        title: 'Primera consulta',
+        sub: 'Asesoría Romero · te lleva 30 segundos',
+        rows: [
+          { l: '¿Para quién es?', o: ['Particular', 'Autónomo', 'Empresa'], d: 1 },
+          { l: '¿Sobre qué?', o: ['Renta', 'Laboral', 'Herencia', 'Otro'], d: 0 },
+          { l: '¿Cuándo?', o: ['Mañana 10:00', 'Jueves 17:00', 'Viernes 9:30'], d: 1 },
+        ],
+        btn: 'Reservar consulta',
+        done: 'Consulta reservada',
+        lines: ['Te enviamos qué documentos traer', 'Javier llegará a la reunión sabiendo de qué va.'],
+      },
+      {
+        k: 'chat',
+        cap: 'Tu agente contesta lo de siempre',
+        av: 'AR',
+        name: 'Asesoría Romero',
+        intro: [
+          ['sys', 'Lunes · 8:05'],
+          ['u', 'Buenas, soy autónomo. ¿Cuándo hay que presentar el IVA del último trimestre?'],
+          ['a', '¡Hola! El del cuarto trimestre se presenta del 1 al 30 de enero. Si quieres, te avisamos unos días antes y te decimos qué facturas necesitamos.'],
+          ['u', 'Sí, avisadme'],
+          ['a', 'Hecho. Te escribimos el 15 de enero con la lista de lo que nos tienes que enviar.'],
+          ['sys', 'Aviso programado'],
+        ],
+        extra: [
+          [
+            '¿Qué necesito para la renta?',
+            [['a', 'Tu DNI, los datos fiscales de Hacienda y los justificantes de deducciones, como alquiler, donativos o planes de pensiones. Te mando la lista completa por aquí.']],
+          ],
+          [
+            '¿Abrís por la tarde?',
+            [['a', 'Sí, de lunes a jueves de 16:00 a 19:00. Los viernes, solo por la mañana.']],
+          ],
+          [
+            'Me han despedido, ¿qué hago?',
+            [
+              ['a', 'Siento lo que estás pasando. Eso lo tiene que ver un abogado del despacho con tu caso. Te he reservado una llamada con Javier para hoy a las 17:00.'],
+              ['sys', 'Pasado a un profesional'],
+            ],
+          ],
+        ],
+      },
+      {
+        k: 'docs',
+        cap: 'El agente pide los papeles que faltan',
+        title: 'Expedientes',
+        sub: 'Asesoría Romero · Renta',
+        client: 'Renta · Marta Gil',
+        items: [
+          ['DNI', true],
+          ['Datos fiscales', true],
+          ['Recibos del alquiler', false],
+          ['Certificado del plan de pensiones', false],
+        ],
+        msg: 'Hola, Marta. Para terminar tu renta solo nos faltan los {d}. Puedes enviarlos por aquí o subirlos de forma segura en este enlace.',
+      },
+      {
+        k: 'map',
+        cap: 'Tu ficha cuando buscan asesor cerca',
+        q: 'asesoría para autónomos cerca',
+        img: GEN,
+        name: 'Asesoría Romero',
+        sub: 'Asesoría fiscal y laboral · Abogados',
+        open: 'Cierra a las 19:00',
+        acts: ['Consulta', 'Web', 'Cómo llegar'],
+      },
+      {
+        k: 'rules',
+        cap: 'Confidencialidad: tú pones las normas',
+        title: 'Normas del agente',
+        sub: 'Asesoría Romero · lo decide el despacho',
+        items: [
+          ['Responder dudas generales', true, false, 'Plazos, horarios, documentación'],
+          ['Pedir documentación pendiente', true, false, 'Por WhatsApp o email'],
+          ['Agendar primeras consultas', true, false, 'Con la agenda del despacho'],
+          ['Opinar sobre casos concretos', false, true, 'Nunca: siempre pasa a un profesional'],
+          ['Usar conversaciones para otros fines', false, true, 'Nunca'],
+        ],
+        foot: 'Datos en servidores de la UE, con acceso solo para tu equipo',
+      },
+    ],
+  },
+};
