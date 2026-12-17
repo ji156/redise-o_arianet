@@ -1723,7 +1723,13 @@ export const CTA = {
  * escenas de components/SectorDemo.astro). Una página con un valor que no esté
  * en `SECTOR_DEMOS_READY` se pinta sin demo, como una landing normal.
  */
-export type SectorDemoId = 'restaurantes' | 'clinicas' | 'inmobiliarias' | 'despachos';
+export type SectorDemoId =
+  | 'restaurantes'
+  | 'clinicas'
+  | 'inmobiliarias'
+  | 'despachos'
+  | 'tiendas'
+  | 'industria';
 
 /** Demos que ya tienen escenas. Al implementar una nueva, añadirla aquí. */
 export const SECTOR_DEMOS_READY: SectorDemoId[] = ['restaurantes', 'clinicas', 'inmobiliarias', 'despachos'];
@@ -1748,6 +1754,14 @@ export const SECTOR_DEMO_TEXT: Partial<Record<SectorDemoId, { hint: string; note
   despachos: {
     hint: 'Baja y míralo funcionando en un despacho de ejemplo',
     note: 'Las escenas de esta página son un ejemplo con un negocio ficticio. La web y el agente de tu despacho los diseñamos contigo.',
+  },
+  tiendas: {
+    hint: 'Baja y míralo funcionando en una tienda de ejemplo',
+    note: 'Las escenas de esta página son un ejemplo con un negocio ficticio. La web y el agente de tu tienda los diseñamos contigo.',
+  },
+  industria: {
+    hint: 'Baja y míralo funcionando en una empresa de ejemplo',
+    note: 'Las escenas de esta página son un ejemplo con un negocio ficticio. La web y el agente de tu empresa los diseñamos contigo.',
   },
 };
 
@@ -2631,6 +2645,224 @@ export const sectorPages: LocalPage[] = [
         q: { es: '¿Cuánto cuesta?' },
         a: {
           es: 'Depende de lo que necesites. Nos cuentas cómo trabaja tu despacho y te preparamos un presupuesto cerrado y por escrito, sin compromiso.',
+        },
+      },
+    ],
+  },
+  {
+    slug: 'tiendas',
+    label: 'Tiendas',
+    demo: 'tiendas',
+    area: 'España',
+    seo: {
+      title: 'Tienda online y agente de IA para comercios | arianet',
+      description:
+        'Tiendas online para comercios con compra sencilla en el móvil, avisos de pedido y un agente de IA que responde dónde está cada pedido. Para toda España.',
+    },
+    h1: {
+      line1: { es: 'Webs y agentes de IA' },
+      line2: { es: 'para tiendas' },
+    },
+    intro: {
+      es: 'Diseñamos tiendas online y agentes de IA para comercios de toda España.',
+    },
+    blocks: [
+      {
+        num: '01',
+        title: { es: 'Una tienda online con tu estilo' },
+        body: {
+          es: 'Tu tienda física tiene una personalidad, y la online tiene que tenerla también. Diseñamos tu tienda con fotos grandes, fichas de producto claras (tallas, materiales, cuidados, plazos de envío) y una navegación pensada para el móvil, que es donde se hace la mayoría de las compras. Nada de plantillas que se parecen a otras mil tiendas.',
+        },
+      },
+      {
+        num: '02',
+        title: { es: 'Comprar en pocos toques' },
+        body: {
+          es: 'Cada paso de más en el proceso de compra es una oportunidad de que el cliente lo deje para luego. Preparamos una compra corta y clara: elegir talla o variante, pagar con tarjeta, Bizum u otros métodos habituales, y elegir entre envío a casa o recogida en tienda. Sin registros obligatorios ni formularios eternos.',
+        },
+      },
+      {
+        num: '03',
+        title: { es: 'Un agente de IA que responde "¿dónde está mi pedido?"' },
+        body: {
+          es: 'Buena parte de los mensajes de una tienda online son siempre los mismos: dónde está mi pedido, cómo cambio una talla, cómo hago una devolución. Un agente de IA responde a esas preguntas por WhatsApp, por la web o por Instagram, con los datos reales de cada pedido y siguiendo tu política de cambios y devoluciones. Los casos especiales los pasa a tu equipo.',
+        },
+      },
+      {
+        num: '04',
+        title: { es: 'Avisos de pedido sin escribir uno a uno' },
+        body: {
+          es: 'El cliente quiere saber qué pasa con su compra sin tener que preguntarlo. El sistema avisa automáticamente cuando el pedido se confirma, cuando sale y cuando está a punto de llegar, con el enlace de seguimiento. Si el cliente necesita cambiar la dirección o la entrega, puede pedirlo desde el mismo mensaje.',
+        },
+      },
+      {
+        num: '05',
+        title: { es: 'Que te encuentren en Google y en el mapa' },
+        body: {
+          es: 'Si tienes tienda física, mucha gente te busca cerca antes de ir. Si vendes online, te buscan por producto. Preparamos tu web para las dos cosas: datos de la tienda coherentes con tu ficha de Google, una página rápida en el móvil y fichas de producto escritas para lo que la gente busca de verdad.',
+        },
+      },
+      {
+        num: '06',
+        title: { es: 'Todos los mensajes en un solo sitio' },
+        body: {
+          es: 'Los clientes escriben por la web, por WhatsApp, por Instagram y por email. Reunimos esas conversaciones en un mismo sitio, con el pedido de cada cliente al lado, para que nadie se quede sin respuesta y tu equipo vea de un vistazo qué ha contestado el agente y qué le toca revisar.',
+        },
+      },
+    ],
+    nearbyLabel: { es: 'Lo que puede hacer tu agente' },
+    nearby: [
+      'Estado del pedido',
+      'Cambios de talla',
+      'Devoluciones',
+      'Avisos de envío',
+      'Stock y tallas',
+      'Recogida en tienda',
+    ],
+    faqs: [
+      {
+        q: { es: '¿Puedo vender online si ya tengo tienda física?' },
+        a: {
+          es: 'Sí. Es lo más habitual: la tienda online amplía la física. Puedes ofrecer recogida en tienda y mantener el stock de las dos coordinado.',
+        },
+      },
+      {
+        q: { es: '¿Qué métodos de pago puedo ofrecer?' },
+        a: {
+          es: 'Los habituales en España: tarjeta, Bizum y otros que pida tu cliente. Te ayudamos a elegir la pasarela de pago y la dejamos configurada.',
+        },
+      },
+      {
+        q: { es: '¿El agente puede aceptar devoluciones por su cuenta?' },
+        a: {
+          es: 'Solo las que cumplen la política que tú definas. Cualquier caso fuera de esas normas pasa a tu equipo para que decida una persona.',
+        },
+      },
+      {
+        q: { es: '¿Trabajáis con tiendas fuera del País Vasco?' },
+        a: {
+          es: 'Sí. Trabajamos en remoto con comercios de toda España, por videollamada, email y WhatsApp.',
+        },
+      },
+      {
+        q: { es: '¿Puedo empezar solo con la tienda online?' },
+        a: {
+          es: 'Sí. Muchos comercios empiezan con la tienda y añaden el agente cuando ven cuántos mensajes repetidos reciben.',
+        },
+      },
+      {
+        q: { es: '¿Cuánto cuesta?' },
+        a: {
+          es: 'Depende de lo que necesites. Nos cuentas cómo funciona tu tienda y te preparamos un presupuesto cerrado y por escrito, sin compromiso.',
+        },
+      },
+    ],
+  },
+  {
+    slug: 'industria',
+    label: 'Industria',
+    demo: 'industria',
+    area: 'España',
+    seo: {
+      title: 'Página web y agentes de IA para empresas industriales | arianet',
+      description:
+        'Webs para talleres y empresas industriales con peticiones de presupuesto completas, partes de trabajo desde el móvil y agentes de IA para el día a día. Toda España.',
+    },
+    h1: {
+      line1: { es: 'Webs y agentes de IA' },
+      line2: { es: 'para la industria' },
+    },
+    intro: {
+      es: 'Diseñamos webs y agentes de IA para talleres y empresas industriales de toda España.',
+    },
+    blocks: [
+      {
+        num: '01',
+        title: { es: 'Una web que explica lo que fabricas' },
+        body: {
+          es: 'Un comprador técnico quiere saber rápido si puedes hacer su pieza: procesos, materiales, maquinaria, tamaños, certificaciones y sectores con los que trabajas. Diseñamos tu web para que esa información esté clara y ordenada, con fotos reales del taller y fichas técnicas descargables. Seria, rápida y fácil de enviar a un cliente.',
+        },
+      },
+      {
+        num: '02',
+        title: { es: 'Peticiones de presupuesto completas a la primera' },
+        body: {
+          es: 'Un presupuesto sin datos obliga a llamar y preguntar. Un formulario guiado pide lo necesario desde el principio: proceso, material, cantidad, plazo y el plano adjunto. Tu equipo recibe la petición ordenada y puede preparar el presupuesto sin idas y venidas.',
+        },
+      },
+      {
+        num: '03',
+        title: { es: 'Un agente de IA que atiende a clientes y proveedores' },
+        body: {
+          es: 'Muchas llamadas al taller son para preguntar cómo va un pedido, cuándo sale o dónde está un certificado. Un agente de IA puede responder a eso por WhatsApp o por email con los datos de tu sistema. Los precios, las condiciones y cualquier cambio en un pedido pasan siempre a una persona de tu equipo.',
+        },
+      },
+      {
+        num: '04',
+        title: { es: 'Partes de trabajo desde el móvil' },
+        body: {
+          es: 'Rellenar partes a mano al final del día quita tiempo y se olvidan cosas. El operario dicta o escribe lo que ha hecho desde el móvil, y el agente lo ordena en un parte con horas, materiales e incidencias. El encargado lo revisa y lo valida antes de que pase a facturación.',
+        },
+      },
+      {
+        num: '05',
+        title: { es: 'Que te encuentren quienes buscan proveedor' },
+        body: {
+          es: 'Quien busca proveedor industrial suele buscar por proceso, material y zona: "mecanizado CNC", "calderería a medida", "corte láser de acero". Preparamos tu web con una página para cada servicio y textos técnicos que responden a esas búsquedas, coherentes con tu ficha de Google.',
+        },
+      },
+      {
+        num: '06',
+        title: { es: 'Informes internos sin hojas de cálculo' },
+        body: {
+          es: 'Cada semana alguien junta datos de pedidos, plazos y horas en una hoja de cálculo. Un agente puede preparar ese resumen por ti a partir de tus datos: pedidos en curso, entregas de la semana, trabajos con riesgo de retraso. Lo revisa el responsable antes de enviarlo al equipo.',
+        },
+      },
+    ],
+    nearbyLabel: { es: 'Lo que puede hacer tu agente' },
+    nearby: [
+      'Estado de pedidos',
+      'Peticiones de presupuesto',
+      'Partes de trabajo',
+      'Certificados y fichas técnicas',
+      'Resumen semanal',
+      'Avisos de plazos',
+    ],
+    faqs: [
+      {
+        q: { es: '¿El agente da precios o cambia pedidos?' },
+        a: {
+          es: 'No. Informa del estado de los pedidos y de la documentación. Los precios, las condiciones y cualquier cambio los decide siempre tu equipo.',
+        },
+      },
+      {
+        q: { es: '¿Se conecta con mi ERP o mi programa de gestión?' },
+        a: {
+          es: 'Depende del programa. Muchos permiten leer pedidos y plazos; si el tuyo no, buscamos una forma sencilla de compartir esos datos. Lo revisamos contigo antes de empezar.',
+        },
+      },
+      {
+        q: { es: '¿Mis planos y datos están seguros?' },
+        a: {
+          es: 'Sí. Los archivos se envían por conexión cifrada y se guardan en servidores europeos, con acceso solo para tu equipo.',
+        },
+      },
+      {
+        q: { es: '¿Trabajáis con empresas fuera del País Vasco?' },
+        a: {
+          es: 'Sí. Trabajamos en remoto con talleres y empresas industriales de toda España, por videollamada, email y WhatsApp.',
+        },
+      },
+      {
+        q: { es: '¿Puedo empezar solo con la web?' },
+        a: {
+          es: 'Sí. Muchas empresas empiezan con la web y el formulario de presupuesto, y añaden agentes cuando ven dónde se les va el tiempo.',
+        },
+      },
+      {
+        q: { es: '¿Cuánto cuesta?' },
+        a: {
+          es: 'Depende de lo que necesites. Nos cuentas cómo trabaja tu empresa y te preparamos un presupuesto cerrado y por escrito, sin compromiso.',
         },
       },
     ],
