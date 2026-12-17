@@ -9,7 +9,7 @@ export const SITE = {
     tagline: {
       es: 'Webs y agentes de IA para empresas de toda España.',
       en: 'Websites and AI agents for businesses across Spain.',
-      eu: 'Webak eta AA agenteak Espainia osoko enpresentzat.',
+      eu: 'Webak eta IA agenteak Espainia osoko enpresentzat.',
     },
     services: { es: 'Servicios', en: 'Services', eu: 'Zerbitzuak' },
     areas: { es: 'Zonas', en: 'Areas', eu: 'Eremuak' },

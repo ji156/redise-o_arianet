@@ -18,17 +18,17 @@ export const HOME = {
     title: {
       es: 'Diseño web y agentes de IA para empresas | arianet',
       en: 'Websites and AI agents for businesses | arianet',
-      eu: 'Web diseinua eta AA agenteak enpresentzat | arianet',
+      eu: 'Web diseinua eta IA agenteak enpresentzat | arianet',
     },
     description: {
       es: 'Diseñamos páginas web a medida y creamos agentes de IA que atienden a tus clientes y hacen el trabajo repetitivo. Para empresas de toda España.',
       en: 'Custom websites and AI agents that look after your customers and handle the repetitive work. For businesses across Spain.',
-      eu: 'Neurrira egindako web orriak diseinatzen ditugu, eta zure bezeroak artatu eta lan errepikakorra egiten duten AA agenteak sortzen ditugu. Espainia osoko enpresentzat.',
+      eu: 'Neurrira egindako web orriak diseinatzen ditugu, eta zure bezeroak artatu eta lan errepikakorra egiten duten IA agenteak sortzen ditugu. Espainia osoko enpresentzat.',
     },
   },
   hero: {
     h1a: { es: 'Webs que venden.', en: 'Websites that sell.', eu: 'Saltzen duten webak.' },
-    h1b: { es: 'IA que trabaja.', en: 'AI that works.', eu: 'Lan egiten duen AA.' },
+    h1b: { es: 'IA que trabaja.', en: 'AI that works.', eu: 'Lan egiten duen IA.' },
     sub: {
       es: 'El estudio que diseña tu presencia digital y crea los agentes que hacen el trabajo repetitivo por ti.',
       en: 'The studio that designs your online presence and builds the agents that do the repetitive work for you.',
@@ -70,7 +70,7 @@ export const HOME = {
     },
   },
   agente: {
-    kicker: { es: '02 · Agentes de IA', en: '02 · AI agents', eu: '02 · AA agenteak' },
+    kicker: { es: '02 · Agentes de IA', en: '02 · AI agents', eu: '02 · IA agenteak' },
     h2: {
       es: 'Atiende a tus clientes mientras duermes.',
       en: 'Look after your customers while you sleep.',
@@ -156,7 +156,7 @@ export const homeFaqs: { q: Bi; a: Bi }[] = [
     q: {
       es: '¿Qué es un agente de IA y qué puede hacer por mi empresa?',
       en: 'What is an AI agent and what can it do for my business?',
-      eu: 'Zer da AA agente bat eta zer egin dezake nire enpresarentzat?',
+      eu: 'Zer da IA agente bat eta zer egin dezake nire enpresarentzat?',
     },
     a: {
       es: 'Es un asistente que trabaja con tus datos y tus reglas: contesta a clientes por WhatsApp o en tu web, reserva citas, prepara presupuestos, ordena emails o genera informes. Lo diseñamos para tu negocio y tú decides qué hace solo y qué te deja para revisar.',
@@ -168,7 +168,7 @@ export const homeFaqs: { q: Bi; a: Bi }[] = [
     q: {
       es: '¿La web me la hace una IA?',
       en: 'Is my website made by an AI?',
-      eu: 'AA batek egiten al dit weba?',
+      eu: 'IA batek egiten al dit weba?',
     },
     a: {
       es: 'No. El boceto de esta página es solo una muestra para que te hagas una idea. Tu web la diseñamos y la programamos nosotros, a medida y contigo, desde la estructura hasta el último detalle.',
@@ -478,7 +478,7 @@ const UI = {
   steps: {
     es: ['Estructura', 'Imagen principal', 'Titular', 'Botón de contacto', 'Secciones', 'Asistente de IA'],
     en: ['Layout', 'Main image', 'Headline', 'Contact button', 'Sections', 'AI assistant'],
-    eu: ['Egitura', 'Irudi nagusia', 'Izenburua', 'Kontaktu-botoia', 'Atalak', 'AA laguntzailea'],
+    eu: ['Egitura', 'Irudi nagusia', 'Izenburua', 'Kontaktu-botoia', 'Atalak', 'IA laguntzailea'],
   },
   tags: {
     es: ['Sector', 'Nombre', 'Ciudad', 'Estilo'],

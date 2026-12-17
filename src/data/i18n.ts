@@ -91,7 +91,7 @@ export const SEGMENT = {
  * servicio a servicio.
  */
 export const SERVICE_SLUGS: Record<string, Partial<Record<Lang, string>>> = {
-  'agentes-ia': { en: 'ai-agents', eu: 'aa-agenteak' },
+  'agentes-ia': { en: 'ai-agents', eu: 'ia-agenteak' },
   branding: { en: 'branding', eu: 'brandinga' },
   'diseno-web': { en: 'web-design', eu: 'web-diseinua' },
   'tiendas-online': { en: 'ecommerce', eu: 'online-dendak' },

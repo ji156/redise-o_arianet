@@ -181,7 +181,7 @@ export const STRIPE_LINKS: Record<string, string> = {
 export const BUSINESS_DESCRIPTION: Bi = {
   es: 'Estudio de diseño web y agentes de IA con sede en Irún (Gipuzkoa). Páginas web a medida, tiendas online y agentes de IA que atienden a clientes y automatizan el trabajo repetitivo, para empresas de toda España.',
   en: 'Web design and AI agents studio based in Irún, Basque Country (Spain). Custom websites, online stores and AI agents that look after customers and automate repetitive work, for businesses across Spain.',
-  eu: 'Web diseinu eta AA agenteen estudioa, Irunen (Gipuzkoa). Neurrira egindako web orriak, online dendak eta bezeroak artatu eta lan errepikakorra automatizatzen duten AA agenteak, Espainia osoko enpresentzat.',
+  eu: 'Web diseinu eta IA agenteen estudioa, Irunen (Gipuzkoa). Neurrira egindako web orriak, online dendak eta bezeroak artatu eta lan errepikakorra automatizatzen duten IA agenteak, Espainia osoko enpresentzat.',
 }
 
 /** Nombre del catálogo de servicios del JSON-LD. */
@@ -195,12 +195,12 @@ export const SEO_DEFAULT: { title: Bi; description: Bi; imageAlt: Bi } = {
   title: {
     es: 'Diseño web y agentes de IA para empresas | arianet',
     en: 'Websites and AI agents for businesses | arianet',
-    eu: 'Web diseinua eta AA agenteak enpresentzat | arianet',
+    eu: 'Web diseinua eta IA agenteak enpresentzat | arianet',
   },
   description: {
     es: 'Diseñamos páginas web a medida y creamos agentes de IA que atienden a tus clientes y hacen el trabajo repetitivo. Para empresas de toda España.',
     en: 'Custom websites and AI agents that look after your customers and handle the repetitive work. For businesses across Spain.',
-    eu: 'Neurrira egindako web orriak diseinatzen ditugu, eta zure bezeroak artatu eta lan errepikakorra egiten duten AA agenteak sortzen ditugu. Espainia osoko enpresentzat.',
+    eu: 'Neurrira egindako web orriak diseinatzen ditugu, eta zure bezeroak artatu eta lan errepikakorra egiten duten IA agenteak sortzen ditugu. Espainia osoko enpresentzat.',
   },
   imageAlt: {
     es: `${BRAND} — estudio digital`,
@@ -402,7 +402,7 @@ export const services: {
     title: {
       es: 'Agentes de IA y automatización',
       en: 'AI agents & automation',
-      eu: 'AA agenteak eta automatizazioa',
+      eu: 'IA agenteak eta automatizazioa',
     },
     desc: {
       es: 'Asistentes que atienden a tus clientes y hacen el trabajo repetitivo por ti.',
@@ -413,12 +413,12 @@ export const services: {
       title: {
         es: 'Agentes de IA para empresas | Automatización',
         en: 'AI agents for businesses | Automation',
-        eu: 'AA agenteak enpresentzat | Automatizazioa',
+        eu: 'IA agenteak enpresentzat | Automatizazioa',
       },
       description: {
         es: 'Creamos agentes de IA que contestan a tus clientes por WhatsApp o en tu web, reservan citas y automatizan emails, presupuestos e informes. Para empresas de toda España.',
         en: 'We build AI agents that answer your customers on WhatsApp or your website, book appointments and automate emails, quotes and reports. For businesses across Spain.',
-        eu: 'Zure bezeroei WhatsAppen edo zure webean erantzuten dieten, hitzorduak hartzen dituzten eta emailak, aurrekontuak eta txostenak automatizatzen dituzten AA agenteak sortzen ditugu. Espainia osoko enpresentzat.',
+        eu: 'Zure bezeroei WhatsAppen edo zure webean erantzuten dieten, hitzorduak hartzen dituzten eta emailak, aurrekontuak eta txostenak automatizatzen dituzten IA agenteak sortzen ditugu. Espainia osoko enpresentzat.',
       },
     },
   },
@@ -641,7 +641,7 @@ export const serviceDetails: ServiceDetail[] = [
     intro: {
       es: 'Un agente de IA es un asistente que trabaja con tus datos y tus reglas. Contesta a tus clientes a cualquier hora, reserva citas, prepara presupuestos y se encarga del trabajo repetitivo que hoy te quita horas. Lo diseñamos para tu negocio, y tú decides qué hace solo y qué te deja para revisar.',
       en: 'An AI agent is an assistant that works with your data and your rules. It answers your customers at any hour, books appointments, drafts quotes and takes care of the repetitive work that eats up your day. We design it for your business, and you decide what it does on its own and what it leaves for you to review.',
-      eu: 'AA agente bat zure datuekin eta zure arauekin lan egiten duen laguntzailea da. Zure bezeroei edozein ordutan erantzuten die, hitzorduak hartzen ditu, aurrekontuak prestatzen ditu eta gaur egun orduak kentzen dizkizun lan errepikakorraz arduratzen da. Zure negoziorako diseinatzen dugu, eta zuk erabakitzen duzu zer egiten duen bere kabuz eta zer uzten dizun berrikusteko.',
+      eu: 'IA agente bat zure datuekin eta zure arauekin lan egiten duen laguntzailea da. Zure bezeroei edozein ordutan erantzuten die, hitzorduak hartzen ditu, aurrekontuak prestatzen ditu eta gaur egun orduak kentzen dizkizun lan errepikakorraz arduratzen da. Zure negoziorako diseinatzen dugu, eta zuk erabakitzen duzu zer egiten duen bere kabuz eta zer uzten dizun berrikusteko.',
     },
     bullets: [
       {
@@ -1589,12 +1589,12 @@ export const EMPEZAR = {
     title: {
       es: 'Cuéntanos tu proyecto: web o agente de IA | arianet',
       en: 'Tell us about your project: website or AI agent | arianet',
-      eu: 'Kontatu zure proiektua: weba edo AA agentea | arianet',
+      eu: 'Kontatu zure proiektua: weba edo IA agentea | arianet',
     },
     description: {
       es: 'Cuéntanos qué necesitas, una web, una tienda online o un agente de IA, y te respondemos en menos de 24 horas, sin compromiso. Trabajamos con negocios de toda España.',
       en: 'Tell us what you need, a website, an online store or an AI agent, and we will reply within 24 hours, no strings attached. We work with businesses all over Spain.',
-      eu: 'Kontatu zer behar duzun, web bat, online denda bat edo AA agente bat, eta 24 ordu baino gutxiagoan erantzungo dizugu, konpromisorik gabe. Espainia osoko negozioekin lan egiten dugu.',
+      eu: 'Kontatu zer behar duzun, web bat, online denda bat edo IA agente bat, eta 24 ordu baino gutxiagoan erantzungo dizugu, konpromisorik gabe. Espainia osoko negozioekin lan egiten dugu.',
     },
   },
   label: { es: 'Empezar un proyecto', en: 'Start a project', eu: 'Proiektu bat hasi' },
@@ -1661,8 +1661,8 @@ export const EMPEZAR = {
   needs: [
     { slug: 'web', label: { es: 'Una web nueva o renovada', en: 'A new or renewed website', eu: 'Web berri edo berritu bat' } },
     { slug: 'tienda', label: { es: 'Una tienda online', en: 'An online store', eu: 'Online denda bat' } },
-    { slug: 'agente', label: { es: 'Un agente de IA', en: 'An AI agent', eu: 'AA agente bat' } },
-    { slug: 'web-agente', label: { es: 'Web y agente de IA', en: 'Website and AI agent', eu: 'Weba eta AA agentea' } },
+    { slug: 'agente', label: { es: 'Un agente de IA', en: 'An AI agent', eu: 'IA agente bat' } },
+    { slug: 'web-agente', label: { es: 'Web y agente de IA', en: 'Website and AI agent', eu: 'Weba eta IA agentea' } },
   ],
   step4: {
     num: '04',
