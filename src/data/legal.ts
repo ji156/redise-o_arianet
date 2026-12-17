@@ -168,6 +168,11 @@ export const legalDocs: LegalDoc[] = [
     slug: 'privacidad',
     nav: { es: 'Privacidad', en: 'Privacy', eu: 'Pribatutasuna' },
     title: { es: 'Política de privacidad', en: 'Privacy policy', eu: 'Pribatutasun-politika' },
+    updated: {
+      es: 'Última actualización: 17 de diciembre de 2026',
+      en: 'Last updated: 17 December 2026',
+      eu: 'Azken eguneratzea: 2026ko abenduaren 17a',
+    },
     intro: {
       es: 'Información sobre el tratamiento de tus datos personales conforme al Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).',
       en: 'Information on the processing of your personal data under Regulation (EU) 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD).',
@@ -224,6 +229,11 @@ export const legalDocs: LegalDoc[] = [
             en: 'We keep your data for as long as necessary to handle your request and, if we end up working together, for the duration of the contractual relationship and the applicable legal periods. They are then securely deleted.',
             eu: 'Zure datuak zure eskaerari erantzuteko beharrezkoa den denboran gordetzen ditugu eta, elkarrekin lan egitera iristen bagara, harreman kontraktualak dirauen bitartean eta aplikatu beharreko legezko epeetan. Ondoren, modu seguruan ezabatzen dira.',
           },
+          {
+            es: 'Las conversaciones por WhatsApp se conservan durante 12 meses desde el último mensaje y después se borran automáticamente. Los datos de contacto que nos facilites en ellas para preparar tu propuesta siguen el plazo general de este apartado.',
+            en: 'WhatsApp conversations are kept for 12 months from the last message and are then deleted automatically. The contact details you give us in them so we can prepare your proposal follow the general period set out in this section.',
+            eu: 'WhatsApp bidezko elkarrizketak azken mezutik 12 hilabetez gordetzen dira eta ondoren automatikoki ezabatzen dira. Zure proposamena prestatzeko elkarrizketa horietan ematen dizkiguzun harremanetarako datuek atal honetako epe orokorra jarraitzen dute.',
+          },
         ],
       },
       {
@@ -233,6 +243,11 @@ export const legalDocs: LegalDoc[] = [
             es: 'No cedemos tus datos a terceros, salvo obligación legal. Podemos utilizar proveedores de servicios (alojamiento, correo) que actúan como encargados del tratamiento con las debidas garantías.',
             en: 'We do not share your data with third parties except where legally required. We may use service providers (hosting, email) acting as data processors with the appropriate safeguards.',
             eu: 'Ez ditugu zure datuak hirugarrenei lagatzen, legezko betebeharra izan ezean. Zerbitzu-hornitzaileak erabil ditzakegu (ostatatzea, posta), tratamenduaren eragile gisa jarduten dutenak behar diren bermeekin.',
+          },
+          {
+            es: 'Si nos escribes por WhatsApp, intervienen además Meta (WhatsApp Business) y Anthropic (el proveedor del modelo de IA que redacta las respuestas del asistente automático), tal como se explica en el punto 8.',
+            en: 'If you write to us on WhatsApp, Meta (WhatsApp Business) and Anthropic (the provider of the AI model that drafts the automatic assistant\'s replies) are also involved, as explained in section 8.',
+            eu: 'WhatsApp bidez idazten badiguzu, Meta (WhatsApp Business) eta Anthropic (laguntzaile automatikoaren erantzunak idazten dituen IA ereduaren hornitzailea) ere tartean dira, 8. puntuan azaltzen den bezala.',
           },
         ],
       },
@@ -253,6 +268,20 @@ export const legalDocs: LegalDoc[] = [
             es: 'Aplicamos medidas técnicas y organizativas adecuadas para proteger tus datos frente a accesos no autorizados, pérdida o alteración.',
             en: 'We apply appropriate technical and organisational measures to protect your data against unauthorised access, loss or alteration.',
             eu: 'Neurri tekniko eta antolakuntzazko egokiak aplikatzen ditugu zure datuak baimenik gabeko sarbide, galera edo aldaketen aurrean babesteko.',
+          },
+        ],
+      },
+      {
+        heading: {
+          es: '8. Conversaciones por WhatsApp',
+          en: '8. WhatsApp conversations',
+          eu: '8. WhatsApp bidezko elkarrizketak',
+        },
+        paragraphs: [
+          {
+            es: `Si nos escribes por WhatsApp, te atiende primero un asistente automático, que se identifica como tal en su primer mensaje. Guardamos en nuestro servidor tu número de teléfono, tu nombre de perfil y los mensajes de la conversación, con el fin de responderte y preparar tu propuesta. Para generar y entregar las respuestas, los mensajes se envían a Anthropic (el proveedor del modelo de IA que redacta las respuestas) y a Meta (WhatsApp Business), que actúan como encargados del tratamiento y pueden tratar los datos fuera del Espacio Económico Europeo con las garantías previstas en el RGPD. Conservamos las conversaciones durante 12 meses desde el último mensaje y después se borran automáticamente. Puedes pedir en cualquier momento que te atienda una persona o que borremos tu conversación escribiendo a ${LEGAL.email}.`,
+            en: `If you write to us on WhatsApp, you are first attended by an automatic assistant, which identifies itself as such in its first message. We store on our server your phone number, your profile name and the messages of the conversation, in order to reply to you and prepare your proposal. To generate and deliver the replies, the messages are sent to Anthropic (the provider of the AI model that drafts the replies) and to Meta (WhatsApp Business), which act as data processors and may process the data outside the European Economic Area with the safeguards provided for in the GDPR. We keep conversations for 12 months from the last message, after which they are deleted automatically. You can ask at any time to be attended by a person or to have your conversation deleted by writing to ${LEGAL.email}.`,
+            eu: `WhatsApp bidez idazten badiguzu, lehenik laguntzaile automatiko batek erantzuten dizu, eta bere lehen mezuan hala dela adierazten du. Gure zerbitzarian gordetzen ditugu zure telefono-zenbakia, zure profileko izena eta elkarrizketako mezuak, zuri erantzuteko eta zure proposamena prestatzeko. Erantzunak sortu eta bidaltzeko, mezuak Anthropic-i (erantzunak idazten dituen IA ereduaren hornitzailea) eta Meta-ri (WhatsApp Business) bidaltzen zaizkie; biek tratamenduaren eragile gisa jarduten dute eta datuak Europako Esparru Ekonomikotik kanpo trata ditzakete, DBEOn aurreikusitako bermeekin. Elkarrizketak azken mezutik 12 hilabetez gordetzen ditugu eta ondoren automatikoki ezabatzen dira. Edozein unetan eska dezakezu pertsona batek erantzutea edo zure elkarrizketa ezabatzea, ${LEGAL.email} helbidera idatziz.`,
           },
         ],
       },
