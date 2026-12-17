@@ -1076,7 +1076,8 @@
   --tint: 160, 82, 45;
 }
 .sd[data-sd='industria'] {
-  --ac: #d9822b;
+  /* Naranja oscurecido lo justo para que el texto blanco tenga contraste AA (4,5:1). */
+  --ac: #ac651f;
   --tint: 217, 130, 43;
 }
 /* En estos sectores la etiqueta «Ejemplo» va dentro de la barra de estado. */
