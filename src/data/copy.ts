@@ -1840,102 +1840,108 @@ export const localPages: LocalPage[] = [
     slug: 'diseno-web-san-sebastian',
     area: 'Donostia-San Sebastián',
     seo: {
-      title: 'Diseño de páginas web en San Sebastián (Donostia)',
+      title: 'Diseño de páginas web en San Sebastián (Donostia) | arianet',
       description:
-        'Diseño y programación de páginas web para negocios de Donostia-San Sebastián. Estudio en Irún, a 20 minutos. Webs a medida, tiendas online y agentes de IA.',
+        'Páginas web a medida, tiendas online y agentes de IA para negocios de Donostia-San Sebastián. Estudio de Irún, a 20 minutos, en castellano y euskera.',
     },
+    // Sólo castellano: estas landings no existen en otros idiomas.
     h1: {
-      line1: { es: 'Diseño web', en: 'Web design', eu: 'Web diseinua' },
-      line2: { es: 'en Donostia', en: 'in Donostia', eu: 'Donostian' },
+      line1: { es: 'Diseño web' },
+      line2: { es: 'en San Sebastián' },
     },
     intro: {
-      es: 'Somos un estudio de Irún que trabaja con negocios de Donostia en remoto. Lo decimos claro desde el principio: no tenemos oficina en la ciudad ni te vamos a cobrar el sobreprecio de tenerla.',
-      en: 'We are a studio from Irún working remotely with businesses in Donostia. We say it upfront: we have no office in the city, and we are not charging you the premium of keeping one.',
-      eu: 'Irungo estudio bat gara, Donostiako negozioekin urrunetik lan egiten duena. Argi esaten dugu hasieratik: ez dugu bulegorik hirian eta ez dizugu hori edukitzearen gainprezioa kobratuko.',
+      es: 'Diseñamos y programamos páginas web para negocios de Donostia-San Sebastián: bares y restaurantes, comercios, clínicas, despachos y pymes. Somos un estudio de Irún, a veinte minutos, y trabajamos en remoto. No tenemos oficina en la ciudad y no lo escondemos: tu web la diseñamos contigo por videollamada, email y WhatsApp, sin que tengas que cerrar el negocio para una reunión.',
     },
     blocks: [
       {
         num: '01',
-        title: {
-          es: 'Sin sobrecostes de agencia',
-          en: 'Without agency overheads',
-          eu: 'Agentzia-gainkosturik gabe',
-        },
+        title: { es: 'Una web hecha para tu negocio, no una plantilla' },
         body: {
-          es: 'Una web de agencia en Donostia suele llegar con una factura de mantenimiento aparte. Nosotros nos encargamos de todo, de principio a fin. Mismo resultado, sin el sobrecoste de tener oficina en la Avenida.',
-          en: 'An agency website in Donostia usually comes with a separate maintenance invoice. We take care of everything, end to end. Same outcome, without the overhead of an office on the Avenida.',
-          eu: 'Donostiako agentzia bateko webak mantentze-faktura bat ekarri ohi du aparte. Guk dena eramaten dugu, hasieratik amaierara. Emaitza bera, Avenidan bulegoa edukitzearen gainkosturik gabe.',
+          es: 'Cada web empieza por entender cómo funciona tu negocio: quién te compra, qué te preguntan siempre y qué tiene que pasar para que alguien te llame, reserve o compre. Con eso decidimos la estructura, los textos y el diseño. No partimos de una plantilla que se parece a otras mil. El resultado es una web rápida, que se ve bien en el móvil y que dice lo que tu cliente necesita oír, en el orden en que lo necesita.',
         },
       },
       {
         num: '02',
-        title: {
-          es: 'Hostelería y comercio',
-          en: 'Hospitality and retail',
-          eu: 'Ostalaritza eta merkataritza',
-        },
+        title: { es: 'Hostelería y comercio en una ciudad turística' },
         body: {
-          es: 'Bares, restaurantes, pensiones, tiendas. En Donostia tu web compite con las plataformas de reservas y con TripAdvisor: si no tienes una página propia rápida, con la carta actualizada y un botón de reserva claro, el cliente acaba reservando en otro sitio y pagando comisión.',
-          en: 'Bars, restaurants, guesthouses, shops. In Donostia your website competes with booking platforms and TripAdvisor: without a fast site of your own, an up-to-date menu and a clear booking button, the customer ends up booking elsewhere and paying commission.',
-          eu: 'Tabernak, jatetxeak, ostatuak, dendak. Donostian zure webak erreserba-plataformekin eta TripAdvisorrekin lehiatzen du: web propio azkarrik ez baduzu, karta eguneratuta eta erreserba-botoi argi batekin, bezeroak beste nonbait erreserbatzen amaitzen du eta komisioa ordaintzen.',
+          es: 'En Donostia tu web compite con las plataformas de reservas, los comparadores y las reseñas. Si un turista no encuentra tu carta actualizada, tu horario y un botón claro para reservar, reserva en otro sitio o lo hace a través de una plataforma que te cobra comisión. Preparamos webs de hostelería con la carta siempre al día, alérgenos, fotos que abren el apetito y reserva directa. Para comercios, fichas de producto claras y, si vendes online, una tienda que cobra sin complicaciones.',
         },
       },
       {
         num: '03',
-        title: {
-          es: 'En los idiomas que necesitas',
-          en: 'In the languages you need',
-          eu: 'Behar dituzun hizkuntzetan',
-        },
+        title: { es: 'En castellano, euskera, francés e inglés' },
         body: {
-          es: 'Aquí entra gente que busca en castellano, en euskera, en francés y en inglés. Montamos la web multiidioma desde el principio, que es mucho más barato que añadirlo después. El contenido lo escribes tú o lo preparamos juntos.',
-          en: 'People here search in Spanish, Basque, French and English. We build the site multilingual from the start, which is far cheaper than bolting it on later. You write the content or we prepare it together.',
-          eu: 'Hemen gaztelaniaz, euskaraz, frantsesez eta ingelesez bilatzen duen jendea sartzen da. Weba hizkuntza anitzekoa muntatzen dugu hasieratik, gero gehitzea baino askoz merkeagoa baita. Edukia zuk idazten duzu edo elkarrekin prestatzen dugu.',
+          es: 'A una web donostiarra entra gente que busca en cuatro idiomas. Montamos la estructura multiidioma desde el primer día, con una dirección propia para cada idioma, para que Google pueda mostrar cada versión a quien la busca. Añadirlo después siempre cuesta más. Los textos en euskera, francés o inglés los preparamos contigo o con un traductor profesional, nunca con un traductor automático sin revisar.',
         },
       },
       {
         num: '04',
-        title: {
-          es: 'Que salga en el mapa',
-          en: 'So you show on the map',
-          eu: 'Mapan ager zaitezen',
-        },
+        title: { es: 'Que te encuentren en Google y en el mapa' },
         body: {
-          es: 'La mitad de las búsquedas de un negocio donostiarra acaban en el mapa de Google, no en la lista de resultados. Dejamos tu ficha, tus datos y tu web coherentes entre sí para que el mapa te tenga en cuenta.',
-          en: 'Half the searches for a San Sebastián business end up on the Google map, not in the results list. We keep your profile, your data and your website consistent with each other so the map takes you into account.',
-          eu: 'Donostiako negozio baten bilaketen erdiak Googleren mapan amaitzen dute, ez emaitzen zerrendan. Zure fitxa, zure datuak eta zure weba elkarren artean koherente uzten ditugu mapak kontuan har zaitzan.',
+          es: 'Gran parte de las búsquedas de un negocio de San Sebastián acaban en el mapa de Google y no en la lista de resultados. Dejamos tu web preparada para el posicionamiento desde la base: velocidad, estructura, datos de empresa coherentes con tu ficha de Google y textos escritos para lo que la gente busca de verdad en Donostia. No prometemos el primer puesto en una semana, porque nadie puede hacerlo con honestidad, pero sí una web que Google entiende desde el primer día.',
+        },
+      },
+      {
+        num: '05',
+        title: { es: 'Un agente de IA que contesta cuando tú no puedes' },
+        body: {
+          es: 'Si recibes las mismas preguntas una y otra vez por WhatsApp o por la web (horarios, disponibilidad, precios orientativos, cómo llegar), podemos añadir a tu web un agente de IA que las responde con tus datos y tus normas. Tú decides qué contesta solo y qué te deja para revisar. Es opcional y se puede añadir después, cuando la web ya esté funcionando.',
+        },
+      },
+      {
+        num: '06',
+        title: { es: 'Nos encargamos de todo después' },
+        body: {
+          es: 'Una web no termina el día que se publica. Nos ocupamos del alojamiento, el certificado de seguridad, las copias, las actualizaciones y los cambios que necesites, para que no tengas que llamar a nadie más ni aprender a tocar nada. Si quieres cambiar una foto, un horario o un texto, nos escribes y lo hacemos.',
         },
       },
     ],
-    nearbyLabel: {
-      es: 'También trabajamos en',
-      en: 'We also work in',
-      eu: 'Hemen ere egiten dugu lan',
-    },
-    nearby: ['Errenteria', 'Pasaia', 'Lasarte-Oria', 'Hernani', 'Usurbil', 'Astigarraga'],
+    nearbyLabel: { es: 'También trabajamos en' },
+    nearby: [
+      'Errenteria',
+      'Pasaia',
+      'Lasarte-Oria',
+      'Hernani',
+      'Usurbil',
+      'Astigarraga',
+      'Zarautz',
+      'Tolosa',
+    ],
     faqs: [
       {
-        q: {
-          es: '¿Tenéis oficina en San Sebastián?',
-          en: 'Do you have an office in San Sebastián?',
-          eu: 'Bulegorik baduzue Donostian?',
-        },
+        q: { es: '¿Tenéis oficina en San Sebastián?' },
         a: {
-          es: 'No tenemos oficina en Donostia ni en ningún sitio: somos un estudio de Irún que trabaja en remoto. Preferimos decírtelo antes que fingir una dirección en el centro, como hacen algunos. Todo el proyecto se lleva por videollamada, email y WhatsApp, y eso es parte de por qué la cuota es la que es.',
-          en: 'We have no office in Donostia or anywhere else: we are a studio from Irún working remotely. We would rather tell you than fake a city-centre address, as some do. The whole project runs over video call, email and WhatsApp — and that is part of why the fee is what it is.',
-          eu: 'Ez dugu bulegorik Donostian ezta beste inon ere: urrunetik lan egiten duen Irungo estudio bat gara. Nahiago dugu hori esan, batzuek egiten duten bezala erdiguneko helbide bat asmatu baino. Proiektu osoa bideo-deiz, emailez eta WhatsAppez eramaten da, eta hori da kuota den bezalakoa izatearen arrazoietako bat.',
+          es: 'No. Somos un estudio de Irún que trabaja en remoto con negocios de Donostia y del resto de España. Preferimos decirlo claro antes que poner una dirección en el centro que no es real. Todo el proyecto se lleva por videollamada, email y WhatsApp.',
         },
       },
       {
-        q: {
-          es: '¿Hacéis webs en euskera?',
-          en: 'Do you build websites in Basque?',
-          eu: 'Euskarazko webak egiten dituzue?',
-        },
+        q: { es: '¿Cuánto tarda en estar lista una web?' },
         a: {
-          es: 'Sí, montamos la web en tantos idiomas como necesites — euskera, castellano, francés, inglés. La parte técnica la ponemos nosotros; los textos en euskera los aportas tú o los encargamos a un traductor.',
-          en: 'Yes, we build the site in as many languages as you need — Basque, Spanish, French, English. We handle the technical side; the Basque copy either comes from you or we commission a translator.',
-          eu: 'Bai, weba behar dituzun hizkuntza guztietan muntatzen dugu — euskara, gaztelania, frantsesa, ingelesa. Alde teknikoa guk jartzen dugu; euskarazko testuak zuk ekartzen dituzu edo itzultzaile bati eskatzen dizkiogu.',
+          es: 'Depende del tamaño, pero una web de negocio suele estar publicada en pocas semanas. Antes de empezar te damos un plan con fases y fechas, para que sepas en todo momento qué viene después.',
+        },
+      },
+      {
+        q: { es: '¿Hacéis webs en euskera?' },
+        a: {
+          es: 'Sí. Montamos la web en los idiomas que necesites: euskera, castellano, francés e inglés. Cada idioma tiene su propia dirección para que Google lo indexe por separado.',
+        },
+      },
+      {
+        q: { es: '¿Puedo cambiar yo los textos o las fotos?' },
+        a: {
+          es: 'Puedes pedírnoslo por WhatsApp o email y lo cambiamos nosotros. Si prefieres hacerlo tú, te preparamos una forma sencilla de editar lo que más cambias, como la carta o los horarios.',
+        },
+      },
+      {
+        q: { es: '¿Y si ya tengo web?' },
+        a: {
+          es: 'Partimos de lo que tienes. Podemos rediseñarla, mejorar su velocidad y su posicionamiento, o añadirle un agente de IA sin empezar de cero. Te decimos con sinceridad qué merece la pena conservar.',
+        },
+      },
+      {
+        q: { es: '¿Cómo sé cuánto me va a costar?' },
+        a: {
+          es: 'Nos cuentas qué necesitas y te preparamos un presupuesto cerrado y por escrito, sin compromiso. Respondemos en menos de 24 horas.',
         },
       },
     ],
