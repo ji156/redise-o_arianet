@@ -270,8 +270,71 @@ const docs = (s: HTMLElement): Scene => {
   return () => {};
 };
 
+/** Parte de trabajo: la nota de voz se escribe y de ella salen los campos del parte. */
+const parte = (s: HTMLElement, { wait, rm }: Ctx): Scene => {
+  const voice = part(s, 'vt');
+  const fields = Array.from(s.querySelectorAll<HTMLElement>('.fd'));
+  const send = part(s, 'send');
+  const ok = part(s, 'ok');
+  send.addEventListener('click', () => {
+    send.classList.remove('on');
+    ok.classList.add('on');
+  });
+  return async () => {
+    [...fields, send, ok].forEach((e) => e.classList.remove('on'));
+    voice.textContent = '';
+    const text = s.dataset.voice ?? '';
+    await wait(500);
+    if (rm) voice.textContent = text;
+    else
+      for (const word of text.split(' ')) {
+        voice.textContent += (voice.textContent ? ' ' : '') + word;
+        await wait(80);
+      }
+    for (const f of fields) {
+      await wait(450);
+      f.classList.add('on');
+    }
+    await wait(300);
+    send.classList.add('on');
+  };
+};
+
+/** Resumen semanal: borrador que el responsable puede editar antes de enviarlo. */
+const report = (s: HTMLElement): Scene => {
+  const risk = part(s, 'risk');
+  const buttons = part(s, 'bt');
+  const tag = part(s, 'tag');
+  const ok = part(s, 'ok');
+  const edit = part(s, 'ed');
+  const editable = (on: boolean) => {
+    risk.contentEditable = String(on);
+    // Sólo es un cuadro de texto mientras se edita.
+    if (on) risk.setAttribute('role', 'textbox');
+    else risk.removeAttribute('role');
+    edit.textContent = on ? 'Hecho' : 'Editar';
+  };
+  edit.addEventListener('click', () => {
+    const on = !risk.isContentEditable;
+    editable(on);
+    if (on) risk.focus();
+  });
+  part(s, 'pub').addEventListener('click', () => {
+    editable(false);
+    buttons.hidden = tag.hidden = true;
+    ok.classList.add('on');
+  });
+  const mount = build(s);
+  return () => {
+    editable(false);
+    buttons.hidden = tag.hidden = false;
+    ok.classList.remove('on');
+    mount();
+  };
+};
+
 /* ------------------------------------------------------------------------
- * Clínicas, inmobiliarias y despachos: el marcado lo sirve Astro a partir de
+ * Sectores que se pintan a partir de datos (todos menos restaurantes): el marcado lo sirve Astro a partir de
  * data/sector-demos.ts y cada escena dice de qué tipo es en `data-k`.
  * --------------------------------------------------------------------- */
 function generic(ctx: Ctx): Demo {
@@ -301,6 +364,10 @@ function generic(ctx: Ctx): Demo {
           return inbox(s);
         case 'docs':
           return docs(s);
+        case 'parte':
+          return parte(s, ctx);
+        case 'report':
+          return report(s);
         default:
           return () => {};
       }
@@ -512,6 +579,8 @@ const DEMOS: Record<string, (ctx: Ctx) => Demo> = {
   clinicas: generic,
   inmobiliarias: generic,
   despachos: generic,
+  tiendas: generic,
+  industria: generic,
 };
 
 /* ------------------------------------------------------------------------

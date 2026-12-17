@@ -1071,6 +1071,14 @@
   --ac: #2f5d9a;
   --tint: 47, 93, 154;
 }
+.sd[data-sd='tiendas'] {
+  --ac: #a0522d;
+  --tint: 160, 82, 45;
+}
+.sd[data-sd='industria'] {
+  --ac: #d9822b;
+  --tint: 217, 130, 43;
+}
 /* En estos sectores la etiqueta «Ejemplo» va dentro de la barra de estado. */
 .sd .sb .badge {
   position: static;
@@ -1748,6 +1756,228 @@
 .sd .dc .send:disabled {
   background: #1f9d55;
   cursor: default;
+}
+
+/* ---------- aviso de «hecho» al pie de una escena ---------- */
+.sd .okmsg {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 16px;
+  min-height: 48px;
+  border-radius: 14px;
+  background: #e7f6ec;
+  color: #1f7a45;
+  font: 600 13px var(--font-body);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6px 12px;
+}
+.sd .okmsg.on {
+  display: flex;
+}
+
+/* ---------- parte de trabajo ---------- */
+.sd .pt .voice {
+  position: absolute;
+  top: 104px;
+  left: 14px;
+  right: 14px;
+  background: #1f2a24;
+  color: #e9edef;
+  border-radius: 16px;
+  padding: 12px 12px 12px 48px;
+  min-height: 70px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.sd .pt .mic {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ac);
+}
+.sd .pt .mic::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 6px;
+  width: 6px;
+  height: 10px;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow:
+    0 3px 0 -1px var(--ac),
+    0 4px 0 0 #fff;
+}
+.sd .pt .voice p {
+  margin: 0;
+}
+.sd .pt .fields {
+  position: absolute;
+  top: 230px;
+  left: 14px;
+  right: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.sd .pt .fd {
+  background: #fff;
+  border-radius: 12px;
+  padding: 8px 10px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.4s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.sd .pt .fd.on {
+  opacity: 1;
+  transform: none;
+}
+/* La incidencia, a todo el ancho y resaltada. */
+.sd .pt .fd:last-child {
+  grid-column: 1 / -1;
+  background: #fff6ea;
+}
+.sd .pt .fd small {
+  display: block;
+  font: 600 10px var(--font-body);
+  color: #888;
+}
+.sd .pt .fd b {
+  font: 700 13px var(--font-body);
+  color: #141414;
+}
+.sd .pt .send {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 16px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: #141414;
+  color: #fff;
+  font: 600 14px var(--font-body);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+.sd .pt .send.on {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ---------- resumen semanal ---------- */
+.sd .rp .kpis {
+  position: absolute;
+  top: 104px;
+  left: 14px;
+  right: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.sd .rp .kpis div {
+  background: #fff;
+  border-radius: 14px;
+  padding: 10px 8px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.45s;
+}
+.sd .rp.go .kpis div {
+  opacity: 1;
+  transform: none;
+}
+.sd .rp .kpis div:nth-child(2) { transition-delay: 0.15s; }
+.sd .rp .kpis div:nth-child(3) { transition-delay: 0.3s; }
+.sd .rp .kpis b {
+  display: block;
+  font: 800 26px var(--font-display);
+  color: #141414;
+}
+.sd .rp .kpis small {
+  font: 600 10px/1.2 var(--font-body);
+  color: #777;
+  display: block;
+}
+.sd .rp .kpis .warn b {
+  color: #c0392b;
+}
+.sd .rp .risk {
+  position: absolute;
+  top: 194px;
+  left: 14px;
+  right: 14px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 10px 12px;
+  opacity: 0;
+  transition: opacity 0.5s 0.5s;
+}
+.sd .rp.go .risk {
+  opacity: 1;
+}
+.sd .rp .risk p {
+  margin: 0 0 6px;
+  font: 700 12px var(--font-body);
+  color: #c0392b;
+}
+.sd .rp .risk div {
+  font-size: 12px;
+  color: #333;
+  padding: 6px 0;
+  border-top: 1px solid #eee;
+}
+.sd .rp .risk[contenteditable='true'] {
+  box-shadow: inset 0 0 0 2px #c7cffa;
+}
+.sd .rp .tag2 {
+  position: absolute;
+  top: 340px;
+  left: 14px;
+  right: 14px;
+  font: 700 11px var(--font-body);
+  color: #3a4fd0;
+  text-align: center;
+}
+.sd .rp .bt {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 8px;
+}
+.sd .rp .bt[hidden],
+.sd .rp .tag2[hidden] {
+  display: none;
+}
+.sd .rp .bt button {
+  min-height: 46px;
+  border-radius: 14px;
+  border: 1px solid #d4d8e6;
+  background: #fff;
+  font: 600 14px var(--font-body);
+  color: #222;
+  cursor: pointer;
+}
+.sd .rp .bt button.pub {
+  background: #141414;
+  color: #fff;
+  border-color: #141414;
 }
 
 /* ---------- por debajo de 900 px: el móvil va bajo cada bloque ---------- */

@@ -11,8 +11,7 @@
  * Sin nada inline (CSP): estilos en styles/sector-demo.css y posiciones y
  * retardos en clases. Sin JS queda visible la escena 1, ya montada.
  *
- * Restaurantes tiene su marcado propio, más abajo. Clínicas, inmobiliarias y
- * despachos se pintan a partir de los datos de data/sector-demos.ts: cada
+ * Restaurantes tiene su marcado propio, más abajo. Los demás sectores se pintan a partir de los datos de data/sector-demos.ts: cada
  * escena es de un tipo (`k`) y lleva en atributos `data-*` lo que el script
  * necesita (pie, búsqueda, mensajes), de modo que el JS no carga esos textos.
  *
@@ -489,6 +488,74 @@ const LIGHT_BAR = ['build', 'chat', 'notif'];
                       </li>
                     ))}
                   </ul>
+                </div>
+              );
+
+            /* parte de trabajo a partir de una nota de voz */
+            if (sc.k === 'parte')
+              return (
+                <div class:list={['sc app pt', on]} data-k="parte" data-cap={sc.cap} data-bar={bar} data-voice={sc.voice}>
+                  <div class="ah">
+                    {sc.title}
+                    <small>{sc.sub}</small>
+                  </div>
+                  <div class="voice">
+                    <span class="mic" aria-hidden="true" />
+                    <p data-sd-vt />
+                  </div>
+                  <div class="fields">
+                    {sc.fields.map(([label, value]) => (
+                      <div class="fd">
+                        <small>{label}</small>
+                        <b>{value}</b>
+                      </div>
+                    ))}
+                  </div>
+                  <button type="button" class="send" data-sd-send>
+                    {sc.btn}
+                  </button>
+                  <div class="okmsg" data-sd-ok role="status">
+                    {sc.okText}
+                  </div>
+                </div>
+              );
+
+            /* resumen semanal que prepara el agente y revisa el responsable */
+            if (sc.k === 'report')
+              return (
+                <div class:list={['sc app rp', on]} data-k="report" data-cap={sc.cap} data-bar={bar}>
+                  <div class="ah">
+                    {sc.title}
+                    <small>{sc.sub}</small>
+                  </div>
+                  <div class="kpis">
+                    {sc.kpis.map(([label, value, warn]) => (
+                      <div class:list={[warn && 'warn']}>
+                        <b>{value}</b>
+                        <small>{label}</small>
+                      </div>
+                    ))}
+                  </div>
+                  <div class="risk" data-sd-risk aria-label={sc.riskL}>
+                    <p>{sc.riskL}</p>
+                    {sc.risk.map((r) => (
+                      <div>{r}</div>
+                    ))}
+                  </div>
+                  <div class="tag2" data-sd-tag>
+                    Borrador del agente · pendiente de tu revisión
+                  </div>
+                  <div class="bt" data-sd-bt>
+                    <button type="button" data-sd-ed>
+                      Editar
+                    </button>
+                    <button type="button" class="pub" data-sd-pub>
+                      {sc.btn}
+                    </button>
+                  </div>
+                  <div class="okmsg" data-sd-ok role="status">
+                    {sc.okText}
+                  </div>
                 </div>
               );
 

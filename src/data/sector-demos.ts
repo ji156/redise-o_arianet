@@ -1,6 +1,6 @@
 /**
  * Escenas de las demos por sector que se pintan a partir de datos: clínicas,
- * inmobiliarias y despachos. (La de restaurantes tiene su marcado propio en
+ * inmobiliarias, despachos, tiendas e industria. (La de restaurantes tiene su marcado propio en
  * components/SectorDemo.astro.)
  *
  * Todo es un EJEMPLO con negocios ficticios. SectorDemo.astro recorre estas
@@ -18,6 +18,11 @@ const HOME: Photo = ['home-hero', 700, 464];
 const HOME1: Photo = ['home-1', 400, 297];
 const HOME2: Photo = ['home-2', 400, 266];
 const HOME3: Photo = ['home-3', 400, 266];
+const SHOP: Photo = ['shop-hero', 700, 467];
+const SHOP1: Photo = ['shop-1', 360, 540];
+const SHOP4: Photo = ['shop-4', 360, 540];
+const IND: Photo = ['ind-hero', 700, 467];
+const IND1: Photo = ['ind-1', 400, 267];
 
 /** Mensaje del chat: aviso del sistema, visitante o agente. */
 export type Msg = ['sys' | 'u' | 'a', string];
@@ -98,6 +103,20 @@ export type Scene =
       sub: string;
       tabs?: [label: string, origin: Origin | ''][];
       items: { n: string; s: Origin; x: string; e: string }[];
+    }
+  /** Parte de trabajo: la nota de voz del operario y los campos que salen de ella (el último, la incidencia). */
+  | { k: 'parte'; cap: string; title: string; sub: string; voice: string; fields: [label: string, value: string][]; btn: string; okText: string }
+  /** Resumen semanal: cifras [rótulo, valor, en rojo] y la lista de pedidos con riesgo. */
+  | {
+      k: 'report';
+      cap: string;
+      title: string;
+      sub: string;
+      kpis: [label: string, value: string, warn: boolean][];
+      riskL: string;
+      risk: string[];
+      btn: string;
+      okText: string;
     }
   /**
    * Expediente con los documentos recibidos y los que faltan. Cada documento
@@ -448,6 +467,231 @@ export const SECTOR_DEMO_DATA: Partial<Record<SectorDemoId, SectorDemoData>> = {
           ['Usar conversaciones para otros fines', false, true, 'Nunca'],
         ],
         foot: 'Datos en servidores de la UE, con acceso solo para tu equipo',
+      },
+    ],
+  },
+  /* ---------------------------------------------------------------------
+   * Tiendas — «Moda Robles»
+   * ------------------------------------------------------------------ */
+  tiendas: {
+    label: 'Demostración con una tienda de ejemplo',
+    time: '10:15',
+    scenes: [
+      {
+        k: 'build',
+        cap: 'Así podría verse tu tienda online en el móvil',
+        img: SHOP,
+        name: 'Moda Robles',
+        title: 'Ropa con oficio, elegida una a una',
+        btn: 'Ver colección',
+        pills: ['Envío en 24-48 h', 'Recogida en tienda'],
+        sec: 'Novedades',
+        rows: [
+          ['Abrigo de lana camel', 'Tallas S a XL', SHOP1],
+          ['Bufanda de cuadros', 'Lana merino', SHOP4],
+        ],
+        fab: 'Ver colección',
+      },
+      {
+        k: 'booking',
+        cap: 'Comprar en pocos toques',
+        title: 'Abrigo de lana camel',
+        sub: 'Moda Robles · compra rápida',
+        rows: [
+          { l: 'Talla', o: ['S', 'M', 'L', 'XL'], d: 1 },
+          { l: 'Color', o: ['Camel', 'Negro'], d: 0 },
+          { l: 'Entrega', o: ['A domicilio', 'Recoger en tienda'], d: 0 },
+        ],
+        btn: 'Comprar con Bizum o tarjeta',
+        done: 'Pedido confirmado',
+        lines: ['Confirmación enviada por email', 'Te avisamos cuando salga el envío.'],
+      },
+      {
+        k: 'chat',
+        cap: 'Tu agente responde dónde está cada pedido',
+        av: 'MR',
+        name: 'Moda Robles',
+        intro: [
+          ['sys', 'Sábado · 23:40'],
+          ['u', 'Hola, ¿dónde está mi pedido? Lo hice el jueves'],
+          ['a', '¡Hola, Nuria! Tu pedido 4821 salió ayer y llega el lunes antes de las 14:00. Te dejo aquí el enlace de seguimiento.'],
+          ['u', 'Genial, gracias'],
+          ['a', '¡A ti! Si la talla no te queda bien, tienes 30 días para cambiarla sin coste.'],
+          ['sys', 'Consulta resuelta con los datos del pedido'],
+        ],
+        extra: [
+          [
+            '¿Puedo cambiar la talla?',
+            [['a', 'Claro. Dime qué talla necesitas y te preparo la etiqueta de cambio. Cuando recibamos la prenda, te enviamos la nueva.']],
+          ],
+          [
+            '¿Tenéis el abrigo en negro en la tienda?',
+            [['a', 'Sí, en la tienda quedan tallas M y L en negro. Si quieres, te lo apartamos hasta mañana.']],
+          ],
+          [
+            'Me llegó con una mancha',
+            [
+              ['a', 'Vaya, lo siento mucho. Mándame una foto y se lo paso a Elena, que se encarga personalmente de estos casos hoy mismo.'],
+              ['sys', 'Pasado a Elena'],
+            ],
+          ],
+        ],
+      },
+      {
+        k: 'notif',
+        cap: 'Avisos de pedido sin escribir uno a uno',
+        time: '10:15',
+        date: 'lunes, 21 de diciembre',
+        from: 'Moda Robles',
+        msg: '¡Hola, Nuria! Tu pedido 4821 llega hoy antes de las 14:00. ¿Estarás en casa?',
+        ok: 'Sí, estaré',
+        chg: 'Cambiar entrega',
+        altL: 'Elige otra opción:',
+        alt: ['Mañana por la tarde', 'Recoger en tienda'],
+        okText: 'Perfecto. El repartidor tiene tus datos y te avisa al llegar.',
+        movedText: 'Hecho: {h}. Te mandamos la confirmación por WhatsApp.',
+      },
+      {
+        k: 'map',
+        cap: 'Tu ficha cuando buscan tienda cerca',
+        q: 'tienda de ropa de mujer cerca',
+        img: SHOP,
+        name: 'Moda Robles',
+        sub: 'Tienda de ropa · Centro',
+        open: 'Cierra a las 20:30',
+        acts: ['Tienda online', 'Llamar', 'Cómo llegar'],
+      },
+      {
+        k: 'inbox',
+        cap: 'Todos los mensajes en un solo sitio',
+        title: 'Mensajes de hoy',
+        sub: 'Moda Robles · bandeja común',
+        tabs: [
+          ['Todos', ''],
+          ['WhatsApp', 'w'],
+          ['Instagram', 'ig'],
+          ['Email', 'm'],
+        ],
+        items: [
+          { n: 'Nuria S.', s: 'w', x: 'Pregunta por su pedido 4821.', e: 'Resuelto por el agente' },
+          { n: 'Paula G.', s: 'ig', x: '¿El abrigo camel abriga bien en invierno?', e: 'Respondido con la ficha del producto' },
+          { n: 'Marcos D.', s: 'm', x: 'Su pedido llegó con una mancha.', e: 'Pasado a Elena' },
+          { n: 'Irene L.', s: 'w', x: 'Quiere cambiar una talla M por una L.', e: 'Etiqueta de cambio enviada' },
+        ],
+      },
+    ],
+  },
+
+  /* ---------------------------------------------------------------------
+   * Industria — «Talleres Medina»
+   * ------------------------------------------------------------------ */
+  industria: {
+    label: 'Demostración con una empresa de ejemplo',
+    time: '7:45',
+    scenes: [
+      {
+        k: 'build',
+        cap: 'Así podría verse la web de tu empresa en el móvil',
+        img: IND,
+        name: 'Talleres Medina',
+        title: 'Calderería y mecanizado',
+        btn: 'Pedir presupuesto',
+        pills: ['Acero e inox', 'Series cortas'],
+        sec: 'Qué hacemos',
+        rows: [
+          ['Calderería y soldadura', 'Estructuras y depósitos'],
+          ['Mecanizado CNC', 'Piezas desde un plano', IND1],
+        ],
+        fab: 'Pedir presupuesto',
+      },
+      {
+        k: 'booking',
+        cap: 'Peticiones de presupuesto completas a la primera',
+        title: 'Pedir presupuesto',
+        sub: 'Talleres Medina · plano.pdf adjunto',
+        rows: [
+          { l: 'Proceso', o: ['Mecanizado', 'Soldadura', 'Corte láser'], d: 0 },
+          { l: 'Material', o: ['Acero', 'Inoxidable', 'Aluminio'], d: 1 },
+          { l: 'Cantidad', o: ['1-10', '10-100', 'Más de 100'], d: 1 },
+        ],
+        btn: 'Enviar petición',
+        done: 'Petición recibida',
+        lines: ['Carlos revisa el plano', 'Te enviamos el presupuesto por email cuando esté listo.'],
+      },
+      {
+        k: 'chat',
+        cap: 'Tu agente atiende a clientes y proveedores',
+        av: 'TM',
+        name: 'Talleres Medina',
+        intro: [
+          ['sys', 'Miércoles · 7:45'],
+          ['u', 'Buenos días, ¿cómo va el pedido 2318 de los soportes?'],
+          ['a', 'Buenos días. El pedido 2318 está en soldadura y la fecha de entrega sigue siendo el viernes. Te aviso en cuanto salga del taller.'],
+          ['u', 'Perfecto, ¿me mandáis el certificado del material?'],
+          ['a', 'Te lo acabo de enviar por email: certificado 3.1 del acero del pedido 2318.'],
+          ['sys', 'Certificado enviado'],
+        ],
+        extra: [
+          [
+            '¿Me podéis hacer 50 piezas más?',
+            [
+              ['a', 'Seguro que sí. Los precios y plazos de un pedido nuevo los confirma Carlos. Le paso tu petición y te escribe hoy.'],
+              ['sys', 'Pasado a Carlos'],
+            ],
+          ],
+          [
+            '¿A qué hora puedo pasar a recoger?',
+            [['a', 'Puedes pasar de lunes a viernes de 7:00 a 15:00. Pregunta en el muelle de carga por tu número de pedido.']],
+          ],
+          [
+            'Necesito adelantar la entrega',
+            [
+              ['a', 'Un cambio de plazo lo tiene que valorar el jefe de taller. Se lo paso a Pedro con tu petición y te llama esta mañana.'],
+              ['sys', 'Pasado a Pedro'],
+            ],
+          ],
+        ],
+      },
+      {
+        k: 'parte',
+        cap: 'Partes de trabajo dictados desde el móvil',
+        title: 'Parte de trabajo',
+        sub: 'Talleres Medina · nota de voz de Iker',
+        voice: 'Hoy he soldado los soportes del pedido 2318, cuatro horas. He gastado dos paquetes de electrodos. La plegadora hace un ruido raro, que la miren.',
+        fields: [
+          ['Pedido', '2318 · Soportes'],
+          ['Horas', '4 h'],
+          ['Material', 'Electrodos ×2'],
+          ['Operario', 'Iker'],
+          ['Incidencia', 'Plegadora con ruido · avisar a mantenimiento'],
+        ],
+        btn: 'Validar parte',
+        okText: 'Parte validado por Pedro. Pasa a facturación.',
+      },
+      {
+        k: 'map',
+        cap: 'Tu ficha cuando buscan proveedor',
+        q: 'calderería a medida cerca',
+        img: IND,
+        name: 'Talleres Medina',
+        sub: 'Calderería y mecanizado · Polígono industrial',
+        open: 'Cierra a las 15:00',
+        acts: ['Presupuesto', 'Web', 'Cómo llegar'],
+      },
+      {
+        k: 'report',
+        cap: 'El agente prepara el resumen, tú lo revisas',
+        title: 'Resumen semanal',
+        sub: 'Preparado por el agente · lunes 8:00',
+        kpis: [
+          ['Pedidos en curso', '14', false],
+          ['Entregas esta semana', '6', false],
+          ['Con riesgo de retraso', '2', true],
+        ],
+        riskL: 'Con riesgo de retraso',
+        risk: ['Pedido 2302 · falta material del proveedor', 'Pedido 2311 · plegadora en revisión'],
+        btn: 'Enviar al equipo',
+        okText: 'Enviado al equipo por Ana.',
       },
     ],
   },

@@ -1732,7 +1732,14 @@ export type SectorDemoId =
   | 'industria';
 
 /** Demos que ya tienen escenas. Al implementar una nueva, añadirla aquí. */
-export const SECTOR_DEMOS_READY: SectorDemoId[] = ['restaurantes', 'clinicas', 'inmobiliarias', 'despachos'];
+export const SECTOR_DEMOS_READY: SectorDemoId[] = [
+  'restaurantes',
+  'clinicas',
+  'inmobiliarias',
+  'despachos',
+  'tiendas',
+  'industria',
+];
 
 /**
  * Textos que acompañan a cada demo fuera del móvil: el aviso bajo la cabecera,
