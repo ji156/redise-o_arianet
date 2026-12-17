@@ -91,9 +91,9 @@ export function businessSchema(lang: Lang = DEFAULT_LANG) {
       { '@type': 'City', name: 'Errenteria' },
       { '@type': 'AdministrativeArea', name: 'Gipuzkoa' },
       { '@type': 'AdministrativeArea', name: 'País Vasco' },
+      { '@type': 'Country', name: 'España' },
     ],
     knowsLanguage: ['es', 'eu', 'en', 'fr'],
-    priceRange: '€€',
     currenciesAccepted: 'EUR',
     /* `sameAs` sirve para ligar esta entidad con sus perfiles EXTERNOS (redes,
        ficha de Google, directorios). Antes apuntaba a la propia web, que es
@@ -177,6 +177,6 @@ export function serviceSchema(opts: {
     provider: { '@id': BUSINESS_ID },
     areaServed: opts.area
       ? { '@type': 'AdministrativeArea', name: opts.area }
-      : { '@type': 'AdministrativeArea', name: 'Gipuzkoa' },
+      : { '@type': 'Country', name: 'España' },
   };
 }

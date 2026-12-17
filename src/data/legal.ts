@@ -43,9 +43,9 @@ export const LEGAL = {
 export const COOKIES = {
   title: { es: 'Usamos cookies', en: 'We use cookies', eu: 'Cookieak erabiltzen ditugu' },
   text: {
-    es: 'Solo utilizamos cookies técnicas propias, necesarias para el funcionamiento del sitio y para recordar tus preferencias (como el idioma). No usamos cookies de seguimiento; medimos visitas con analítica propia sin cookies y sin compartir datos con terceros. Puedes leer más en nuestra política de cookies.',
-    en: 'We only use our own technical cookies, needed for the site to work and to remember your preferences (such as language). We don’t use tracking cookies; we measure visits with our own cookieless analytics and share no data with third parties. You can read more in our cookie policy.',
-    eu: 'Geure cookie teknikoak baino ez ditugu erabiltzen, gunea funtzionatzeko eta zure hobespenak (hizkuntza, esaterako) gogoratzeko beharrezkoak direnak. Ez dugu jarraipen-cookierik erabiltzen; bisitak geure analitikarekin neurtzen ditugu, cookierik gabe eta hirugarrenekin daturik partekatu gabe. Gehiago irakur dezakezu gure cookie-politikan.',
+    es: 'Solo usamos cookies técnicas propias, para que la web funcione y recuerde tus preferencias. Sin seguimiento y sin compartir datos con terceros.',
+    en: 'We only use our own technical cookies, so the site works and remembers your preferences. No tracking and no data shared with third parties.',
+    eu: 'Geure cookie teknikoak baino ez ditugu erabiltzen, webak funtziona dezan eta zure hobespenak gogora ditzan. Jarraipenik gabe eta hirugarrenekin daturik partekatu gabe.',
   },
   accept: { es: 'Aceptar', en: 'Accept', eu: 'Onartu' },
   reject: { es: 'Rechazar', en: 'Reject', eu: 'Ezetsi' },

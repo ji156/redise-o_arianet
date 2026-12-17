@@ -1,0 +1,132 @@
+---
+/** Pie común (rediseño oscuro): servicios, zonas, legal y contacto. */
+import { BRAND, BUSINESS, CONTACT, FOOTER, services } from '../data/copy.ts';
+import { SITE } from '../data/site.ts';
+import { langOf, legalPath, servicePath, startPath, t } from '../data/i18n.ts';
+import type { Lang } from '../data/i18n.ts';
+
+interface Props {
+  lang?: Lang;
+}
+const lang: Lang = Astro.props.lang ?? langOf(Astro.currentLocale);
+const year = new Date().getFullYear();
+---
+
+<footer class="sf">
+  <div class="sf__top">
+    <div class="sf__brand">
+      <span class="sf__logo">arianet<span>.</span></span>
+      <p class="sf__tag">{t(SITE.footer.tagline, lang)}</p>
+      <a href={startPath(lang)} class="btn btn--blue sf__cta">{t(SITE.footer.start, lang)}</a>
+    </div>
+    <nav class="sf__col" aria-label={t(SITE.footer.services, lang)}>
+      <span class="sf__h">{t(SITE.footer.services, lang)}</span>
+      {services.map((s) => <a href={servicePath(s.slug, lang)}>{t(s.title, lang)}</a>)}
+    </nav>
+    <nav class="sf__col" aria-label={t(SITE.footer.areas, lang)}>
+      <span class="sf__h">{t(SITE.footer.areas, lang)}</span>
+      {FOOTER.areaCol.links.map((l) => <a href={l.href}>{t(l.label, lang)}</a>)}
+    </nav>
+    <div class="sf__col">
+      <span class="sf__h">{t(SITE.footer.contact, lang)}</span>
+      <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+      <a href={`tel:${BUSINESS.telephone}`}>{BUSINESS.telephoneDisplay}</a>
+      <span class="sf__note">{t(SITE.footer.reply, lang)}</span>
+      <span class="sf__h sf__h--2">{t(SITE.footer.legal, lang)}</span>
+      {FOOTER.legalCol.links.map((l) => <a href={legalPath(l.slug, lang)}>{t(l.label, lang)}</a>)}
+    </div>
+  </div>
+  <div class="sf__bottom">
+    <span>© {year} {BRAND}</span>
+    <span>{t(FOOTER.location, lang)}</span>
+  </div>
+</footer>
+
+<style>
+  .sf {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--edge);
+    padding: 64px var(--gutter) 28px;
+    background: rgba(5, 6, 10, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .sf__top {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+    gap: 40px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .sf__logo {
+    font-weight: 800;
+    font-size: 28px;
+    letter-spacing: -0.05em;
+  }
+  .sf__logo span {
+    color: var(--glow);
+  }
+  .sf__tag {
+    color: var(--mute);
+    margin: 12px 0 22px;
+    max-width: 320px;
+    line-height: 1.5;
+  }
+  .sf__cta {
+    min-height: 46px;
+    font-size: 15px;
+  }
+  .sf__col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 15px;
+  }
+  .sf__col a {
+    color: var(--grey-body);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .sf__col a:hover {
+    color: #fff;
+  }
+  .sf__h {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--glow);
+    margin-bottom: 4px;
+  }
+  .sf__h--2 {
+    margin-top: 18px;
+  }
+  .sf__note {
+    font-size: 13px;
+    color: var(--grey-muted);
+  }
+  .sf__bottom {
+    max-width: 1280px;
+    margin: 48px auto 0;
+    padding-top: 22px;
+    border-top: 1px solid var(--edge);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--grey-muted);
+  }
+  @media (max-width: 900px) {
+    .sf__top {
+      grid-template-columns: 1fr 1fr;
+    }
+    .sf__brand {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 520px) {
+    .sf__top {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

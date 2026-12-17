@@ -1,17 +1,10 @@
 ---
 import Base from './Base.astro';
-import { NAV, BRAND, FOOTER, SERVICE_PAGE, services, type ServiceDetail } from '../data/copy.ts';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { NAV, SERVICE_PAGE, services, type ServiceDetail } from '../data/copy.ts';
 import { breadcrumbSchema, serviceSchema } from '../data/schema.ts';
-import {
-  LANG_NAME,
-  LANG_SHORT,
-  homePath,
-  langOf,
-  otherLangs,
-  serviceAlternates,
-  servicePath,
-  t,
-} from '../data/i18n.ts';
+import { homePath, langOf, serviceAlternates, servicePath, startPath, t } from '../data/i18n.ts';
 
 interface Props {
   service: (typeof services)[number];
@@ -22,7 +15,6 @@ const { service, detail } = Astro.props;
 const lang = langOf(Astro.currentLocale);
 
 const alternates = serviceAlternates(service.slug);
-const langLinks = otherLangs(lang, alternates);
 const path = servicePath(service.slug, lang);
 
 // El título ya no es "<nombre del servicio> — arianet": ese formato describe el
@@ -47,58 +39,23 @@ const schema = [
   schema={schema}
   alternates={alternates}
 >
-  <header class="shead">
-    <a href={homePath(lang)} class="shead__brand" aria-label={`${BRAND} — ${t(NAV.home, lang)}`}>
-      <img src="/logo-wordmark-compact.png" alt={BRAND} width="1180" height="240" class="shead__logo" />
-    </a>
-    <div class="shead__actions">
-      {
-        langLinks.map((l) => (
-          <a
-            href={l.href}
-            class="shead__lang"
-            hreflang={l.code}
-            lang={l.code}
-            aria-label={LANG_NAME[l.code]}
-          >
-            {LANG_SHORT[l.code]}
-          </a>
-        ))
-      }
-      <a href={homePath(lang)} class="shead__back">{t(SERVICE_PAGE.back, lang)}</a>
-    </div>
-  </header>
+  <SiteHeader alternates={alternates} />
 
   <main class="svc">
-    <aside class="svc__nav" aria-label={t(SERVICE_PAGE.index, lang)}>
-      <span class="svc__nav-title">{t(SERVICE_PAGE.index, lang)}</span>
-      {
-        services.map((s) => (
-          <a
-            href={servicePath(s.slug, lang)}
-            class="svc__nav-link"
-            aria-current={s.slug === service.slug ? 'page' : undefined}>{t(s.title, lang)}</a>
-        ))
-      }
-    </aside>
-
     <article class="svc__doc">
-      <span class="svc__num">{service.num}</span>
-      <h1 class="svc__title">{t(service.title, lang)}</h1>
-      <p class="svc__intro">{t(detail.intro, lang)}</p>
+      <a href={homePath(lang)} class="svc__back">{t(SERVICE_PAGE.back, lang)}</a>
+      <span class="kicker svc__num" data-reveal>{service.num} · {t(SERVICE_PAGE.index, lang)}</span>
+      <h1 class="svc__title" data-reveal>{t(service.title, lang)}</h1>
+      <p class="svc__intro" data-reveal>{t(detail.intro, lang)}</p>
 
-      <h2 class="svc__h2">{t(SERVICE_PAGE.includes, lang)}</h2>
+      <h2 class="svc__h2" data-reveal>{t(SERVICE_PAGE.includes, lang)}</h2>
       <div class="svc__bullets">
         {
           detail.bullets.map((b) => (
-            <div class="svc__bullet">
-              <span class="svc__bullet-plus" aria-hidden="true">
-                +
-              </span>
-              <div>
-                <h3 class="svc__bullet-title">{t(b.title, lang)}</h3>
-                <p class="svc__bullet-desc">{t(b.desc, lang)}</p>
-              </div>
+            <div class="svc__bullet" data-reveal>
+              <span class="svc__bullet-dot" aria-hidden="true"></span>
+              <h3 class="svc__bullet-title">{t(b.title, lang)}</h3>
+              <p class="svc__bullet-desc">{t(b.desc, lang)}</p>
             </div>
           ))
         }
@@ -106,12 +63,12 @@ const schema = [
 
       {
         detail.example && (
-          <h2 class="svc__h2">{t(SERVICE_PAGE.example, lang)}</h2>
+          <h2 class="svc__h2" data-reveal>{t(SERVICE_PAGE.example, lang)}</h2>
         )
       }
       {
         detail.example ? (
-          <a href={detail.example.url} target="_blank" rel="noopener noreferrer" class="svc__example">
+          <a href={detail.example.url} target="_blank" rel="noopener noreferrer" class="svc__example" data-reveal>
             <div class="svc__example-media">
               <img src={detail.example.image} alt={detail.example.name} width="1200" height="675" class="svc__example-img" loading="lazy" />
             </div>
@@ -121,383 +78,169 @@ const schema = [
             </div>
           </a>
         ) : (
-          <p class="svc__no-example">{t(detail.exampleNote, lang)}</p>
+          <p class="svc__no-example" data-reveal>{t(detail.exampleNote, lang)}</p>
         )
       }
 
-      <a href={`${homePath(lang)}#contacto`} class="svc__cta">{t(SERVICE_PAGE.cta, lang)}</a>
+      <div class="svc__end" data-reveal>
+        <a href={startPath(lang)} class="btn btn--blue">{t(SERVICE_PAGE.cta, lang)}</a>
+      </div>
     </article>
+
+    <nav class="svc__more" aria-label={t(SERVICE_PAGE.index, lang)}>
+      <span class="svc__more-title">{t(SERVICE_PAGE.index, lang)}</span>
+      <div class="svc__more-list">
+        {
+          services.map((s) => (
+            <a
+              href={servicePath(s.slug, lang)}
+              class="svc__chip"
+              aria-current={s.slug === service.slug ? 'page' : undefined}>{t(s.title, lang)}</a>
+          ))
+        }
+      </div>
+    </nav>
   </main>
 
-  <footer class="sfoot">
-    <div class="sfoot__links">
-      {
-        services.map((s) => (
-          <a href={servicePath(s.slug, lang)} class="sfoot__link">{t(s.title, lang)}</a>
-        ))
-      }
-    </div>
-    <span class="sfoot__copy">{t(FOOTER.copyright, lang)}</span>
-  </footer>
+  <SiteFooter />
 </Base>
 
 <style>
-  .shead {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    display: flex;
-    align-items: stretch;
-    justify-content: space-between;
-    background: var(--paper);
-    border-bottom: var(--line-primary);
+  .svc {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: calc(var(--nav-h) + 56px) var(--gutter) 80px;
   }
-
-  .shead__brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 16px 26px;
+  .svc__back {
+    display: inline-block;
+    color: var(--mute);
     text-decoration: none;
-    color: var(--ink);
-    border-right: var(--line-primary);
+    font-size: 14px;
+    margin-bottom: 36px;
   }
-
-  .shead__logo {
-    width: auto;
-    height: 22px;
-  }
-
-  .shead__actions {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding-right: 26px;
-  }
-
-  .shead__lang {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    font-weight: 700;
-    background: var(--paper);
-    border: var(--line-primary);
-    color: var(--ink);
-    padding: 6px 11px;
-    text-decoration: none;
-    letter-spacing: 0.04em;
-    transition: background 0.15s, color 0.15s;
-  }
-
-  .shead__lang:hover,
-  .shead__lang:focus-visible {
-    background: var(--ink);
+  .svc__back:hover {
     color: #fff;
   }
-
-  .shead__back {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--ink);
-    text-decoration: none;
-    transition: color 0.15s;
+  .svc__num {
+    display: block;
+    margin-bottom: 16px;
   }
-
-  .shead__back:hover,
-  .shead__back:focus-visible {
-    color: var(--blue);
+  .svc__title {
+    font-size: clamp(44px, 7vw, 96px);
+    font-weight: 900;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
   }
-
-  /* --- cuerpo --- */
-  .svc {
-    display: grid;
-    grid-template-columns: 260px 1fr;
-    max-width: 1180px;
-    margin: 0 auto;
-    border-left: var(--line-primary);
-    border-right: var(--line-primary);
-    min-height: calc(100vh - 62px);
-  }
-
-  .svc__nav {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 48px 26px;
-    border-right: var(--line-primary);
-    position: sticky;
-    top: 62px;
-    align-self: start;
-  }
-
-  .svc__nav-title {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--grey-muted);
-    margin-bottom: 14px;
-  }
-
-  .svc__nav-link {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    color: var(--ink);
-    text-decoration: none;
-    padding: 8px 0;
-    border-bottom: 1px solid var(--hairline-soft);
-    transition: color 0.15s, padding-left 0.15s;
-  }
-
-  .svc__nav-link:hover,
-  .svc__nav-link:focus-visible {
-    color: var(--blue);
-    padding-left: 6px;
-  }
-
-  .svc__nav-link[aria-current='page'] {
-    color: var(--blue);
-    font-weight: 700;
-  }
-
-  .svc__doc {
-    padding: 48px 54px 72px;
+  .svc__intro {
+    margin-top: 26px;
+    font-size: clamp(18px, 1.7vw, 22px);
+    line-height: 1.55;
+    color: var(--grey-body);
     max-width: 760px;
   }
-
-  .svc__num {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--blue);
-    letter-spacing: 0.06em;
-  }
-
-  .svc__title {
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: clamp(34px, 5vw, 56px);
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    text-transform: uppercase;
-    margin-top: 8px;
-  }
-
-  .svc__intro {
-    font-family: var(--font-body);
-    font-size: 17px;
-    line-height: 1.55;
-    color: var(--grey-body);
-    margin-top: 20px;
-    padding-bottom: 28px;
-    border-bottom: var(--line-primary);
-  }
-
   .svc__h2 {
-    font-family: var(--font-display);
+    margin: 72px 0 22px;
+    font-size: clamp(28px, 3.4vw, 44px);
     font-weight: 800;
-    font-size: 21px;
-    letter-spacing: -0.01em;
-    text-transform: uppercase;
-    margin-top: 34px;
+    letter-spacing: -0.035em;
+  }
+  .svc__bullets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 14px;
+  }
+  .svc__bullet {
+    background: var(--glass);
+    border: 1px solid var(--edge);
+    border-radius: var(--r-md);
+    padding: 24px;
+  }
+  .svc__bullet-dot {
+    display: block;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #c3ccff, var(--blue) 60%, #0a1250);
+    box-shadow: 0 0 20px rgba(111, 134, 255, 0.5);
     margin-bottom: 18px;
   }
-
-  .svc__bullets {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .svc__bullet {
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-  }
-
-  .svc__bullet-plus {
-    font-family: var(--font-mono);
-    font-weight: 700;
-    color: var(--blue);
-    flex-shrink: 0;
-    padding-top: 2px;
-  }
-
   .svc__bullet-title {
-    font-family: var(--font-display);
+    font-size: 18px;
     font-weight: 700;
-    font-size: 16px;
-    text-transform: uppercase;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.02em;
   }
-
   .svc__bullet-desc {
-    font-family: var(--font-body);
+    margin-top: 8px;
+    color: var(--mute);
+    line-height: 1.5;
     font-size: 15px;
-    line-height: 1.55;
-    color: var(--grey-body);
-    margin-top: 4px;
   }
-
   .svc__example {
     display: block;
-    text-decoration: none;
-    color: var(--ink);
-    border: var(--line-primary);
-  }
-
-  .svc__example-media {
-    aspect-ratio: 16 / 9;
+    border-radius: var(--r-lg);
     overflow: hidden;
-    background: var(--ink);
-    border-bottom: var(--line-primary);
+    border: 1px solid var(--edge);
+    text-decoration: none;
+    background: var(--surface);
+    transition: transform 0.3s, box-shadow 0.3s;
   }
-
+  .svc__example:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 30px 80px -30px rgba(44, 73, 224, 0.6);
+  }
   .svc__example-img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    filter: grayscale(1) contrast(1.05);
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+    height: auto;
   }
-
-  .svc__example:hover .svc__example-img,
-  .svc__example:focus-visible .svc__example-img {
-    transform: scale(1.03);
-    filter: grayscale(0) contrast(1);
-  }
-
   .svc__example-body {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 16px 20px;
-    font-family: var(--font-mono);
-    font-size: 14px;
+    gap: 12px;
+    padding: 18px 22px;
+    font-weight: 600;
   }
-
-  .svc__example-name {
-    font-weight: 700;
-    text-transform: uppercase;
-  }
-
   .svc__example-cta {
-    color: var(--blue);
+    color: var(--glow);
   }
-
   .svc__no-example {
-    font-family: var(--font-body);
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--grey-muted);
-    font-style: italic;
+    margin-top: 64px;
+    padding: 22px 24px;
+    border-radius: var(--r-md);
+    border: 1px dashed var(--edge);
+    color: var(--mute);
   }
-
-  .svc__cta {
-    display: inline-block;
-    margin-top: 40px;
-    background: var(--ink);
-    color: #fff;
-    text-decoration: none;
-    font-family: var(--font-mono);
-    font-weight: 700;
+  .svc__end {
+    margin-top: 56px;
+  }
+  .svc__more {
+    margin-top: 96px;
+    padding-top: 32px;
+    border-top: 1px solid var(--edge);
+  }
+  .svc__more-title {
+    display: block;
     font-size: 14px;
-    letter-spacing: 0.05em;
-    padding: 18px 30px;
-    transition: background 0.15s;
+    font-weight: 600;
+    color: var(--glow);
+    margin-bottom: 16px;
   }
-
-  .svc__cta:hover,
-  .svc__cta:focus-visible {
-    background: var(--blue);
-  }
-
-  /* --- pie --- */
-  .sfoot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
-    padding: 24px var(--gutter);
-    border-top: var(--line-primary);
-  }
-
-  .sfoot__links {
+  .svc__more-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 20px;
-    font-family: var(--font-mono);
-    font-size: 13px;
+    gap: 10px;
   }
-
-  .sfoot__link {
+  .svc__chip {
+    border: 1px solid var(--edge);
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 15px;
     color: var(--ink);
     text-decoration: none;
-    transition: color 0.15s;
+    transition: background 0.2s, color 0.2s;
   }
-
-  .sfoot__link:hover,
-  .sfoot__link:focus-visible {
-    color: var(--blue);
-  }
-
-  .sfoot__copy {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--grey-muted);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  /* --- responsive --- */
-  @media (max-width: 860px) {
-    .svc {
-      grid-template-columns: 1fr;
-      border-left: none;
-      border-right: none;
-    }
-    .svc__nav {
-      position: static;
-      flex-direction: row;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      padding: 20px var(--gutter);
-      border-right: none;
-      border-bottom: var(--line-primary);
-    }
-    .svc__nav-title {
-      flex-basis: 100%;
-      margin-bottom: 4px;
-    }
-    .svc__nav-link {
-      border-bottom: none;
-      padding: 0;
-    }
-    .svc__nav-link:hover,
-    .svc__nav-link:focus-visible {
-      padding-left: 0;
-    }
-    .svc__doc {
-      padding: 36px var(--gutter) 56px;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .shead__brand {
-      padding: 14px 18px;
-    }
-    .shead__actions {
-      gap: 12px;
-      padding-right: 18px;
-    }
-    .shead__back {
-      display: none;
-    }
-    .svc__nav,
-    .svc__doc,
-    .sfoot {
-      padding-left: 20px;
-      padding-right: 20px;
-    }
+  .svc__chip:hover,
+  .svc__chip[aria-current='page'] {
+    background: #fff;
+    color: #05060a;
   }
 </style>

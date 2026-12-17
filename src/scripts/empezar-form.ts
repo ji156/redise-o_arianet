@@ -1,4 +1,6 @@
-import { CONTACT, plans, EMPEZAR } from '../data/copy.ts';
+import { CONTACT, EMPEZAR } from '../data/copy.ts';
+
+type L = 'es' | 'en' | 'eu';
 
 /**
  * Formulario "Empezar proyecto". Envía el pedido a la API de arianet-crm
@@ -12,11 +14,12 @@ export function initProjectForm(): void {
   const form = document.querySelector<HTMLFormElement>('#project-form');
   if (!form) return;
 
+  const lang = ((document.querySelector<HTMLElement>('.emp')?.dataset.lang ?? 'es') as L);
   const submitBtn = form.querySelector<HTMLButtonElement>('.pform__submit');
   const errorBox = document.querySelector<HTMLElement>('#pform-error');
   const errorFallback = document.querySelector<HTMLAnchorElement>('#pform-error-fallback');
 
-  // Preselecciona el plan si se llega desde /empezar?plan=slug (ej. desde Tarifas).
+  // Preselecciona la necesidad si se llega desde /empezar?plan=slug (ej. plan=agente).
   const preselect = new URLSearchParams(window.location.search).get('plan');
   if (preselect) {
     const input = form.querySelector<HTMLInputElement>(`input[name="plan"][value="${preselect}"]`);
@@ -32,8 +35,8 @@ export function initProjectForm(): void {
 
     const data = new FormData(form);
     const planSlug = String(data.get('plan') ?? 'unsure');
-    const planName = plans.find((p) => p.slug === planSlug)?.name.es ?? 'Sin decidir / aconsejadme';
-    const styleSlug = String(data.get('style') ?? 'unsure');
+    const planName = EMPEZAR.needs.find((n) => n.slug === planSlug)?.label.es ?? 'Sin decidir / aconsejadme';
+    const styleSlug = 'unsure';
 
     // Token de Cloudflare Turnstile: el widget inyecta un input oculto
     // `cf-turnstile-response` dentro del form. Sin token, la API lo rechaza.
@@ -49,14 +52,16 @@ export function initProjectForm(): void {
       currentUrl: String(data.get('currentUrl') ?? ''),
       plan: planSlug,
       style: styleSlug,
-      notes: String(data.get('notes') ?? ''),
+      notes: [`Formulario /empezar (${lang}) · Necesita: ${planName}`, String(data.get('notes') ?? '')]
+        .filter(Boolean)
+        .join('\n'),
       turnstileToken,
     };
 
     if (errorBox) errorBox.hidden = true;
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = EMPEZAR.sending.es;
+      submitBtn.textContent = EMPEZAR.sending[lang];
     }
 
     try {
@@ -75,15 +80,11 @@ export function initProjectForm(): void {
       form.hidden = true;
       // Oculta también la cabecera ("Cuéntanos de tu proyecto" + intro) para
       // que tras enviar solo quede el panel de agradecimiento.
-      document.querySelector<HTMLElement>('.empezar__head')?.setAttribute('hidden', '');
+      document.querySelector<HTMLElement>('.emp__head')?.setAttribute('hidden', '');
 
-      if (planSlug !== 'unsure') {
-        const donePlan = document.querySelector<HTMLElement>('#pform-done-plan');
-        if (donePlan) donePlan.hidden = false;
-      } else {
-        const doneUnsure = document.querySelector<HTMLElement>('#pform-done-unsure');
-        if (doneUnsure) doneUnsure.hidden = false;
-      }
+      const done = document.querySelector<HTMLElement>('#pform-done');
+      if (done) done.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       console.error('empezar-form: error enviando el pedido', err);
       // El token de Turnstile es de un solo uso: al reintentar hace falta uno
@@ -91,7 +92,7 @@ export function initProjectForm(): void {
       (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = EMPEZAR.submit.es;
+        submitBtn.textContent = EMPEZAR.submit[lang];
       }
       if (errorFallback) {
         const subject = `Nuevo proyecto: ${payload.name} — ${planName}`;
@@ -105,7 +106,7 @@ export function initProjectForm(): void {
           `¿Ya tiene web?: ${payload.hasSite ? 'Sí' : 'No'}`,
           `URL actual: ${payload.currentUrl || '(no indicado)'}`,
           '',
-          `Plan de interés: ${planName}`,
+          `Necesita: ${planName}`,
           '',
           `Notas: ${payload.notes || '(ninguna)'}`,
         ];

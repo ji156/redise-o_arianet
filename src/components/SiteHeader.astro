@@ -1,0 +1,109 @@
+---
+/**
+ * Cabecera común (rediseño oscuro). Fija arriba; al hacer scroll gana un fondo
+ * de cristal (clase `.is-scrolled`, ver scripts/header.ts) para no mezclarse
+ * con el contenido.
+ */
+import { BRAND, NAV } from '../data/copy.ts';
+import { SITE } from '../data/site.ts';
+import { LANG_NAME, LANG_SHORT, homePath, langOf, otherLangs, startPath, t } from '../data/i18n.ts';
+import type { Alternates, Lang } from '../data/i18n.ts';
+
+interface Props {
+  alternates?: Alternates;
+  /** Destino del botón principal. Por defecto, el formulario de contacto. */
+  ctaHref?: string;
+  /** Idioma, sólo donde la ruta no lo dice (landings locales). */
+  lang?: Lang;
+}
+
+const lang: Lang = Astro.props.lang ?? langOf(Astro.currentLocale);
+const { alternates = {} } = Astro.props;
+const ctaHref = Astro.props.ctaHref ?? startPath(lang);
+const langLinks = otherLangs(lang, alternates);
+---
+
+<header class="sh" data-site-header>
+  <a href={homePath(lang)} class="sh__logo" aria-label={`${BRAND} — ${t(NAV.home, lang)}`}>
+    arianet<span>.</span>
+  </a>
+  <div class="sh__actions">
+    {
+      langLinks.length > 0 && (
+        <div class="sh__langs">
+          {langLinks.map((l) => (
+            <a href={l.href} class="sh__lang" hreflang={l.code} lang={l.code} aria-label={LANG_NAME[l.code]}>
+              {LANG_SHORT[l.code]}
+            </a>
+          ))}
+        </div>
+      )
+    }
+    <a href={ctaHref} class="btn sh__cta">{t(SITE.nav.cta, lang)}</a>
+  </div>
+</header>
+
+<style>
+  .sh {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px var(--gutter);
+    transition: background 0.3s, backdrop-filter 0.3s, padding 0.3s, border-color 0.3s;
+    border-bottom: 1px solid transparent;
+  }
+  .sh.is-scrolled {
+    background: rgba(5, 6, 10, 0.72);
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    border-bottom-color: var(--edge);
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .sh__logo {
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: -0.05em;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .sh__logo span {
+    color: var(--glow);
+  }
+  .sh__actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .sh__langs {
+    display: flex;
+    gap: 4px;
+  }
+  .sh__lang {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mute);
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 999px;
+    transition: color 0.2s, background 0.2s;
+  }
+  .sh__lang:hover {
+    color: var(--ink);
+    background: var(--glass);
+  }
+  .sh__cta {
+    min-height: 42px;
+    font-size: 15px;
+    padding: 0 20px;
+  }
+  @media (max-width: 600px) {
+    .sh__lang {
+      padding: 8px 6px;
+    }
+  }
+</style>

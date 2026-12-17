@@ -1,19 +1,7 @@
 ---
-// Fuentes auto-hospedadas (servidas desde el propio dominio, sin terceros).
-// Sólo los pesos usados y el subset `latin` (cubre español e inglés: ñ, tildes,
-// ¿, ¡), para empaquetar lo mínimo imprescindible.
-import '@fontsource/archivo/latin-500.css';
-import '@fontsource/archivo/latin-600.css';
-import '@fontsource/archivo/latin-700.css';
-import '@fontsource/archivo/latin-800.css';
-import '@fontsource/archivo/latin-900.css';
-import '@fontsource/space-grotesk/latin-400.css';
-import '@fontsource/space-grotesk/latin-500.css';
-import '@fontsource/space-grotesk/latin-600.css';
-import '@fontsource/space-grotesk/latin-700.css';
-import '@fontsource/space-mono/latin-400.css';
-import '@fontsource/space-mono/latin-700.css';
-
+// Fuente auto-hospedada (servida desde el propio dominio, sin terceros): Inter
+// variable. El navegador solo descarga los subsets que usa (unicode-range).
+import '@fontsource-variable/inter/wght.css';
 import '../styles/global.css';
 import { BRAND, SEO_DEFAULT } from '../data/copy.ts';
 import { DEFAULT_LANG, OG_LOCALE, t } from '../data/i18n.ts';
@@ -36,9 +24,11 @@ interface Props {
    * y entonces no se declara ninguna alternativa.
    */
   alternates?: Alternates;
+  /** Clase del <body> (la portada usa `home`). */
+  bodyClass?: string;
 }
 
-const { title, description, schema = [], noindex = false, alternates = {} } = Astro.props;
+const { title, description, schema = [], noindex = false, alternates = {}, bodyClass } = Astro.props;
 
 // `Astro.currentLocale` sale del prefijo de la ruta (/en/…), con el castellano
 // como valor para la raíz. La prop `lang` sólo hace falta donde no hay prefijo
@@ -74,7 +64,7 @@ const jsonLd = [businessSchema(lang), webSiteSchema(lang), ...schema];
 
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
-    <meta name="theme-color" content="#0A0A0A" />
+    <meta name="theme-color" content="#05060a" />
     <link rel="canonical" href={canonical} />
     {
       /* Versiones por idioma. Cada página debe listarse a sí misma además de a
@@ -161,19 +151,19 @@ const jsonLd = [businessSchema(lang), webSiteSchema(lang), ...schema];
       )
     }
   </head>
-  <body>
+  <body class={bodyClass}>
     <slot />
 
     <CookieBanner />
 
     <script>
       import { initReveal } from '../scripts/reveal.ts';
-      import { initMenu } from '../scripts/menu.ts';
+      import { initHeader } from '../scripts/header.ts';
       import { initCookies } from '../scripts/cookies.ts';
 
       const boot = () => {
         initReveal();
-        initMenu();
+        initHeader();
         initCookies();
       };
 

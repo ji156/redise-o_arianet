@@ -179,10 +179,10 @@ export const STRIPE_LINKS: Record<string, string> = {
  */
 /** Descripción del negocio para el JSON-LD (`ProfessionalService`). */
 export const BUSINESS_DESCRIPTION: Bi = {
-  es: 'Estudio de diseño y programación de páginas web en Irún (Gipuzkoa). Páginas web a medida, tiendas online, branding y SEO local para negocios de Irún, Donostia-San Sebastián y toda Gipuzkoa.',
-  en: 'Web design and development studio based in Irún, Basque Country (Spain). Custom websites, online stores, branding and local SEO for small businesses.',
-  eu: 'Web orrien diseinu eta programazio estudioa Irunen (Gipuzkoa). Neurrira egindako web orriak, online dendak, brandinga eta tokiko SEOa Irungo, Donostiako eta Gipuzkoa osoko negozioentzat.',
-};
+  es: 'Estudio de diseño web y agentes de IA con sede en Irún (Gipuzkoa). Páginas web a medida, tiendas online y agentes de IA que atienden a clientes y automatizan el trabajo repetitivo, para empresas de toda España.',
+  en: 'Web design and AI agents studio based in Irún, Basque Country (Spain). Custom websites, online stores and AI agents that look after customers and automate repetitive work, for businesses across Spain.',
+  eu: 'Web diseinu eta AA agenteen estudioa, Irunen (Gipuzkoa). Neurrira egindako web orriak, online dendak eta bezeroak artatu eta lan errepikakorra automatizatzen duten AA agenteak, Espainia osoko enpresentzat.',
+}
 
 /** Nombre del catálogo de servicios del JSON-LD. */
 export const OFFER_CATALOG: Bi = {
@@ -193,14 +193,14 @@ export const OFFER_CATALOG: Bi = {
 
 export const SEO_DEFAULT: { title: Bi; description: Bi; imageAlt: Bi } = {
   title: {
-    es: 'Diseño de páginas web en Irún y Gipuzkoa | arianet',
-    en: 'Web design and development studio | arianet',
-    eu: 'Web orrien diseinua Irunen eta Gipuzkoan | arianet',
+    es: 'Diseño web y agentes de IA para empresas | arianet',
+    en: 'Websites and AI agents for businesses | arianet',
+    eu: 'Web diseinua eta AA agenteak enpresentzat | arianet',
   },
   description: {
-    es: 'Diseño y programación de páginas web en Irún. Webs a medida, tiendas online y SEO local para negocios de Irún, San Sebastián y Gipuzkoa. Desde 29 €/mes.',
-    en: 'Custom websites, online stores and SEO for small businesses. Remote studio based in Irún, Basque Country. Flat rate from €29/month, no lock-in.',
-    eu: 'Web orrien diseinua eta programazioa Irunen. Neurrira egindako webak, online dendak eta tokiko SEOa Irungo, Donostiako eta Gipuzkoako negozioentzat. 29 €/hilabetetik aurrera.',
+    es: 'Diseñamos páginas web a medida y creamos agentes de IA que atienden a tus clientes y hacen el trabajo repetitivo. Para empresas de toda España.',
+    en: 'Custom websites and AI agents that look after your customers and handle the repetitive work. For businesses across Spain.',
+    eu: 'Neurrira egindako web orriak diseinatzen ditugu, eta zure bezeroak artatu eta lan errepikakorra egiten duten AA agenteak sortzen ditugu. Espainia osoko enpresentzat.',
   },
   imageAlt: {
     es: `${BRAND} — estudio digital`,
@@ -398,6 +398,32 @@ export const services: {
 }[] = [
   {
     num: '01',
+    slug: 'agentes-ia',
+    title: {
+      es: 'Agentes de IA y automatización',
+      en: 'AI agents & automation',
+      eu: 'AA agenteak eta automatizazioa',
+    },
+    desc: {
+      es: 'Asistentes que atienden a tus clientes y hacen el trabajo repetitivo por ti.',
+      en: 'Assistants that look after your customers and do the repetitive work for you.',
+      eu: 'Zure bezeroak artatzen dituzten eta lan errepikakorra zure ordez egiten duten laguntzaileak.',
+    },
+    seo: {
+      title: {
+        es: 'Agentes de IA para empresas | Automatización',
+        en: 'AI agents for businesses | Automation',
+        eu: 'AA agenteak enpresentzat | Automatizazioa',
+      },
+      description: {
+        es: 'Creamos agentes de IA que contestan a tus clientes por WhatsApp o en tu web, reservan citas y automatizan emails, presupuestos e informes. Para empresas de toda España.',
+        en: 'We build AI agents that answer your customers on WhatsApp or your website, book appointments and automate emails, quotes and reports. For businesses across Spain.',
+        eu: 'Zure bezeroei WhatsAppen edo zure webean erantzuten dieten, hitzorduak hartzen dituzten eta emailak, aurrekontuak eta txostenak automatizatzen dituzten AA agenteak sortzen ditugu. Espainia osoko enpresentzat.',
+      },
+    },
+  },
+  {
+    num: '02',
     slug: 'branding',
     title: {
       es: 'Branding e identidad',
@@ -425,7 +451,7 @@ export const services: {
     },
   },
   {
-    num: '02',
+    num: '03',
     slug: 'diseno-web',
     title: { es: 'Diseño de páginas web', en: 'Web design', eu: 'Web orrien diseinua' },
     desc: {
@@ -452,7 +478,7 @@ export const services: {
     },
   },
   {
-    num: '03',
+    num: '04',
     slug: 'tiendas-online',
     title: { es: 'Tiendas online', en: 'Online stores', eu: 'Online dendak' },
     desc: {
@@ -468,15 +494,15 @@ export const services: {
       },
       description: {
         es:
-          'Creamos tu tienda online: catálogo, carrito, pagos seguros y panel para gestionarla tú. Para comercios de Irún, San Sebastián y toda Gipuzkoa. Desde 99 €/mes.',
+          'Creamos tu tienda online: catálogo, carrito, pagos seguros y un panel para gestionarla tú. Diseño a medida para comercios de toda España.',
         en:
-          'We build your online store: catalogue, cart, secure payments and a panel you manage yourself. Flat rate from €99/month, no lock-in.',
-          eu: 'Zure online denda sortzen dugu: katalogoa, saskia, ordainketa seguruak eta zuk kudeatzeko panela. Irungo, Donostiako eta Gipuzkoa osoko dendentzat. 99 €/hilabetetik aurrera.',
+          'We build your online store: catalogue, cart, secure payments and a panel you manage yourself. Custom-designed for shops across Spain.',
+          eu: 'Zure online denda sortzen dugu: katalogoa, saskia, ordainketa seguruak eta zuk kudeatzeko panela. Neurrira diseinatua, Espainia osoko dendentzat.',
       },
     },
   },
   {
-    num: '04',
+    num: '05',
     slug: 'landing-pages',
     title: { es: 'Landing pages', en: 'Landing pages', eu: 'Landing orriak' },
     desc: {
@@ -500,7 +526,7 @@ export const services: {
     },
   },
   {
-    num: '05',
+    num: '06',
     slug: 'ux-ui',
     title: { es: 'UX / UI de apps', en: 'App UX / UI', eu: 'Appen UX / UI' },
     desc: {
@@ -524,7 +550,7 @@ export const services: {
     },
   },
   {
-    num: '06',
+    num: '07',
     slug: 'apps-moviles',
     title: { es: 'Aplicaciones móviles', en: 'Mobile apps', eu: 'Mugikorreko aplikazioak' },
     desc: {
@@ -551,7 +577,7 @@ export const services: {
     },
   },
   {
-    num: '07',
+    num: '08',
     slug: 'seo',
     title: { es: 'SEO y posicionamiento', en: 'SEO', eu: 'SEOa eta posizionamendua' },
     desc: {
@@ -575,7 +601,7 @@ export const services: {
     },
   },
   {
-    num: '08',
+    num: '09',
     slug: 'mantenimiento',
     title: { es: 'Mantenimiento web', en: 'Maintenance', eu: 'Web mantentze-lanak' },
     desc: {
@@ -591,10 +617,10 @@ export const services: {
       },
       description: {
         es:
-          'Mantenimiento web mensual: actualizaciones, seguridad, copias de seguridad y soporte real. Incluido en la tarifa plana, sin permanencia. Estudio en Irún.',
+          'Mantenimiento web mensual: actualizaciones, seguridad, copias de seguridad y soporte real de las personas que hicieron tu web. Para empresas de toda España.',
         en:
-          'Monthly website maintenance: updates, security, backups and real support. Included in the flat rate, with no lock-in.',
-          eu: 'Hileroko web mantentze-lanak: eguneratzeak, segurtasuna, segurtasun-kopiak eta benetako laguntza. Tarifa lauan barne, iraunkortasunik gabe. Estudioa Irunen.',
+          'Monthly website maintenance: updates, security, backups and real support from the people who built your site.',
+          eu: 'Hileroko web mantentze-lanak: eguneratzeak, segurtasuna, segurtasun-kopiak eta zure weba egin zutenen benetako laguntza. Espainia osoko enpresentzat.',
       },
     },
   },
@@ -610,6 +636,46 @@ export type ServiceDetail = {
 };
 
 export const serviceDetails: ServiceDetail[] = [
+  {
+    slug: 'agentes-ia',
+    intro: {
+      es: 'Un agente de IA es un asistente que trabaja con tus datos y tus reglas. Contesta a tus clientes a cualquier hora, reserva citas, prepara presupuestos y se encarga del trabajo repetitivo que hoy te quita horas. Lo diseñamos para tu negocio, y tú decides qué hace solo y qué te deja para revisar.',
+      en: 'An AI agent is an assistant that works with your data and your rules. It answers your customers at any hour, books appointments, drafts quotes and takes care of the repetitive work that eats up your day. We design it for your business, and you decide what it does on its own and what it leaves for you to review.',
+      eu: 'AA agente bat zure datuekin eta zure arauekin lan egiten duen laguntzailea da. Zure bezeroei edozein ordutan erantzuten die, hitzorduak hartzen ditu, aurrekontuak prestatzen ditu eta gaur egun orduak kentzen dizkizun lan errepikakorraz arduratzen da. Zure negoziorako diseinatzen dugu, eta zuk erabakitzen duzu zer egiten duen bere kabuz eta zer uzten dizun berrikusteko.',
+    },
+    bullets: [
+      {
+        title: { es: 'Atención al cliente 24/7', en: '24/7 customer service', eu: 'Bezeroarentzako arreta 24/7' },
+        desc: {
+          es: 'Por WhatsApp, en tu web o en Instagram: responde dudas, reserva citas y hace seguimiento con tu tono.',
+          en: 'On WhatsApp, your website or Instagram: it answers questions, books appointments and follows up in your tone.',
+          eu: 'WhatsAppen, zure webean edo Instagramen: zalantzak argitzen ditu, hitzorduak hartzen ditu eta jarraipena egiten du zure tonuarekin.',
+        },
+      },
+      {
+        title: { es: 'Trabajo repetitivo, automatizado', en: 'Repetitive work, automated', eu: 'Lan errepikakorra, automatizatuta' },
+        desc: {
+          es: 'Emails, presupuestos, facturas, agenda e informes, preparados antes de que llegues.',
+          en: 'Emails, quotes, invoices, scheduling and reports, ready before you arrive.',
+          eu: 'Emailak, aurrekontuak, fakturak, agenda eta txostenak, zu iritsi aurretik prestatuta.',
+        },
+      },
+      {
+        title: { es: 'Con tus reglas y bajo control', en: 'Your rules, under your control', eu: 'Zure arauekin eta kontrolpean' },
+        desc: {
+          es: 'Conectado a tus herramientas, con límites claros y avisos cuando algo necesita tu visto bueno.',
+          en: 'Connected to your tools, with clear limits and alerts when something needs your approval.',
+          eu: 'Zure tresnei konektatuta, muga argiekin eta zerbaitek zure oniritzia behar duenean abisuekin.',
+        },
+      },
+    ],
+    example: null,
+    exampleNote: {
+      es: 'Cada agente se diseña a medida. Cuéntanos qué te quita tiempo y te proponemos por dónde empezar.',
+      en: 'Every agent is custom-built. Tell us what eats up your time and we will suggest where to start.',
+      eu: 'Agente bakoitza neurrira diseinatzen da. Kontaiguzu zerk kentzen dizun denbora eta nondik hasi proposatuko dizugu.',
+    },
+  },
   {
     slug: 'branding',
     intro: {
@@ -849,9 +915,9 @@ export const serviceDetails: ServiceDetail[] = [
   {
     slug: 'apps-moviles',
     intro: {
-      es: 'Desarrollamos aplicaciones nativas para iOS y Android: el diseño, la programación y la publicación en App Store y Google Play. A diferencia del resto de servicios, una app no entra en la tarifa plana — cada proyecto se presupuesta aparte, porque no se parece en nada al anterior.',
-      en: 'We build native apps for iOS and Android: the design, the development and the release on the App Store and Google Play. Unlike our other services, an app does not fit the flat rate — each project is quoted separately, because no two are alike.',
-      eu: 'iOS eta Androiderako aplikazio natiboak garatzen ditugu: diseinua, programazioa eta App Store eta Google Play-n argitaratzea. Gainerako zerbitzuak ez bezala, app bat ez da tarifa lauan sartzen — proiektu bakoitza aparte aurrekontatzen da, bata ez baita bestearen antzekoa.',
+      es: 'Desarrollamos aplicaciones nativas para iOS y Android: el diseño, la programación y la publicación en App Store y Google Play. Cada app se plantea aparte, porque no se parece en nada a la anterior: te damos un plan y un presupuesto por escrito antes de empezar.',
+      en: 'We build native apps for iOS and Android: the design, the development and the release on the App Store and Google Play. Each app is scoped separately, because no two are alike: you get a written plan and quote before we start.',
+      eu: 'iOS eta Androiderako aplikazio natiboak garatzen ditugu: diseinua, programazioa eta App Store eta Google Play-n argitaratzea. App bakoitza aparte planteatzen da, bata ez baita bestearen antzekoa: hasi aurretik plan bat eta aurrekontu bat ematen dizugu idatziz.',
     },
     bullets: [
       {
@@ -1519,32 +1585,28 @@ export const faqs: { q: Bi; a: Bi }[] = [
 
 /** Formulario "Empezar proyecto" (/empezar). */
 export const EMPEZAR = {
-  /* El title no reutiliza el H2 de la página ("CUÉNTANOS DE TU PROYECTO"): en
-     los resultados de Google se leería como un grito y no contiene ninguna
-     palabra que alguien busque. Ésta es la página de conversión — el title y la
-     descripción se escriben para quien está pidiendo presupuesto. */
   seo: {
     title: {
-      es: 'Pide presupuesto para tu web | arianet, Irún',
-      en: 'Get a quote for your website | arianet',
-      eu: 'Eskatu aurrekontua zure webarentzat | arianet, Irun',
+      es: 'Cuéntanos tu proyecto: web o agente de IA | arianet',
+      en: 'Tell us about your project: website or AI agent | arianet',
+      eu: 'Kontatu zure proiektua: weba edo AA agentea | arianet',
     },
     description: {
-      es: 'Cuéntanos qué necesitas y te enviamos presupuesto en menos de 24 horas, sin compromiso. Páginas web y tiendas online en Irún, San Sebastián y Gipuzkoa.',
-      en: 'Tell us what you need and we will send you a quote within 24 hours, no strings attached. Websites and online stores, built remotely from the Basque Country.',
-      eu: 'Kontatu iezaguzu zer behar duzun eta 24 ordu baino gutxiagoan bidaliko dizugu aurrekontua, konpromisorik gabe. Web orriak eta online dendak Irunen, Donostian eta Gipuzkoan.',
+      es: 'Cuéntanos qué necesitas, una web, una tienda online o un agente de IA, y te respondemos en menos de 24 horas, sin compromiso. Trabajamos con negocios de toda España.',
+      en: 'Tell us what you need, a website, an online store or an AI agent, and we will reply within 24 hours, no strings attached. We work with businesses all over Spain.',
+      eu: 'Kontatu zer behar duzun, web bat, online denda bat edo AA agente bat, eta 24 ordu baino gutxiagoan erantzungo dizugu, konpromisorik gabe. Espainia osoko negozioekin lan egiten dugu.',
     },
   },
-  label: { es: '(EMPEZAR PROYECTO)', en: '(START A PROJECT)', eu: '(PROIEKTUA HASI)' },
+  label: { es: 'Empezar un proyecto', en: 'Start a project', eu: 'Proiektu bat hasi' },
   h2: {
-    es: 'CUÉNTANOS DE TU PROYECTO',
-    en: 'TELL US ABOUT YOUR PROJECT',
-    eu: 'KONTATU IEZAGUZU ZURE PROIEKTUA',
+    es: 'Cuéntanos qué tienes en mente',
+    en: 'Tell us what you have in mind',
+    eu: 'Kontatu zer duzun buruan',
   },
   para: {
-    es: 'Unas pocas preguntas para entender qué necesitas. Sin ningún compromiso: te respondemos en menos de 24 horas.',
-    en: 'A few questions so we understand what you need. No commitment at all: we reply within 24 hours.',
-    eu: 'Galdera gutxi batzuk zer behar duzun ulertzeko. Inolako konpromisorik gabe: 24 ordu baino gutxiagoan erantzuten dizugu.',
+    es: 'Unas pocas preguntas para entender qué necesitas. Sin compromiso: te respondemos en menos de 24 horas y lo diseñamos contigo.',
+    en: 'A few questions so we understand what you need. No commitment: we reply within 24 hours and design it with you.',
+    eu: 'Galdera gutxi batzuk zer behar duzun ulertzeko. Konpromisorik gabe: 24 ordu baino gutxiagoan erantzuten dizugu eta zurekin batera diseinatzen dugu.',
   },
   back: { es: '← Volver al inicio', en: '← Back to home', eu: '← Hasierara itzuli' },
 
@@ -1585,9 +1647,9 @@ export const EMPEZAR = {
     num: '03',
     title: { es: 'Qué necesitas', en: 'What you need', eu: 'Zer behar duzun' },
     hint: {
-      es: 'Elige el plan que más se ajuste. Si no lo tienes claro, dínoslo y te aconsejamos nosotros.',
-      en: "Pick the plan that fits best. If you're not sure, tell us and we'll advise you.",
-      eu: 'Aukeratu ondoen egokitzen den plana. Argi ez baduzu, esaguzu eta guk aholkatuko dizugu.',
+      es: 'Elige lo que más se acerque. Si no lo tienes claro, te aconsejamos nosotros.',
+      en: "Pick what's closest. If you're not sure, we'll advise you.",
+      eu: 'Aukeratu gertuen dagoena. Argi ez baduzu, guk aholkatuko dizugu.',
     },
     unsure: {
       es: 'No lo tengo claro, aconsejadme',
@@ -1595,56 +1657,24 @@ export const EMPEZAR = {
       eu: 'Ez daukat argi, aholkatu iezadazue',
     },
   },
-  stepStyle: {
-    num: '04',
-    title: {
-      es: 'Qué estilo te gusta',
-      en: 'What style do you like',
-      eu: 'Zein estilo gustatzen zaizun',
-    },
-    hint: {
-      es: 'Son 3 proyectos reales nuestros, cada uno con una personalidad distinta. Elige el que más se acerque a lo que imaginas para ti.',
-      en: 'These are 3 real projects of ours, each with a different personality. Pick the one closest to what you imagine for yourself.',
-      eu: 'Gure 3 benetako proiektu dira, bakoitza nortasun desberdinarekin. Aukeratu zeuretzat irudikatzen duzunetik gertuen dagoena.',
-    },
-    unsure: {
-      es: 'No tengo preferencia, aconsejadme',
-      en: 'No preference, advise me',
-      eu: 'Ez dut lehentasunik, aholkatu iezadazue',
-    },
-  },
-  styles: [
-    {
-      slug: 'elegante',
-      label: { es: 'Elegante y premium', en: 'Elegant and premium', eu: 'Dotorea eta premium' },
-      image: '/work/supermercado-jonathan.jpg',
-    },
-    {
-      slug: 'atrevido',
-      label: {
-        es: 'Atrevido y con carácter',
-        en: 'Bold and full of character',
-        eu: 'Ausarta eta izaeraduna',
-      },
-      image: '/work/king-of-spain.jpg',
-    },
-    {
-      slug: 'minimalista',
-      label: { es: 'Limpio y minimalista', en: 'Clean and minimal', eu: 'Garbia eta minimalista' },
-      image: '/work/mejores-purificadores.jpg',
-    },
+  /** Opciones de "Qué necesitas". Sin precios: solo orientan la primera llamada. */
+  needs: [
+    { slug: 'web', label: { es: 'Una web nueva o renovada', en: 'A new or renewed website', eu: 'Web berri edo berritu bat' } },
+    { slug: 'tienda', label: { es: 'Una tienda online', en: 'An online store', eu: 'Online denda bat' } },
+    { slug: 'agente', label: { es: 'Un agente de IA', en: 'An AI agent', eu: 'AA agente bat' } },
+    { slug: 'web-agente', label: { es: 'Web y agente de IA', en: 'Website and AI agent', eu: 'Weba eta AA agentea' } },
   ],
   step4: {
-    num: '05',
+    num: '04',
     title: { es: 'Algo más', en: 'Anything else', eu: 'Beste zerbait' },
     notes: {
-      es: '¿Algo más que debamos saber? Referencias, plazos, lo que sea.',
-      en: 'Anything else we should know? References, timelines, anything at all.',
-      eu: 'Beste zerbait jakin behar dugu? Erreferentziak, epeak, edozer.',
+      es: '¿Algo más que debamos saber? Webs que te gusten, plazos, lo que sea.',
+      en: 'Anything else we should know? Sites you like, timelines, anything at all.',
+      eu: 'Beste zerbait jakin behar dugu? Gustuko webak, epeak, edozer.',
     },
   },
-  submit: { es: 'ENVIAR →', en: 'SEND →', eu: 'BIDALI →' },
-  sending: { es: 'ENVIANDO…', en: 'SENDING…', eu: 'BIDALTZEN…' },
+  submit: { es: 'Enviar', en: 'Send', eu: 'Bidali' },
+  sending: { es: 'Enviando…', en: 'Sending…', eu: 'Bidaltzen…' },
   required: { es: '* Campo obligatorio', en: '* Required field', eu: '* Nahitaezko eremua' },
 
   /** Aviso de error si falla el envío (API caída, sin red, etc.). */
@@ -1653,30 +1683,17 @@ export const EMPEZAR = {
     en: "We couldn't send your request. Check your connection and try again, or email us directly.",
     eu: 'Ezin izan dugu zure eskaera bidali. Egiaztatu zure konexioa eta saiatu berriro, edo idatzi iezaguzu zuzenean.',
   },
-  errorCta: { es: 'ESCRIBIR UN EMAIL →', en: 'SEND AN EMAIL →', eu: 'EMAIL BAT IDATZI →' },
+  errorCta: { es: 'Escribir un email →', en: 'Send an email →', eu: 'Email bat idatzi →' },
 
-  /** Panel final tras enviar (rama con plan elegido). */
-  donePlan: {
-    title: {
-      es: '¡Gracias! Pedido recibido.',
-      en: 'Thanks! Order received.',
-      eu: 'Eskerrik asko! Eskaera jasota.',
-    },
+  /** Panel final tras enviar. */
+  done: {
+    title: { es: '¡Gracias! Lo tenemos.', en: 'Thanks! Got it.', eu: 'Eskerrik asko! Jaso dugu.' },
     body: {
-      es: 'Hemos recibido tu pedido — en breve te llegará un email de confirmación. Te escribiremos en menos de 24 horas para poner en marcha tu web y acordar la forma de pago. No pagas nada por adelantado.',
-      en: "We've received your order — a confirmation email is on its way. We'll write to you within 24 hours to get your website started and arrange payment. You don't pay anything upfront.",
-      eu: 'Zure eskaera jaso dugu — laster helduko zaizu berrespen-email bat. 24 ordu baino gutxiagoan idatziko dizugu zure weba abian jartzeko eta ordaintzeko modua adosteko. Ez duzu ezer aurretik ordaintzen.',
+      es: 'En breve te llegará un email de confirmación. Te escribiremos en menos de 24 horas para hablar de tu proyecto, sin ningún compromiso.',
+      en: "A confirmation email is on its way. We'll write to you within 24 hours to talk about your project, with no commitment at all.",
+      eu: 'Laster helduko zaizu berrespen-email bat. 24 ordu baino gutxiagoan idatziko dizugu zure proiektuaz hitz egiteko, inolako konpromisorik gabe.',
     },
-  },
-
-  /** Panel final tras enviar (rama "no lo tengo claro"). */
-  doneUnsure: {
-    title: { es: '¡Gracias!', en: 'Thanks!', eu: 'Eskerrik asko!' },
-    body: {
-      es: 'Hemos recibido tu pedido y en breve te llegará un email de confirmación. Te responderemos en menos de 24 horas con el plan que mejor encaja contigo, antes de pedirte nada de pago.',
-      en: "We've received your order and a confirmation email is on its way. We'll get back to you within 24 hours with the plan that fits best, before asking for any payment.",
-      eu: 'Zure eskaera jaso dugu eta laster helduko zaizu berrespen-email bat. 24 ordu baino gutxiagoan erantzungo dizugu zuri ondoen egokitzen zaizun planarekin, ordainketarik eskatu aurretik.',
-    },
+    cta: { es: 'Volver al inicio', en: 'Back to home', eu: 'Hasierara itzuli' },
   },
 };
 
@@ -1724,13 +1741,13 @@ export const localPages: LocalPage[] = [
        Si las dos llevaran el mismo H1 competirían entre sí y Google elegiría
        una, normalmente la que no te interesa. */
     seo: {
-      title: 'Páginas web para negocios de Irún | Desde 29 €/mes',
+      title: 'Páginas web para negocios de Irún | arianet',
       description:
-        'Creamos páginas web y tiendas online para comercios, hostelería y pymes de Irún. Estudio local en el Bidasoa, tarifa plana desde 29 €/mes y sin permanencia.',
+        'Creamos páginas web, tiendas online y agentes de IA para comercios, hostelería y pymes de Irún. Estudio local en el Bidasoa, diseño a medida y trato directo.',
     },
     h1: {
-      line1: { es: 'PÁGINAS WEB', en: 'WEBSITES', eu: 'WEB ORRIAK' },
-      line2: { es: 'EN IRÚN', en: 'IN IRÚN', eu: 'IRUNEN' },
+      line1: { es: 'Páginas web', en: 'Websites', eu: 'Web orriak' },
+      line2: { es: 'en Irún', en: 'in Irún', eu: 'Irunen' },
     },
     intro: {
       es: 'Somos de Irún y trabajamos en remoto, sin oficina de cara al público. Eso no nos aleja de ti: significa que no pagas metros cuadrados vacíos y que puedes contratar tu web sin salir de tu negocio.',
@@ -1775,11 +1792,11 @@ export const localPages: LocalPage[] = [
       },
       {
         num: '04',
-        title: { es: 'Una cuota y ya está', en: 'One fee and done', eu: 'Kuota bat eta kito' },
+        title: { es: 'Nos encargamos de todo', en: 'We handle everything', eu: 'Guk eramaten dugu dena' },
         body: {
-          es: 'Nada de 1.500 € de golpe y luego arréglatelas. Una cuota fija desde 29 €/mes con el alojamiento, el certificado, el mantenimiento y los cambios dentro. Si un día no te interesa, te vas: no hay permanencia.',
-          en: "No €1,500 upfront and then you're on your own. A fixed fee from €29/mo with hosting, certificate, maintenance and changes included. If one day it stops making sense, you leave: there's no lock-in.",
-          eu: '1.500 € kolpetik eta gero moldatu zaitez, hori ez. Kuota finko bat 29 €/hilabetetik aurrera, ostatatzea, ziurtagiria, mantentze-lanak eta aldaketak barne. Egunen batean interesatzen ez bazaizu, joan egiten zara: ez dago iraunkortasunik.',
+          es: 'Nada de pagar de golpe y luego arréglatelas. Nos encargamos del alojamiento, el certificado, el mantenimiento y los cambios, para que tú solo te preocupes de tu negocio.',
+          en: "No paying upfront and then you're on your own. We take care of hosting, the certificate, maintenance and changes, so you only have to think about your business.",
+          eu: 'Ez kolpetik ordaindu eta gero moldatu zaitez. Ostatatzeaz, ziurtagiriaz, mantentze-lanez eta aldaketez arduratzen gara, zu zure negozioaz bakarrik arduratu zaitezen.',
         },
       },
     ],
@@ -1812,9 +1829,9 @@ export const localPages: LocalPage[] = [
           eu: 'Denda txikiekin egiten duzue lan ala enpresa handiekin bakarrik?',
         },
         a: {
-          es: 'Sobre todo con negocios pequeños y autónomos. El plan Esencial (29 €/mes) está pensado exactamente para eso: un comercio o un profesional que necesita una web decente y no puede soltar mil euros de entrada.',
-          en: 'Mostly with small businesses and freelancers. The Essential plan (€29/mo) is designed exactly for that: a shop or a professional who needs a decent website and cannot drop a thousand euros upfront.',
-          eu: 'Batez ere negozio txiki eta autonomoekin. Funtsezko plana (29 €/hilabetean) horretarako dago pentsatua, hain zuzen: web duin bat behar duen eta mila euro sarreran jarri ezin dituen denda edo profesional batentzat.',
+          es: 'Sobre todo con negocios pequeños y autónomos: un comercio o un profesional que necesita una web decente y un trato cercano. Adaptamos el proyecto a lo que de verdad necesitas.',
+          en: 'Mostly with small businesses and freelancers: a shop or a professional who needs a decent website and a personal service. We shape the project around what you actually need.',
+          eu: 'Batez ere negozio txiki eta autonomoekin: web duin bat eta tratu hurbila behar dituen denda edo profesional batekin. Proiektua benetan behar duzunera egokitzen dugu.',
         },
       },
     ],
@@ -1825,11 +1842,11 @@ export const localPages: LocalPage[] = [
     seo: {
       title: 'Diseño de páginas web en San Sebastián (Donostia)',
       description:
-        'Diseño y programación de páginas web para negocios de Donostia-San Sebastián. Estudio en Irún, a 20 minutos. Tarifa plana desde 29 €/mes, sin permanencia.',
+        'Diseño y programación de páginas web para negocios de Donostia-San Sebastián. Estudio en Irún, a 20 minutos. Webs a medida, tiendas online y agentes de IA.',
     },
     h1: {
-      line1: { es: 'DISEÑO WEB', en: 'WEB DESIGN', eu: 'WEB DISEINUA' },
-      line2: { es: 'EN DONOSTIA', en: 'IN DONOSTIA', eu: 'DONOSTIAN' },
+      line1: { es: 'Diseño web', en: 'Web design', eu: 'Web diseinua' },
+      line2: { es: 'en Donostia', en: 'in Donostia', eu: 'Donostian' },
     },
     intro: {
       es: 'Somos un estudio de Irún que trabaja con negocios de Donostia en remoto. Lo decimos claro desde el principio: no tenemos oficina en la ciudad ni te vamos a cobrar el sobreprecio de tenerla.',
@@ -1840,14 +1857,14 @@ export const localPages: LocalPage[] = [
       {
         num: '01',
         title: {
-          es: 'Sin precios de la Parte Vieja',
-          en: 'Without old-town prices',
-          eu: 'Parte Zaharreko preziorik gabe',
+          es: 'Sin sobrecostes de agencia',
+          en: 'Without agency overheads',
+          eu: 'Agentzia-gainkosturik gabe',
         },
         body: {
-          es: 'Una web de agencia en Donostia empieza en cuatro cifras y sigue con una factura de mantenimiento aparte. Nosotros trabajamos con tarifa plana: desde 29 €/mes con todo dentro. Mismo resultado, sin el sobrecoste de tener oficina en la Avenida.',
-          en: 'An agency website in Donostia starts in four figures and then adds a separate maintenance invoice. We work on a flat rate: from €29/mo with everything included. Same outcome, without the overhead of an office on the Avenida.',
-          eu: 'Donostian agentzia bateko web bat lau zifratan hasten da eta gero mantentze-faktura bat aparte dator. Guk tarifa lauarekin egiten dugu lan: 29 €/hilabetetik aurrera dena barne. Emaitza bera, Avenidan bulegoa edukitzearen gainkosturik gabe.',
+          es: 'Una web de agencia en Donostia suele llegar con una factura de mantenimiento aparte. Nosotros nos encargamos de todo, de principio a fin. Mismo resultado, sin el sobrecoste de tener oficina en la Avenida.',
+          en: 'An agency website in Donostia usually comes with a separate maintenance invoice. We take care of everything, end to end. Same outcome, without the overhead of an office on the Avenida.',
+          eu: 'Donostiako agentzia bateko webak mantentze-faktura bat ekarri ohi du aparte. Guk dena eramaten dugu, hasieratik amaierara. Emaitza bera, Avenidan bulegoa edukitzearen gainkosturik gabe.',
         },
       },
       {
@@ -1932,11 +1949,11 @@ export const localPages: LocalPage[] = [
     seo: {
       title: 'Diseño de páginas web en Hondarribia | arianet',
       description:
-        'Páginas web para restaurantes, hoteles y comercios de Hondarribia. Reservas, carta y multiidioma para el visitante. Estudio en Irún, desde 29 €/mes.',
+        'Páginas web para restaurantes, hoteles y comercios de Hondarribia. Reservas, carta, multiidioma para el visitante y agentes de IA que atienden por WhatsApp.',
     },
     h1: {
-      line1: { es: 'DISEÑO WEB', en: 'WEB DESIGN', eu: 'WEB DISEINUA' },
-      line2: { es: 'HONDARRIBIA', en: 'HONDARRIBIA', eu: 'HONDARRIBIA' },
+      line1: { es: 'Diseño web', en: 'Web design', eu: 'Web diseinua' },
+      line2: { es: 'en Hondarribia', en: 'in Hondarribia', eu: 'Hondarribian' },
     },
     intro: {
       es: 'Hondarribia vive del que viene de fuera, y el que viene de fuera te busca en el móvil antes de decidir dónde come o dónde duerme. Si a esa hora tu web no carga o no tiene la carta actualizada, ya has perdido la mesa.',
@@ -1986,14 +2003,14 @@ export const localPages: LocalPage[] = [
       {
         num: '04',
         title: {
-          es: 'Una cuota, no una inversión',
-          en: 'A fee, not an investment',
-          eu: 'Kuota bat, ez inbertsio bat',
+          es: 'Una web que trabaja todo el año',
+          en: 'A website that works all year',
+          eu: 'Urte osoan lan egiten duen weba',
         },
         body: {
-          es: 'Un negocio con temporada alta y baja no debería soltar mil euros de golpe por una web. Desde 29 €/mes con alojamiento, certificado y mantenimiento dentro, y sin permanencia si un invierno decides parar.',
-          en: 'A business with high and low seasons should not drop a thousand euros at once on a website. From €29/mo with hosting, certificate and maintenance included, and no lock-in if one winter you decide to stop.',
-          eu: 'Denboraldi altua eta baxua dituen negozio batek ez luke mila euro kolpetik bota behar web batengatik. 29 €/hilabetetik aurrera ostatatzea, ziurtagiria eta mantentze-lanak barne, eta iraunkortasunik gabe neguren batean gelditzea erabakitzen baduzu.',
+          es: 'Un negocio con temporada alta y baja necesita una web que trabaje todo el año sin darte trabajo: alojamiento, certificado y mantenimiento incluidos, y un asistente que atiende reservas aunque estés a tope.',
+          en: 'A business with high and low seasons needs a website that works all year without making work for you: hosting, certificate and maintenance included, plus an assistant that takes bookings even when you are flat out.',
+          eu: 'Denboraldi altua eta baxua dituen negozio batek urte osoan lan egiten duen eta lanik ematen ez dion weba behar du: ostatatzea, ziurtagiria eta mantentze-lanak barne, eta erreserbak hartzen dituen laguntzaile bat, lanez gainezka zaudenean ere.',
         },
       },
     ],
@@ -2036,11 +2053,11 @@ export const localPages: LocalPage[] = [
     seo: {
       title: 'Páginas web en Gipuzkoa | Diseño y programación',
       description:
-        'Diseño y programación de páginas web y tiendas online en Gipuzkoa. De Irún a Eibar, con tarifa plana desde 29 €/mes y sin permanencia. Estudio en Irún.',
+        'Diseño y programación de páginas web, tiendas online y agentes de IA en Gipuzkoa. De Irún a Eibar, con diseño a medida y trato directo. Estudio en Irún.',
     },
     h1: {
-      line1: { es: 'PÁGINAS WEB', en: 'WEBSITES', eu: 'WEB ORRIAK' },
-      line2: { es: 'EN GIPUZKOA', en: 'IN GIPUZKOA', eu: 'GIPUZKOAN' },
+      line1: { es: 'Páginas web', en: 'Websites', eu: 'Web orriak' },
+      line2: { es: 'en Gipuzkoa', en: 'in Gipuzkoa', eu: 'Gipuzkoan' },
     },
     intro: {
       es: 'Diseñamos y programamos páginas web para negocios de toda Gipuzkoa. Somos de Irún y trabajamos en remoto, así que estés en Tolosa, en Eibar o en Zarautz, el proceso es exactamente el mismo.',
@@ -2081,11 +2098,11 @@ export const localPages: LocalPage[] = [
       },
       {
         num: '04',
-        title: { es: 'Precio cerrado', en: 'A closed price', eu: 'Prezio itxia' },
+        title: { es: 'Plan claro desde el principio', en: 'A clear plan from day one', eu: 'Plan argia hasieratik' },
         body: {
-          es: 'Desde 29 €/mes más un alta única desde 49 €. Tienda online completa, 99 €/mes. Todo con alojamiento, SSL, mantenimiento y un número de cambios al mes incluidos. Sin permanencia y sin letra pequeña.',
-          en: 'From €29/mo plus a one-time setup from €49. A full online store, €99/mo. All with hosting, SSL, maintenance and a number of monthly changes included. No lock-in and no fine print.',
-          eu: '29 €/hilabetetik aurrera gehi 49 €-tik aurrerako hasierako kuota bakarra. Online denda osoa, 99 €/hilabetean. Dena ostatatzearekin, SSLarekin, mantentze-lanekin eta hileko aldaketa kopuru batekin barne. Iraunkortasunik eta letra txikirik gabe.',
+          es: 'Antes de empezar te damos un plan claro, con lo que incluye y los plazos. Sin letra pequeña y sin sorpresas a mitad de proyecto.',
+          en: 'Before we start, we give you a clear plan with what is included and the timelines. No fine print and no surprises halfway through.',
+          eu: 'Hasi aurretik plan argi bat ematen dizugu, zer sartzen den eta epeak zehaztuta. Letra txikirik gabe eta proiektuaren erdian ezustekorik gabe.',
         },
       },
     ],
@@ -2140,15 +2157,8 @@ export const LOCAL_PAGE = {
   back: { es: '← Volver al inicio', en: '← Back to home', eu: '← Hasierara itzuli' },
   servicesTitle: { es: 'Qué hacemos', en: 'What we do', eu: 'Zer egiten dugun' },
   faqTitle: { es: 'Preguntas frecuentes', en: 'Frequently asked', eu: 'Ohiko galderak' },
-  pricingTitle: { es: 'Cuánto cuesta', en: 'What it costs', eu: 'Zenbat balio duen' },
-  pricingCta: {
-    es: 'VER TODAS LAS TARIFAS →',
-    en: 'SEE ALL PLANS →',
-    eu: 'TARIFA GUZTIAK IKUSI →',
-  },
-  footerPricing: { es: 'Tarifas', en: 'Pricing', eu: 'Tarifak' },
   footerStart: { es: 'Empezar proyecto', en: 'Start a project', eu: 'Proiektua hasi' },
-  cta: { es: 'EMPEZAR PROYECTO →', en: 'START A PROJECT →', eu: 'PROIEKTUA HASI →' },
+  cta: { es: 'Empezar un proyecto', en: 'Start a project', eu: 'Proiektu bat hasi' },
   ctaNote: {
     es: 'Cuéntanos qué necesitas. Te respondemos en menos de 24 horas, sin compromiso.',
     en: 'Tell us what you need. We reply within 24 hours, no strings attached.',
@@ -2158,14 +2168,15 @@ export const LOCAL_PAGE = {
 
 /** Página 404. */
 export const NOT_FOUND = {
-  eyebrow: { es: '(ERROR 404)', en: '(ERROR 404)', eu: '(404 ERROREA)' },
+  eyebrow: { es: 'Error 404', en: 'Error 404', eu: '404 errorea' },
   title: { es: 'Página no encontrada', en: 'Page not found', eu: 'Ez da orria aurkitu' },
   message: {
     es: 'La página que buscas no existe o se ha movido de sitio.',
     en: "The page you're looking for doesn't exist or has moved.",
     eu: 'Bilatzen ari zaren orria ez da existitzen edo lekuz aldatu da.',
   },
-  cta: { es: 'VOLVER AL INICIO →', en: 'BACK TO HOME →', eu: 'HASIERARA ITZULI →' },
+  cta: { es: 'Volver al inicio', en: 'Back to home', eu: 'Hasierara itzuli' },
+  start: { es: 'Empezar un proyecto', en: 'Start a project', eu: 'Proiektu bat hasi' },
 };
 
 /** Footer. */
