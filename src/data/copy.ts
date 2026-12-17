@@ -622,12 +622,12 @@ export const serviceDetails: ServiceDetail[] = [
         },
       },
     ],
-    example: {
-      name: 'Supermercado Jonathan',
-      url: 'https://supermercadojonathan.com',
-      image: '/work/supermercado-jonathan.jpg',
+    example: null,
+    exampleNote: {
+      es: 'Cada web se diseña a medida. Cuéntanos tu negocio y te enseñamos por dónde iría.',
+      en: "Every website is custom-designed. Tell us about your business and we'll show you where it could go.",
+      eu: 'Web bakoitza neurrira diseinatzen da. Kontaiguzu zure negozioa eta nondik joan litekeen erakutsiko dizugu.',
     },
-    exampleNote: { es: '', en: '' },
   },
   {
     slug: 'tiendas-online',
@@ -674,12 +674,12 @@ export const serviceDetails: ServiceDetail[] = [
         },
       },
     ],
-    example: {
-      name: 'Supermercado Jonathan',
-      url: 'https://supermercadojonathan.com',
-      image: '/work/supermercado-jonathan.jpg',
+    example: null,
+    exampleNote: {
+      es: 'Cada web se diseña a medida. Cuéntanos tu negocio y te enseñamos por dónde iría.',
+      en: "Every website is custom-designed. Tell us about your business and we'll show you where it could go.",
+      eu: 'Web bakoitza neurrira diseinatzen da. Kontaiguzu zure negozioa eta nondik joan litekeen erakutsiko dizugu.',
     },
-    exampleNote: { es: '', en: '' },
   },
   {
     slug: 'landing-pages',
