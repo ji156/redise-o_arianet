@@ -445,7 +445,7 @@ export function initHome(): void {
     for (let k = 0; k < steps.length; k++) {
       if (id !== run) return;
       const key = steps[k];
-      $('status').textContent = `${D.ui.generating} · ${D.ui.steps[k]}`;
+      $('status').textContent = D.ui.steps[k];
       $(key).classList.add('show');
       if (key === 'ph') await typeTxt($('ph'), b.h, 32, id);
       if (key === 'pbtn') {

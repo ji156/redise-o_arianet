@@ -57,7 +57,7 @@ export const HOME = {
       eu: 'Adib.: web bat Bilboko Lola ile-apaindegirako',
     },
     inputLabel: { es: 'Describe tu negocio', en: 'Describe your business', eu: 'Deskribatu zure negozioa' },
-    submit: { es: 'Crear boceto', en: 'Create sketch', eu: 'Zirriborroa sortu' },
+    submit: { es: 'Ver una idea', en: 'See an idea', eu: 'Ideia bat ikusi' },
     try: { es: 'O prueba con un ejemplo:', en: 'Or try an example:', eu: 'Edo probatu adibide batekin:' },
     lead: {
       es: '¿Te gusta? Te preparamos la de verdad →',
@@ -65,9 +65,9 @@ export const HOME = {
       eu: 'Gustatzen zaizu? Benetakoa prestatuko dizugu →',
     },
     note: {
-      es: 'Boceto orientativo creado al momento. La web final se diseña a medida contigo.',
-      en: 'An indicative sketch created on the spot. The final website is custom-designed with you.',
-      eu: 'Une berean sortutako zirriborro orientagarria. Azken weba zurekin batera diseinatzen da, neurrira.',
+      es: 'Esto es solo una idea para inspirarte. Tu web la diseñamos contigo, desde cero.',
+      en: 'This is just an idea to inspire you. We design your website with you, from scratch.',
+      eu: 'Inspiratzeko ideia bat besterik ez da. Zure webgunea zurekin diseinatzen dugu, hutsetik.',
     },
   },
   agente: {
@@ -474,8 +474,7 @@ const SAMPLES: { chip: L3; text: L3 }[] = [
 ];
 
 const UI = {
-  analysing: { es: 'Analizando tu negocio…', en: 'Analysing your business…', eu: 'Zure negozioa aztertzen…' },
-  generating: { es: 'Generando', en: 'Generating', eu: 'Sortzen' },
+  analysing: { es: 'Preparando una idea…', en: 'Preparing an idea…', eu: 'Ideia bat prestatzen…' },
   steps: {
     es: ['Estructura', 'Imagen principal', 'Titular', 'Botón de contacto', 'Secciones', 'Asistente de IA'],
     en: ['Layout', 'Main image', 'Headline', 'Contact button', 'Sections', 'AI assistant'],
@@ -557,7 +556,6 @@ export function homeData(lang: Lang) {
     samples: SAMPLES.map((s) => ({ chip: s.chip[lang], text: s.text[lang] })),
     ui: {
       analysing: UI.analysing[lang],
-      generating: UI.generating[lang],
       steps: UI.steps[lang],
       tags: UI.tags[lang],
       search: UI.search[lang],
