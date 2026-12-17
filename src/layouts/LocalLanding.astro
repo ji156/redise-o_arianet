@@ -22,6 +22,7 @@ import {
   LOCAL_PAGE,
   localPages,
   SECTOR_DEMOS_READY,
+  SECTOR_DEMO_TEXT,
   sectorPages,
   services,
   type LocalPage,
@@ -80,6 +81,7 @@ const schema = [
 // rejilla de tarjetas de siempre.
 const hasDemo =
   isSector && !!page.demo && SECTOR_DEMOS_READY.includes(page.demo) && Astro.slots.has('demo');
+const demoText = hasDemo && page.demo ? SECTOR_DEMO_TEXT[page.demo] : undefined;
 
 const siblings = (isSector ? sectorPages : localPages).filter((p) => p.slug !== page.slug);
 ---
@@ -109,6 +111,14 @@ const siblings = (isSector ? sectorPages : localPages).filter((p) => p.slug !== 
       </h1>
       <p class="loc__intro">{t(page.intro, lang)}</p>
       <a href={startPath(lang)} class="btn btn--blue loc__cta">{t(LOCAL_PAGE.cta, lang)}</a>
+      {
+        demoText && (
+          <p class="sd-hint">
+            <span class="sd-mouse" aria-hidden="true" />
+            {demoText.hint}
+          </p>
+        )
+      }
     </section>
 
     {
@@ -159,6 +169,7 @@ const siblings = (isSector ? sectorPages : localPages).filter((p) => p.slug !== 
       <ul class="loc__chips">
         {page.nearby.map((n) => <li class="loc__chip">{n}</li>)}
       </ul>
+      {demoText && <p class="sd-note">{demoText.note}</p>}
     </section>
 
     <section class="loc__section" data-reveal>

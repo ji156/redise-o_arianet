@@ -9,6 +9,47 @@
    Sin JS: el texto se ve entero y, en escritorio, el móvil queda con la escena
    1 fija. La clase .sd-live la pone el script al arrancar. */
 
+/* ---------- aviso bajo la cabecera y nota de «ejemplo» ---------- */
+.sd-hint {
+  margin-top: 34px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: #7a7f96;
+}
+.sd-mouse {
+  width: 20px;
+  height: 32px;
+  border: 2px solid #7a7f96;
+  border-radius: 12px;
+  position: relative;
+  flex: none;
+}
+.sd-mouse::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 4px;
+  height: 6px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: #fff;
+  animation: sd-wh 1.6s infinite;
+}
+@keyframes sd-wh {
+  to {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+.sd-note {
+  font-size: 13px;
+  color: #7a7f96;
+  margin-top: 18px;
+}
+
 /* ---------- disposición ---------- */
 .sd-scrolly {
   margin-top: 60px;
@@ -1038,7 +1079,8 @@
   .sd *::before,
   .sd *::after,
   .sd-step,
-  .sd-pips button {
+  .sd-pips button,
+  .sd-mouse::after {
     animation: none !important;
     transition: none !important;
   }

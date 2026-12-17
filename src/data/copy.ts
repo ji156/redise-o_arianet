@@ -1729,6 +1729,17 @@ export type SectorDemoId = 'restaurantes' | 'clinicas' | 'inmobiliarias' | 'desp
 /** Demos que ya tienen escenas. Al implementar una nueva, añadirla aquí. */
 export const SECTOR_DEMOS_READY: SectorDemoId[] = ['restaurantes'];
 
+/**
+ * Textos que acompañan a cada demo fuera del móvil: el aviso bajo la cabecera,
+ * que invita a bajar, y la nota que aclara que las escenas son un ejemplo.
+ */
+export const SECTOR_DEMO_TEXT: Partial<Record<SectorDemoId, { hint: string; note: string }>> = {
+  restaurantes: {
+    hint: 'Baja y míralo funcionando en un restaurante de ejemplo',
+    note: 'Las escenas de esta página son un ejemplo con un restaurante ficticio. La web y el agente de tu restaurante los diseñamos contigo.',
+  },
+};
+
 export type LocalPage = {
   slug: string;
   /** Nombre corto para las migas de pan. Si falta, se usa el H1 entero. */
