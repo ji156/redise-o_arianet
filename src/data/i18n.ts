@@ -145,6 +145,16 @@ export const legalPath = (slug: string, lang: Lang): string =>
 /** Ruta de una landing local. Sólo existen en castellano (SEO local). */
 export const localPath = (slug: string): string => `/${slug}/`;
 
+/** Ruta de una landing por sector. Sólo existen en castellano. */
+export const sectorPath = (slug: string): string => `/sectores/${slug}/`;
+
+/**
+ * Destino de la miga «Sectores». No hay página /sectores/, así que apunta a la
+ * sección de sectores de la portada, que es donde se listan: un enlace a
+ * /sectores/ daría 404. Si algún día existe esa página, basta con cambiarlo aquí.
+ */
+export const sectorsIndexPath = (): string => '/#sectores';
+
 /* --- Alternativas por idioma (para los hreflang del <head>) --------------- */
 
 /** Rutas equivalentes de una misma página en todos los idiomas publicados. */

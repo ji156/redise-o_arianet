@@ -160,7 +160,7 @@ export function breadcrumbSchema(trail: { name: string; path: string }[]) {
   };
 }
 
-/** Servicio concreto prestado en una zona (páginas /servicios/* y landings locales). */
+/** Servicio concreto prestado en una zona (páginas /servicios/*, landings locales y de sector). */
 export function serviceSchema(opts: {
   name: string;
   description: string;
@@ -175,8 +175,10 @@ export function serviceSchema(opts: {
     url: `${SITE_URL}${opts.path}`,
     serviceType: opts.name,
     provider: { '@id': BUSINESS_ID },
-    areaServed: opts.area
-      ? { '@type': 'AdministrativeArea', name: opts.area }
-      : { '@type': 'Country', name: 'España' },
+    // 'España' (landings por sector) es un país, no una zona administrativa.
+    areaServed:
+      opts.area && opts.area !== 'España'
+        ? { '@type': 'AdministrativeArea', name: opts.area }
+        : { '@type': 'Country', name: 'España' },
   };
 }

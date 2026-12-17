@@ -1,0 +1,17 @@
+---
+// Landings por sector (/sectores/restaurantes/…). Sólo en castellano: reutilizan
+// el layout de las landings locales con `kind="sector"`.
+import LocalLanding from '../../layouts/LocalLanding.astro';
+import { sectorPages } from '../../data/copy.ts';
+
+export function getStaticPaths() {
+  return sectorPages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+---
+
+<LocalLanding page={page} kind="sector" />

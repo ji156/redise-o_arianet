@@ -1720,7 +1720,9 @@ export const CTA = {
  */
 export type LocalPage = {
   slug: string;
-  /** Nombre del municipio/zona tal cual va al `areaServed` del JSON-LD. */
+  /** Nombre corto para las migas de pan. Si falta, se usa el H1 entero. */
+  label?: string;
+  /** Municipio o zona tal cual va al `areaServed` del JSON-LD ('España' en las de sector). */
   area: string;
   seo: { title: string; description: string };
   h1: { line1: Bi; line2: Bi };
@@ -2158,8 +2160,129 @@ export const localPages: LocalPage[] = [
   },
 ];
 
-/** Textos de interfaz compartidos por las landings locales. */
+/**
+ * Landings por sector (/sectores/<slug>/).
+ *
+ * Reutilizan el tipo y el layout de las landings locales, pero su ámbito es
+ * nacional: `area` es 'España' y el JSON-LD lo declara como país. Existen sólo
+ * en castellano. Añadir un sector es añadir aquí su entrada: la ruta, el
+ * sitemap y el enlace desde la portada (ver `SECTOR_SLUGS` en home.ts) salen
+ * de este array.
+ */
+export const sectorPages: LocalPage[] = [
+  {
+    slug: 'restaurantes',
+    label: 'Restaurantes',
+    area: 'España',
+    seo: {
+      title: 'Página web y agente de IA para restaurantes | arianet',
+      description:
+        'Webs para restaurantes con carta, reservas directas y un agente de IA que contesta por WhatsApp. Para restaurantes y bares de toda España.',
+    },
+    h1: {
+      line1: { es: 'Webs y agentes de IA' },
+      line2: { es: 'para restaurantes' },
+    },
+    intro: {
+      es: 'Diseñamos webs para restaurantes y bares que llenan mesas, y agentes de IA que contestan reservas y preguntas por WhatsApp mientras tú estás en el servicio. Trabajamos en remoto con restaurantes de toda España desde nuestro estudio en Irún.',
+    },
+    blocks: [
+      {
+        num: '01',
+        title: { es: 'Una web que llena mesas' },
+        body: {
+          es: 'Quien busca dónde comer mira tres cosas antes de decidir: fotos, carta y cómo reservar. Si alguna falla, pasa al siguiente. Diseñamos tu web para que esas tres cosas estén a un toque en el móvil: fotos que transmiten cómo es tu cocina, la carta siempre actualizada con precios y alérgenos, y un botón de reserva visible en cada pantalla. Sin PDF que no se lee en el móvil y sin menús escondidos.',
+        },
+      },
+      {
+        num: '02',
+        title: { es: 'Reservas directas, sin comisiones' },
+        body: {
+          es: 'Las plataformas de reservas traen clientes, pero se quedan una parte de cada cubierto y de tus datos. Con una web propia bien posicionada y reserva directa, cada vez más clientes reservan contigo sin intermediarios. Integramos el sistema de reservas que ya usas o te ayudamos a elegir uno, y lo conectamos con tu web y tu WhatsApp.',
+        },
+      },
+      {
+        num: '03',
+        title: { es: 'Un agente de IA que atiende el WhatsApp en pleno servicio' },
+        body: {
+          es: 'A las nueve de la noche, con la sala llena, nadie puede contestar el teléfono ni el WhatsApp. Un agente de IA puede hacerlo por ti: confirma reservas, responde si hay mesa para seis el sábado, informa de horarios, alérgenos y aparcamiento, y gestiona peticiones de grupos o eventos. Trabaja con tus datos y tus normas. Lo que no sabe resolver, te lo deja anotado para que lo revises.',
+        },
+      },
+      {
+        num: '04',
+        title: { es: 'Carta, alérgenos e idiomas al día' },
+        body: {
+          es: 'Cambias la carta, el menú del día o los platos de temporada, y la web tiene que reflejarlo ese mismo día. Te dejamos una forma sencilla de actualizarla, o lo hacemos nosotros cuando nos escribes. Si recibes turistas, montamos la carta en los idiomas que necesites, con la información de alérgenos que exige la normativa.',
+        },
+      },
+      {
+        num: '05',
+        title: { es: 'Que te encuentren cuando buscan dónde comer' },
+        body: {
+          es: 'La mayoría de los clientes nuevos llegan desde Google y Google Maps. Preparamos tu web para el posicionamiento local: datos de empresa coherentes con tu ficha de Google, una página que carga rápido en el móvil y textos que responden a lo que la gente busca en tu zona, como el tipo de cocina, el barrio o si tienes terraza.',
+        },
+      },
+      {
+        num: '06',
+        title: { es: 'Reseñas atendidas sin perder tiempo' },
+        body: {
+          es: 'Responder a las reseñas mejora tu imagen y tu posición en el mapa, pero pocas veces hay tiempo. El agente puede preparar respuestas a las reseñas nuevas con el tono de tu casa, para que tú solo las revises y las publiques. Tú siempre tienes la última palabra.',
+        },
+      },
+    ],
+    nearbyLabel: { es: 'Lo que puede hacer tu agente' },
+    nearby: [
+      'Reservas por WhatsApp',
+      'Mesas para grupos',
+      'Horarios y cómo llegar',
+      'Alérgenos',
+      'Pedidos para llevar',
+      'Respuestas a reseñas',
+    ],
+    faqs: [
+      {
+        q: { es: '¿El agente sustituye a mi personal?' },
+        a: {
+          es: 'No. Se encarga de las preguntas repetitivas y de las reservas sencillas para que tu equipo pueda atender a quien está en la sala. Las peticiones especiales o dudosas te las deja para que decidas tú.',
+        },
+      },
+      {
+        q: { es: '¿Funciona con mi WhatsApp actual?' },
+        a: {
+          es: 'Se conecta a través de WhatsApp Business. Te explicamos qué opción encaja con tu negocio y nos encargamos de la configuración.',
+        },
+      },
+      {
+        q: { es: '¿Y si el agente no sabe algo?' },
+        a: {
+          es: 'Responde que lo consultará con el restaurante y te avisa. Tú decides qué temas puede contestar solo y cuáles no, y puedes cambiarlo cuando quieras.',
+        },
+      },
+      {
+        q: { es: '¿Trabajáis con restaurantes fuera del País Vasco?' },
+        a: {
+          es: 'Sí. Trabajamos en remoto con restaurantes de toda España. Todo se lleva por videollamada, email y WhatsApp, sin que tengas que desplazarte.',
+        },
+      },
+      {
+        q: { es: '¿Puedo empezar solo con la web y añadir el agente después?' },
+        a: {
+          es: 'Sí. Muchos negocios empiezan con la web y añaden el agente cuando ven dónde se les va el tiempo. Lo preparamos todo para que el paso sea sencillo.',
+        },
+      },
+      {
+        q: { es: '¿Cuánto cuesta?' },
+        a: {
+          es: 'Depende de lo que necesites. Nos cuentas cómo funciona tu restaurante y te preparamos un presupuesto cerrado y por escrito, sin compromiso.',
+        },
+      },
+    ],
+  },
+];
+
+/** Textos de interfaz compartidos por las landings locales y de sector. */
 export const LOCAL_PAGE = {
+  sectors: { es: 'Sectores', en: 'Sectors', eu: 'Sektoreak' },
   back: { es: '← Volver al inicio', en: '← Back to home', eu: '← Hasierara itzuli' },
   servicesTitle: { es: 'Qué hacemos', en: 'What we do', eu: 'Zer egiten dugun' },
   faqTitle: { es: 'Preguntas frecuentes', en: 'Frequently asked', eu: 'Ohiko galderak' },

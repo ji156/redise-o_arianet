@@ -7,28 +7,55 @@
  * sustituida: el texto de cada bloque, las FAQ y los municipios cercanos vienen
  * de `localPages` y hablan de cosas distintas en cada una.
  *
+ * También pinta las landings por sector (/sectores/<slug>/, `kind="sector"`):
+ * mismo esqueleto, con ruta, migas y páginas hermanas propias.
+ *
  * Usa la cabecera y el pie comunes del rediseño (SiteHeader / SiteFooter).
  * Sin precios: la sección de tarifas se retiró en el rediseño de 2026-12.
  */
 import Base from './Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { NAV, BRAND, LOCAL_PAGE, localPages, services, type LocalPage } from '../data/copy.ts';
+import {
+  NAV,
+  BRAND,
+  LOCAL_PAGE,
+  localPages,
+  sectorPages,
+  services,
+  type LocalPage,
+} from '../data/copy.ts';
 import { breadcrumbSchema, faqSchema, serviceSchema } from '../data/schema.ts';
-import { homePath, langOf, localPath, servicePath, startPath, t } from '../data/i18n.ts';
+import {
+  homePath,
+  langOf,
+  localPath,
+  sectorPath,
+  sectorsIndexPath,
+  servicePath,
+  startPath,
+  t,
+} from '../data/i18n.ts';
 
 interface Props {
   page: LocalPage;
+  /** `sector` para las landings de /sectores/. Por defecto, landing local. */
+  kind?: 'local' | 'sector';
 }
 
-const { page } = Astro.props;
+const { page, kind = 'local' } = Astro.props;
+const isSector = kind === 'sector';
 const lang = langOf(Astro.currentLocale);
 
 // Estas landings existen sólo en castellano (son SEO local), así que no se pasa
 // `alternates` a Base: sin alternativas no se declara ningún hreflang, y el
 // selector de idioma del encabezado lleva a la portada del otro idioma.
-const path = localPath(page.slug);
+const pathOf = isSector ? sectorPath : localPath;
+const path = pathOf(page.slug);
 const heading = `${t(page.h1.line1, lang)} ${t(page.h1.line2, lang)}`;
+
+// Última miga: el nombre corto si la página lo declara (sectores), o el H1.
+const crumb = page.label ?? heading;
 
 const schema = [
   serviceSchema({
@@ -39,14 +66,15 @@ const schema = [
   }),
   breadcrumbSchema([
     { name: t(NAV.home, lang), path: homePath(lang) },
-    { name: heading, path },
+    ...(isSector ? [{ name: t(LOCAL_PAGE.sectors, lang), path: sectorsIndexPath() }] : []),
+    { name: crumb, path },
   ]),
   faqSchema(page.faqs),
 ];
 
-// Las otras zonas, enlazadas al final: enlazado lateral entre landings
-// hermanas en vez de dejarlas colgando sólo del pie.
-const siblings = localPages.filter((p) => p.slug !== page.slug);
+// Las otras zonas (o los otros sectores), enlazadas al final: enlazado lateral
+// entre landings hermanas en vez de dejarlas colgando sólo del pie.
+const siblings = (isSector ? sectorPages : localPages).filter((p) => p.slug !== page.slug);
 ---
 
 <Base title={page.seo.title} description={page.seo.description} schema={schema}>
@@ -56,7 +84,15 @@ const siblings = localPages.filter((p) => p.slug !== page.slug);
     <nav class="loc__crumbs" aria-label="Migas de pan">
       <a href={homePath(lang)}>{BRAND}</a>
       <span aria-hidden="true">/</span>
-      <span aria-current="page">{heading}</span>
+      {
+        isSector && (
+          <>
+            <a href={sectorsIndexPath()}>{t(LOCAL_PAGE.sectors, lang)}</a>
+            <span aria-hidden="true">/</span>
+          </>
+        )
+      }
+      <span aria-current="page">{crumb}</span>
     </nav>
 
     <section class="loc__hero">
@@ -111,9 +147,13 @@ const siblings = localPages.filter((p) => p.slug !== page.slug);
     <section class="loc__final" data-reveal>
       <p class="loc__final-note">{t(LOCAL_PAGE.ctaNote, lang)}</p>
       <a href={startPath(lang)} class="btn btn--blue">{t(LOCAL_PAGE.cta, lang)}</a>
-      <div class="loc__siblings">
-        {siblings.map((s) => <a href={localPath(s.slug)}>{`${t(s.h1.line1, lang)} ${t(s.h1.line2, lang)}`}</a>)}
-      </div>
+      {
+        siblings.length > 0 && (
+          <div class="loc__siblings">
+            {siblings.map((s) => <a href={pathOf(s.slug)}>{`${t(s.h1.line1, lang)} ${t(s.h1.line2, lang)}`}</a>)}
+          </div>
+        )
+      }
     </section>
   </main>
 
