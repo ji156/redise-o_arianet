@@ -20,7 +20,6 @@ import {
   CONTACT,
   OFFER_CATALOG,
   SITE_URL,
-  faqs,
   services,
   type Bi,
 } from './copy.ts';
@@ -134,7 +133,7 @@ export function webSiteSchema(lang: Lang = DEFAULT_LANG) {
  * FAQ. Google exige que cada pregunta esté también VISIBLE en la página: por eso
  * se genera desde el mismo array que renderiza la sección, nunca a mano.
  */
-export function faqSchema(items: { q: Bi; a: Bi }[] = faqs, lang: Lang = DEFAULT_LANG) {
+export function faqSchema(items: { q: Bi; a: Bi }[], lang: Lang = DEFAULT_LANG) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',

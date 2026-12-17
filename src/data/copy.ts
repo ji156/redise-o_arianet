@@ -9,8 +9,6 @@
  *  - BRAND ............ nombre del estudio
  *  - CONTACT.email .... email de contacto (mailto)
  *  - CONTACT.social ... redes
- *  - plans[].price .... tarifas vigentes (29 / 59 / 99 / 199 €)
- *  - STRIPE_LINKS ..... Payment Links de Stripe, uno por plan (ver comentario junto al objeto)
  */
 
 /**
@@ -142,31 +140,6 @@ export const areas: { num: string; name: string; href: string | null; desc: Bi }
   },
 ];
 
-/**
- * Payment Links de Stripe — PLACEHOLDERS, sustituir por los reales.
- *
- * AHORA MISMO NO SE USA: el botón de suscripción del panel post-envío de
- * /empezar se retiró temporalmente (la contratación se cierra por email tras
- * recibir el formulario). Cuando existan los Payment Links reales, volver a
- * enlazarlo en `empezar.astro` (#pform-stripe-link) y `empezar-form.ts`.
- *
- * Para cada plan, crea en el panel de Stripe (Payment Links → Crear) un enlace
- * de pago para el precio recurrente correspondiente, con:
- *  - Modo suscripción, precio mensual igual al de `plans[].price`.
- *  - Periodo de prueba: 60-90 días (más que suficiente para cualquier plazo de
- *    entrega). El primer cobro no ocurre hasta que el trial termina.
- *  - El día que la web esté en producción: Stripe → Clientes → esa suscripción
- *    → "Finalizar prueba ahora". Se factura automáticamente ese mismo día.
- *  - La alta única (`plans[].alta`) puede cobrarse aparte como "importe único
- *    adicional" en el propio Payment Link, o facturarse a mano — a tu criterio.
- */
-export const STRIPE_LINKS: Record<string, string> = {
-  esencial: 'https://buy.stripe.com/PENDIENTE_ESENCIAL',
-  profesional: 'https://buy.stripe.com/PENDIENTE_PROFESIONAL',
-  'tienda-online': 'https://buy.stripe.com/PENDIENTE_TIENDA_ONLINE',
-  premium: 'https://buy.stripe.com/PENDIENTE_PREMIUM',
-};
-
 /** Barra meta del hero. */
 /**
  * Título y descripción de respaldo, para cualquier página que no pase los
@@ -225,7 +198,6 @@ export const NAV = {
     { href: '#servicios', label: { es: 'SERVICIOS', en: 'SERVICES', eu: 'ZERBITZUAK' } },
     { href: '#proyectos', label: { es: 'QUÉ INCLUYE', en: 'WHAT YOU GET', eu: 'ZER SARTZEN DEN' } },
     { href: '#proceso', label: { es: 'PROCESO', en: 'PROCESS', eu: 'PROZESUA' } },
-    { href: '#tarifas', label: { es: 'TARIFAS', en: 'PRICING', eu: 'TARIFAK' } },
     { href: '#faq', label: { es: 'FAQ', en: 'FAQ', eu: 'FAQ' } },
   ],
   cta: { es: 'HABLEMOS →', en: "LET'S TALK →", eu: 'HITZ EGIN DEZAGUN →' },
@@ -238,37 +210,6 @@ export const NAV = {
     open: { es: 'Abrir menú', en: 'Open menu', eu: 'Menua ireki' },
     close: { es: 'Cerrar menú', en: 'Close menu', eu: 'Menua itxi' },
   },
-};
-
-/** Hero. */
-export const HERO = {
-  status: {
-    es: 'DISPONIBLES PARA PROYECTOS',
-    en: 'OPEN FOR NEW PROJECTS',
-    eu: 'PROIEKTU BERRIETARAKO PREST',
-  },
-  whatWeDo: { es: 'QUÉ HACEMOS ↓', en: 'WHAT WE DO ↓', eu: 'ZER EGITEN DUGUN ↓' },
-  // El H1 lleva el término por el que queremos que nos encuentren + la ciudad:
-  // es la señal on-page con más peso de toda la home. Línea 1 sólida, línea 2
-  // outline (el contraste tipográfico del prototipo se mantiene).
-  h1: {
-    line1: { es: 'DISEÑO WEB', en: 'WEB DESIGN', eu: 'WEB DISEINUA' },
-    line2: { es: 'EN IRÚN', en: 'IN IRÚN', eu: 'IRUNEN' },
-  },
-  // Subtítulo bajo el H1: mete los sinónimos reales de búsqueda ("páginas web",
-  // "programación", "tiendas online") y las localidades sin recargar el H1.
-  subtitle: {
-    es: 'Diseño y programación de páginas web para negocios de Irún, Donostia-San Sebastián y toda Gipuzkoa. En remoto, también para el resto de España.',
-    en: 'Web design and development for businesses in Irún, Donostia-San Sebastián and across Gipuzkoa. Remotely, for the rest of Spain too.',
-    eu: 'Web orrien diseinua eta programazioa Irungo, Donostiako eta Gipuzkoa osoko negozioentzat. Urrunetik, Espainia osorako ere bai.',
-  },
-  paragraph: {
-    es: 'Construimos las webs que tu competencia va a querer copiar. Branding, páginas web y tiendas online, diseñadas desde cero. Tarifa plana desde 29 €/mes, sin permanencia.',
-    en: 'We build the websites your competitors will wish they had. Branding, websites and online stores, designed from scratch. Flat rate from €29/mo, no lock-in.',
-    eu: 'Zure lehiakideek kopiatu nahiko dituzten webak eraikitzen ditugu. Brandinga, web orriak eta online dendak, hutsetik diseinatuak. Tarifa laua 29 €/hilabetetik aurrera, iraunkortasunik gabe.',
-  },
-  ctaStart: { es: 'EMPEZAR PROYECTO →', en: 'START A PROJECT →', eu: 'PROIEKTUA HASI →' },
-  ctaPricing: { es: 'VER TARIFAS', en: 'SEE PRICING', eu: 'TARIFAK IKUSI' },
 };
 
 /** Índice del hero (columna izquierda). */
@@ -1108,45 +1049,6 @@ export const MANIFIESTO = {
   },
 };
 
-export const commitments: { title: Bi; sub: Bi }[] = [
-  {
-    title: {
-      es: 'Revisiones del diseño incluidas',
-      en: 'Design revisions included',
-      eu: 'Diseinu-berrikuspenak barne',
-    },
-    sub: {
-      es: 'Ajustamos el diseño contigo hasta su aprobación.',
-      en: 'We fine-tune the design with you until you approve it.',
-      eu: 'Diseinua zurekin batera doitzen dugu, onartu arte.',
-    },
-  },
-  {
-    title: { es: 'Entrega rápida', en: 'Fast delivery', eu: 'Entrega azkarra' },
-    sub: {
-      es: 'Plazos cortos, sin esperas eternas.',
-      en: 'Short timelines, no endless waits.',
-      eu: 'Epe laburrak, amaigabeko itxaronaldirik gabe.',
-    },
-  },
-  {
-    title: { es: 'Sin permanencias', en: 'No lock-ins', eu: 'Iraunkortasunik gabe' },
-    sub: {
-      es: 'Ni letra pequeña. Cero sorpresas.',
-      en: 'No fine print. Zero surprises.',
-      eu: 'Letra txikirik ez. Ezustekorik ez.',
-    },
-  },
-  {
-    title: { es: 'Dedicación total', en: 'Full dedication', eu: 'Erabateko dedikazioa' },
-    sub: {
-      es: 'Trato directo y foco en tu proyecto.',
-      en: 'Direct contact, focused on your project.',
-      eu: 'Harreman zuzena eta zure proiektuan jarritako arreta.',
-    },
-  },
-];
-
 /** Proceso. */
 export const PROCESO_INTRO = {
   label: { es: '(PROCESO / 03)', en: '(PROCESS / 03)', eu: '(PROZESUA / 03)' },
@@ -1192,200 +1094,6 @@ export const steps: { num: string; title: Bi; desc: Bi }[] = [
   },
 ];
 
-/** Tarifas. */
-export const TARIFAS_INTRO = {
-  label: { es: '(TARIFAS / 04)', en: '(PRICING / 04)', eu: '(TARIFAK / 04)' },
-  h2: { es: 'TARIFAS PLANAS', en: 'FLAT-RATE PLANS', eu: 'TARIFA LAUAK' },
-  para: {
-    es: 'Una cuota fija al mes. Hosting, SSL y mantenimiento — todo dentro. Sin facturas raras.',
-    en: 'One fixed fee a month. Hosting, SSL and maintenance — all in. No weird invoices.',
-    eu: 'Hileroko kuota finko bat. Hostinga, SSLa eta mantentze-lanak — dena barne. Faktura arrarorik gabe.',
-  },
-  from: { es: 'DESDE', en: 'FROM', eu: 'HEMENDIK AURRERA' },
-  perMonth: { es: '/mes', en: '/mo', eu: '/hil' },
-  altaLabel: { es: '+ alta única', en: '+ one-time setup', eu: '+ hasierako kuota' },
-  noAlta: { es: 'Sin cuota de alta, siempre', en: 'No setup fee, ever', eu: 'Hasierako kuotarik gabe, beti' },
-  altaFreePromo: {
-    es: 'Alta gratis por tiempo limitado',
-    en: 'Free setup for a limited time',
-    eu: 'Hasierako kuota doan, denbora mugatuz',
-  },
-  changesLabel: { es: 'CAMBIOS INCLUIDOS', en: 'INCLUDED CHANGES', eu: 'ALDAKETAK BARNE' },
-  cta: { es: 'EMPEZAR →', en: 'GET STARTED →', eu: 'HASI →' },
-  swipe: {
-    es: 'DESLIZA PARA VER LOS PLANES →',
-    en: 'SWIPE TO SEE THE PLANS →',
-    eu: 'LERRATU PLANAK IKUSTEKO →',
-  },
-  footnote: {
-    es: '* Precios sin IVA. Dominio sujeto a disponibilidad y precio, pago único aparte. Alta de puesta en marcha gratis por tiempo limitado. En Tienda online y Premium, gestionar tu catálogo desde tu propio panel no cuenta como cambio; las comisiones de la pasarela de pago las cobra directamente tu proveedor de pago. Sin permanencia — cancela cuando quieras.',
-    en: "* Prices exclude VAT. Domain subject to availability and price, one-time payment. Free setup for a limited time. On Online store and Premium, managing your catalogue from your own panel doesn't count as a change; payment gateway fees are charged directly by your payment provider. No lock-in — cancel whenever you want.",
-    eu: '* Prezioak BEZ gabe. Domeinua erabilgarritasunaren eta prezioaren mende, ordainketa bakarra aparte. Abian jartzeko hasierako kuota doan, denbora mugatuz. Online denda eta Premium planetan, zure katalogoa zure panelatik kudeatzea ez da aldaketatzat hartzen; ordainketa-pasabidearen komisioak zure ordainketa-hornitzaileak kobratzen ditu zuzenean. Iraunkortasunik gabe — utzi bertan behera nahi duzunean.',
-  },
-};
-
-export const plans: {
-  slug: string;
-  name: Bi;
-  tag: Bi | null;
-  price: string;
-  alta: string | null;
-  line: Bi;
-  items: Bi[];
-  changes: Bi;
-}[] = [
-  {
-    slug: 'esencial',
-    name: { es: 'Esencial', en: 'Essential', eu: 'Funtsezkoa' },
-    tag: null,
-    price: '29',
-    alta: '49',
-    line: {
-      es: 'Tu presencia online, lista y sin preocupaciones.',
-      en: 'Your online presence, sorted and worry-free.',
-      eu: 'Zure online presentzia, prest eta kezkarik gabe.',
-    },
-    items: [
-      { es: 'Web de hasta 5 páginas', en: 'Website up to 5 pages', eu: '5 orrialde arteko weba' },
-      { es: 'Hosting + SSL incluidos', en: 'Hosting + SSL included', eu: 'Hostinga + SSLa barne' },
-      { es: 'Dominio gestionado*', en: 'Managed domain*', eu: 'Domeinu kudeatua*' },
-      {
-        es: 'Mantenimiento y actualizaciones',
-        en: 'Maintenance & updates',
-        eu: 'Mantentze-lanak eta eguneratzeak',
-      },
-      { es: 'Soporte por email', en: 'Email support', eu: 'Laguntza emailez' },
-    ],
-    changes: {
-      es: 'Hasta 2 cambios de contenido/mes',
-      en: 'Up to 2 content changes/mo',
-      eu: 'Hilean 2 eduki-aldaketa arte',
-    },
-  },
-  {
-    slug: 'profesional',
-    name: { es: 'Profesional', en: 'Professional', eu: 'Profesionala' },
-    tag: { es: 'POPULAR', en: 'POPULAR', eu: 'POPULARRA' },
-    price: '59',
-    alta: '79',
-    line: {
-      es: 'Para negocios que quieren crecer en serio.',
-      en: 'For businesses that want to grow for real.',
-      eu: 'Benetan hazi nahi duten negozioentzat.',
-    },
-    items: [
-      { es: 'Todo lo de Esencial', en: 'Everything in Essential', eu: 'Funtsezkoaren guztia' },
-      { es: 'Hasta 15 páginas', en: 'Up to 15 pages', eu: '15 orrialde arte' },
-      { es: 'Blog y formularios', en: 'Blog and forms', eu: 'Bloga eta inprimakiak' },
-      {
-        es: 'SEO y velocidad optimizados',
-        en: 'SEO & speed optimized',
-        eu: 'SEOa eta abiadura optimizatuak',
-      },
-      { es: 'Soporte prioritario', en: 'Priority support', eu: 'Lehentasunezko laguntza' },
-    ],
-    changes: {
-      es: 'Hasta 5 cambios de contenido/mes',
-      en: 'Up to 5 content changes/mo',
-      eu: 'Hilean 5 eduki-aldaketa arte',
-    },
-  },
-  {
-    slug: 'tienda-online',
-    name: { es: 'Tienda online', en: 'Online store', eu: 'Online denda' },
-    tag: null,
-    price: '99',
-    alta: '129',
-    line: {
-      es: 'Vende online con login, carrito y pagos.',
-      en: 'Sell online with login, cart and payments.',
-      eu: 'Saldu online saioa hasteko aukerarekin, saskiarekin eta ordainketekin.',
-    },
-    items: [
-      {
-        es: 'Todo lo de Profesional',
-        en: 'Everything in Professional',
-        eu: 'Profesionalaren guztia',
-      },
-      {
-        es: 'Carrito y pasarela de pago',
-        en: 'Cart & payment gateway',
-        eu: 'Saskia eta ordainketa-pasabidea',
-      },
-      {
-        es: 'Login y área de clientes',
-        en: 'Login & customer area',
-        eu: 'Saioa hastea eta bezeroen gunea',
-      },
-      {
-        es: 'Panel propio para gestionar productos, variantes y stock',
-        en: 'Own dashboard for products, variants & stock',
-        eu: 'Produktuak, aldaerak eta stocka kudeatzeko panel propioa',
-      },
-      { es: 'Envíos por peso y zonas', en: 'Shipping by weight & zones', eu: 'Bidalketak pisuaren eta zonen arabera' },
-    ],
-    changes: {
-      es: 'Hasta 5 cambios de contenido/diseño al mes*',
-      en: 'Up to 5 content/design changes a month*',
-      eu: 'Hilean 5 eduki/diseinu aldaketa arte*',
-    },
-  },
-  {
-    slug: 'premium',
-    name: { es: 'Premium', en: 'Premium', eu: 'Premium' },
-    tag: { es: 'SIN ALTA', en: 'NO SETUP FEE', eu: 'HASIERAKO KUOTARIK EZ' },
-    price: '199',
-    alta: null,
-    line: {
-      es: 'Para negocios que se han quedado pequeños en Tienda online.',
-      en: 'For businesses that have outgrown Online store.',
-      eu: 'Online denda planean txiki geratu diren negozioentzat.',
-    },
-    items: [
-      {
-        es: 'Todo lo de Tienda online',
-        en: 'Everything in Online store',
-        eu: 'Online dendaren guztia',
-      },
-      {
-        es: 'Productos ilimitados en tu panel',
-        en: 'Unlimited products in your dashboard',
-        eu: 'Produktu mugagabeak zure panelean',
-      },
-      {
-        es: 'Conexión con marketplaces, CRM y email marketing',
-        en: 'Connect with marketplaces, CRM & email marketing',
-        eu: 'Konexioa marketplace, CRM eta email marketingarekin',
-      },
-      {
-        es: 'Tienda multiidioma y venta internacional',
-        en: 'Multilingual store & international sales',
-        eu: 'Denda eleaniztuna eta nazioarteko salmenta',
-      },
-      {
-        es: 'Informe mensual de rendimiento',
-        en: 'Monthly performance report',
-        eu: 'Hileroko errendimendu-txostena',
-      },
-      {
-        es: 'Soporte prioritario por WhatsApp/teléfono',
-        en: 'Priority WhatsApp/phone support',
-        eu: 'Lehentasunezko laguntza WhatsAppez/telefonoz',
-      },
-      {
-        es: 'Llamada mensual de seguimiento',
-        en: 'Monthly check-in call',
-        eu: 'Hileroko jarraipen-deia',
-      },
-    ],
-    changes: {
-      es: 'Hasta 12 cambios de contenido/diseño al mes',
-      en: 'Up to 12 content/design changes a month',
-      eu: 'Hilean 12 eduki/diseinu aldaketa arte',
-    },
-  },
-];
-
 /** FAQ. */
 export const FAQ_INTRO = {
   label: { es: '(FAQ / 05)', en: '(FAQ / 05)', eu: '(FAQ / 05)' },
@@ -1396,116 +1104,6 @@ export const FAQ_INTRO = {
     eu: 'Ia guztiek hasi aurretik galdetzen digutena. Beste zalantzarik duzu? Idatzi iezaguzu.',
   },
 };
-
-export const faqs: { q: Bi; a: Bi }[] = [
-  {
-    q: {
-      es: '¿Cuánto tarda un proyecto?',
-      en: 'How long does a project take?',
-      eu: 'Zenbat denbora behar du proiektu batek?',
-    },
-    a: {
-      es: 'Una landing puede estar lista en pocos días. Una web a medida o una tienda online depende del alcance: lo fijamos por escrito antes de empezar.',
-      en: 'A landing page can be ready in a few days. A custom site or online store depends on scope: we put it in writing before starting.',
-      eu: 'Landing bat egun gutxitan egon daiteke prest. Neurrirako web bat edo online denda bat irismenaren araberakoa da: idatziz finkatzen dugu hasi aurretik.',
-    },
-  },
-  {
-    q: {
-      es: '¿Qué incluye la cuota mensual?',
-      en: "What's included in the monthly fee?",
-      eu: 'Zer sartzen da hileroko kuotan?',
-    },
-    a: {
-      es: 'Hosting, certificado SSL, dominio gestionado, mantenimiento y actualizaciones. Una sola cuota fija, sin facturas sorpresa.',
-      en: 'Hosting, SSL certificate, managed domain, maintenance and updates. One fixed fee, no surprise invoices.',
-      eu: 'Hostinga, SSL ziurtagiria, domeinu kudeatua, mantentze-lanak eta eguneratzeak. Kuota finko bakarra, ezusteko fakturarik gabe.',
-    },
-  },
-  {
-    q: {
-      es: '¿Hay algún coste además de la cuota mensual?',
-      en: 'Is there any cost besides the monthly fee?',
-      eu: 'Hileroko kuotaz gain, beste kosturik badago?',
-    },
-    a: {
-      es: 'Ahora mismo no: la alta de puesta en marcha es gratis en todos los planes, por tiempo limitado en Esencial, Profesional y Tienda online (en Premium no se cobra nunca). Aparte de eso, únicamente el dominio es un pago aparte si lo compramos por ti. Sin sorpresas después.',
-      en: 'Not right now: the setup fee is free across all plans — for a limited time on Essential, Professional and Online store (on Premium we never charge it). Beyond that, only the domain is a separate payment if we buy it for you. No surprises after that.',
-      eu: 'Momentu honetan ez: hasierako kuota doan dago plan guztietan — denbora mugatuz Funtsezkoan, Profesionalean eta Online dendan (Premiumean ez da inoiz kobratzen). Horretaz aparte, domeinua bakarrik da aparteko ordainketa, guk zure izenean erosten badugu. Ondoren ezustekorik ez.',
-    },
-  },
-  {
-    q: { es: '¿Hay permanencia?', en: 'Is there a lock-in?', eu: 'Iraunkortasunik badago?' },
-    a: {
-      es: 'Ninguna. Sin permanencias ni letra pequeña: puedes cancelar cuando quieras.',
-      en: 'None. No lock-ins, no fine print: you can cancel whenever you want.',
-      eu: 'Bat ere ez. Iraunkortasunik eta letra txikirik gabe: nahi duzunean utz dezakezu.',
-    },
-  },
-  {
-    q: {
-      es: '¿Tengo que preocuparme del dominio o la parte técnica?',
-      en: 'Do I have to worry about the domain or the technical side?',
-      eu: 'Domeinuaz edo alde teknikoaz arduratu behar dut?',
-    },
-    a: {
-      es: 'No, de eso nos encargamos nosotros. Compramos el dominio por ti —es un pago único aparte de la cuota, ya que su precio depende del nombre que elijas— y desarrollamos y mantenemos toda la web en casa. Mientras sigas con tu tarifa plana, tu web está siempre online, actualizada y a punto — y si algún día decides no continuar, la damos de baja sin complicaciones.',
-      en: 'No, we take care of all that. We buy the domain for you —a one-time purchase separate from your monthly fee, since its price depends on the name you choose— and we build and maintain the whole site in-house. As long as you keep your flat-rate plan, your website stays online, updated and in shape — and if one day you decide not to continue, we take it down with no hassle.',
-      eu: 'Ez, horretaz guk arduratzen gara. Domeinua zure izenean erosten dugu —kuotatik aparteko ordainketa bakarra da, bere prezioa aukeratzen duzun izenaren araberakoa baita— eta web osoa etxean garatu eta mantentzen dugu. Zure tarifa lauarekin jarraitzen duzun bitartean, zure weba beti online, eguneratuta eta prest dago — eta egunen batean jarraitu nahi ez baduzu, konplikaziorik gabe kentzen dugu.',
-    },
-  },
-  {
-    q: {
-      es: '¿Hacéis cambios después del lanzamiento?',
-      en: 'Do you make changes after launch?',
-      eu: 'Aldaketarik egiten duzue abiarazi ondoren?',
-    },
-    a: {
-      es: 'Sí. Cada plan incluye un número de cambios de contenido al mes (2 en Esencial, 5 en Profesional y Tienda online, 12 en Premium), y seguimos contigo para que la web crezca con tu negocio.',
-      en: 'Yes. Each plan includes a number of monthly content changes (2 on Essential, 5 on Professional and Online store, 12 on Premium), and we stay with you so the site grows with your business.',
-      eu: 'Bai. Plan bakoitzak hilean eduki-aldaketa kopuru bat barne hartzen du (2 Funtsezkoan, 5 Profesionalean eta Online dendan, 12 Premiumean), eta zurekin jarraitzen dugu weba zure negozioarekin batera hazteko.',
-    },
-  },
-  {
-    q: {
-      es: '¿Y si ya tengo web o marca?',
-      en: 'What if I already have a site or brand?',
-      eu: 'Eta jada weba edo marka badut?',
-    },
-    a: {
-      es: 'Perfecto. Partimos de lo que ya tienes: rediseñamos, migramos o ampliamos sin empezar de cero salvo que tú quieras.',
-      en: "Great. We build on what you already have: redesign, migrate or extend — no starting from scratch unless you want to.",
-      eu: 'Ezin hobeto. Dagoeneko duzunetik abiatzen gara: berdiseinatu, migratu edo zabaldu egiten dugu, hutsetik hasi gabe, zuk hala nahi ezean.',
-    },
-  },
-  /* Las dos siguientes responden búsquedas locales reales ("cuánto cuesta una
-     página web en Irún", "diseñador web cerca de mí") y alimentan el JSON-LD
-     FAQPage, que es lo que Google puede desplegar bajo el resultado. */
-  {
-    q: {
-      es: '¿Cuánto cuesta una página web en Irún o San Sebastián?',
-      en: 'How much does a website cost in Irún or San Sebastián?',
-      eu: 'Zenbat balio du web orri batek Irunen edo Donostian?',
-    },
-    a: {
-      es: 'Con nosotros no pagas 1.500 € de golpe: trabajamos con tarifa plana desde 29 €/mes más un alta única desde 49 €, y ahí dentro va el diseño, el alojamiento, el SSL y el mantenimiento. Una web de comercio o restaurante suele encajar en el plan Esencial o Profesional; una tienda online, en el de 99 €/mes.',
-      en: "You don't pay €1,500 upfront: we work on a flat rate from €29/mo plus a one-time setup from €49, and that covers design, hosting, SSL and maintenance. A shop or restaurant site usually fits the Essential or Professional plan; an online store, the €99/mo one.",
-      eu: 'Gurekin ez duzu 1.500 € kolpetik ordaintzen: tarifa lauarekin egiten dugu lan, 29 €/hilabetetik aurrera eta 49 €-tik aurrerako hasierako kuota bakar batekin, eta hor barruan doaz diseinua, ostatatzea, SSLa eta mantentze-lanak. Denda edo jatetxe baten webak Funtsezko edo Profesional planean egiten du bat normalean; online denda batek, 99 €/hilabetekoan.',
-    },
-  },
-  {
-    q: {
-      es: '¿Trabajáis solo con negocios de Irún?',
-      en: 'Do you only work with businesses from Irún?',
-      eu: 'Irungo negozioekin bakarrik egiten duzue lan?',
-    },
-    a: {
-      es: 'No. Somos de Irún y de ahí viene buena parte de nuestros clientes, pero trabajamos en remoto: con toda Gipuzkoa —Donostia-San Sebastián, Hondarribia, Errenteria, Oiartzun, Pasaia, Lezo, Hernani— y con cualquier punto de España. Todo se lleva por videollamada, email y WhatsApp, sin que tengas que desplazarte a ningún sitio.',
-      en: 'No. We are from Irún and a good share of our clients are from here, but we work remotely: across Gipuzkoa —Donostia-San Sebastián, Hondarribia, Errenteria, Oiartzun, Pasaia, Lezo, Hernani— and anywhere in Spain. Everything runs over video call, email and WhatsApp, with no need for you to travel anywhere.',
-      eu: 'Ez. Irungoak gara eta gure bezeroen zati handi bat hemengoa da, baina urrunetik egiten dugu lan: Gipuzkoa osoarekin —Donostia, Hondarribia, Errenteria, Oiartzun, Pasaia, Lezo, Hernani— eta Espainiako edozein tokitarekin. Dena bideo-deiz, emailez eta WhatsAppez eramaten da, inora joan beharrik gabe.',
-    },
-  },
-];
 
 /** Formulario "Empezar proyecto" (/empezar). */
 export const EMPEZAR = {
@@ -2836,7 +2434,6 @@ export const FOOTER = {
       { href: '#servicios', label: { es: 'Servicios', en: 'Services', eu: 'Zerbitzuak' } },
       { href: '#proyectos', label: { es: 'Qué incluye', en: 'What you get', eu: 'Zer sartzen den' } },
       { href: '#proceso', label: { es: 'Proceso', en: 'Process', eu: 'Prozesua' } },
-      { href: '#tarifas', label: { es: 'Tarifas', en: 'Pricing', eu: 'Tarifak' } },
       { href: '#faq', label: { es: 'FAQ', en: 'FAQ', eu: 'FAQ' } },
     ],
   },
