@@ -635,7 +635,7 @@ export const SECTOR_DEMO_DATA: Partial<Record<SectorDemoId, SectorDemoData>> = {
           [
             '¿Me podéis hacer 50 piezas más?',
             [
-              ['a', 'Seguro que sí. Los precios y plazos de un pedido nuevo los confirma Carlos. Le paso tu petición y te escribe hoy.'],
+              ['a', 'Los precios y plazos de un pedido nuevo los confirma Carlos. Le paso tu petición y te escribe hoy.'],
               ['sys', 'Pasado a Carlos'],
             ],
           ],
