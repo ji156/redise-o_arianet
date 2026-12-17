@@ -1718,10 +1718,20 @@ export const CTA = {
  * las descarta (o penaliza). De ahí que cada bloque hable de cosas diferentes —
  * cercanía en Irún, precio y turismo en Donostia, cobertura en Gipuzkoa.
  */
+/**
+ * Demos interactivas disponibles para las landings por sector (el móvil con
+ * escenas de components/SectorDemo.astro). Los cuatro sectores previstos están
+ * ya en el tipo, pero sólo `restaurantes` tiene escenas: una página con un
+ * valor aún sin implementar se pinta sin demo, como una landing normal.
+ */
+export type SectorDemoId = 'restaurantes' | 'clinicas' | 'inmobiliarias' | 'despachos';
+
 export type LocalPage = {
   slug: string;
   /** Nombre corto para las migas de pan. Si falta, se usa el H1 entero. */
   label?: string;
+  /** Demo interactiva junto a los bloques. Sólo en landings por sector. */
+  demo?: SectorDemoId;
   /** Municipio o zona tal cual va al `areaServed` del JSON-LD ('España' en las de sector). */
   area: string;
   seo: { title: string; description: string };
@@ -2167,6 +2177,7 @@ export const sectorPages: LocalPage[] = [
   {
     slug: 'restaurantes',
     label: 'Restaurantes',
+    demo: 'restaurantes',
     area: 'España',
     seo: {
       title: 'Página web y agente de IA para restaurantes | arianet',
