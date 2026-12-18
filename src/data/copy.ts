@@ -2429,106 +2429,198 @@ export const sectorPages: LocalPage[] = [
     demo: 'despachos',
     area: 'España',
     seo: {
-      title: { es: 'Página web y agente de IA para asesorías y despachos | arianet' },
+      title: {
+        es: 'Página web y agente de IA para asesorías y despachos | arianet',
+        en: 'Website and AI agent for advisory and law firms | arianet',
+        eu: 'Weba eta IA agentea aholkularitza eta bulegoentzat | arianet',
+      },
       description: {
         es: 'Webs para asesorías, gestorías y despachos de abogados con primera consulta online, recogida de documentos y un agente de IA que atiende lo de siempre. Toda España.',
+        en: 'Websites for advisory, accountancy and law firms with online first consultation, document collection and an AI agent for routine questions. Across Spain.',
+        eu: 'Aholkularitza, gestoria eta abokatu-bulegoentzako webak: lehen kontsulta online, dokumentu-bilketa eta ohiko galderei erantzuten dien IA agentea. Espainia osoan.',
       },
     },
     h1: {
-      line1: { es: 'Webs y agentes de IA' },
-      line2: { es: 'para despachos' },
+      line1: {
+        es: 'Webs y agentes de IA',
+        en: 'Websites and AI agents',
+        eu: 'Webak eta IA agenteak',
+      },
+      line2: { es: 'para despachos', en: 'for professional firms', eu: 'bulegoentzat' },
     },
     intro: {
       es: 'Diseñamos webs y agentes de IA para asesorías, gestorías y despachos de abogados de toda España.',
+      en: 'We design websites and AI agents for advisory firms, accountancies and law firms across Spain.',
+      eu: 'Espainia osoko aholkularitza, gestoria eta abokatu-bulegoentzako webak eta IA agenteak diseinatzen ditugu.',
     },
     blocks: [
       {
         num: '01',
-        title: { es: 'Una web que da confianza antes de la primera llamada' },
+        title: {
+          es: 'Una web que da confianza antes de la primera llamada',
+          en: 'A website that builds trust before the first call',
+          eu: 'Lehen deiaren aurretik konfiantza ematen duen weba',
+        },
         body: {
           es: 'Nadie elige asesor o abogado a la ligera. Tu web tiene que dejar claro qué haces, para quién y cómo trabajas: áreas explicadas sin jerga, el equipo con nombre y cara, y una forma sencilla de pedir una primera consulta. Una web seria y cuidada dice mucho de cómo vas a llevar los asuntos de tu cliente.',
+          en: 'Nobody chooses an adviser or a lawyer lightly. Your website has to make clear what you do, who for and how you work: practice areas explained without jargon, the team with names and faces, and a simple way to request a first consultation. A serious, well-kept website says a lot about how you will handle your client\'s affairs.',
+          eu: 'Inork ez du aholkularia edo abokatua arinkeriaz aukeratzen. Zure webak argi utzi behar du zer egiten duzun, norentzat eta nola lan egiten duzun: arloak hizkera teknikorik gabe azalduta, taldea izenarekin eta aurpegiarekin, eta lehen kontsulta eskatzeko modu erraz bat. Web serio eta zaindu batek asko esaten du zure bezeroaren gaiak nola eramango dituzun.',
         },
       },
       {
         num: '02',
-        title: { es: 'Primera consulta sin llamadas perdidas' },
+        title: {
+          es: 'Primera consulta sin llamadas perdidas',
+          en: 'First consultations without missed calls',
+          eu: 'Lehen kontsulta, galdutako deirik gabe',
+        },
         body: {
           es: 'Un formulario guiado pregunta lo justo: si es particular, autónomo o empresa, de qué tema se trata y cuándo le viene bien. El cliente elige hueco en tu agenda y recibe la confirmación con la lista de lo que tiene que traer. Tú llegas a la reunión sabiendo de qué va.',
+          en: 'A guided form asks only what is needed: whether they are an individual, self-employed or a company, what the matter is about and when suits them. The client picks a slot in your calendar and gets a confirmation with the list of what to bring. You arrive at the meeting knowing what it is about.',
+          eu: 'Formulario gidatu batek behar-beharrezkoa galdetzen du: partikularra, autonomoa edo enpresa den, zer gairi buruz den eta noiz datorkion ondo. Bezeroak zure agendan tartea aukeratzen du eta baieztapena jasotzen du, ekarri behar duenaren zerrendarekin. Zu bilerara zertaz den jakinda iristen zara.',
         },
       },
       {
         num: '03',
-        title: { es: 'Un agente de IA que contesta lo de siempre' },
+        title: {
+          es: 'Un agente de IA que contesta lo de siempre',
+          en: 'An AI agent that answers the usual questions',
+          eu: 'Betiko galderei erantzuten dien IA agentea',
+        },
         body: {
           es: 'Horarios, plazos generales, qué documentos hacen falta para la renta, cómo enviar una factura. Un agente de IA responde a esas preguntas repetidas por WhatsApp o por la web, con tus datos y tus normas. No da asesoramiento sobre casos concretos: cuando una consulta lo necesita, la pasa a la persona adecuada del despacho y lo deja anotado.',
+          en: 'Opening hours, general deadlines, which documents are needed for the income tax return, how to send an invoice. An AI agent answers those repeated questions on WhatsApp or on the website, with your information and your rules. It does not give advice on specific cases: when a query needs it, it passes it on to the right person at the firm and leaves a note.',
+          eu: 'Ordutegiak, epe orokorrak, errenta-aitorpenerako zer dokumentu behar diren, faktura bat nola bidali. IA agente batek behin eta berriz egiten diren galdera horiei erantzuten die WhatsApp bidez edo webean, zure datuekin eta zure arauekin. Ez du kasu zehatzei buruzko aholkurik ematen: kontsulta batek hori behar duenean, bulegoko pertsona egokiari pasatzen dio eta idatziz jasota uzten du.',
         },
       },
       {
         num: '04',
-        title: { es: 'Documentación y plazos sin perseguir a nadie' },
+        title: {
+          es: 'Documentación y plazos sin perseguir a nadie',
+          en: 'Documents and deadlines without chasing anyone',
+          eu: 'Dokumentazioa eta epeak, inoren atzetik ibili gabe',
+        },
         body: {
           es: 'Buena parte del trabajo de un despacho es esperar papeles. El agente sabe qué documentos faltan en cada expediente, se los pide al cliente por WhatsApp o email, le recuerda los plazos y le permite enviarlos de forma segura. Tú solo revisas cuando todo está completo.',
+          en: 'A good part of a firm\'s work is waiting for paperwork. The agent knows which documents are missing in each file, asks the client for them by WhatsApp or email, reminds them of the deadlines and lets them send everything securely. You only review once everything is complete.',
+          eu: 'Bulego baten lanaren zati handi bat paperen zain egotea da. Agenteak badaki espediente bakoitzean zer dokumentu falta diren, bezeroari WhatsApp edo email bidez eskatzen dizkio, epeak gogorarazten dizkio eta modu seguruan bidaltzeko aukera ematen dio. Zuk dena osatuta dagoenean bakarrik berrikusten duzu.',
         },
       },
       {
         num: '05',
-        title: { es: 'Que te encuentren cuando buscan asesor o abogado' },
+        title: {
+          es: 'Que te encuentren cuando buscan asesor o abogado',
+          en: 'Be found when people look for an adviser or a lawyer',
+          eu: 'Aholkulari edo abokatu bila dabiltzanek aurki zaitzatela',
+        },
         body: {
           es: 'Quien busca asesoría o abogado suele buscar por tema y por ciudad: "asesoría para autónomos en Valencia", "abogado laboralista cerca". Preparamos tu web para el posicionamiento local, con una página para cada área que trabajas y textos que responden a esas búsquedas, coherentes con tu ficha de Google.',
+          en: 'People looking for an advisory firm or a lawyer usually search by topic and by city: “advisory firm for the self-employed in Valencia”, “employment lawyer near me”. We prepare your website for local search, with a page for each area you work in and copy that answers those searches, consistent with your Google listing.',
+          eu: 'Aholkularitza edo abokatu bila dabilenak gaiaren eta hiriaren arabera bilatu ohi du: «autonomoentzako aholkularitza Valentzian», «lan-arloko abokatua hurbil». Zure weba tokiko posizionamendurako prestatzen dugu, lantzen duzun arlo bakoitzerako orri batekin eta bilaketa horiei erantzuten dieten eta zure Googleko fitxarekin bat datozen testuekin.',
         },
       },
       {
         num: '06',
-        title: { es: 'Confidencialidad desde el diseño' },
+        title: {
+          es: 'Confidencialidad desde el diseño',
+          en: 'Confidentiality by design',
+          eu: 'Konfidentzialtasuna diseinutik bertatik',
+        },
         body: {
           es: 'La información de tus clientes está protegida por el secreto profesional y por la normativa de protección de datos. Configuramos la web y el agente para respetarlo: servidores en Europa, acceso solo para quien lo necesita y ninguna conversación usada para otros fines. Tú decides qué puede contestar el agente y qué no.',
+          en: 'Your clients\' information is protected by professional secrecy and by data protection law. We set up the website and the agent to respect that: servers in Europe, access only for those who need it and no conversation used for other purposes. You decide what the agent can answer and what it cannot.',
+          eu: 'Zure bezeroen informazioa sekretu profesionalak eta datuak babesteko araudiak babesten dute. Weba eta agentea hori errespetatzeko konfiguratzen ditugu: zerbitzariak Europan, sarbidea behar duenarentzat bakarrik, eta elkarrizketa bakar bat ere ez beste helburu batzuetarako erabilita. Zuk erabakitzen duzu agenteak zer erantzun dezakeen eta zer ez.',
         },
       },
     ],
-    nearbyLabel: { es: 'Lo que puede hacer tu agente' },
+    nearbyLabel: {
+      es: 'Lo que puede hacer tu agente',
+      en: 'What your agent can do',
+      eu: 'Zure agenteak egin dezakeena',
+    },
     nearby: [
-      { es: 'Responder dudas frecuentes' },
-      { es: 'Pedir documentación' },
-      { es: 'Avisar de plazos' },
-      { es: 'Agendar consultas' },
-      { es: 'Derivar al profesional' },
-      { es: 'Recibir facturas' },
+      {
+        es: 'Responder dudas frecuentes',
+        en: 'Answer frequent questions',
+        eu: 'Ohiko zalantzei erantzun',
+      },
+      { es: 'Pedir documentación', en: 'Request documents', eu: 'Dokumentazioa eskatu' },
+      { es: 'Avisar de plazos', en: 'Send deadline reminders', eu: 'Epeak gogorarazi' },
+      { es: 'Agendar consultas', en: 'Book consultations', eu: 'Kontsultetarako hitzordua eman' },
+      {
+        es: 'Derivar al profesional',
+        en: 'Hand over to a professional',
+        eu: 'Profesionalarengana bideratu',
+      },
+      { es: 'Recibir facturas', en: 'Receive invoices', eu: 'Fakturak jaso' },
     ],
     faqs: [
       {
-        q: { es: '¿El agente da asesoramiento legal o fiscal?' },
+        q: {
+          es: '¿El agente da asesoramiento legal o fiscal?',
+          en: 'Does the agent give legal or tax advice?',
+          eu: 'Agenteak aholku juridikorik edo fiskalik ematen al du?',
+        },
         a: {
           es: 'No. Responde a dudas generales y organizativas. Cualquier consulta sobre un caso concreto la pasa a un profesional del despacho.',
+          en: 'No. It answers general and organisational questions. Any query about a specific case is passed on to a professional at the firm.',
+          eu: 'Ez. Zalantza orokorrei eta antolaketari buruzkoei erantzuten die. Kasu zehatz bati buruzko edozein kontsulta bulegoko profesional bati pasatzen dio.',
         },
       },
       {
-        q: { es: '¿Es seguro enviar documentos por la web?' },
+        q: {
+          es: '¿Es seguro enviar documentos por la web?',
+          en: 'Is it safe to send documents through the website?',
+          eu: 'Segurua al da dokumentuak webaren bidez bidaltzea?',
+        },
         a: {
           es: 'Sí. Los documentos se envían por una conexión cifrada y se guardan en servidores europeos, con acceso solo para tu equipo.',
+          en: 'Yes. Documents are sent over an encrypted connection and stored on European servers, with access only for your team.',
+          eu: 'Bai. Dokumentuak konexio zifratu baten bidez bidaltzen dira eta Europako zerbitzarietan gordetzen dira, eta zure taldeak bakarrik du sarbidea.',
         },
       },
       {
-        q: { es: '¿Funciona para asesorías y para abogados?' },
+        q: {
+          es: '¿Funciona para asesorías y para abogados?',
+          en: 'Does it work for both advisory firms and lawyers?',
+          eu: 'Balio al du aholkularitzentzat eta abokatuentzat?',
+        },
         a: {
           es: 'Sí. La estructura es la misma: explicar bien tus áreas, facilitar la primera consulta y quitarte trabajo repetitivo. Lo adaptamos a cómo trabaja tu despacho.',
+          en: 'Yes. The structure is the same: explain your areas well, make the first consultation easy and take repetitive work off your hands. We adapt it to how your firm works.',
+          eu: 'Bai. Egitura bera da: zure arloak ondo azaltzea, lehen kontsulta erraztea eta lan errepikakorra zuri kentzea. Zure bulegoak lan egiteko duen modura egokitzen dugu.',
         },
       },
       {
-        q: { es: '¿Trabajáis con despachos fuera del País Vasco?' },
+        q: {
+          es: '¿Trabajáis con despachos fuera del País Vasco?',
+          en: 'Do you work with firms outside the Basque Country?',
+          eu: 'Euskaditik kanpoko bulegoekin lan egiten al duzue?',
+        },
         a: {
           es: 'Sí. Trabajamos en remoto con despachos de toda España, por videollamada, email y WhatsApp.',
+          en: 'Yes. We work remotely with firms across Spain, by video call, email and WhatsApp.',
+          eu: 'Bai. Urrutitik lan egiten dugu Espainia osoko bulegoekin, bideo-deiz, emailez eta WhatsApp bidez.',
         },
       },
       {
-        q: { es: '¿Puedo empezar solo con la web?' },
+        q: {
+          es: '¿Puedo empezar solo con la web?',
+          en: 'Can I start with just the website?',
+          eu: 'Webarekin bakarrik has naiteke?',
+        },
         a: {
           es: 'Sí. Muchos despachos empiezan con la web y la primera consulta online, y añaden el agente cuando ven cuánto tiempo se les va en lo repetitivo.',
+          en: 'Yes. Many firms start with the website and the online first consultation, and add the agent when they see how much time goes on repetitive tasks.',
+          eu: 'Bai. Bulego asko webarekin eta online lehen kontsultarekin hasten dira, eta agentea gehitzen dute lan errepikakorretan zenbat denbora joaten zaien ikusten dutenean.',
         },
       },
       {
-        q: { es: '¿Cuánto cuesta?' },
+        q: { es: '¿Cuánto cuesta?', en: 'How much does it cost?', eu: 'Zenbat balio du?' },
         a: {
           es: 'Depende de lo que necesites. Nos cuentas cómo trabaja tu despacho y te preparamos un presupuesto cerrado y por escrito, sin compromiso.',
+          en: 'It depends on what you need. Tell us how your firm works and we will prepare a fixed, written quote, with no obligation.',
+          eu: 'Behar duzunaren araberakoa da. Kontaiguzu zure bulegoak nola lan egiten duen eta aurrekontu itxia prestatuko dizugu, idatziz eta konpromisorik gabe.',
         },
       },
     ],
