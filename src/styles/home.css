@@ -140,6 +140,7 @@ button.go{border:0;cursor:pointer;transition:transform .2s}button.go:hover{trans
 input::placeholder,textarea::placeholder{color:#7a7f96}
 #f .btn{grid-column:1/-1;min-height:58px;font-size:17px}
 .ok{min-height:24px;margin-top:14px;color:var(--glow)}
+.hola-wa{margin-top:18px}
 #bar{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),#9fb0ff);z-index:30;box-shadow:0 0 12px var(--glow)}
 .ws .w{display:inline-block;opacity:0;transform:translateY(70%) rotate(3deg);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.ws{opacity:1;transform:none;filter:none}

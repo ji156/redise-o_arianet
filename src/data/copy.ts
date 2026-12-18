@@ -70,6 +70,30 @@ export const BUSINESS = {
 };
 
 /**
+ * WhatsApp del estudio (botón flotante y enlaces de /empezar y contacto). El
+ * número es `BUSINESS.telephone`. `prefill` es el mensaje que el visitante se
+ * encuentra ya escrito al abrir el chat; `notice` avisa de que primero
+ * contesta el asistente automático.
+ */
+export const WHATSAPP: { label: Bi; notice: Bi; prefill: Bi } = {
+  label: {
+    es: 'Escríbenos por WhatsApp',
+    en: 'Message us on WhatsApp',
+    eu: 'Idatzi iezaguzu WhatsApp bidez',
+  },
+  notice: {
+    es: 'Te atiende primero nuestro asistente automático',
+    en: 'Our automatic assistant replies first',
+    eu: 'Lehenik gure laguntzaile automatikoak erantzungo dizu',
+  },
+  prefill: {
+    es: 'Hola, vengo de arianet.eu',
+    en: "Hi, I'm coming from arianet.eu",
+    eu: 'Kaixo, arianet.eu webgunetik nator',
+  },
+};
+
+/**
  * Zonas donde trabajamos — enlazadas desde la sección "Dónde trabajamos".
  *
  * Sólo las tres primeras tienen landing propia (`href`): son las búsquedas con

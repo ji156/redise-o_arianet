@@ -11,6 +11,7 @@
 import Base from './Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import WhatsApp from '../components/WhatsApp.astro';
 import { HOME, homeData, homeFaqs } from '../data/home.ts';
 import { faqSchema } from '../data/schema.ts';
 import { homeAlternates, langOf, legalPath, t } from '../data/i18n.ts';
@@ -152,6 +153,7 @@ const H = HOME;
           </p>
         </form>
         <div class="ok" id="ok" aria-live="polite"></div>
+        <p class="hola-wa"><WhatsApp /></p>
       </div>
     </section>
 

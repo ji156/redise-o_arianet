@@ -8,6 +8,7 @@ import { DEFAULT_LANG, OG_LOCALE, t } from '../data/i18n.ts';
 import type { Alternates, Lang } from '../data/i18n.ts';
 import { businessSchema, webSiteSchema } from '../data/schema.ts';
 import CookieBanner from '../components/CookieBanner.astro';
+import WhatsApp from '../components/WhatsApp.astro';
 
 interface Props {
   title?: string;
@@ -155,6 +156,7 @@ const jsonLd = [businessSchema(lang), webSiteSchema(lang), ...schema];
     <slot />
 
     <CookieBanner />
+    <WhatsApp variant="float" />
 
     <script>
       import { initReveal } from '../scripts/reveal.ts';

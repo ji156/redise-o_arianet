@@ -1,5 +1,6 @@
 ---
 import Base from './Base.astro';
+import WhatsApp from '../components/WhatsApp.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { EMPEZAR } from '../data/copy.ts';
@@ -29,6 +30,7 @@ const privacyLink = { es: 'política de privacidad', en: 'privacy policy', eu: '
       <span class="kicker emp__kicker">{t(EMPEZAR.label, lang)}</span>
       <h1 class="emp__h1">{t(EMPEZAR.h2, lang)}</h1>
       <p class="emp__para">{t(EMPEZAR.para, lang)}</p>
+      <p class="emp__wa"><WhatsApp /></p>
     </div>
 
     <form id="project-form" class="pform" novalidate>
@@ -199,6 +201,10 @@ const privacyLink = { es: 'política de privacidad', en: 'privacy policy', eu: '
     color: var(--grey-body);
     margin-top: 22px;
     max-width: 600px;
+  }
+
+  .emp__wa {
+    margin-top: 22px;
   }
 
   .pform {
