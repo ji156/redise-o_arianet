@@ -33,11 +33,13 @@ import {
   homePath,
   langOf,
   localPath,
+  sectorAlternates,
   sectorPath,
   sectorsIndexPath,
   servicePath,
   startPath,
   t,
+  ts,
 } from '../data/i18n.ts';
 
 interface Props {
@@ -50,20 +52,24 @@ const { page, kind = 'local' } = Astro.props;
 const isSector = kind === 'sector';
 const lang = langOf(Astro.currentLocale);
 
-// Estas landings existen sólo en castellano (son SEO local), así que no se pasa
-// `alternates` a Base: sin alternativas no se declara ningún hreflang, y el
-// selector de idioma del encabezado lleva a la portada del otro idioma.
-const pathOf = isSector ? sectorPath : localPath;
+// Las landings locales existen sólo en castellano (son SEO local): sin
+// `alternates` no se declara ningún hreflang y el selector de idioma del
+// encabezado lleva a la portada del otro idioma. Las de sector están en los
+// tres idiomas y sí declaran sus equivalentes.
+const pathOf = (slug: string) => (isSector ? sectorPath(slug, lang) : localPath(slug));
 const path = pathOf(page.slug);
+const alternates = isSector ? sectorAlternates(page.slug) : undefined;
+const seoTitle = ts(page.seo.title, lang);
+const seoDescription = ts(page.seo.description, lang);
 const heading = `${t(page.h1.line1, lang)} ${t(page.h1.line2, lang)}`;
 
 // Última miga: el nombre corto si la página lo declara (sectores), o el H1.
-const crumb = page.label ?? heading;
+const crumb = page.card ? t(page.card.name, lang) : (page.label ?? heading);
 
 const schema = [
   serviceSchema({
     name: heading,
-    description: page.seo.description,
+    description: seoDescription,
     path,
     area: page.area,
   }),
@@ -72,7 +78,7 @@ const schema = [
     ...(isSector ? [{ name: t(LOCAL_PAGE.sectors, lang), path: sectorsIndexPath(lang) }] : []),
     { name: crumb, path },
   ]),
-  faqSchema(page.faqs),
+  faqSchema(page.faqs, lang),
 ];
 
 // Las otras zonas (o los otros sectores), enlazadas al final: enlazado lateral
@@ -87,11 +93,11 @@ const demoText = hasDemo && page.demo ? SECTOR_DEMO_TEXT[page.demo] : undefined;
 const siblings = (isSector ? sectorPages : localPages).filter((p) => p.slug !== page.slug);
 ---
 
-<Base title={page.seo.title} description={page.seo.description} schema={schema}>
-  <SiteHeader />
+<Base title={seoTitle} description={seoDescription} schema={schema} alternates={alternates}>
+  <SiteHeader alternates={alternates} />
 
   <main class="loc">
-    <nav class="loc__crumbs" aria-label="Migas de pan">
+    <nav class="loc__crumbs" aria-label={t(LOCAL_PAGE.crumbs, lang)}>
       <a href={homePath(lang)}>{BRAND}</a>
       <span aria-hidden="true">/</span>
       {
@@ -116,7 +122,7 @@ const siblings = (isSector ? sectorPages : localPages).filter((p) => p.slug !== 
         demoText && (
           <p class="sd-hint">
             <span class="sd-mouse" aria-hidden="true" />
-            {demoText.hint}
+            {t(demoText.hint, lang)}
           </p>
         )
       }
@@ -141,7 +147,7 @@ const siblings = (isSector ? sectorPages : localPages).filter((p) => p.slug !== 
           <aside class="sd-stage" data-sd-stage>
             <slot name="demo" />
             <div class="sd-pips" data-sd-pips>
-              {page.blocks.map((b) => <button type="button" aria-label={`Ir al bloque ${b.num}`} />)}
+              {page.blocks.map((b) => <button type="button" aria-label={`${t(LOCAL_PAGE.goToBlock, lang)} ${b.num}`} />)}
             </div>
           </aside>
         </section>
@@ -168,9 +174,9 @@ const siblings = (isSector ? sectorPages : localPages).filter((p) => p.slug !== 
     <section class="loc__section" data-reveal>
       <h2 class="loc__h2">{t(page.nearbyLabel, lang)}</h2>
       <ul class="loc__chips">
-        {page.nearby.map((n) => <li class="loc__chip">{n}</li>)}
+        {page.nearby.map((n) => <li class="loc__chip">{ts(n, lang)}</li>)}
       </ul>
-      {demoText && <p class="sd-note">{demoText.note}</p>}
+      {demoText && <p class="sd-note">{t(demoText.note, lang)}</p>}
     </section>
 
     <section class="loc__section" data-reveal>

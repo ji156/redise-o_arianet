@@ -23,6 +23,7 @@ import {
   legalAlternates,
   legalPath,
   localPath,
+  sectorAlternates,
   sectorPath,
   sectorsIndexAlternates,
   sectorsIndexPath,
@@ -72,12 +73,10 @@ const entries: Entry[] = [
   // Índice de sectores, en los tres idiomas.
   ...perLang(sectorsIndexPath, sectorsIndexAlternates(), 'monthly', '0.8'),
 
-  // Landings por sector: ámbito nacional y también sólo en castellano.
-  ...sectorPages.map((p) => ({
-    path: sectorPath(p.slug),
-    changefreq: 'monthly',
-    priority: '0.9',
-  })),
+  // Landings por sector: ámbito nacional y en los tres idiomas.
+  ...sectorPages.flatMap((p) =>
+    perLang((lang) => sectorPath(p.slug, lang), sectorAlternates(p.slug), 'monthly', '0.9'),
+  ),
 
   ...perLang(startPath, startAlternates(), 'yearly', '0.8'),
 

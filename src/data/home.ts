@@ -526,11 +526,11 @@ const SECTOR_SLUGS: Record<string, string> = {
   gear: 'industria',
 };
 
-/** Enlace de una tarjeta de sector, o '' si no lleva. Sólo en castellano. */
+/** Enlace de una tarjeta de sector en el idioma de la portada, o '' si no lleva. */
 const sectorHref = (icon: string, lang: Lang): string => {
   const slug = SECTOR_SLUGS[icon];
-  if (lang !== 'es' || !slug || !sectorPages.some((p) => p.slug === slug)) return '';
-  return sectorPath(slug);
+  if (!slug || !sectorPages.some((p) => p.slug === slug)) return '';
+  return sectorPath(slug, lang);
 };
 
 /** Paquete JSON que se inyecta en la portada para el idioma dado. */

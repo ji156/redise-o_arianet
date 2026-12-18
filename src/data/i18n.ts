@@ -46,6 +46,13 @@ export type Bi = { es: string; en?: string; eu?: string };
 export const t = (value: Bi, lang: Lang): string => value[lang] ?? value.es;
 
 /**
+ * Como `t()`, para campos que pueden ser una cadena suelta: las landings
+ * locales sólo existen en castellano y no declaran traducciones.
+ */
+export const ts = (value: Bi | string, lang: Lang): string =>
+  typeof value === 'string' ? value : t(value, lang);
+
+/**
  * Idioma de la página a partir de `Astro.currentLocale`, que es `undefined`
  * en cualquier contexto sin i18n resuelto. Lo usan todos los componentes para
  * no repetir el mismo respaldo en cada uno.
@@ -103,6 +110,16 @@ export const SERVICE_SLUGS: Record<string, Partial<Record<Lang, string>>> = {
   mantenimiento: { en: 'maintenance', eu: 'mantentze-lanak' },
 };
 
+/** Slug de cada landing de sector por idioma, indexado por el slug canónico. */
+export const SECTOR_SLUGS: Record<string, Partial<Record<Lang, string>>> = {
+  restaurantes: { en: 'restaurants', eu: 'jatetxeak' },
+  clinicas: { en: 'clinics', eu: 'klinikak' },
+  inmobiliarias: { en: 'real-estate', eu: 'higiezinak' },
+  despachos: { en: 'firms', eu: 'bulegoak' },
+  tiendas: { en: 'shops', eu: 'dendak' },
+  industria: { en: 'industry', eu: 'industria' },
+};
+
 /** Slug de cada documento legal por idioma, indexado por el slug canónico. */
 export const LEGAL_SLUGS: Record<string, Partial<Record<Lang, string>>> = {
   'aviso-legal': { en: 'legal-notice', eu: 'lege-oharra' },
@@ -133,6 +150,8 @@ export const serviceSlug = (slug: string, lang: Lang): string =>
 
 export const legalSlug = (slug: string, lang: Lang): string => localized(LEGAL_SLUGS, slug, lang);
 
+export const sectorSlug = (slug: string, lang: Lang): string => localized(SECTOR_SLUGS, slug, lang);
+
 export const homePath = (lang: Lang): string => `${prefix(lang)}/`;
 
 export const startPath = (lang: Lang): string => `${prefix(lang)}/${SEGMENT.start[lang]}/`;
@@ -146,8 +165,9 @@ export const legalPath = (slug: string, lang: Lang): string =>
 /** Ruta de una landing local. Sólo existen en castellano (SEO local). */
 export const localPath = (slug: string): string => `/${slug}/`;
 
-/** Ruta de una landing por sector. Sólo existen en castellano. */
-export const sectorPath = (slug: string): string => `/sectores/${slug}/`;
+/** Ruta de una landing por sector, bajo el índice de sectores de su idioma. */
+export const sectorPath = (slug: string, lang: Lang = DEFAULT_LANG): string =>
+  `${sectorsIndexPath(lang)}${localized(SECTOR_SLUGS, slug, lang)}/`;
 
 /** Índice de sectores (/sectores/, /eu/sektoreak/, /en/sectors/). */
 export const sectorsIndexPath = (lang: Lang = DEFAULT_LANG): string =>
@@ -178,6 +198,8 @@ export const otherLangs = (
 export const homeAlternates = (): Alternates => alternatesFor(homePath);
 export const startAlternates = (): Alternates => alternatesFor(startPath);
 export const sectorsIndexAlternates = (): Alternates => alternatesFor(sectorsIndexPath);
+export const sectorAlternates = (slug: string): Alternates =>
+  alternatesFor((lang) => sectorPath(slug, lang));
 export const serviceAlternates = (slug: string): Alternates =>
   alternatesFor((lang) => servicePath(slug, lang));
 export const legalAlternates = (slug: string): Alternates =>

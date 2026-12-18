@@ -1255,30 +1255,78 @@ export const SECTOR_DEMOS_READY: SectorDemoId[] = [
  * Textos que acompañan a cada demo fuera del móvil: el aviso bajo la cabecera,
  * que invita a bajar, y la nota que aclara que las escenas son un ejemplo.
  */
-export const SECTOR_DEMO_TEXT: Partial<Record<SectorDemoId, { hint: string; note: string }>> = {
+export const SECTOR_DEMO_TEXT: Partial<Record<SectorDemoId, { hint: Bi; note: Bi }>> = {
   restaurantes: {
-    hint: 'Baja y míralo funcionando en un restaurante de ejemplo',
-    note: 'Las escenas de esta página son un ejemplo con un restaurante ficticio. La web y el agente de tu restaurante los diseñamos contigo.',
+    hint: {
+      es: 'Baja y míralo funcionando en un restaurante de ejemplo',
+      en: 'Scroll down and see it working at a sample restaurant',
+      eu: 'Jaitsi eta ikusi nola dabilen adibidezko jatetxe batean',
+    },
+    note: {
+      es: 'Las escenas de esta página son un ejemplo con un restaurante ficticio. La web y el agente de tu restaurante los diseñamos contigo.',
+      en: 'The scenes on this page are an example with a fictional business. We design the website and the agent for your restaurant with you.',
+      eu: 'Orri honetako eszenak fikziozko negozio batekin egindako adibide bat dira. zure jatetxearen weba eta agentea zurekin batera diseinatzen ditugu.',
+    },
   },
   clinicas: {
-    hint: 'Baja y míralo funcionando en una clínica de ejemplo',
-    note: 'Las escenas de esta página son un ejemplo con un negocio ficticio. La web y el agente de tu clínica los diseñamos contigo.',
+    hint: {
+      es: 'Baja y míralo funcionando en una clínica de ejemplo',
+      en: 'Scroll down and see it working at a sample clinic',
+      eu: 'Jaitsi eta ikusi nola dabilen adibidezko klinika batean',
+    },
+    note: {
+      es: 'Las escenas de esta página son un ejemplo con un negocio ficticio. La web y el agente de tu clínica los diseñamos contigo.',
+      en: 'The scenes on this page are an example with a fictional business. We design the website and the agent for your clinic with you.',
+      eu: 'Orri honetako eszenak fikziozko negozio batekin egindako adibide bat dira. zure klinikaren weba eta agentea zurekin batera diseinatzen ditugu.',
+    },
   },
   inmobiliarias: {
-    hint: 'Baja y míralo funcionando en una inmobiliaria de ejemplo',
-    note: 'Las escenas de esta página son un ejemplo con un negocio ficticio. La web y el agente de tu inmobiliaria los diseñamos contigo.',
+    hint: {
+      es: 'Baja y míralo funcionando en una inmobiliaria de ejemplo',
+      en: 'Scroll down and see it working at a sample estate agency',
+      eu: 'Jaitsi eta ikusi nola dabilen adibidezko higiezinen agentzia batean',
+    },
+    note: {
+      es: 'Las escenas de esta página son un ejemplo con un negocio ficticio. La web y el agente de tu inmobiliaria los diseñamos contigo.',
+      en: 'The scenes on this page are an example with a fictional business. We design the website and the agent for your agency with you.',
+      eu: 'Orri honetako eszenak fikziozko negozio batekin egindako adibide bat dira. zure agentziaren weba eta agentea zurekin batera diseinatzen ditugu.',
+    },
   },
   despachos: {
-    hint: 'Baja y míralo funcionando en un despacho de ejemplo',
-    note: 'Las escenas de esta página son un ejemplo con un negocio ficticio. La web y el agente de tu despacho los diseñamos contigo.',
+    hint: {
+      es: 'Baja y míralo funcionando en un despacho de ejemplo',
+      en: 'Scroll down and see it working at a sample firm',
+      eu: 'Jaitsi eta ikusi nola dabilen adibidezko bulego batean',
+    },
+    note: {
+      es: 'Las escenas de esta página son un ejemplo con un negocio ficticio. La web y el agente de tu despacho los diseñamos contigo.',
+      en: 'The scenes on this page are an example with a fictional business. We design the website and the agent for your firm with you.',
+      eu: 'Orri honetako eszenak fikziozko negozio batekin egindako adibide bat dira. zure bulegoaren weba eta agentea zurekin batera diseinatzen ditugu.',
+    },
   },
   tiendas: {
-    hint: 'Baja y míralo funcionando en una tienda de ejemplo',
-    note: 'Las escenas de esta página son un ejemplo con un negocio ficticio. La web y el agente de tu tienda los diseñamos contigo.',
+    hint: {
+      es: 'Baja y míralo funcionando en una tienda de ejemplo',
+      en: 'Scroll down and see it working at a sample shop',
+      eu: 'Jaitsi eta ikusi nola dabilen adibidezko denda batean',
+    },
+    note: {
+      es: 'Las escenas de esta página son un ejemplo con un negocio ficticio. La web y el agente de tu tienda los diseñamos contigo.',
+      en: 'The scenes on this page are an example with a fictional business. We design the website and the agent for your shop with you.',
+      eu: 'Orri honetako eszenak fikziozko negozio batekin egindako adibide bat dira. zure dendaren weba eta agentea zurekin batera diseinatzen ditugu.',
+    },
   },
   industria: {
-    hint: 'Baja y míralo funcionando en una empresa de ejemplo',
-    note: 'Las escenas de esta página son un ejemplo con un negocio ficticio. La web y el agente de tu empresa los diseñamos contigo.',
+    hint: {
+      es: 'Baja y míralo funcionando en una empresa de ejemplo',
+      en: 'Scroll down and see it working at a sample company',
+      eu: 'Jaitsi eta ikusi nola dabilen adibidezko enpresa batean',
+    },
+    note: {
+      es: 'Las escenas de esta página son un ejemplo con un negocio ficticio. La web y el agente de tu empresa los diseñamos contigo.',
+      en: 'The scenes on this page are an example with a fictional business. We design the website and the agent for your company with you.',
+      eu: 'Orri honetako eszenak fikziozko negozio batekin egindako adibide bat dira. zure enpresaren weba eta agentea zurekin batera diseinatzen ditugu.',
+    },
   },
 };
 
@@ -1296,12 +1344,13 @@ export type LocalPage = {
   card?: { name: Bi; photo: [string, number, number]; line: Bi };
   /** Municipio o zona tal cual va al `areaServed` del JSON-LD ('España' en las de sector). */
   area: string;
-  seo: { title: string; description: string };
+  /** Bi en las de sector, que están en los tres idiomas; cadena en las locales. */
+  seo: { title: Bi | string; description: Bi | string };
   h1: { line1: Bi; line2: Bi };
   intro: Bi;
   blocks: { num: string; title: Bi; body: Bi }[];
   nearbyLabel: Bi;
-  nearby: string[];
+  nearby: (Bi | string)[];
   faqs: { q: Bi; a: Bi }[];
 };
 
@@ -1730,8 +1779,8 @@ export const localPages: LocalPage[] = [
  * Landings por sector (/sectores/<slug>/).
  *
  * Reutilizan el tipo y el layout de las landings locales, pero su ámbito es
- * nacional: `area` es 'España' y el JSON-LD lo declara como país. Existen sólo
- * en castellano. Añadir un sector es añadir aquí su entrada: la ruta, el
+ * nacional: `area` es 'España' y el JSON-LD lo declara como país. Están en
+ * los tres idiomas (slugs por idioma en `SECTOR_SLUGS`, i18n.ts). Añadir un sector es añadir aquí su entrada: la ruta, el
  * sitemap y el enlace desde la portada (ver `SECTOR_SLUGS` en home.ts) salen
  * de este array.
  */
@@ -1751,9 +1800,10 @@ export const sectorPages: LocalPage[] = [
     demo: 'restaurantes',
     area: 'España',
     seo: {
-      title: 'Página web y agente de IA para restaurantes | arianet',
-      description:
-        'Webs para restaurantes con carta, reservas directas y un agente de IA que contesta por WhatsApp. Para restaurantes y bares de toda España.',
+      title: { es: 'Página web y agente de IA para restaurantes | arianet' },
+      description: {
+        es: 'Webs para restaurantes con carta, reservas directas y un agente de IA que contesta por WhatsApp. Para restaurantes y bares de toda España.',
+      },
     },
     h1: {
       line1: { es: 'Webs y agentes de IA' },
@@ -1808,12 +1858,12 @@ export const sectorPages: LocalPage[] = [
     ],
     nearbyLabel: { es: 'Lo que puede hacer tu agente' },
     nearby: [
-      'Reservas por WhatsApp',
-      'Mesas para grupos',
-      'Horarios y cómo llegar',
-      'Alérgenos',
-      'Pedidos para llevar',
-      'Respuestas a reseñas',
+      { es: 'Reservas por WhatsApp' },
+      { es: 'Mesas para grupos' },
+      { es: 'Horarios y cómo llegar' },
+      { es: 'Alérgenos' },
+      { es: 'Pedidos para llevar' },
+      { es: 'Respuestas a reseñas' },
     ],
     faqs: [
       {
@@ -1869,9 +1919,10 @@ export const sectorPages: LocalPage[] = [
     demo: 'clinicas',
     area: 'España',
     seo: {
-      title: 'Página web y agente de IA para clínicas | arianet',
-      description:
-        'Webs para clínicas dentales, de fisioterapia y estética con cita online, recordatorios y un agente de IA que atiende el WhatsApp. Para toda España.',
+      title: { es: 'Página web y agente de IA para clínicas | arianet' },
+      description: {
+        es: 'Webs para clínicas dentales, de fisioterapia y estética con cita online, recordatorios y un agente de IA que atiende el WhatsApp. Para toda España.',
+      },
     },
     h1: {
       line1: { es: 'Webs y agentes de IA' },
@@ -1926,12 +1977,12 @@ export const sectorPages: LocalPage[] = [
     ],
     nearbyLabel: { es: 'Lo que puede hacer tu agente' },
     nearby: [
-      'Dar y cambiar citas',
-      'Recordatorios por WhatsApp',
-      'Primera visita',
-      'Aseguradoras',
-      'Urgencias al equipo',
-      'Cómo llegar',
+      { es: 'Dar y cambiar citas' },
+      { es: 'Recordatorios por WhatsApp' },
+      { es: 'Primera visita' },
+      { es: 'Aseguradoras' },
+      { es: 'Urgencias al equipo' },
+      { es: 'Cómo llegar' },
     ],
     faqs: [
       {
@@ -1987,9 +2038,10 @@ export const sectorPages: LocalPage[] = [
     demo: 'inmobiliarias',
     area: 'España',
     seo: {
-      title: 'Página web y agente de IA para inmobiliarias | arianet',
-      description:
-        'Webs para inmobiliarias con buscador de viviendas, visitas agendadas y un agente de IA que responde a los interesados por WhatsApp. Para toda España.',
+      title: { es: 'Página web y agente de IA para inmobiliarias | arianet' },
+      description: {
+        es: 'Webs para inmobiliarias con buscador de viviendas, visitas agendadas y un agente de IA que responde a los interesados por WhatsApp. Para toda España.',
+      },
     },
     h1: {
       line1: { es: 'Webs y agentes de IA' },
@@ -2044,12 +2096,12 @@ export const sectorPages: LocalPage[] = [
     ],
     nearbyLabel: { es: 'Lo que puede hacer tu agente' },
     nearby: [
-      'Responder por WhatsApp',
-      'Datos de cada vivienda',
-      'Filtrar interesados',
-      'Agendar visitas',
-      'Recordatorios de visita',
-      'Captar propietarios',
+      { es: 'Responder por WhatsApp' },
+      { es: 'Datos de cada vivienda' },
+      { es: 'Filtrar interesados' },
+      { es: 'Agendar visitas' },
+      { es: 'Recordatorios de visita' },
+      { es: 'Captar propietarios' },
     ],
     faqs: [
       {
@@ -2105,9 +2157,10 @@ export const sectorPages: LocalPage[] = [
     demo: 'despachos',
     area: 'España',
     seo: {
-      title: 'Página web y agente de IA para asesorías y despachos | arianet',
-      description:
-        'Webs para asesorías, gestorías y despachos de abogados con primera consulta online, recogida de documentos y un agente de IA que atiende lo de siempre. Toda España.',
+      title: { es: 'Página web y agente de IA para asesorías y despachos | arianet' },
+      description: {
+        es: 'Webs para asesorías, gestorías y despachos de abogados con primera consulta online, recogida de documentos y un agente de IA que atiende lo de siempre. Toda España.',
+      },
     },
     h1: {
       line1: { es: 'Webs y agentes de IA' },
@@ -2162,12 +2215,12 @@ export const sectorPages: LocalPage[] = [
     ],
     nearbyLabel: { es: 'Lo que puede hacer tu agente' },
     nearby: [
-      'Responder dudas frecuentes',
-      'Pedir documentación',
-      'Avisar de plazos',
-      'Agendar consultas',
-      'Derivar al profesional',
-      'Recibir facturas',
+      { es: 'Responder dudas frecuentes' },
+      { es: 'Pedir documentación' },
+      { es: 'Avisar de plazos' },
+      { es: 'Agendar consultas' },
+      { es: 'Derivar al profesional' },
+      { es: 'Recibir facturas' },
     ],
     faqs: [
       {
@@ -2223,9 +2276,10 @@ export const sectorPages: LocalPage[] = [
     demo: 'tiendas',
     area: 'España',
     seo: {
-      title: 'Tienda online y agente de IA para comercios | arianet',
-      description:
-        'Tiendas online para comercios con compra sencilla en el móvil, avisos de pedido y un agente de IA que responde dónde está cada pedido. Para toda España.',
+      title: { es: 'Tienda online y agente de IA para comercios | arianet' },
+      description: {
+        es: 'Tiendas online para comercios con compra sencilla en el móvil, avisos de pedido y un agente de IA que responde dónde está cada pedido. Para toda España.',
+      },
     },
     h1: {
       line1: { es: 'Webs y agentes de IA' },
@@ -2280,12 +2334,12 @@ export const sectorPages: LocalPage[] = [
     ],
     nearbyLabel: { es: 'Lo que puede hacer tu agente' },
     nearby: [
-      'Estado del pedido',
-      'Cambios de talla',
-      'Devoluciones',
-      'Avisos de envío',
-      'Stock y tallas',
-      'Recogida en tienda',
+      { es: 'Estado del pedido' },
+      { es: 'Cambios de talla' },
+      { es: 'Devoluciones' },
+      { es: 'Avisos de envío' },
+      { es: 'Stock y tallas' },
+      { es: 'Recogida en tienda' },
     ],
     faqs: [
       {
@@ -2341,9 +2395,10 @@ export const sectorPages: LocalPage[] = [
     demo: 'industria',
     area: 'España',
     seo: {
-      title: 'Página web y agentes de IA para empresas industriales | arianet',
-      description:
-        'Webs para talleres y empresas industriales con peticiones de presupuesto completas, partes de trabajo desde el móvil y agentes de IA para el día a día. Toda España.',
+      title: { es: 'Página web y agentes de IA para empresas industriales | arianet' },
+      description: {
+        es: 'Webs para talleres y empresas industriales con peticiones de presupuesto completas, partes de trabajo desde el móvil y agentes de IA para el día a día. Toda España.',
+      },
     },
     h1: {
       line1: { es: 'Webs y agentes de IA' },
@@ -2398,12 +2453,12 @@ export const sectorPages: LocalPage[] = [
     ],
     nearbyLabel: { es: 'Lo que puede hacer tu agente' },
     nearby: [
-      'Estado de pedidos',
-      'Peticiones de presupuesto',
-      'Partes de trabajo',
-      'Certificados y fichas técnicas',
-      'Resumen semanal',
-      'Avisos de plazos',
+      { es: 'Estado de pedidos' },
+      { es: 'Peticiones de presupuesto' },
+      { es: 'Partes de trabajo' },
+      { es: 'Certificados y fichas técnicas' },
+      { es: 'Resumen semanal' },
+      { es: 'Avisos de plazos' },
     ],
     faqs: [
       {
@@ -2470,8 +2525,6 @@ export const SECTORS_INDEX = {
     eu: 'Sektore bakoitzak bere lan egiteko modua du. Orri bakoitzean, adibidezko negozio batekin, zurea bezalako negozio baten weba eta IA agentea nolakoak izango liratekeen erakusten dizugu.',
   },
   more: { es: 'Ver la página', en: 'See the page', eu: 'Ikusi orria' },
-  /** Aviso en las tarjetas mientras la página de sector sólo exista en castellano. */
-  inSpanish: { es: '', en: 'Page in Spanish', eu: 'Orria gaztelaniaz' },
   note: {
     es: 'Las fotos y los negocios de estas páginas son ejemplos ficticios, no clientes.',
     en: 'The photos and businesses on these pages are fictional examples, not clients.',
@@ -2483,6 +2536,8 @@ export const SECTORS_INDEX = {
 /** Textos de interfaz compartidos por las landings locales y de sector. */
 export const LOCAL_PAGE = {
   sectors: { es: 'Sectores', en: 'Sectors', eu: 'Sektoreak' },
+  crumbs: { es: 'Migas de pan', en: 'Breadcrumb', eu: 'Ogi-apurrak' },
+  goToBlock: { es: 'Ir al bloque', en: 'Go to block', eu: 'Joan blokera' },
   back: { es: '← Volver al inicio', en: '← Back to home', eu: '← Hasierara itzuli' },
   servicesTitle: { es: 'Qué hacemos', en: 'What we do', eu: 'Zer egiten dugun' },
   faqTitle: { es: 'Preguntas frecuentes', en: 'Frequently asked', eu: 'Ohiko galderak' },

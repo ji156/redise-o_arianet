@@ -1,0 +1,27 @@
+---
+/**
+ * Landings por sector en inglés.
+ *
+ * El nombre de la carpeta (`sectors`) tiene que coincidir con
+ * SEGMENT.sectors.en, y cada `slug` con SECTOR_SLUGS[…].en: de ahí salen los
+ * enlaces internos y los hreflang, y si divergen apuntarían a un 404.
+ */
+import LocalLanding from '../../../layouts/LocalLanding.astro';
+import SectorDemo from '../../../components/SectorDemo.astro';
+import { SECTOR_DEMOS_READY, sectorPages } from '../../../data/copy.ts';
+import { sectorSlug } from '../../../data/i18n.ts';
+
+export function getStaticPaths() {
+  return sectorPages.map((page) => ({
+    params: { slug: sectorSlug(page.slug, 'en') },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const demo = page.demo && SECTOR_DEMOS_READY.includes(page.demo) ? page.demo : undefined;
+---
+
+<LocalLanding page={page} kind="sector">
+  {demo && <SectorDemo slot="demo" demo={demo} />}
+</LocalLanding>
