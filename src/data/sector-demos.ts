@@ -8,22 +8,23 @@
  * propio HTML lo que necesita, así que estos datos no viajan en el JS.
  */
 import type { SectorDemoId } from './copy.ts';
+import type { Lang } from './i18n.ts';
 
 /** Foto de public/demo: nombre del fichero (sin extensión), ancho y alto reales. */
 export type Photo = [file: string, width: number, height: number];
 
-const CLIN: Photo = ['clin-hero', 700, 468];
-const GEN: Photo = ['gen-hero', 800, 534];
-const HOME: Photo = ['home-hero', 700, 464];
-const HOME1: Photo = ['home-1', 400, 297];
-const HOME2: Photo = ['home-2', 400, 266];
-const HOME3: Photo = ['home-3', 400, 266];
+export const CLIN: Photo = ['clin-hero', 700, 468];
+export const GEN: Photo = ['gen-hero', 800, 534];
+export const HOME: Photo = ['home-hero', 700, 464];
+export const HOME1: Photo = ['home-1', 400, 297];
+export const HOME2: Photo = ['home-2', 400, 266];
+export const HOME3: Photo = ['home-3', 400, 266];
 // Recorte de shop-hero.jpg que deja fuera una prenda con un rótulo legible.
-const SHOP: Photo = ['shop-hero-crop', 580, 295];
-const SHOP1: Photo = ['shop-1', 360, 540];
-const SHOP4: Photo = ['shop-4', 360, 540];
-const IND: Photo = ['ind-hero', 700, 467];
-const IND1: Photo = ['ind-1', 400, 267];
+export const SHOP: Photo = ['shop-hero-crop', 580, 295];
+export const SHOP1: Photo = ['shop-1', 360, 540];
+export const SHOP4: Photo = ['shop-4', 360, 540];
+export const IND: Photo = ['ind-hero', 700, 467];
+export const IND1: Photo = ['ind-1', 400, 267];
 
 /** Mensaje del chat: aviso del sistema, visitante o agente. */
 export type Msg = ['sys' | 'u' | 'a', string];
@@ -32,13 +33,139 @@ export type Msg = ['sys' | 'u' | 'a', string];
 export const ORIGINS = { web: 'Web', w: 'WhatsApp', p: 'Portal', ig: 'Instagram', m: 'Email' };
 export type Origin = keyof typeof ORIGINS;
 
-/** Pestañas de la bandeja cuando la escena no define las suyas. */
-export const INBOX_TABS: [label: string, origin: Origin | ''][] = [
-  ['Todos', ''],
-  ['Web', 'web'],
-  ['WhatsApp', 'w'],
-  ['Portales', 'p'],
-];
+/**
+ * Textos fijos del móvil, comunes a todos los sectores, en cada idioma. Las
+ * escenas de cada sector están en sector-demos.ts (castellano) y en
+ * sector-demos.eu.ts y sector-demos.en.ts.
+ */
+export type DemoUI = {
+  badge: string;
+  /** Arranque del pie de escena: «Ejemplo.» */
+  example: string;
+  tryIt: string;
+  restart: string;
+  agentOnline: string;
+  askIt: string;
+  now: string;
+  confirm: string;
+  change: string;
+  slots: string;
+  open: string;
+  noResults: string;
+  draft: string;
+  edit: string;
+  askMissing: string;
+  /** Expediente: `{g}` recibidos de `{t}`. */
+  docsState: string;
+  docsFull: string;
+  docsSent: string;
+  received: string;
+  missing: string;
+  /** Contador del buscador: una vivienda, y varias con `{n}`. */
+  homes: [one: string, many: string];
+  /** Botón de edición mientras se está editando. */
+  done: string;
+  /** Conjunción de la lista de documentos que faltan. */
+  and: string;
+  /** Pestañas de la bandeja cuando la escena no define las suyas. */
+  inboxTabs: [label: string, origin: Origin | ''][];
+};
+
+export const DEMO_UI: Record<Lang, DemoUI> = {
+  es: {
+    badge: 'Ejemplo',
+    example: 'Ejemplo.',
+    tryIt: 'Pruébalo: elige y confirma',
+    restart: 'Volver a empezar',
+    agentOnline: 'Agente de IA · en línea',
+    askIt: 'Pregúntale tú:',
+    now: 'ahora',
+    confirm: 'Confirmar',
+    change: 'Cambiar cita',
+    slots: 'Huecos libres:',
+    open: 'Abierto',
+    noResults: 'Sin resultados. Te avisamos cuando entre una.',
+    draft: 'Borrador del agente · pendiente de tu revisión',
+    edit: 'Editar',
+    askMissing: 'Pedir lo que falta por WhatsApp',
+    docsState: '{g} de {t} documentos recibidos',
+    docsFull: 'Expediente completo. Ya puedes revisarlo',
+    docsSent: 'Recordatorio enviado',
+    received: 'Recibido',
+    missing: 'Falta',
+    homes: ['1 vivienda', '{n} viviendas'],
+    done: 'Hecho',
+    and: 'y',
+    inboxTabs: [
+      ['Todos', ''],
+      ['Web', 'web'],
+      ['WhatsApp', 'w'],
+      ['Portales', 'p'],
+    ],
+  },
+  en: {
+    badge: 'Example',
+    example: 'Example.',
+    tryIt: 'Try it: choose and confirm',
+    restart: 'Start again',
+    agentOnline: 'AI agent · online',
+    askIt: 'Ask it yourself:',
+    now: 'now',
+    confirm: 'Confirm',
+    change: 'Change appointment',
+    slots: 'Free slots:',
+    open: 'Open',
+    noResults: 'No results. We will let you know when one comes in.',
+    draft: 'Agent draft · waiting for your review',
+    edit: 'Edit',
+    askMissing: 'Ask for what is missing on WhatsApp',
+    docsState: '{g} of {t} documents received',
+    docsFull: 'File complete. You can review it now',
+    docsSent: 'Reminder sent',
+    received: 'Received',
+    missing: 'Missing',
+    homes: ['1 property', '{n} properties'],
+    done: 'Done',
+    and: 'and',
+    inboxTabs: [
+      ['All', ''],
+      ['Web', 'web'],
+      ['WhatsApp', 'w'],
+      ['Portals', 'p'],
+    ],
+  },
+  eu: {
+    badge: 'Adibidea',
+    example: 'Adibidea.',
+    tryIt: 'Probatu: aukeratu eta baieztatu',
+    restart: 'Hasi berriro',
+    agentOnline: 'IA agentea · linean',
+    askIt: 'Galdetu zuk:',
+    now: 'orain',
+    confirm: 'Baieztatu',
+    change: 'Aldatu hitzordua',
+    slots: 'Tarte libreak:',
+    open: 'Irekita',
+    noResults: 'Emaitzarik ez. Bat sartzen denean abisatuko dizugu.',
+    draft: 'Agentearen zirriborroa · zuk berrikusteko zain',
+    edit: 'Editatu',
+    askMissing: 'Eskatu falta dena WhatsApp bidez',
+    docsState: '{t} dokumentutik {g} jasota',
+    docsFull: 'Espedientea osatuta. Orain berrikus dezakezu',
+    docsSent: 'Oroigarria bidalita',
+    received: 'Jasota',
+    missing: 'Falta da',
+    homes: ['Etxebizitza 1', '{n} etxebizitza'],
+    done: 'Eginda',
+    and: 'eta',
+    inboxTabs: [
+      ['Denak', ''],
+      ['Web', 'web'],
+      ['WhatsApp', 'w'],
+      ['Atariak', 'p'],
+    ],
+  },
+};
 
 /** Fila de opciones de una escena de cita: etiqueta, opciones y la elegida al empezar. */
 type Pick = { l: string; o: string[]; d: number };

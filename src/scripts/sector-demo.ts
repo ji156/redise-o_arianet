@@ -12,6 +12,8 @@
  * con `element.style` y con clases. El marcado fijo lo sirve Astro; aquí sólo
  * se crea lo que cambia (burbujas del chat, platos de la carta).
  */
+import { RESTAURANT_DEMO } from '../data/sector-demo-restaurant.ts';
+import type { Lang } from '../data/i18n.ts';
 
 type Scene = () => void;
 
@@ -205,7 +207,7 @@ const filter = (s: HTMLElement): Scene => {
       li.hidden = !ok;
       if (ok) n++;
     });
-    part(s, 'cnt').textContent = n === 1 ? '1 vivienda' : `${n} viviendas`;
+    part(s, 'cnt').textContent = ((n === 1 ? s.dataset.h1 : s.dataset.hn) ?? '').replace('{n}', `${n}`);
     part(s, 'none').hidden = n > 0;
   };
   rows.forEach((row) => {
@@ -236,11 +238,12 @@ const docs = (s: HTMLElement): Scene => {
   const state = () => {
     const total = list.children.length;
     const got = total - missing().length;
-    part(s, 'st').textContent = `${got} de ${total} documentos recibidos`;
+    // Los textos vienen del marcado, en el idioma de la página.
+    part(s, 'st').textContent = (s.dataset.st ?? '').replace('{g}', `${got}`).replace('{t}', `${total}`);
     part(s, 'fill').style.width = `${(got / total) * 100}%`;
     if (got === total) {
       send.disabled = true;
-      send.textContent = 'Expediente completo. Ya puedes revisarlo';
+      send.textContent = s.dataset.full ?? '';
       // Ya no falta nada: el mensaje que lo pedía deja de tener sentido.
       msg.classList.remove('on');
     }
@@ -249,7 +252,7 @@ const docs = (s: HTMLElement): Scene => {
     const li = (e.target as HTMLElement).closest('li');
     if (!li || li.classList.contains('ok')) return;
     li.classList.add('ok');
-    li.querySelector('small')!.textContent = 'Recibido';
+    li.querySelector('small')!.textContent = s.dataset.rec ?? '';
     state();
   });
   send.addEventListener('click', () => {
@@ -261,10 +264,10 @@ const docs = (s: HTMLElement): Scene => {
     const many = left.length > 1 || !!left[0].dataset.pl;
     msg.textContent = ((many ? s.dataset.many : s.dataset.one) ?? '').replace(
       '{d}',
-      names.length ? `${names.join(', ')} y ${last}` : `${last}`,
+      names.length ? `${names.join(', ')} ${s.dataset.and ?? ''} ${last}` : `${last}`,
     );
     msg.classList.add('on');
-    send.textContent = 'Recordatorio enviado';
+    send.textContent = s.dataset.sent ?? '';
   });
   state();
   return () => {};
@@ -312,7 +315,7 @@ const report = (s: HTMLElement): Scene => {
     // Sólo es un cuadro de texto mientras se edita.
     if (on) risk.setAttribute('role', 'textbox');
     else risk.removeAttribute('role');
-    edit.textContent = on ? 'Hecho' : 'Editar';
+    edit.textContent = (on ? s.dataset.done : s.dataset.edit) ?? '';
   };
   edit.addEventListener('click', () => {
     const on = !risk.isContentEditable;
@@ -380,6 +383,8 @@ function generic(ctx: Ctx): Demo {
  * --------------------------------------------------------------------- */
 function restaurantes(ctx: Ctx): Demo {
   const { el, scenes, wait, rm } = ctx;
+  // Textos en el idioma de la página (el <html lang> lo fija el layout).
+  const T = RESTAURANT_DEMO[document.documentElement.lang as Lang] ?? RESTAURANT_DEMO.es;
   /* 1 · la web */
   const s1 = build(scenes[0]);
 
@@ -400,39 +405,14 @@ function restaurantes(ctx: Ctx): Demo {
   el('go').addEventListener('click', () => {
     const d = day.querySelector('.on')?.textContent ?? '';
     const h = hour.querySelector('.on')?.textContent ?? '';
-    el('sum').textContent = `${d} · ${h} · ${n} ${n === 1 ? 'persona' : 'personas'}`;
+    el('sum').textContent = `${d} · ${h} · ${n} ${T.persons[n === 1 ? 0 : 1]}`;
     done.classList.add('on');
   });
   el('back').addEventListener('click', () => done.classList.remove('on'));
   const s2 = () => {};
 
   /* 3 · WhatsApp */
-  const intro: Msg[] = [
-    ['sys', 'Sábado · sala llena'],
-    ['u', 'Hola! ¿Tenéis mesa para 6 este sábado a las 21:30?'],
-    ['a', '¡Hola! Sí, nos queda una mesa para 6 a las 21:30. ¿A nombre de quién la apunto?'],
-    ['u', 'Mikel'],
-    ['a', 'Hecho, Mikel: sábado a las 21:30, 6 personas. El mismo día te llegará un recordatorio.'],
-    ['sys', 'Reserva añadida a la agenda'],
-  ];
-  const extra: [string, Msg[]][] = [
-    [
-      '¿Tenéis opciones sin gluten?',
-      [['a', 'Sí. En la carta marcamos los platos sin gluten y la cocina puede adaptar varios. Si me dices qué necesitáis, lo dejo anotado en la reserva.']],
-    ],
-    [
-      '¿Dónde se puede aparcar?',
-      [['a', 'Hay un parking público a tres minutos andando. Te mando la ubicación y cómo llegar desde allí.']],
-    ],
-    [
-      'Somos 14, es una cena de empresa',
-      [
-        ['a', '¡Qué bien! Los grupos grandes los confirma el equipo del restaurante. Te lo dejo anotado y mañana por la mañana te escriben.'],
-        ['sys', 'Anotado para que lo revise el restaurante'],
-      ],
-    ],
-  ];
-  const s3 = chat(scenes[2], ctx, intro, extra);
+  const s3 = chat(scenes[2], ctx, T.intro, T.extra);
 
   /* 4 · carta: ES / EN / FR / EU y filtro de alérgenos */
   const L = [
@@ -459,7 +439,7 @@ function restaurantes(ctx: Ctx): Demo {
   const allergens = el('al');
   const list = el('list');
   const hide = new Set<string>();
-  let lg = 0;
+  let lg = T.cartaStart;
   // En cuanto el visitante toca algo, la carta deja de cambiar de idioma sola.
   let touched = false;
   const carta = () => {
@@ -506,7 +486,8 @@ function restaurantes(ctx: Ctx): Demo {
   carta();
   const s4 = async () => {
     if (rm) return;
-    for (const i of [1, 2, 3, 0]) {
+    // Recorre los otros tres idiomas y vuelve al de la página.
+    for (const i of [1, 2, 3, 0].map((step) => (step + T.cartaStart) % 4)) {
       await wait(1500);
       if (touched) return;
       setLang(i);
@@ -514,11 +495,10 @@ function restaurantes(ctx: Ctx): Demo {
   };
 
   /* 5 · búsqueda en el mapa */
-  const s5 = map(scenes[4], ctx, 'restaurante con terraza cerca');
+  const s5 = map(scenes[4], ctx, T.mapQuery);
 
   /* 6 · reseñas: el agente prepara un borrador y el dueño decide */
-  const reply =
-    '¡Gracias, Laura! Nos alegra mucho que disfrutarais de las croquetas, y se lo diremos al equipo de sala, que aquella noche lo dio todo. Os esperamos con la familia cuando queráis.';
+  const reply = T.reply;
   const tx = el('tx');
   const tag = el('tag');
   const draft = el('dr');
@@ -527,7 +507,7 @@ function restaurantes(ctx: Ctx): Demo {
   const edit = el<HTMLButtonElement>('ed');
   const editable = (on: boolean) => {
     tx.contentEditable = String(on);
-    edit.textContent = on ? 'Hecho' : 'Editar';
+    edit.textContent = on ? T.done : T.edit;
   };
   edit.addEventListener('click', () => {
     const on = !tx.isContentEditable;
@@ -538,13 +518,13 @@ function restaurantes(ctx: Ctx): Demo {
     editable(false);
     buttons.classList.remove('on');
     published.classList.add('on');
-    tag.textContent = 'Respuesta publicada';
+    tag.textContent = T.tagPublished;
   });
   const s6 = async () => {
     [draft, buttons, published].forEach((e) => e.classList.remove('on'));
     tx.textContent = '';
     editable(false);
-    tag.textContent = 'El agente está preparando una respuesta…';
+    tag.textContent = T.tagPreparing;
     await wait(700);
     draft.classList.add('on');
     await wait(500);
@@ -554,19 +534,12 @@ function restaurantes(ctx: Ctx): Demo {
         tx.textContent += (tx.textContent ? ' ' : '') + word;
         await wait(70);
       }
-    tag.textContent = 'Borrador listo · esperando tu revisión';
+    tag.textContent = T.tagDraft;
     buttons.classList.add('on');
   };
 
   return {
-    caps: [
-      'Así podría verse tu web en el móvil',
-      'Reserva directa desde tu web',
-      'Tu agente atiende el WhatsApp a las 21:34',
-      'La carta en cuatro idiomas, con alérgenos',
-      'Tu ficha cuando buscan dónde comer',
-      'El agente prepara, tú publicas',
-    ],
+    caps: T.caps,
     tints: ['184,70,44', '111,134,255', '37,170,110', '214,150,60', '26,115,232', '142,124,195'],
     lightBar: [0, 2],
     starts: [s1, s2, s3, s4, s5, s6],

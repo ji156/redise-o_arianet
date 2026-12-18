@@ -21,14 +21,23 @@
 import '../styles/sector-demo.css';
 import SectorDemoMap from './SectorDemoMap.astro';
 import type { SectorDemoId } from '../data/copy.ts';
-import { INBOX_TABS, ORIGINS, SECTOR_DEMO_DATA, type Photo } from '../data/sector-demos.ts';
+import { DEMO_UI, ORIGINS, SECTOR_DEMO_DATA, type Photo } from '../data/sector-demos.ts';
+import { SECTOR_DEMO_DATA_EN } from '../data/sector-demos.en.ts';
+import { SECTOR_DEMO_DATA_EU } from '../data/sector-demos.eu.ts';
+import { langOf } from '../data/i18n.ts';
+import { RESTAURANT_DEMO } from '../data/sector-demo-restaurant.ts';
 
 interface Props {
   demo: SectorDemoId;
 }
 
 const { demo } = Astro.props;
-const data = SECTOR_DEMO_DATA[demo];
+const lang = langOf(Astro.currentLocale);
+const ui = DEMO_UI[lang];
+const rt = RESTAURANT_DEMO[lang];
+// Escenas en el idioma de la página; si un sector aún no las tiene, en castellano.
+const BY_LANG = { es: SECTOR_DEMO_DATA, en: SECTOR_DEMO_DATA_EN, eu: SECTOR_DEMO_DATA_EU };
+const data = BY_LANG[lang][demo] ?? SECTOR_DEMO_DATA[demo];
 
 const src = (p: Photo) => `/demo/${p[0]}.jpg`;
 /** Escenas con fondo oscuro arriba: la barra de estado va en blanco. */
@@ -42,7 +51,7 @@ const LIGHT_BAR = ['build', 'chat', 'notif'];
       data-sd="restaurantes"
       data-nosnippet
       role="group"
-      aria-label="Demostración con un restaurante de ejemplo"
+      aria-label={rt.label}
     >
       <div class="phone">
         <div class="notch" />
@@ -51,7 +60,7 @@ const LIGHT_BAR = ['build', 'chat', 'notif'];
             <span>21:34</span>
             <span>●●● 5G</span>
           </div>
-          <div class="badge">Ejemplo</div>
+          <div class="badge">{ui.badge}</div>
 
           {/* 1 · la web del restaurante, montándose pieza a pieza */}
           <div class="sc s1 on go">
@@ -62,55 +71,55 @@ const LIGHT_BAR = ['build', 'chat', 'notif'];
               <span>Casa Martina</span>
               <i />
             </div>
-            <div class="tt bp">Cocina de mercado</div>
-            <div class="rb bp">Reservar mesa</div>
+            <div class="tt bp">{rt.tagline}</div>
+            <div class="rb bp">{rt.book}</div>
             <div class="info bp">
-              <span>Abierto hoy</span>
-              <span>Terraza</span>
-              <span>Sin gluten</span>
+              {rt.info.map((x) => <span>{x}</span>)}
             </div>
-            <div class="ct bp">La carta</div>
+            <div class="ct bp">{rt.menu}</div>
             <div class="dish dish-a bp">
               <img src="/demo/rest-1.jpg" alt="" width="108" height="108" loading="lazy" decoding="async" />
               <div>
-                Para compartir<small>Alérgenos marcados en cada plato</small>
+                {rt.dishA[0]}<small>{rt.dishA[1]}</small>
               </div>
             </div>
             <div class="dish dish-b bp">
               <img src="/demo/rest-2.jpg" alt="" width="108" height="108" loading="lazy" decoding="async" />
               <div>
-                Ensalada de temporada<small>Cambia cada semana</small>
+                {rt.dishB[0]}<small>{rt.dishB[1]}</small>
               </div>
             </div>
-            <div class="fab bp">Reservar · Hoy 21:30</div>
+            <div class="fab bp">{rt.fab}</div>
           </div>
 
           {/* 2 · reserva directa */}
           <div class="sc app s2">
             <div class="ah">
-              Reservar mesa<small>Casa Martina · reserva directa</small>
+              {rt.book}<small>{rt.bookSub}</small>
             </div>
             <div class="box">
               <div class="card">
-                <p class="lbl">Día</p>
+                <p class="lbl">{rt.day}</p>
                 <div class="row" data-sd-day>
-                  <button type="button" class="pill on" aria-pressed="true">Hoy</button>
-                  <button type="button" class="pill" aria-pressed="false">Mañana</button>
-                  <button type="button" class="pill" aria-pressed="false">Sábado</button>
+                  {rt.days.map((d, n) => (
+                    <button type="button" class:list={['pill', n === 0 && 'on']} aria-pressed={n === 0 ? 'true' : 'false'}>
+                      {d}
+                    </button>
+                  ))}
                 </div>
               </div>
               <div class="card step2">
                 <div>
-                  <p class="lbl">Personas</p>
+                  <p class="lbl">{rt.people}</p>
                   <b data-sd-n aria-live="polite">2</b>
                 </div>
                 <div class="row">
-                  <button type="button" data-sd-minus aria-label="Menos personas">−</button>
-                  <button type="button" data-sd-plus aria-label="Más personas">+</button>
+                  <button type="button" data-sd-minus aria-label={rt.fewer}>−</button>
+                  <button type="button" data-sd-plus aria-label={rt.more}>+</button>
                 </div>
               </div>
               <div class="card">
-                <p class="lbl">Hora</p>
+                <p class="lbl">{rt.hour}</p>
                 <div class="row" data-sd-hour>
                   <button type="button" class="pill" aria-pressed="false">13:30</button>
                   <button type="button" class="pill" aria-pressed="false">14:00</button>
@@ -118,18 +127,18 @@ const LIGHT_BAR = ['build', 'chat', 'notif'];
                   <button type="button" class="pill" aria-pressed="false">21:30</button>
                 </div>
               </div>
-              <button type="button" class="rgo" data-sd-go>Confirmar reserva</button>
-              <div class="try">Pruébalo: toca y reserva</div>
+              <button type="button" class="rgo" data-sd-go>{rt.confirm}</button>
+              <div class="try">{rt.tryIt}</div>
             </div>
             <div class="done" data-sd-done aria-live="polite">
               <div class="ok">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
               </div>
-              <h3>Mesa reservada</h3>
+              <h3>{rt.doneTitle}</h3>
               <p data-sd-sum />
-              <span class="wa">Confirmación enviada por WhatsApp</span>
-              <p>Directo con el restaurante, sin intermediarios.</p>
-              <button type="button" data-sd-back>Hacer otra reserva</button>
+              <span class="wa">{rt.sent}</span>
+              <p>{rt.direct}</p>
+              <button type="button" data-sd-back>{rt.again}</button>
             </div>
           </div>
 
@@ -139,29 +148,30 @@ const LIGHT_BAR = ['build', 'chat', 'notif'];
               <div class="av" aria-hidden="true">CM</div>
               <div>
                 <b>Casa Martina</b>
-                <small>Agente de IA · en línea</small>
+                <small>{ui.agentOnline}</small>
               </div>
             </div>
             <div class="ms" data-sd-ms aria-live="polite" />
             <div class="qs" data-sd-qs>
-              <p>Pregúntale tú:</p>
+              <p>{ui.askIt}</p>
             </div>
           </div>
 
           {/* 4 · carta en cuatro idiomas con filtro de alérgenos */}
           <div class="sc app s4">
             <div class="ah">
-              <span data-sd-ct>Carta</span>
-              <small data-sd-cs>Actualizada hoy</small>
+              <span data-sd-ct>{rt.carta[0]}</span>
+              <small data-sd-cs>{rt.carta[1]}</small>
             </div>
             <div class="lang" data-sd-lang>
-              <button type="button" class="on" aria-pressed="true">ES</button>
-              <button type="button" aria-pressed="false">EN</button>
-              <button type="button" aria-pressed="false">FR</button>
-              <button type="button" aria-pressed="false">EU</button>
+              {['ES', 'EN', 'FR', 'EU'].map((code, n) => (
+                <button type="button" class:list={[n === rt.cartaStart && 'on']} aria-pressed={n === rt.cartaStart ? 'true' : 'false'}>
+                  {code}
+                </button>
+              ))}
             </div>
             <div class="al">
-              <p class="lbl" data-sd-all>Ocultar platos con:</p>
+              <p class="lbl" data-sd-all>{rt.carta[2]}</p>
               <div class="row" data-sd-al />
             </div>
             <ul data-sd-list />
@@ -172,44 +182,43 @@ const LIGHT_BAR = ['build', 'chat', 'notif'];
             <SectorDemoMap
               img={['/demo/rest-hero.jpg', 536, 168]}
               name="Casa Martina"
-              sub="Cocina de mercado · Terraza · Centro"
-              open="Cierra a las 23:30"
-              acts={['Reservar', 'Web', 'Cómo llegar']}
+              sub={rt.mapSub}
+              open={rt.mapOpen}
+              acts={rt.mapActs}
+              openLabel={ui.open}
             />
           </div>
 
           {/* 6 · reseñas: el agente prepara, el dueño revisa y publica */}
           <div class="sc app s6">
             <div class="ah">
-              Reseñas<small>Casa Martina · panel del restaurante</small>
+              {rt.reviews}<small>{rt.reviewsSub}</small>
             </div>
             <div class="rv">
               <div class="who">
                 <i aria-hidden="true">L</i>
                 <div>
                   Laura
-                  <div class="st" role="img" aria-label="5 estrellas">★★★★★</div>
+                  <div class="st" role="img" aria-label={rt.stars}>★★★★★</div>
                 </div>
-                <span class="new">Nueva</span>
+                <span class="new">{rt.isNew}</span>
               </div>
-              <p>
-                Las croquetas, espectaculares, y el servicio muy atento aunque estaba lleno. Volveremos con la familia.
-              </p>
+              <p>{rt.review}</p>
             </div>
             <div class="dr" data-sd-dr>
-              <div class="tag" data-sd-tag aria-live="polite">El agente ha preparado una respuesta</div>
-              <div class="tx" data-sd-tx role="textbox" aria-multiline="true" aria-label="Borrador de respuesta" />
+              <div class="tag" data-sd-tag aria-live="polite">{rt.tagReady}</div>
+              <div class="tx" data-sd-tx role="textbox" aria-multiline="true" aria-label={rt.draftLabel} />
             </div>
             <div class="bt" data-sd-bt>
-              <button type="button" data-sd-ed>Editar</button>
-              <button type="button" class="pub" data-sd-pub>Publicar</button>
+              <button type="button" data-sd-ed>{rt.edit}</button>
+              <button type="button" class="pub" data-sd-pub>{rt.publish}</button>
             </div>
-            <div class="pubd" data-sd-ok role="status">Publicada por ti. La última palabra siempre es tuya.</div>
+            <div class="pubd" data-sd-ok role="status">{rt.published}</div>
           </div>
         </div>
       </div>
       <p class="cap">
-        <b>Ejemplo.</b> <span data-sd-cap>Así podría verse tu web en el móvil</span>
+        <b>{ui.example}</b> <span data-sd-cap>{rt.caps[0]}</span>
       </p>
     </div>
   )
@@ -223,7 +232,7 @@ const LIGHT_BAR = ['build', 'chat', 'notif'];
         <div class="screen">
           <div class="sb l" data-sd-bar>
             <span aria-hidden="true">{data.time}</span>
-            <span class="badge">Ejemplo</span>
+            <span class="badge">{ui.badge}</span>
           </div>
 
           {data.scenes.map((sc, i) => {
@@ -290,7 +299,7 @@ const LIGHT_BAR = ['build', 'chat', 'notif'];
                     <button type="button" class="rgo" data-sd-go>
                       {sc.btn}
                     </button>
-                    <div class="try">Pruébalo: elige y confirma</div>
+                    <div class="try">{ui.tryIt}</div>
                   </div>
                   <div class="done" data-sd-done aria-live="polite">
                     <div class="ok">
@@ -303,7 +312,7 @@ const LIGHT_BAR = ['build', 'chat', 'notif'];
                     <span class="wa">{sc.lines[0]}</span>
                     <p>{sc.lines[1]}</p>
                     <button type="button" data-sd-back>
-                      Volver a empezar
+                      {ui.restart}
                     </button>
                   </div>
                 </div>
@@ -325,12 +334,12 @@ const LIGHT_BAR = ['build', 'chat', 'notif'];
                     </div>
                     <div>
                       <b>{sc.name}</b>
-                      <small>Agente de IA · en línea</small>
+                      <small>{ui.agentOnline}</small>
                     </div>
                   </div>
                   <div class="ms" data-sd-ms aria-live="polite" />
                   <div class="qs" data-sd-qs>
-                    <p>Pregúntale tú:</p>
+                    <p>{ui.askIt}</p>
                   </div>
                 </div>
               );
@@ -355,20 +364,20 @@ const LIGHT_BAR = ['build', 'chat', 'notif'];
                   <div class="card" data-sd-card>
                     <small>
                       <span>WhatsApp</span>
-                      <span>ahora</span>
+                      <span>{ui.now}</span>
                     </small>
                     <b>{sc.from}</b>
                     <p>{sc.msg}</p>
                     <div class="acts" data-sd-acts>
                       <button type="button" data-sd-yes>
-                        {sc.ok ?? 'Confirmar'}
+                        {sc.ok ?? ui.confirm}
                       </button>
                       <button type="button" data-sd-chg>
-                        {sc.chg ?? 'Cambiar cita'}
+                        {sc.chg ?? ui.change}
                       </button>
                     </div>
                     <div class="alt" data-sd-alt>
-                      <p>{sc.altL ?? 'Huecos libres:'}</p>
+                      <p>{sc.altL ?? ui.slots}</p>
                       {sc.alt.map((a) => (
                         <button type="button">{a}</button>
                       ))}
@@ -388,6 +397,7 @@ const LIGHT_BAR = ['build', 'chat', 'notif'];
                     sub={sc.sub}
                     open={sc.open}
                     acts={sc.acts}
+                    openLabel={ui.open}
                   />
                 </div>
               );
@@ -425,7 +435,7 @@ const LIGHT_BAR = ['build', 'chat', 'notif'];
             /* buscador de viviendas con filtros */
             if (sc.k === 'filter')
               return (
-                <div class:list={['sc app fl', on]} data-k="filter" data-cap={sc.cap} data-bar={bar}>
+                <div class:list={['sc app fl', on]} data-k="filter" data-h1={ui.homes[0]} data-hn={ui.homes[1]} data-cap={sc.cap} data-bar={bar}>
                   <div class="ah">
                     {sc.title}
                     <small>{sc.sub}</small>
@@ -455,7 +465,7 @@ const LIGHT_BAR = ['build', 'chat', 'notif'];
                       </li>
                     ))}
                     <li class="none" data-sd-none hidden>
-                      Sin resultados. Te avisamos cuando entre una.
+                      {ui.noResults}
                     </li>
                   </ul>
                 </div>
@@ -470,7 +480,7 @@ const LIGHT_BAR = ['build', 'chat', 'notif'];
                     <small>{sc.sub}</small>
                   </div>
                   <div class="tabs" data-sd-tabs>
-                    {(sc.tabs ?? INBOX_TABS).map(([label, key], n) => (
+                    {(sc.tabs ?? ui.inboxTabs).map(([label, key], n) => (
                       <button type="button" class:list={[n === 0 && 'on']} aria-pressed={n === 0 ? 'true' : 'false'} data-s={key}>
                         {label}
                       </button>
@@ -523,7 +533,7 @@ const LIGHT_BAR = ['build', 'chat', 'notif'];
             /* resumen semanal que prepara el agente y revisa el responsable */
             if (sc.k === 'report')
               return (
-                <div class:list={['sc app rp', on]} data-k="report" data-cap={sc.cap} data-bar={bar}>
+                <div class:list={['sc app rp', on]} data-k="report" data-done={ui.done} data-edit={ui.edit} data-cap={sc.cap} data-bar={bar}>
                   <div class="ah">
                     {sc.title}
                     <small>{sc.sub}</small>
@@ -543,11 +553,11 @@ const LIGHT_BAR = ['build', 'chat', 'notif'];
                     ))}
                   </div>
                   <div class="tag2" data-sd-tag>
-                    Borrador del agente · pendiente de tu revisión
+                    {ui.draft}
                   </div>
                   <div class="bt" data-sd-bt>
                     <button type="button" data-sd-ed>
-                      Editar
+                      {ui.edit}
                     </button>
                     <button type="button" class="pub" data-sd-pub>
                       {sc.btn}
@@ -561,7 +571,7 @@ const LIGHT_BAR = ['build', 'chat', 'notif'];
 
             /* expediente: documentos recibidos y pendientes */
             return (
-              <div class:list={['sc app dc', on]} data-k="docs" data-cap={sc.cap} data-bar={bar} data-one={sc.msg.one} data-many={sc.msg.many}>
+              <div class:list={['sc app dc', on]} data-k="docs" data-cap={sc.cap} data-bar={bar} data-one={sc.msg.one} data-many={sc.msg.many} data-st={ui.docsState} data-full={ui.docsFull} data-sent={ui.docsSent} data-and={ui.and} data-rec={ui.received}>
                 <div class="ah">
                   {sc.title}
                   <small>{sc.sub}</small>
@@ -579,14 +589,14 @@ const LIGHT_BAR = ['build', 'chat', 'notif'];
                       <button type="button">
                         <span class="ck" />
                         {name}
-                        <small>{received ? 'Recibido' : 'Falta'}</small>
+                        <small>{received ? ui.received : ui.missing}</small>
                       </button>
                     </li>
                   ))}
                 </ul>
                 <div class="msg" data-sd-msg aria-live="polite" />
                 <button type="button" class="send" data-sd-send>
-                  Pedir lo que falta por WhatsApp
+                  {ui.askMissing}
                 </button>
               </div>
             );
@@ -594,7 +604,7 @@ const LIGHT_BAR = ['build', 'chat', 'notif'];
         </div>
       </div>
       <p class="cap">
-        <b>Ejemplo.</b> <span data-sd-cap>{data.scenes[0].cap}</span>
+        <b>{ui.example}</b> <span data-sd-cap>{data.scenes[0].cap}</span>
       </p>
     </div>
   )

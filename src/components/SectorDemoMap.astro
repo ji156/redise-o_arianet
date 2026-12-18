@@ -11,9 +11,11 @@ interface Props {
   sub: string;
   open: string;
   acts: string[];
+  /** Rótulo «Abierto», en el idioma de la página. */
+  openLabel?: string;
 }
 
-const { img, name, sub, open, acts } = Astro.props;
+const { img, name, sub, open, acts, openLabel = 'Abierto' } = Astro.props;
 
 const PIN = 'M11 0C5 0 0 5 0 11c0 8 11 19 11 19s11-11 11-19C22 5 17 0 11 0z';
 ---
@@ -64,7 +66,7 @@ const PIN = 'M11 0C5 0 0 5 0 11c0 8 11 19 11 19s11-11 11-19C22 5 17 0 11 0z';
   <b>{name}</b>
   <small>{sub}</small>
   <small>
-    <span class="op">Abierto</span> · {open}
+    <span class="op">{openLabel}</span> · {open}
   </small>
   <div class="acts">
     {acts.map((a) => <span>{a}</span>)}
