@@ -2548,106 +2548,190 @@ export const sectorPages: LocalPage[] = [
     demo: 'tiendas',
     area: 'España',
     seo: {
-      title: { es: 'Tienda online y agente de IA para comercios | arianet' },
+      title: {
+        es: 'Tienda online y agente de IA para comercios | arianet',
+        en: 'Online shop and AI agent for retailers | arianet',
+        eu: 'Online denda eta IA agentea saltokientzat | arianet',
+      },
       description: {
         es: 'Tiendas online para comercios con compra sencilla en el móvil, avisos de pedido y un agente de IA que responde dónde está cada pedido. Para toda España.',
+        en: 'Online shops with easy buying on mobile, order updates and an AI agent that answers where each order is. For shops across Spain.',
+        eu: 'Online dendak saltokientzat: erosketa erraza mugikorrean, eskaeren abisuak eta eskaera bakoitza non dagoen erantzuten duen IA agentea. Espainia osorako.',
       },
     },
     h1: {
-      line1: { es: 'Webs y agentes de IA' },
-      line2: { es: 'para tiendas' },
+      line1: {
+        es: 'Webs y agentes de IA',
+        en: 'Websites and AI agents',
+        eu: 'Webak eta IA agenteak',
+      },
+      line2: { es: 'para tiendas', en: 'for shops', eu: 'dendentzat' },
     },
     intro: {
       es: 'Diseñamos tiendas online y agentes de IA para comercios de toda España.',
+      en: 'We design online shops and AI agents for shops across Spain.',
+      eu: 'Online dendak eta IA agenteak diseinatzen ditugu Espainia osoko dendentzat.',
     },
     blocks: [
       {
         num: '01',
-        title: { es: 'Una tienda online con tu estilo' },
+        title: {
+          es: 'Una tienda online con tu estilo',
+          en: 'An online shop with your own style',
+          eu: 'Zure estiloko online denda',
+        },
         body: {
           es: 'Tu tienda física tiene una personalidad, y la online tiene que tenerla también. Diseñamos tu tienda con fotos grandes, fichas de producto claras (tallas, materiales, cuidados, plazos de envío) y una navegación pensada para el móvil, que es donde se hace la mayoría de las compras. Nada de plantillas que se parecen a otras mil tiendas.',
+          en: 'Your physical shop has a personality, and your online one should have it too. We design your shop with large photos, clear product pages (sizes, materials, care, delivery times) and navigation built for mobile, which is where most purchases are made. No templates that look like a thousand other shops.',
+          eu: 'Zure denda fisikoak nortasun bat du, eta online dendak ere izan behar du. Zure denda argazki handiekin, produktu-fitxa argiekin (neurriak, materialak, zaintza, bidalketa-epeak) eta mugikorrerako pentsatutako nabigazioarekin diseinatzen dugu, erosketa gehienak mugikorrean egiten baitira. Beste mila dendaren antza duten txantiloirik ez.',
         },
       },
       {
         num: '02',
-        title: { es: 'Comprar en pocos toques' },
+        title: {
+          es: 'Comprar en pocos toques',
+          en: 'Buying in just a few taps',
+          eu: 'Ukitu gutxitan erosi',
+        },
         body: {
           es: 'Cada paso de más en el proceso de compra es una oportunidad de que el cliente lo deje para luego. Preparamos una compra corta y clara: elegir talla o variante, pagar con tarjeta, Bizum u otros métodos habituales, y elegir entre envío a casa o recogida en tienda. Sin registros obligatorios ni formularios eternos.',
+          en: 'Every extra step in the buying process is a chance for the customer to leave it for later. We set up a short, clear checkout: choose a size or variant, pay by card, Bizum or other common methods, and choose between home delivery and in-store pickup. No mandatory sign-ups or endless forms.',
+          eu: 'Erosketa-prozesuan soberan dagoen urrats bakoitza bezeroak geroko uzteko aukera bat da. Erosketa labur eta argia prestatzen dugu: neurria edo aldaera aukeratu, txartelarekin, Bizumekin edo ohiko beste moduren batekin ordaindu, eta etxera bidaltzea edo dendan jasotzea aukeratu. Nahitaezko erregistrorik eta amaigabeko formulariorik gabe.',
         },
       },
       {
         num: '03',
-        title: { es: 'Un agente de IA que responde "¿dónde está mi pedido?"' },
+        title: {
+          es: 'Un agente de IA que responde "¿dónde está mi pedido?"',
+          en: 'An AI agent that answers “Where is my order?”',
+          eu: '«Non dago nire eskaera?» galderari erantzuten dion IA agentea',
+        },
         body: {
           es: 'Buena parte de los mensajes de una tienda online son siempre los mismos: dónde está mi pedido, cómo cambio una talla, cómo hago una devolución. Un agente de IA responde a esas preguntas por WhatsApp, por la web o por Instagram, con los datos reales de cada pedido y siguiendo tu política de cambios y devoluciones. Los casos especiales los pasa a tu equipo.',
+          en: 'A good share of an online shop\'s messages are always the same: where is my order, how do I change a size, how do I make a return. An AI agent answers those questions on WhatsApp, on the website or on Instagram, using the real data of each order and following your exchange and returns policy. It passes the special cases on to your team.',
+          eu: 'Online denda baten mezu asko beti berdinak dira: non dago nire eskaera, nola aldatu neurria, nola egin itzulketa bat. IA agente batek galdera horiei erantzuten die WhatsApp bidez, webean edo Instagram bidez, eskaera bakoitzaren benetako datuekin eta zure aldaketa- eta itzulketa-politikari jarraituz. Kasu bereziak zure taldeari pasatzen dizkio.',
         },
       },
       {
         num: '04',
-        title: { es: 'Avisos de pedido sin escribir uno a uno' },
+        title: {
+          es: 'Avisos de pedido sin escribir uno a uno',
+          en: 'Order updates without writing them one by one',
+          eu: 'Eskaeren abisuak, banan-banan idatzi gabe',
+        },
         body: {
           es: 'El cliente quiere saber qué pasa con su compra sin tener que preguntarlo. El sistema avisa automáticamente cuando el pedido se confirma, cuando sale y cuando está a punto de llegar, con el enlace de seguimiento. Si el cliente necesita cambiar la dirección o la entrega, puede pedirlo desde el mismo mensaje.',
+          en: 'Customers want to know what is happening with their purchase without having to ask. The system notifies them automatically when the order is confirmed, when it ships and when it is about to arrive, with the tracking link. If the customer needs to change the address or the delivery, they can ask from the same message.',
+          eu: 'Bezeroak bere erosketarekin zer gertatzen den jakin nahi du, galdetu beharrik gabe. Sistemak automatikoki abisatzen du eskaera baieztatzen denean, ateratzen denean eta iristear dagoenean, jarraipen-estekarekin. Bezeroak helbidea edo entrega aldatu behar badu, mezu beretik eska dezake.',
         },
       },
       {
         num: '05',
-        title: { es: 'Que te encuentren en Google y en el mapa' },
+        title: {
+          es: 'Que te encuentren en Google y en el mapa',
+          en: 'Be found on Google and on the map',
+          eu: 'Googlen eta mapan aurki zaitzatela',
+        },
         body: {
           es: 'Si tienes tienda física, mucha gente te busca cerca antes de ir. Si vendes online, te buscan por producto. Preparamos tu web para las dos cosas: datos de la tienda coherentes con tu ficha de Google, una página rápida en el móvil y fichas de producto escritas para lo que la gente busca de verdad.',
+          en: 'If you have a physical shop, many people look for you nearby before they go. If you sell online, they search by product. We prepare your website for both: shop details consistent with your Google listing, a page that is fast on mobile and product pages written for what people actually search for.',
+          eu: 'Denda fisikoa baduzu, jende askok inguruan bilatzen zaitu joan aurretik. Online saltzen baduzu, produktuaren arabera bilatzen zaituzte. Zure weba bi gauzetarako prestatzen dugu: Googleko zure fitxarekin bat datozen dendaren datuak, mugikorrean azkar dabilen orria eta jendeak benetan bilatzen duenerako idatzitako produktu-fitxak.',
         },
       },
       {
         num: '06',
-        title: { es: 'Todos los mensajes en un solo sitio' },
+        title: {
+          es: 'Todos los mensajes en un solo sitio',
+          en: 'All your messages in one place',
+          eu: 'Mezu guztiak leku bakarrean',
+        },
         body: {
           es: 'Los clientes escriben por la web, por WhatsApp, por Instagram y por email. Reunimos esas conversaciones en un mismo sitio, con el pedido de cada cliente al lado, para que nadie se quede sin respuesta y tu equipo vea de un vistazo qué ha contestado el agente y qué le toca revisar.',
+          en: 'Customers write through the website, WhatsApp, Instagram and email. We bring those conversations together in one place, with each customer\'s order alongside, so that nobody is left without a reply and your team can see at a glance what the agent has answered and what they need to review.',
+          eu: 'Bezeroek webetik, WhatsAppetik, Instagrametik eta emailez idazten dute. Elkarrizketa horiek leku berean biltzen ditugu, bezero bakoitzaren eskaera ondoan dutela, inor erantzunik gabe gera ez dadin eta zure taldeak begirada batean ikus dezan agenteak zer erantzun duen eta zer berrikusi behar duen.',
         },
       },
     ],
-    nearbyLabel: { es: 'Lo que puede hacer tu agente' },
+    nearbyLabel: {
+      es: 'Lo que puede hacer tu agente',
+      en: 'What your agent can do',
+      eu: 'Zure agenteak egin dezakeena',
+    },
     nearby: [
-      { es: 'Estado del pedido' },
-      { es: 'Cambios de talla' },
-      { es: 'Devoluciones' },
-      { es: 'Avisos de envío' },
-      { es: 'Stock y tallas' },
-      { es: 'Recogida en tienda' },
+      { es: 'Estado del pedido', en: 'Order status', eu: 'Eskaeraren egoera' },
+      { es: 'Cambios de talla', en: 'Size exchanges', eu: 'Neurri-aldaketak' },
+      { es: 'Devoluciones', en: 'Returns', eu: 'Itzulketak' },
+      { es: 'Avisos de envío', en: 'Shipping updates', eu: 'Bidalketa-abisuak' },
+      { es: 'Stock y tallas', en: 'Stock and sizes', eu: 'Stocka eta neurriak' },
+      { es: 'Recogida en tienda', en: 'In-store pickup', eu: 'Dendan jasotzea' },
     ],
     faqs: [
       {
-        q: { es: '¿Puedo vender online si ya tengo tienda física?' },
+        q: {
+          es: '¿Puedo vender online si ya tengo tienda física?',
+          en: 'Can I sell online if I already have a physical shop?',
+          eu: 'Online sal dezaket dagoeneko denda fisikoa badut?',
+        },
         a: {
           es: 'Sí. Es lo más habitual: la tienda online amplía la física. Puedes ofrecer recogida en tienda y mantener el stock de las dos coordinado.',
+          en: 'Yes. It is the most common case: the online shop extends the physical one. You can offer in-store pickup and keep the stock of both in sync.',
+          eu: 'Bai. Hori da ohikoena: online dendak denda fisikoa zabaltzen du. Dendan jasotzeko aukera eskain dezakezu, eta bien stocka koordinatuta eduki.',
         },
       },
       {
-        q: { es: '¿Qué métodos de pago puedo ofrecer?' },
+        q: {
+          es: '¿Qué métodos de pago puedo ofrecer?',
+          en: 'Which payment methods can I offer?',
+          eu: 'Zein ordainketa-modu eskain ditzaket?',
+        },
         a: {
           es: 'Los habituales en España: tarjeta, Bizum y otros que pida tu cliente. Te ayudamos a elegir la pasarela de pago y la dejamos configurada.',
+          en: 'The usual ones in Spain: card, Bizum and any others your customers ask for. We help you choose the payment gateway and leave it set up.',
+          eu: 'Espainian ohikoak direnak: txartela, Bizum eta zure bezeroak eskatzen dituen beste batzuk. Ordainketa-pasabidea aukeratzen laguntzen dizugu, eta konfiguratuta uzten dugu.',
         },
       },
       {
-        q: { es: '¿El agente puede aceptar devoluciones por su cuenta?' },
+        q: {
+          es: '¿El agente puede aceptar devoluciones por su cuenta?',
+          en: 'Can the agent accept returns on its own?',
+          eu: 'Agenteak bere kabuz onar ditzake itzulketak?',
+        },
         a: {
           es: 'Solo las que cumplen la política que tú definas. Cualquier caso fuera de esas normas pasa a tu equipo para que decida una persona.',
+          en: 'Only those that meet the policy you define. Any case outside those rules goes to your team so that a person decides.',
+          eu: 'Zuk zehazten duzun politika betetzen dutenak bakarrik. Arau horietatik kanpoko edozein kasu zure taldeari pasatzen zaio, pertsona batek erabaki dezan.',
         },
       },
       {
-        q: { es: '¿Trabajáis con tiendas fuera del País Vasco?' },
+        q: {
+          es: '¿Trabajáis con tiendas fuera del País Vasco?',
+          en: 'Do you work with shops outside the Basque Country?',
+          eu: 'Euskaditik kanpoko dendekin lan egiten duzue?',
+        },
         a: {
           es: 'Sí. Trabajamos en remoto con comercios de toda España, por videollamada, email y WhatsApp.',
+          en: 'Yes. We work remotely with shops across Spain, by video call, email and WhatsApp.',
+          eu: 'Bai. Urrunetik lan egiten dugu Espainia osoko dendekin, bideo-deiz, emailez eta WhatsApp bidez.',
         },
       },
       {
-        q: { es: '¿Puedo empezar solo con la tienda online?' },
+        q: {
+          es: '¿Puedo empezar solo con la tienda online?',
+          en: 'Can I start with just the online shop?',
+          eu: 'Online dendarekin bakarrik has naiteke?',
+        },
         a: {
           es: 'Sí. Muchos comercios empiezan con la tienda y añaden el agente cuando ven cuántos mensajes repetidos reciben.',
+          en: 'Yes. Many shops start with the online shop and add the agent when they see how many repeated messages they get.',
+          eu: 'Bai. Saltoki asko online dendarekin hasten dira, eta agentea gehitzen dute zenbat mezu errepikatu jasotzen dituzten ikustean.',
         },
       },
       {
-        q: { es: '¿Cuánto cuesta?' },
+        q: { es: '¿Cuánto cuesta?', en: 'How much does it cost?', eu: 'Zenbat balio du?' },
         a: {
           es: 'Depende de lo que necesites. Nos cuentas cómo funciona tu tienda y te preparamos un presupuesto cerrado y por escrito, sin compromiso.',
+          en: 'It depends on what you need. You tell us how your shop works and we prepare a fixed quote in writing, with no obligation.',
+          eu: 'Behar duzunaren araberakoa da. Zure dendak nola funtzionatzen duen kontatzen diguzu, eta aurrekontu itxia prestatzen dizugu, idatziz eta konpromisorik gabe.',
         },
       },
     ],
