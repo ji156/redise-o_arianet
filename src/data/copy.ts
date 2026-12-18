@@ -2007,106 +2007,198 @@ export const sectorPages: LocalPage[] = [
     demo: 'clinicas',
     area: 'España',
     seo: {
-      title: { es: 'Página web y agente de IA para clínicas | arianet' },
+      title: {
+        es: 'Página web y agente de IA para clínicas | arianet',
+        en: 'Website and AI agent for clinics | arianet',
+        eu: 'Weba eta IA agentea klinikentzat | arianet',
+      },
       description: {
         es: 'Webs para clínicas dentales, de fisioterapia y estética con cita online, recordatorios y un agente de IA que atiende el WhatsApp. Para toda España.',
+        en: 'Websites for dental, physiotherapy and aesthetic clinics with online booking, reminders and an AI agent that answers WhatsApp. For clinics across Spain.',
+        eu: 'Hortz-, fisioterapia- eta estetika-klinikentzako webak: online hitzordua, oroigarriak eta WhatsAppari erantzuten dion IA agentea. Espainia osorako.',
       },
     },
     h1: {
-      line1: { es: 'Webs y agentes de IA' },
-      line2: { es: 'para clínicas' },
+      line1: {
+        es: 'Webs y agentes de IA',
+        en: 'Websites and AI agents',
+        eu: 'Webak eta IA agenteak',
+      },
+      line2: { es: 'para clínicas', en: 'for clinics', eu: 'klinikentzat' },
     },
     intro: {
       es: 'Diseñamos webs y agentes de IA para clínicas dentales, de fisioterapia y de estética de toda España.',
+      en: 'We design websites and AI agents for dental, physiotherapy and aesthetic clinics across Spain.',
+      eu: 'Webak eta IA agenteak diseinatzen ditugu Espainia osoko hortz-, fisioterapia- eta estetika-klinikentzat.',
     },
     blocks: [
       {
         num: '01',
-        title: { es: 'Una web que transmite confianza' },
+        title: {
+          es: 'Una web que transmite confianza',
+          en: 'A website that inspires trust',
+          eu: 'Konfiantza ematen duen weba',
+        },
         body: {
           es: 'Antes de pedir cita, un paciente quiere saber quién le va a atender, qué tratamientos ofreces y cómo es la clínica por dentro. Diseñamos tu web para responder a eso en pocos segundos: fotos reales del equipo y de las instalaciones, cada tratamiento explicado con palabras sencillas y un botón para pedir cita siempre a mano. Nada de textos genéricos que podrían ser de cualquier clínica.',
+          en: 'Before booking an appointment, a patient wants to know who will be treating them, which treatments you offer and what the clinic looks like inside. We design your website to answer that in a few seconds: real photos of the team and the premises, each treatment explained in plain words and a booking button always within reach. No generic copy that could belong to any clinic.',
+          eu: 'Hitzordua eskatu aurretik, pazienteak jakin nahi du nork artatuko duen, zer tratamendu eskaintzen dituzun eta klinika barrutik nolakoa den. Zure weba horri segundo gutxitan erantzuteko diseinatzen dugu: taldearen eta instalazioen benetako argazkiak, tratamendu bakoitza hitz errazekin azalduta eta hitzordua eskatzeko botoia beti eskura. Edozein klinikarena izan litezkeen testu generikorik ez.',
         },
       },
       {
         num: '02',
-        title: { es: 'Cita online a cualquier hora' },
+        title: {
+          es: 'Cita online a cualquier hora',
+          en: 'Online booking at any time',
+          eu: 'Online hitzordua edozein ordutan',
+        },
         body: {
           es: 'Mucha gente busca clínica por la noche o el fin de semana, cuando nadie puede coger el teléfono. Con la cita online, el paciente elige tratamiento, día y hora desde el móvil y recibe la confirmación al momento. Conectamos la web con la agenda o el programa de gestión que ya usas, o te ayudamos a elegir uno, para que no tengas que apuntar nada dos veces.',
+          en: 'Many people look for a clinic at night or at the weekend, when nobody can pick up the phone. With online booking, the patient chooses the treatment, day and time from their phone and gets the confirmation straight away. We connect the website to the calendar or management software you already use, or help you choose one, so you never have to write anything down twice.',
+          eu: 'Jende askok gauez edo asteburuan bilatzen du klinika, inork telefonoa hartu ezin duenean. Online hitzorduarekin, pazienteak tratamendua, eguna eta ordua mugikorretik aukeratzen ditu, eta berrespena berehala jasotzen du. Weba lehendik erabiltzen duzun agendarekin edo kudeaketa-programarekin lotzen dugu, edo bat aukeratzen laguntzen dizugu, ezer bi aldiz apuntatu behar izan ez dezazun.',
         },
       },
       {
         num: '03',
-        title: { es: 'Un agente de IA que atiende el WhatsApp mientras estás en consulta' },
+        title: {
+          es: 'Un agente de IA que atiende el WhatsApp mientras estás en consulta',
+          en: 'An AI agent that answers WhatsApp while you are with a patient',
+          eu: 'Kontsultan zauden bitartean WhatsAppari erantzuten dion IA agentea',
+        },
         body: {
           es: 'Con las manos ocupadas no se puede contestar el WhatsApp. Un agente de IA puede hacerlo por ti: da citas y las cambia, explica qué incluye una primera visita, responde si trabajas con una aseguradora y cuenta cómo llegar. Nunca da diagnósticos ni consejo médico. Si alguien tiene dolor o una urgencia, avisa a tu equipo para que le llame.',
+          en: 'You cannot answer WhatsApp with your hands busy. An AI agent can do it for you: it books and changes appointments, explains what a first visit includes, answers whether you work with a given insurer and tells people how to get there. It never gives diagnoses or medical advice. If someone is in pain or has an emergency, it alerts your team so they can call them.',
+          eu: 'Eskuak lanpetuta dituzula ezin zaio WhatsAppari erantzun. IA agente batek zure ordez egin dezake: hitzorduak eman eta aldatzen ditu, lehen bisitak zer hartzen duen azaltzen du, aseguru-etxe jakin batekin lan egiten duzun erantzuten du eta nola iritsi esaten du. Ez du inoiz diagnostikorik edo aholku medikorik ematen. Norbaitek mina edo larrialdi bat badu, zure taldeari abisatzen dio, dei diezaion.',
         },
       },
       {
         num: '04',
-        title: { es: 'Recordatorios para que nadie olvide su cita' },
+        title: {
+          es: 'Recordatorios para que nadie olvide su cita',
+          en: 'Reminders so nobody forgets their appointment',
+          eu: 'Oroigarriak, inork hitzordua ahaztu ez dezan',
+        },
         body: {
           es: 'Una cita olvidada es una hora perdida. El sistema envía un recordatorio por WhatsApp el día antes, y el paciente puede confirmar o pedir otro hueco con un toque. Si alguien cancela, la hora vuelve a quedar libre en la agenda para otro paciente, sin que tengas que hacer llamadas.',
+          en: 'A forgotten appointment is a lost hour. The system sends a WhatsApp reminder the day before, and the patient can confirm or ask for another slot with one tap. If someone cancels, the slot becomes free again in the calendar for another patient, without you having to make any calls.',
+          eu: 'Ahaztutako hitzordu bat galdutako ordu bat da. Sistemak oroigarri bat bidaltzen du WhatsApp bidez bezperan, eta pazienteak ukitu batekin berretsi dezake edo beste tarte bat eskatu. Norbaitek hitzordua bertan behera uzten badu, ordua berriro libre geratzen da agendan beste paziente batentzat, zuk deirik egin behar izan gabe.',
         },
       },
       {
         num: '05',
-        title: { es: 'Que te encuentren en tu ciudad y en tu barrio' },
+        title: {
+          es: 'Que te encuentren en tu ciudad y en tu barrio',
+          en: 'Be found in your city and your neighbourhood',
+          eu: 'Aurki zaitzatela zure hirian eta zure auzoan',
+        },
         body: {
           es: 'Quien busca dentista, fisio o clínica estética casi siempre busca cerca de casa. Preparamos tu web para el posicionamiento local: datos coherentes con tu ficha de Google, una página para cada tratamiento importante y textos que responden a lo que la gente busca de verdad, como el tratamiento, el barrio o si abres por la tarde.',
+          en: 'People looking for a dentist, a physio or an aesthetic clinic almost always search close to home. We prepare your website for local search: details consistent with your Google Business Profile, a page for each important treatment and copy that answers what people really search for, such as the treatment, the neighbourhood or whether you open in the afternoon.',
+          eu: 'Dentista, fisioterapeuta edo estetika-klinika bilatzen duenak ia beti etxetik gertu bilatzen du. Zure weba tokiko posizionamendurako prestatzen dugu: Googleko zure fitxarekin bat datozen datuak, tratamendu garrantzitsu bakoitzarentzat orri bat eta jendeak benetan bilatzen duenari erantzuten dioten testuak, hala nola tratamendua, auzoa edo arratsaldez irekitzen duzun.',
         },
       },
       {
         num: '06',
-        title: { es: 'Datos de salud protegidos y trato humano' },
+        title: {
+          es: 'Datos de salud protegidos y trato humano',
+          en: 'Protected health data and a human touch',
+          eu: 'Osasun-datuak babestuta eta tratu gizatiarra',
+        },
         body: {
           es: 'En una clínica, la privacidad no es opcional. Configuramos la web y el agente para cumplir la normativa de protección de datos, con la información guardada en servidores europeos y sin pedir más datos de los necesarios. Tú decides qué puede contestar el agente y qué pasa siempre a una persona de tu equipo.',
+          en: 'In a clinic, privacy is not optional. We set up the website and the agent to comply with data protection rules, with the information stored on European servers and without asking for more data than necessary. You decide what the agent can answer and what always goes to a person on your team.',
+          eu: 'Klinika batean, pribatutasuna ez da aukerakoa. Weba eta agentea datuak babesteko araudia betetzeko konfiguratzen ditugu, informazioa Europako zerbitzarietan gordeta eta behar baino datu gehiago eskatu gabe. Zuk erabakitzen duzu agenteak zer erantzun dezakeen eta zer pasatzen den beti zure taldeko pertsona batengana.',
         },
       },
     ],
-    nearbyLabel: { es: 'Lo que puede hacer tu agente' },
+    nearbyLabel: {
+      es: 'Lo que puede hacer tu agente',
+      en: 'What your agent can do',
+      eu: 'Zure agenteak egin dezakeena',
+    },
     nearby: [
-      { es: 'Dar y cambiar citas' },
-      { es: 'Recordatorios por WhatsApp' },
-      { es: 'Primera visita' },
-      { es: 'Aseguradoras' },
-      { es: 'Urgencias al equipo' },
-      { es: 'Cómo llegar' },
+      {
+        es: 'Dar y cambiar citas',
+        en: 'Book and change appointments',
+        eu: 'Hitzorduak eman eta aldatu',
+      },
+      {
+        es: 'Recordatorios por WhatsApp',
+        en: 'WhatsApp reminders',
+        eu: 'WhatsApp bidezko oroigarriak',
+      },
+      { es: 'Primera visita', en: 'First visit', eu: 'Lehen bisita' },
+      { es: 'Aseguradoras', en: 'Insurers', eu: 'Aseguru-etxeak' },
+      { es: 'Urgencias al equipo', en: 'Emergencies to the team', eu: 'Larrialdiak taldeari' },
+      { es: 'Cómo llegar', en: 'How to get there', eu: 'Nola iritsi' },
     ],
     faqs: [
       {
-        q: { es: '¿El agente puede dar consejos médicos?' },
+        q: {
+          es: '¿El agente puede dar consejos médicos?',
+          en: 'Can the agent give medical advice?',
+          eu: 'Agenteak aholku medikorik eman dezake?',
+        },
         a: {
           es: 'No. Responde a lo organizativo: citas, horarios, qué incluye una visita o cómo llegar. Cualquier pregunta sobre síntomas o tratamientos concretos la pasa a tu equipo para que conteste un profesional.',
+          en: 'No. It answers organisational questions: appointments, opening hours, what a visit includes or how to get there. Any question about symptoms or specific treatments is passed on to your team so a professional can answer.',
+          eu: 'Ez. Antolaketa-kontuei erantzuten die: hitzorduak, ordutegiak, bisita batek zer hartzen duen edo nola iritsi. Sintomei edo tratamendu jakinei buruzko edozein galdera zure taldeari pasatzen dio, profesional batek erantzun dezan.',
         },
       },
       {
-        q: { es: '¿Se conecta con mi programa de gestión?' },
+        q: {
+          es: '¿Se conecta con mi programa de gestión?',
+          en: 'Does it connect to my management software?',
+          eu: 'Nire kudeaketa-programarekin lotzen da?',
+        },
         a: {
           es: 'Depende del programa. Muchos permiten conectar la agenda con la web; si el tuyo no lo permite, te proponemos una alternativa sencilla. Lo revisamos contigo antes de empezar.',
+          en: 'It depends on the software. Many let you connect the calendar to the website; if yours does not, we suggest a simple alternative. We check it with you before we start.',
+          eu: 'Programaren araberakoa da. Askok agenda webarekin lotzeko aukera ematen dute; zureak ematen ez badu, ordezko aukera erraz bat proposatzen dizugu. Hasi aurretik zurekin batera aztertzen dugu.',
         },
       },
       {
-        q: { es: '¿Cumple con la protección de datos?' },
+        q: {
+          es: '¿Cumple con la protección de datos?',
+          en: 'Does it comply with data protection?',
+          eu: 'Datuen babesari buruzko araudia betetzen du?',
+        },
         a: {
           es: 'Sí. Configuramos la web y el agente para cumplir el RGPD, con servidores en Europa, textos legales adaptados a una clínica y solo los datos imprescindibles para dar la cita.',
+          en: 'Yes. We set up the website and the agent to comply with the GDPR, with servers in Europe, legal texts adapted to a clinic and only the data strictly needed to book the appointment.',
+          eu: 'Bai. Weba eta agentea DBEO betetzeko konfiguratzen ditugu: zerbitzariak Europan, klinika batentzat egokitutako lege-testuak eta hitzordua emateko ezinbesteko datuak bakarrik.',
         },
       },
       {
-        q: { es: '¿Trabajáis con clínicas fuera del País Vasco?' },
+        q: {
+          es: '¿Trabajáis con clínicas fuera del País Vasco?',
+          en: 'Do you work with clinics outside the Basque Country?',
+          eu: 'Euskaditik kanpoko klinikekin lan egiten duzue?',
+        },
         a: {
           es: 'Sí. Trabajamos en remoto con clínicas de toda España. Todo se lleva por videollamada, email y WhatsApp.',
+          en: 'Yes. We work remotely with clinics across Spain. Everything is handled by video call, email and WhatsApp.',
+          eu: 'Bai. Urrunetik lan egiten dugu Espainia osoko klinikekin. Dena bideo-deiz, posta elektronikoz eta WhatsApp bidez egiten da.',
         },
       },
       {
-        q: { es: '¿Puedo empezar solo con la web?' },
+        q: {
+          es: '¿Puedo empezar solo con la web?',
+          en: 'Can I start with just the website?',
+          eu: 'Webarekin bakarrik has naiteke?',
+        },
         a: {
           es: 'Sí. Muchas clínicas empiezan con la web y la cita online, y añaden el agente o los recordatorios cuando ven dónde se les va el tiempo.',
+          en: 'Yes. Many clinics start with the website and online booking, and add the agent or the reminders once they see where their time goes.',
+          eu: 'Bai. Klinika asko webarekin eta online hitzorduarekin hasten dira, eta agentea edo oroigarriak geroago gehitzen dituzte, denbora non joaten zaien ikusten dutenean.',
         },
       },
       {
-        q: { es: '¿Cuánto cuesta?' },
+        q: { es: '¿Cuánto cuesta?', en: 'How much does it cost?', eu: 'Zenbat balio du?' },
         a: {
           es: 'Depende de lo que necesites. Nos cuentas cómo funciona tu clínica y te preparamos un presupuesto cerrado y por escrito, sin compromiso.',
+          en: 'It depends on what you need. You tell us how your clinic works and we prepare a fixed quote in writing, with no obligation.',
+          eu: 'Behar duzunaren araberakoa da. Zure klinikak nola funtzionatzen duen kontatzen diguzu, eta aurrekontu itxi bat prestatzen dizugu, idatziz eta konpromisorik gabe.',
         },
       },
     ],
