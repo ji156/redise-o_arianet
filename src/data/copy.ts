@@ -2395,106 +2395,194 @@ export const sectorPages: LocalPage[] = [
     demo: 'industria',
     area: 'España',
     seo: {
-      title: { es: 'Página web y agentes de IA para empresas industriales | arianet' },
+      title: {
+        es: 'Página web y agentes de IA para empresas industriales | arianet',
+        en: 'Websites and AI agents for industrial companies | arianet',
+        eu: 'Webak eta IA agenteak industria-enpresentzat | arianet',
+      },
       description: {
         es: 'Webs para talleres y empresas industriales con peticiones de presupuesto completas, partes de trabajo desde el móvil y agentes de IA para el día a día. Toda España.',
+        en: 'Websites for workshops and industrial companies with complete quote requests, work reports from a phone and AI agents for day-to-day work. Across Spain.',
+        eu: 'Tailer eta industria-enpresentzako webak: aurrekontu-eskaera osoak, lan-parteak mugikorretik eta eguneroko lanerako IA agenteak. Espainia osoan.',
       },
     },
     h1: {
-      line1: { es: 'Webs y agentes de IA' },
-      line2: { es: 'para la industria' },
+      line1: {
+        es: 'Webs y agentes de IA',
+        en: 'Websites and AI agents',
+        eu: 'Webak eta IA agenteak',
+      },
+      line2: { es: 'para la industria', en: 'for industry', eu: 'industriarako' },
     },
     intro: {
       es: 'Diseñamos webs y agentes de IA para talleres y empresas industriales de toda España.',
+      en: 'We design websites and AI agents for workshops and industrial companies across Spain.',
+      eu: 'Webak eta IA agenteak diseinatzen ditugu Espainia osoko tailer eta industria-enpresentzat.',
     },
     blocks: [
       {
         num: '01',
-        title: { es: 'Una web que explica lo que fabricas' },
+        title: {
+          es: 'Una web que explica lo que fabricas',
+          en: 'A website that explains what you make',
+          eu: 'Fabrikatzen duzuna azaltzen duen weba',
+        },
         body: {
           es: 'Un comprador técnico quiere saber rápido si puedes hacer su pieza: procesos, materiales, maquinaria, tamaños, certificaciones y sectores con los que trabajas. Diseñamos tu web para que esa información esté clara y ordenada, con fotos reales del taller y fichas técnicas descargables. Seria, rápida y fácil de enviar a un cliente.',
+          en: 'A technical buyer wants to know quickly whether you can make their part: processes, materials, machinery, sizes, certifications and the sectors you work with. We design your website so that this information is clear and well organised, with real photos of the workshop and downloadable data sheets. Serious, fast and easy to send to a customer.',
+          eu: 'Erosle teknikoak azkar jakin nahi du bere pieza egin dezakezun: prozesuak, materialak, makineria, neurriak, ziurtagiriak eta zein sektorerekin lan egiten duzun. Zure weba informazio hori argi eta ordenatuta egon dadin diseinatzen dugu, tailerreko benetako argazkiekin eta deskarga daitezkeen fitxa teknikoekin. Serioa, azkarra eta bezero bati bidaltzeko erraza.',
         },
       },
       {
         num: '02',
-        title: { es: 'Peticiones de presupuesto completas a la primera' },
+        title: {
+          es: 'Peticiones de presupuesto completas a la primera',
+          en: 'Complete quote requests the first time',
+          eu: 'Aurrekontu-eskaera osoak lehenengoan',
+        },
         body: {
           es: 'Un presupuesto sin datos obliga a llamar y preguntar. Un formulario guiado pide lo necesario desde el principio: proceso, material, cantidad, plazo y el plano adjunto. Tu equipo recibe la petición ordenada y puede preparar el presupuesto sin idas y venidas.',
+          en: 'A quote request with no details means you have to call and ask. A guided form asks for what is needed from the start: process, material, quantity, deadline and the drawing attached. Your team receives the request in order and can prepare the quote without back-and-forth.',
+          eu: 'Daturik gabeko aurrekontu-eskaera batek deitzera eta galdetzera behartzen du. Formulario gidatu batek hasieratik eskatzen du behar dena: prozesua, materiala, kopurua, epea eta planoa erantsita. Zure taldeak eskaera ordenatuta jasotzen du, eta aurrekontua joan-etorririk gabe presta dezake.',
         },
       },
       {
         num: '03',
-        title: { es: 'Un agente de IA que atiende a clientes y proveedores' },
+        title: {
+          es: 'Un agente de IA que atiende a clientes y proveedores',
+          en: 'An AI agent that deals with customers and suppliers',
+          eu: 'Bezeroei eta hornitzaileei erantzuten dien IA agentea',
+        },
         body: {
           es: 'Muchas llamadas al taller son para preguntar cómo va un pedido, cuándo sale o dónde está un certificado. Un agente de IA puede responder a eso por WhatsApp o por email con los datos de tu sistema. Los precios, las condiciones y cualquier cambio en un pedido pasan siempre a una persona de tu equipo.',
+          en: 'Many calls to the workshop are to ask how an order is going, when it ships or where a certificate is. An AI agent can answer those by WhatsApp or email using the data in your system. Prices, terms and any change to an order always go to a person on your team.',
+          eu: 'Tailerrera egiten diren dei asko eskaera bat nola doan, noiz aterako den edo ziurtagiri bat non dagoen galdetzeko izaten dira. IA agente batek horri erantzun diezaioke WhatsApp bidez edo posta elektronikoz, zure sistemako datuekin. Prezioak, baldintzak eta eskaera baten edozein aldaketa zure taldeko pertsona baten esku geratzen dira beti.',
         },
       },
       {
         num: '04',
-        title: { es: 'Partes de trabajo desde el móvil' },
+        title: {
+          es: 'Partes de trabajo desde el móvil',
+          en: 'Work reports from a phone',
+          eu: 'Lan-parteak mugikorretik',
+        },
         body: {
           es: 'Rellenar partes a mano al final del día quita tiempo y se olvidan cosas. El operario dicta o escribe lo que ha hecho desde el móvil, y el agente lo ordena en un parte con horas, materiales e incidencias. El encargado lo revisa y lo valida antes de que pase a facturación.',
+          en: 'Filling in reports by hand at the end of the day takes time, and things get forgotten. The operator dictates or types what they have done from their phone, and the agent organises it into a report with hours, materials and incidents. The supervisor reviews and approves it before it goes to invoicing.',
+          eu: 'Egunaren amaieran parteak eskuz betetzeak denbora kentzen du, eta gauzak ahaztu egiten dira. Langileak mugikorretik diktatzen edo idazten du egin duena, eta agenteak parte batean ordenatzen du, orduekin, materialekin eta gorabeherekin. Arduradunak berrikusi eta onartu egiten du fakturaziora pasatu aurretik.',
         },
       },
       {
         num: '05',
-        title: { es: 'Que te encuentren quienes buscan proveedor' },
+        title: {
+          es: 'Que te encuentren quienes buscan proveedor',
+          en: 'Be found by those looking for a supplier',
+          eu: 'Hornitzaile bila dabiltzanek aurki zaitzatela',
+        },
         body: {
           es: 'Quien busca proveedor industrial suele buscar por proceso, material y zona: "mecanizado CNC", "calderería a medida", "corte láser de acero". Preparamos tu web con una página para cada servicio y textos técnicos que responden a esas búsquedas, coherentes con tu ficha de Google.',
+          en: 'People looking for an industrial supplier usually search by process, material and area: “CNC machining”, “custom metal fabrication”, “laser cutting of steel”. We prepare your website with a page for each service and technical texts that answer those searches, consistent with your Google listing.',
+          eu: 'Industria-hornitzaile bila dabilenak prozesuaren, materialaren eta eremuaren arabera bilatu ohi du: «CNC mekanizazioa», «neurrira egindako galdaragintza», «altzairuaren laser bidezko ebaketa». Zure weba zerbitzu bakoitzerako orri batekin eta bilaketa horiei erantzuten dieten testu teknikoekin prestatzen dugu, zure Googleko fitxarekin bat etorriz.',
         },
       },
       {
         num: '06',
-        title: { es: 'Informes internos sin hojas de cálculo' },
+        title: {
+          es: 'Informes internos sin hojas de cálculo',
+          en: 'Internal reports without spreadsheets',
+          eu: 'Barne-txostenak kalkulu-orririk gabe',
+        },
         body: {
           es: 'Cada semana alguien junta datos de pedidos, plazos y horas en una hoja de cálculo. Un agente puede preparar ese resumen por ti a partir de tus datos: pedidos en curso, entregas de la semana, trabajos con riesgo de retraso. Lo revisa el responsable antes de enviarlo al equipo.',
+          en: 'Every week someone gathers data on orders, deadlines and hours in a spreadsheet. An agent can prepare that summary for you from your data: orders in progress, the week’s deliveries, jobs at risk of delay. The person in charge reviews it before it is sent to the team.',
+          eu: 'Astero norbaitek eskaeren, epeen eta orduen datuak kalkulu-orri batean biltzen ditu. Agente batek laburpen hori zure ordez presta dezake zure datuetatik abiatuta: abian diren eskaerak, asteko entregak, atzeratzeko arriskua duten lanak. Arduradunak berrikusten du taldeari bidali aurretik.',
         },
       },
     ],
-    nearbyLabel: { es: 'Lo que puede hacer tu agente' },
+    nearbyLabel: {
+      es: 'Lo que puede hacer tu agente',
+      en: 'What your agent can do',
+      eu: 'Zure agenteak egin dezakeena',
+    },
     nearby: [
-      { es: 'Estado de pedidos' },
-      { es: 'Peticiones de presupuesto' },
-      { es: 'Partes de trabajo' },
-      { es: 'Certificados y fichas técnicas' },
-      { es: 'Resumen semanal' },
-      { es: 'Avisos de plazos' },
+      { es: 'Estado de pedidos', en: 'Order status', eu: 'Eskaeren egoera' },
+      { es: 'Peticiones de presupuesto', en: 'Quote requests', eu: 'Aurrekontu-eskaerak' },
+      { es: 'Partes de trabajo', en: 'Work reports', eu: 'Lan-parteak' },
+      {
+        es: 'Certificados y fichas técnicas',
+        en: 'Certificates and data sheets',
+        eu: 'Ziurtagiriak eta fitxa teknikoak',
+      },
+      { es: 'Resumen semanal', en: 'Weekly summary', eu: 'Asteko laburpena' },
+      { es: 'Avisos de plazos', en: 'Deadline alerts', eu: 'Epeen abisuak' },
     ],
     faqs: [
       {
-        q: { es: '¿El agente da precios o cambia pedidos?' },
+        q: {
+          es: '¿El agente da precios o cambia pedidos?',
+          en: 'Does the agent give prices or change orders?',
+          eu: 'Agenteak prezioak ematen edo eskaerak aldatzen ditu?',
+        },
         a: {
           es: 'No. Informa del estado de los pedidos y de la documentación. Los precios, las condiciones y cualquier cambio los decide siempre tu equipo.',
+          en: 'No. It reports on the status of orders and on documentation. Prices, terms and any changes are always decided by your team.',
+          eu: 'Ez. Eskaeren egoeraren eta dokumentazioaren berri ematen du. Prezioak, baldintzak eta edozein aldaketa zure taldeak erabakitzen ditu beti.',
         },
       },
       {
-        q: { es: '¿Se conecta con mi ERP o mi programa de gestión?' },
+        q: {
+          es: '¿Se conecta con mi ERP o mi programa de gestión?',
+          en: 'Does it connect to my ERP or management software?',
+          eu: 'Nire ERParekin edo kudeaketa-programarekin konektatzen da?',
+        },
         a: {
           es: 'Depende del programa. Muchos permiten leer pedidos y plazos; si el tuyo no, buscamos una forma sencilla de compartir esos datos. Lo revisamos contigo antes de empezar.',
+          en: 'It depends on the software. Many allow orders and deadlines to be read; if yours does not, we look for a simple way to share that data. We go over it with you before we start.',
+          eu: 'Programaren araberakoa da. Askok eskaerak eta epeak irakurtzeko aukera ematen dute; zureak ematen ez badu, datu horiek partekatzeko modu erraz bat bilatzen dugu. Hasi aurretik zurekin batera aztertzen dugu.',
         },
       },
       {
-        q: { es: '¿Mis planos y datos están seguros?' },
+        q: {
+          es: '¿Mis planos y datos están seguros?',
+          en: 'Are my drawings and data safe?',
+          eu: 'Nire planoak eta datuak seguru daude?',
+        },
         a: {
           es: 'Sí. Los archivos se envían por conexión cifrada y se guardan en servidores europeos, con acceso solo para tu equipo.',
+          en: 'Yes. Files are sent over an encrypted connection and stored on European servers, with access only for your team.',
+          eu: 'Bai. Fitxategiak konexio zifratu bidez bidaltzen dira eta Europako zerbitzarietan gordetzen dira, eta zure taldeak bakarrik du sarbidea.',
         },
       },
       {
-        q: { es: '¿Trabajáis con empresas fuera del País Vasco?' },
+        q: {
+          es: '¿Trabajáis con empresas fuera del País Vasco?',
+          en: 'Do you work with companies outside the Basque Country?',
+          eu: 'Euskaditik kanpoko enpresekin lan egiten duzue?',
+        },
         a: {
           es: 'Sí. Trabajamos en remoto con talleres y empresas industriales de toda España, por videollamada, email y WhatsApp.',
+          en: 'Yes. We work remotely with workshops and industrial companies across Spain, by video call, email and WhatsApp.',
+          eu: 'Bai. Urrutitik lan egiten dugu Espainia osoko tailer eta industria-enpresekin, bideo-dei, posta elektroniko eta WhatsApp bidez.',
         },
       },
       {
-        q: { es: '¿Puedo empezar solo con la web?' },
+        q: {
+          es: '¿Puedo empezar solo con la web?',
+          en: 'Can I start with just the website?',
+          eu: 'Webarekin bakarrik has naiteke?',
+        },
         a: {
           es: 'Sí. Muchas empresas empiezan con la web y el formulario de presupuesto, y añaden agentes cuando ven dónde se les va el tiempo.',
+          en: 'Yes. Many companies start with the website and the quote form, and add agents once they see where their time goes.',
+          eu: 'Bai. Enpresa asko webarekin eta aurrekontu-formularioarekin hasten dira, eta agenteak gehitzen dituzte denbora non joaten zaien ikusten dutenean.',
         },
       },
       {
-        q: { es: '¿Cuánto cuesta?' },
+        q: { es: '¿Cuánto cuesta?', en: 'How much does it cost?', eu: 'Zenbat balio du?' },
         a: {
           es: 'Depende de lo que necesites. Nos cuentas cómo trabaja tu empresa y te preparamos un presupuesto cerrado y por escrito, sin compromiso.',
+          en: 'It depends on what you need. You tell us how your company works and we prepare a fixed quote in writing, with no obligation.',
+          eu: 'Behar duzunaren araberakoa da. Zure enpresak nola lan egiten duen kontatzen diguzu, eta aurrekontu itxia prestatzen dizugu, idatziz eta konpromisorik gabe.',
         },
       },
     ],
