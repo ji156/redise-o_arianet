@@ -81,6 +81,7 @@ export const prefix = (lang: Lang): string => (lang === DEFAULT_LANG ? '' : `/${
 export const SEGMENT = {
   services: { es: 'servicios', en: 'services', eu: 'zerbitzuak' },
   start: { es: 'empezar', en: 'start', eu: 'hasi' },
+  sectors: { es: 'sectores', en: 'sectors', eu: 'sektoreak' },
 } satisfies Record<string, Record<Lang, string>>;
 
 /**
@@ -148,12 +149,9 @@ export const localPath = (slug: string): string => `/${slug}/`;
 /** Ruta de una landing por sector. Sólo existen en castellano. */
 export const sectorPath = (slug: string): string => `/sectores/${slug}/`;
 
-/**
- * Destino de la miga «Sectores». No hay página /sectores/, así que apunta a la
- * sección de sectores de la portada, que es donde se listan: un enlace a
- * /sectores/ daría 404. Si algún día existe esa página, basta con cambiarlo aquí.
- */
-export const sectorsIndexPath = (): string => '/#sectores';
+/** Índice de sectores (/sectores/, /eu/sektoreak/, /en/sectors/). */
+export const sectorsIndexPath = (lang: Lang = DEFAULT_LANG): string =>
+  `${prefix(lang)}/${SEGMENT.sectors[lang]}/`;
 
 /* --- Alternativas por idioma (para los hreflang del <head>) --------------- */
 
@@ -179,6 +177,7 @@ export const otherLangs = (
 
 export const homeAlternates = (): Alternates => alternatesFor(homePath);
 export const startAlternates = (): Alternates => alternatesFor(startPath);
+export const sectorsIndexAlternates = (): Alternates => alternatesFor(sectorsIndexPath);
 export const serviceAlternates = (slug: string): Alternates =>
   alternatesFor((lang) => servicePath(slug, lang));
 export const legalAlternates = (slug: string): Alternates =>

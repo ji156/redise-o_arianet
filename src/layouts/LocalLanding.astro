@@ -20,6 +20,7 @@ import {
   NAV,
   BRAND,
   LOCAL_PAGE,
+  SECTORS_INDEX,
   localPages,
   SECTOR_DEMOS_READY,
   SECTOR_DEMO_TEXT,
@@ -68,7 +69,7 @@ const schema = [
   }),
   breadcrumbSchema([
     { name: t(NAV.home, lang), path: homePath(lang) },
-    ...(isSector ? [{ name: t(LOCAL_PAGE.sectors, lang), path: sectorsIndexPath() }] : []),
+    ...(isSector ? [{ name: t(LOCAL_PAGE.sectors, lang), path: sectorsIndexPath(lang) }] : []),
     { name: crumb, path },
   ]),
   faqSchema(page.faqs),
@@ -96,7 +97,7 @@ const siblings = (isSector ? sectorPages : localPages).filter((p) => p.slug !== 
       {
         isSector && (
           <>
-            <a href={sectorsIndexPath()}>{t(LOCAL_PAGE.sectors, lang)}</a>
+            <a href={sectorsIndexPath(lang)}>{t(LOCAL_PAGE.sectors, lang)}</a>
             <span aria-hidden="true">/</span>
           </>
         )
@@ -193,6 +194,7 @@ const siblings = (isSector ? sectorPages : localPages).filter((p) => p.slug !== 
         siblings.length > 0 && (
           <div class="loc__siblings">
             {siblings.map((s) => <a href={pathOf(s.slug)}>{`${t(s.h1.line1, lang)} ${t(s.h1.line2, lang)}`}</a>)}
+            {isSector && <a href={sectorsIndexPath(lang)}>{t(SECTORS_INDEX.all, lang)}</a>}
           </div>
         )
       }

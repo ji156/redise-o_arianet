@@ -1288,6 +1288,12 @@ export type LocalPage = {
   label?: string;
   /** Demo interactiva junto a los bloques. Sólo en landings por sector. */
   demo?: SectorDemoId;
+  /**
+   * Tarjeta del índice de sectores: nombre, foto de public/demo (fichero sin
+   * extensión, ancho y alto reales) y una línea con lo que incluye. Sólo en
+   * landings por sector; la que no la declare no sale en el índice.
+   */
+  card?: { name: Bi; photo: [string, number, number]; line: Bi };
   /** Municipio o zona tal cual va al `areaServed` del JSON-LD ('España' en las de sector). */
   area: string;
   seo: { title: string; description: string };
@@ -1733,6 +1739,15 @@ export const sectorPages: LocalPage[] = [
   {
     slug: 'restaurantes',
     label: 'Restaurantes',
+    card: {
+      name: { es: 'Restaurantes', en: 'Restaurants', eu: 'Jatetxeak' },
+      photo: ['rest-hero', 700, 467],
+      line: {
+        es: 'Carta al día, reservas directas y un agente de IA que atiende el WhatsApp en pleno servicio.',
+        en: 'An up-to-date menu, direct bookings and an AI agent that answers WhatsApp in the middle of service.',
+        eu: 'Karta eguneratua, erreserba zuzenak eta zerbitzu betean WhatsAppa artatzen duen IA agentea.',
+      },
+    },
     demo: 'restaurantes',
     area: 'España',
     seo: {
@@ -1842,6 +1857,15 @@ export const sectorPages: LocalPage[] = [
   {
     slug: 'clinicas',
     label: 'Clínicas',
+    card: {
+      name: { es: 'Clínicas', en: 'Clinics', eu: 'Klinikak' },
+      photo: ['clin-hero', 700, 468],
+      line: {
+        es: 'Cita online, recordatorios y un agente de IA que atiende el WhatsApp mientras estás en consulta.',
+        en: 'Online booking, reminders and an AI agent that answers WhatsApp while you are with patients.',
+        eu: 'Online hitzordua, oroigarriak eta kontsultan zauden bitartean WhatsAppa artatzen duen IA agentea.',
+      },
+    },
     demo: 'clinicas',
     area: 'España',
     seo: {
@@ -1951,6 +1975,15 @@ export const sectorPages: LocalPage[] = [
   {
     slug: 'inmobiliarias',
     label: 'Inmobiliarias',
+    card: {
+      name: { es: 'Inmobiliarias', en: 'Real estate', eu: 'Higiezinak' },
+      photo: ['home-hero', 700, 464],
+      line: {
+        es: 'Fichas de vivienda, buscador con filtros y un agente de IA que responde a los interesados y agenda visitas.',
+        en: 'Property pages, a search with filters and an AI agent that replies to enquiries and books viewings.',
+        eu: 'Etxebizitzen fitxak, iragazkidun bilatzailea eta interesdunei erantzun eta bisitak antolatzen dituen IA agentea.',
+      },
+    },
     demo: 'inmobiliarias',
     area: 'España',
     seo: {
@@ -2060,6 +2093,15 @@ export const sectorPages: LocalPage[] = [
   {
     slug: 'despachos',
     label: 'Despachos',
+    card: {
+      name: { es: 'Despachos', en: 'Firms', eu: 'Bulegoak' },
+      photo: ['gen-hero', 800, 534],
+      line: {
+        es: 'Primera consulta, documentación y plazos, con un agente de IA que contesta las preguntas de siempre.',
+        en: 'First consultations, paperwork and deadlines, with an AI agent that answers the usual questions.',
+        eu: 'Lehen kontsulta, dokumentazioa eta epeak, betiko galderei erantzuten dien IA agente batekin.',
+      },
+    },
     demo: 'despachos',
     area: 'España',
     seo: {
@@ -2169,6 +2211,15 @@ export const sectorPages: LocalPage[] = [
   {
     slug: 'tiendas',
     label: 'Tiendas',
+    card: {
+      name: { es: 'Tiendas', en: 'Shops', eu: 'Dendak' },
+      photo: ['shop-hero-crop', 580, 295],
+      line: {
+        es: 'Tienda online con tu estilo, compra en pocos toques y un agente de IA que responde por los pedidos.',
+        en: 'An online shop in your style, checkout in a few taps and an AI agent that answers order questions.',
+        eu: 'Online denda zure estiloan, erosketa ukitu gutxitan eta eskaerei buruzko galderei erantzuten dien IA agentea.',
+      },
+    },
     demo: 'tiendas',
     area: 'España',
     seo: {
@@ -2278,6 +2329,15 @@ export const sectorPages: LocalPage[] = [
   {
     slug: 'industria',
     label: 'Industria',
+    card: {
+      name: { es: 'Industria', en: 'Industry', eu: 'Industria' },
+      photo: ['ind-hero', 700, 467],
+      line: {
+        es: 'Una web que explica lo que fabricas, peticiones de presupuesto completas y un agente de IA para clientes y proveedores.',
+        en: 'A website that explains what you make, complete quote requests and an AI agent for customers and suppliers.',
+        eu: 'Fabrikatzen duzuna azaltzen duen weba, aurrekontu-eskaera osoak eta bezero eta hornitzaileentzako IA agentea.',
+      },
+    },
     demo: 'industria',
     area: 'España',
     seo: {
@@ -2385,6 +2445,40 @@ export const sectorPages: LocalPage[] = [
     ],
   },
 ];
+
+/** Índice de sectores (/sectores/ y sus equivalentes en euskera e inglés). */
+export const SECTORS_INDEX = {
+  seo: {
+    title: {
+      es: 'Webs y agentes de IA por sector | arianet',
+      en: 'Websites and AI agents by sector | arianet',
+      eu: 'Webak eta IA agenteak sektoreka | arianet',
+    },
+    description: {
+      es: 'Cómo serían la web y el agente de IA de un restaurante, una clínica, una inmobiliaria, un despacho, una tienda o una empresa industrial, con un negocio de ejemplo en cada caso.',
+      en: 'What the website and AI agent of a restaurant, a clinic, an estate agency, a firm, a shop or an industrial company could look like, with a sample business for each.',
+      eu: 'Jatetxe, klinika, higiezinen agentzia, bulego, denda edo industria-enpresa baten weba eta IA agentea nolakoak izango liratekeen, kasu bakoitzean adibidezko negozio batekin.',
+    },
+  },
+  h1: {
+    line1: { es: 'Webs y agentes de IA', en: 'Websites and AI agents', eu: 'Webak eta IA agenteak' },
+    line2: { es: 'para tu sector', en: 'for your sector', eu: 'zure sektorerako' },
+  },
+  intro: {
+    es: 'Cada sector tiene su forma de trabajar. En cada página te enseñamos, con un negocio de ejemplo, cómo serían la web y el agente de IA de un negocio como el tuyo.',
+    en: 'Every sector works in its own way. Each page shows, with a sample business, what the website and AI agent could look like for a business like yours.',
+    eu: 'Sektore bakoitzak bere lan egiteko modua du. Orri bakoitzean, adibidezko negozio batekin, zurea bezalako negozio baten weba eta IA agentea nolakoak izango liratekeen erakusten dizugu.',
+  },
+  more: { es: 'Ver la página', en: 'See the page', eu: 'Ikusi orria' },
+  /** Aviso en las tarjetas mientras la página de sector sólo exista en castellano. */
+  inSpanish: { es: '', en: 'Page in Spanish', eu: 'Orria gaztelaniaz' },
+  note: {
+    es: 'Las fotos y los negocios de estas páginas son ejemplos ficticios, no clientes.',
+    en: 'The photos and businesses on these pages are fictional examples, not clients.',
+    eu: 'Orri hauetako argazkiak eta negozioak fikziozko adibideak dira, ez bezeroak.',
+  },
+  all: { es: 'Todos los sectores', en: 'All sectors', eu: 'Sektore guztiak' },
+};
 
 /** Textos de interfaz compartidos por las landings locales y de sector. */
 export const LOCAL_PAGE = {

@@ -1,8 +1,8 @@
 ---
 /** Pie común (rediseño oscuro): servicios, legal y contacto. */
-import { BRAND, BUSINESS, CONTACT, FOOTER, services } from '../data/copy.ts';
+import { BRAND, BUSINESS, CONTACT, FOOTER, LOCAL_PAGE, SECTORS_INDEX, services } from '../data/copy.ts';
 import { SITE } from '../data/site.ts';
-import { langOf, legalPath, servicePath, startPath, t } from '../data/i18n.ts';
+import { langOf, legalPath, sectorsIndexPath, servicePath, startPath, t } from '../data/i18n.ts';
 import type { Lang } from '../data/i18n.ts';
 
 interface Props {
@@ -22,6 +22,8 @@ const year = new Date().getFullYear();
     <nav class="sf__col" aria-label={t(SITE.footer.services, lang)}>
       <span class="sf__h">{t(SITE.footer.services, lang)}</span>
       {services.map((s) => <a href={servicePath(s.slug, lang)}>{t(s.title, lang)}</a>)}
+      <span class="sf__h sf__h--2">{t(LOCAL_PAGE.sectors, lang)}</span>
+      <a href={sectorsIndexPath(lang)}>{t(SECTORS_INDEX.all, lang)}</a>
     </nav>
     <div class="sf__col">
       <span class="sf__h">{t(SITE.footer.contact, lang)}</span>
