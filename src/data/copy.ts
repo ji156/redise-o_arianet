@@ -2218,106 +2218,198 @@ export const sectorPages: LocalPage[] = [
     demo: 'inmobiliarias',
     area: 'España',
     seo: {
-      title: { es: 'Página web y agente de IA para inmobiliarias | arianet' },
+      title: {
+        es: 'Página web y agente de IA para inmobiliarias | arianet',
+        en: 'Website and AI agent for estate agencies | arianet',
+        eu: 'Weba eta IA agentea higiezinen agentzientzat | arianet',
+      },
       description: {
         es: 'Webs para inmobiliarias con buscador de viviendas, visitas agendadas y un agente de IA que responde a los interesados por WhatsApp. Para toda España.',
+        en: 'Websites for estate agencies with property search, viewing booking and an AI agent that replies to enquiries on WhatsApp. Across Spain.',
+        eu: 'Higiezinen agentzientzako webak: etxebizitza-bilatzailea, bisitak hitzartzea eta interesdunei WhatsAppez erantzuten dien IA agentea. Espainia osorako.',
       },
     },
     h1: {
-      line1: { es: 'Webs y agentes de IA' },
-      line2: { es: 'para inmobiliarias' },
+      line1: {
+        es: 'Webs y agentes de IA',
+        en: 'Websites and AI agents',
+        eu: 'Webak eta IA agenteak',
+      },
+      line2: {
+        es: 'para inmobiliarias',
+        en: 'for estate agencies',
+        eu: 'higiezinen agentzientzat',
+      },
     },
     intro: {
       es: 'Diseñamos webs y agentes de IA para inmobiliarias y agencias de toda España.',
+      en: 'We design websites and AI agents for estate agencies and property firms across Spain.',
+      eu: 'Webak eta IA agenteak diseinatzen ditugu Espainia osoko higiezinen agentzia eta bulegoentzat.',
     },
     blocks: [
       {
         num: '01',
-        title: { es: 'Una web que enseña bien cada vivienda' },
+        title: {
+          es: 'Una web que enseña bien cada vivienda',
+          en: 'A website that shows each property well',
+          eu: 'Etxebizitza bakoitza ondo erakusten duen weba',
+        },
         body: {
           es: 'Quien busca casa decide en segundos si un anuncio merece una visita. Diseñamos tu web para que cada vivienda luzca: fotos grandes, los datos importantes a la vista (metros, habitaciones, planta, gastos), la ubicación en el mapa y un botón claro para pedir información. Tu marca, no la de un portal.',
+          en: 'People looking for a home decide in seconds whether a listing is worth a viewing. We design your website so every property looks its best: large photos, the key details in plain sight (size, bedrooms, floor, running costs), the location on the map and a clear button to ask for information. Your brand, not a portal’s.',
+          eu: 'Etxe bila dabilenak segundo gutxitan erabakitzen du iragarki batek bisita merezi duen. Zure weba etxebizitza bakoitza nabarmentzeko diseinatzen dugu: argazki handiak, datu garrantzitsuak begi-bistan (metroak, logelak, solairua, gastuak), kokapena mapan eta informazioa eskatzeko botoi argia. Zure marka, ez atari batena.',
         },
       },
       {
         num: '02',
-        title: { es: 'Un buscador que filtra de verdad' },
+        title: {
+          es: 'Un buscador que filtra de verdad',
+          en: 'A search that really filters',
+          eu: 'Benetan iragazten duen bilatzailea',
+        },
         body: {
           es: 'Zona, precio, habitaciones, terraza, garaje. El buscador de tu web tiene que responder como el cliente piensa, y hacerlo rápido en el móvil. Además, quien no encuentra lo que busca puede dejar sus preferencias y recibir un aviso cuando entre una vivienda que encaja.',
+          en: 'Area, price, bedrooms, terrace, garage. The search on your website has to respond the way clients think, and do it fast on a phone. And anyone who doesn’t find what they are looking for can leave their preferences and get an alert when a matching property comes in.',
+          eu: 'Zona, prezioa, logelak, terraza, garajea. Zure webeko bilatzaileak bezeroak pentsatzen duen bezala erantzun behar du, eta azkar ibili behar du mugikorrean. Gainera, bilatzen duena aurkitzen ez duenak bere lehentasunak utz ditzake, eta abisua jasoko du bat datorren etxebizitza bat sartzen denean.',
         },
       },
       {
         num: '03',
-        title: { es: 'Un agente de IA que responde a los interesados al momento' },
+        title: {
+          es: 'Un agente de IA que responde a los interesados al momento',
+          en: 'An AI agent that replies to enquiries right away',
+          eu: 'Interesdunei berehala erantzuten dien IA agentea',
+        },
         body: {
           es: 'Un interesado que pregunta por un piso a las diez de la noche y no recibe respuesta hasta el día siguiente probablemente ya haya escrito a otras agencias. Un agente de IA le contesta al momento con los datos de la vivienda: si sigue disponible, los gastos, si admite mascotas. Y le hace las preguntas que tú harías para saber si es un comprador serio. Las ofertas y las negociaciones siempre pasan a tu equipo.',
+          en: 'Someone who asks about a flat at ten at night and gets no reply until the next day has probably already written to other agencies. An AI agent answers right away with the property details: whether it is still available, the running costs, whether pets are allowed. And it asks the questions you would ask to find out if they are a serious buyer. Offers and negotiations always go to your team.',
+          eu: 'Gaueko hamarretan pisu bati buruz galdetu eta hurrengo egunera arte erantzunik jasotzen ez duen interesdunak beste agentzia batzuei idatziko zien ordurako, seguruenik. IA agente batek berehala erantzuten dio etxebizitzaren datuekin: oraindik eskuragarri dagoen, gastuak, maskotak onartzen diren. Eta zuk egingo zenizkiokeen galderak egiten dizkio, erosle serioa den jakiteko. Eskaintzak eta negoziazioak zure taldearen esku geratzen dira beti.',
         },
       },
       {
         num: '04',
-        title: { es: 'Visitas agendadas sin llamadas de ida y vuelta' },
+        title: {
+          es: 'Visitas agendadas sin llamadas de ida y vuelta',
+          en: 'Viewings booked without calls back and forth',
+          eu: 'Bisitak hitzartuta, joan-etorriko deirik gabe',
+        },
         body: {
           es: 'Cuadrar una visita puede costar cinco llamadas. El agente ofrece los huecos libres de la agenda de tu comercial, confirma la visita, envía la ubicación y recuerda la cita el mismo día. Tu equipo llega a cada visita sabiendo qué busca esa persona.',
+          en: 'Arranging a viewing can take five phone calls. The agent offers the free slots in your salesperson’s diary, confirms the viewing, sends the location and sends a reminder on the day. Your team arrives at each viewing knowing what that person is looking for.',
+          eu: 'Bisita bat lotzeko bost dei behar izan daitezke. Agenteak zure komertzialaren agendako tarte libreak eskaintzen ditu, bisita berresten du, kokapena bidaltzen du eta egunean bertan hitzordua gogorarazten du. Zure taldea bisita bakoitzera pertsona horrek zer bilatzen duen jakinda iristen da.',
         },
       },
       {
         num: '05',
-        title: { es: 'Que te encuentren quienes quieren vender' },
+        title: {
+          es: 'Que te encuentren quienes quieren vender',
+          en: 'Be found by people who want to sell',
+          eu: 'Saldu nahi dutenek aurki zaitzatela',
+        },
         body: {
           es: 'Para tener viviendas que vender, los propietarios tienen que encontrarte. Preparamos tu web para el posicionamiento local en las zonas donde trabajas y añadimos una página para propietarios con un formulario sencillo para pedir valoración. La valoración la hace siempre tu equipo, en persona. La web solo les pone fácil contactar contigo.',
+          en: 'To have properties to sell, owners need to find you. We prepare your website for local search in the areas where you work and add a page for owners with a simple form to request a valuation. The valuation is always done by your team, in person. The website just makes it easy for them to contact you.',
+          eu: 'Saltzeko etxebizitzak izateko, jabeek aurkitu egin behar zaituzte. Zure weba lan egiten duzun zonetako tokiko posizionamendurako prestatzen dugu, eta jabeentzako orri bat gehitzen dugu, balorazioa eskatzeko formulario erraz batekin. Balorazioa zure taldeak egiten du beti, aurrez aurre. Webak zurekin harremanetan jartzea erraztu besterik ez die egiten.',
         },
       },
       {
         num: '06',
-        title: { es: 'Todos los contactos en un solo sitio' },
+        title: {
+          es: 'Todos los contactos en un solo sitio',
+          en: 'All your contacts in one place',
+          eu: 'Kontaktu guztiak leku bakarrean',
+        },
         body: {
           es: 'Los interesados llegan por la web, por WhatsApp, por los portales y por teléfono. Reunimos los contactos en un mismo sitio, con su origen y lo que han preguntado, para que nadie se quede sin respuesta. Cuando los portales que usas lo permiten, conectamos también sus avisos.',
+          en: 'Enquiries come in through the website, WhatsApp, the portals and the phone. We bring the contacts together in one place, with where they came from and what they asked, so nobody is left without a reply. When the portals you use allow it, we connect their alerts too.',
+          eu: 'Interesdunak webetik, WhatsAppetik, atarietatik eta telefonoz iristen dira. Kontaktuak leku berean biltzen ditugu, nondik datozen eta zer galdetu duten adierazita, inor erantzunik gabe gera ez dadin. Erabiltzen dituzun atariek aukera ematen dutenean, haien abisuak ere konektatzen ditugu.',
         },
       },
     ],
-    nearbyLabel: { es: 'Lo que puede hacer tu agente' },
+    nearbyLabel: {
+      es: 'Lo que puede hacer tu agente',
+      en: 'What your agent can do',
+      eu: 'Zure agenteak egin dezakeena',
+    },
     nearby: [
-      { es: 'Responder por WhatsApp' },
-      { es: 'Datos de cada vivienda' },
-      { es: 'Filtrar interesados' },
-      { es: 'Agendar visitas' },
-      { es: 'Recordatorios de visita' },
-      { es: 'Captar propietarios' },
+      { es: 'Responder por WhatsApp', en: 'Reply on WhatsApp', eu: 'WhatsAppez erantzun' },
+      {
+        es: 'Datos de cada vivienda',
+        en: 'Details of each property',
+        eu: 'Etxebizitza bakoitzaren datuak',
+      },
+      { es: 'Filtrar interesados', en: 'Screen enquiries', eu: 'Interesdunak iragazi' },
+      { es: 'Agendar visitas', en: 'Book viewings', eu: 'Bisitak hitzartu' },
+      { es: 'Recordatorios de visita', en: 'Viewing reminders', eu: 'Bisiten gogorarazpenak' },
+      { es: 'Captar propietarios', en: 'Attract owners', eu: 'Jabeak erakarri' },
     ],
     faqs: [
       {
-        q: { es: '¿El agente negocia precios u ofertas?' },
+        q: {
+          es: '¿El agente negocia precios u ofertas?',
+          en: 'Does the agent negotiate prices or offers?',
+          eu: 'Agenteak prezioak edo eskaintzak negoziatzen ditu?',
+        },
         a: {
           es: 'No. Informa de los datos de la vivienda y agenda visitas. Las ofertas, contraofertas y cualquier negociación pasan siempre a tu equipo.',
+          en: 'No. It gives the property details and books viewings. Offers, counter-offers and any negotiation always go to your team.',
+          eu: 'Ez. Etxebizitzaren datuen berri ematen du eta bisitak hitzartzen ditu. Eskaintzak, kontraeskaintzak eta edozein negoziazio zure taldearen esku geratzen dira beti.',
         },
       },
       {
-        q: { es: '¿Puedo seguir publicando en los portales?' },
+        q: {
+          es: '¿Puedo seguir publicando en los portales?',
+          en: 'Can I keep listing on the portals?',
+          eu: 'Atarietan argitaratzen jarrai dezaket?',
+        },
         a: {
           es: 'Sí. Tu web no sustituye a los portales: te da un sitio propio con tu marca, donde los contactos son tuyos. Si tu programa inmobiliario lo permite, sincronizamos las viviendas para no publicarlas dos veces.',
+          en: 'Yes. Your website doesn’t replace the portals: it gives you a site of your own, with your brand, where the contacts are yours. If your estate agency software allows it, we sync the properties so you don’t have to publish them twice.',
+          eu: 'Bai. Zure webak ez ditu atariak ordezkatzen: zure marka duen gune propioa ematen dizu, eta han kontaktuak zureak dira. Zure higiezinen programak aukera ematen badu, etxebizitzak sinkronizatzen ditugu, bi aldiz argitaratu behar ez izateko.',
         },
       },
       {
-        q: { es: '¿Se conecta con mi programa inmobiliario?' },
+        q: {
+          es: '¿Se conecta con mi programa inmobiliario?',
+          en: 'Does it connect with my estate agency software?',
+          eu: 'Nire higiezinen programarekin konektatzen da?',
+        },
         a: {
           es: 'Muchos programas permiten exportar las viviendas a una web. Revisamos el tuyo antes de empezar y te decimos qué se puede automatizar.',
+          en: 'Many programs let you export properties to a website. We check yours before we start and tell you what can be automated.',
+          eu: 'Programa askok etxebizitzak web batera esportatzeko aukera ematen dute. Hasi aurretik zurea aztertzen dugu, eta zer automatiza daitekeen esaten dizugu.',
         },
       },
       {
-        q: { es: '¿Trabajáis con inmobiliarias fuera del País Vasco?' },
+        q: {
+          es: '¿Trabajáis con inmobiliarias fuera del País Vasco?',
+          en: 'Do you work with estate agencies outside the Basque Country?',
+          eu: 'Euskaditik kanpoko higiezinen agentziekin lan egiten duzue?',
+        },
         a: {
           es: 'Sí. Trabajamos en remoto con agencias de toda España, por videollamada, email y WhatsApp.',
+          en: 'Yes. We work remotely with agencies across Spain, by video call, email and WhatsApp.',
+          eu: 'Bai. Urrunetik lan egiten dugu Espainia osoko agentziekin, bideo-deiz, emailez eta WhatsAppez.',
         },
       },
       {
-        q: { es: '¿Puedo empezar solo con la web?' },
+        q: {
+          es: '¿Puedo empezar solo con la web?',
+          en: 'Can I start with just the website?',
+          eu: 'Webarekin bakarrik has naiteke?',
+        },
         a: {
           es: 'Sí. Puedes empezar con la web y el buscador, y añadir el agente cuando veas cuántos mensajes se quedan sin contestar.',
+          en: 'Yes. You can start with the website and the search, and add the agent once you see how many messages go unanswered.',
+          eu: 'Bai. Webarekin eta bilatzailearekin has zaitezke, eta agentea gehitu erantzunik gabe zenbat mezu geratzen diren ikusten duzunean.',
         },
       },
       {
-        q: { es: '¿Cuánto cuesta?' },
+        q: { es: '¿Cuánto cuesta?', en: 'How much does it cost?', eu: 'Zenbat balio du?' },
         a: {
           es: 'Depende de lo que necesites. Nos cuentas cómo trabaja tu agencia y te preparamos un presupuesto cerrado y por escrito, sin compromiso.',
+          en: 'It depends on what you need. Tell us how your agency works and we will prepare a fixed quote in writing, with no obligation.',
+          eu: 'Behar duzunaren araberakoa da. Zure agentziak nola lan egiten duen kontatzen diguzu, eta aurrekontu itxia prestatzen dizugu, idatziz eta konpromisorik gabe.',
         },
       },
     ],
