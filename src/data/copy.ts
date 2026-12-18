@@ -1800,106 +1800,194 @@ export const sectorPages: LocalPage[] = [
     demo: 'restaurantes',
     area: 'España',
     seo: {
-      title: { es: 'Página web y agente de IA para restaurantes | arianet' },
+      title: {
+        es: 'Página web y agente de IA para restaurantes | arianet',
+        en: 'Website and AI agent for restaurants | arianet',
+        eu: 'Weba eta IA agentea jatetxeentzat | arianet',
+      },
       description: {
         es: 'Webs para restaurantes con carta, reservas directas y un agente de IA que contesta por WhatsApp. Para restaurantes y bares de toda España.',
+        en: 'Restaurant websites with menu, direct bookings and an AI agent that answers on WhatsApp. For restaurants and bars across Spain.',
+        eu: 'Jatetxeentzako webak: karta, erreserba zuzenak eta WhatsAppez erantzuten duen IA agentea. Espainia osoko jatetxe eta tabernentzat.',
       },
     },
     h1: {
-      line1: { es: 'Webs y agentes de IA' },
-      line2: { es: 'para restaurantes' },
+      line1: {
+        es: 'Webs y agentes de IA',
+        en: 'Websites and AI agents',
+        eu: 'Webak eta IA agenteak',
+      },
+      line2: { es: 'para restaurantes', en: 'for restaurants', eu: 'jatetxeentzat' },
     },
     intro: {
       es: 'Diseñamos webs y agentes de IA para restaurantes y bares de toda España.',
+      en: 'We design websites and AI agents for restaurants and bars across Spain.',
+      eu: 'Webak eta IA agenteak diseinatzen ditugu Espainia osoko jatetxe eta tabernentzat.',
     },
     blocks: [
       {
         num: '01',
-        title: { es: 'Fotos, carta y reserva a un toque' },
+        title: {
+          es: 'Fotos, carta y reserva a un toque',
+          en: 'Photos, menu and booking one tap away',
+          eu: 'Argazkiak, karta eta erreserba, ukitu batera',
+        },
         body: {
           es: 'Quien busca dónde comer mira tres cosas antes de decidir: fotos, carta y cómo reservar. Si alguna falla, pasa al siguiente. Diseñamos tu web para que esas tres cosas estén a un toque en el móvil: fotos que transmiten cómo es tu cocina, la carta siempre actualizada con precios y alérgenos, y un botón de reserva visible en cada pantalla. Sin PDF que no se lee en el móvil y sin menús escondidos.',
+          en: 'Anyone looking for somewhere to eat checks three things before deciding: photos, the menu and how to book. If one of them fails, they move on to the next place. We design your website so those three things are one tap away on a phone: photos that show what your cooking is like, a menu that is always up to date with prices and allergens, and a booking button visible on every screen. No PDFs that can\'t be read on a phone and no hidden menus.',
+          eu: 'Non jan bilatzen duenak hiru gauza begiratzen ditu erabaki aurretik: argazkiak, karta eta nola erreserbatu. Batek huts egiten badu, hurrengora joaten da. Zure weba hiru gauza horiek mugikorrean ukitu batera egon daitezen diseinatzen dugu: zure sukaldea nolakoa den erakusten duten argazkiak, karta beti eguneratuta, prezio eta alergenoekin, eta erreserba-botoia pantaila guztietan agerian. Mugikorrean irakurri ezin den PDFrik gabe, eta menu ezkuturik gabe.',
         },
       },
       {
         num: '02',
-        title: { es: 'Reservas directas, sin comisiones' },
+        title: {
+          es: 'Reservas directas, sin comisiones',
+          en: 'Direct bookings, no commissions',
+          eu: 'Erreserba zuzenak, komisiorik gabe',
+        },
         body: {
           es: 'Las plataformas de reservas traen clientes, pero se quedan una parte de cada cubierto y de tus datos. Con una web propia y reserva directa, quien quiera reservar contigo puede hacerlo sin intermediarios. Integramos el sistema de reservas que ya usas o te ayudamos a elegir uno, y lo conectamos con tu web y tu WhatsApp.',
+          en: 'Booking platforms bring in customers, but they keep a share of every cover and of your data. With your own website and direct booking, anyone who wants to book with you can do it without intermediaries. We integrate the booking system you already use, or help you choose one, and connect it to your website and your WhatsApp.',
+          eu: 'Erreserba-plataformek bezeroak ekartzen dituzte, baina mahaikide bakoitzetik eta zure datuetatik zati bat beretzat hartzen dute. Web propioarekin eta erreserba zuzenarekin, zurekin erreserbatu nahi duenak bitartekaririk gabe egin dezake. Lehendik erabiltzen duzun erreserba-sistema integratzen dugu, edo bat aukeratzen laguntzen dizugu, eta zure webarekin eta WhatsApparekin lotzen dugu.',
         },
       },
       {
         num: '03',
-        title: { es: 'Un agente de IA que atiende el WhatsApp en pleno servicio' },
+        title: {
+          es: 'Un agente de IA que atiende el WhatsApp en pleno servicio',
+          en: 'An AI agent that handles WhatsApp in the middle of service',
+          eu: 'Zerbitzu betean WhatsAppari erantzuten dion IA agentea',
+        },
         body: {
           es: 'A las nueve de la noche, con la sala llena, nadie puede contestar el teléfono ni el WhatsApp. Un agente de IA puede hacerlo por ti: confirma reservas, responde si hay mesa para seis el sábado, informa de horarios, alérgenos y aparcamiento, y gestiona peticiones de grupos o eventos. Trabaja con tus datos y tus normas. Lo que no sabe resolver, te lo deja anotado para que lo revises.',
+          en: 'At nine in the evening, with the dining room full, nobody can answer the phone or WhatsApp. An AI agent can do it for you: it confirms bookings, answers whether there is a table for six on Saturday, gives information on opening hours, allergens and parking, and handles requests for groups or events. It works with your data and your rules. Whatever it can\'t resolve, it leaves noted down for you to review.',
+          eu: 'Gaueko bederatzietan, jangela beteta dagoela, inork ezin dio telefonoari edo WhatsAppari erantzun. IA agente batek egin dezake zure ordez: erreserbak baieztatzen ditu, larunbatean sei lagunentzako mahairik dagoen erantzuten du, ordutegiei, alergenoei eta aparkalekuari buruzko informazioa ematen du, eta taldeen edo ekitaldien eskaerak kudeatzen ditu. Zure datuekin eta zure arauekin lan egiten du. Konpontzen ez dakiena idatzita uzten dizu, zuk berrikus dezazun.',
         },
       },
       {
         num: '04',
-        title: { es: 'Carta, alérgenos e idiomas al día' },
+        title: {
+          es: 'Carta, alérgenos e idiomas al día',
+          en: 'Menu, allergens and languages up to date',
+          eu: 'Karta, alergenoak eta hizkuntzak egunean',
+        },
         body: {
           es: 'Cambias la carta, el menú del día o los platos de temporada, y la web tiene que reflejarlo ese mismo día. Te dejamos una forma sencilla de actualizarla, o lo hacemos nosotros cuando nos escribes. Si recibes turistas, montamos la carta en los idiomas que necesites, con la información de alérgenos que exige la normativa.',
+          en: 'You change the menu, the daily set menu or the seasonal dishes, and the website has to reflect it that same day. We give you a simple way to update it, or we do it ourselves when you message us. If you get tourists, we set up the menu in the languages you need, with the allergen information the regulations require.',
+          eu: 'Karta, eguneko menua edo sasoiko platerak aldatzen dituzunean, webak egun berean jaso behar du aldaketa. Eguneratzeko modu erraz bat uzten dizugu, edo guk egiten dugu idazten diguzunean. Turistak hartzen badituzu, karta behar dituzun hizkuntzetan prestatzen dugu, araudiak eskatzen duen alergenoen informazioarekin.',
         },
       },
       {
         num: '05',
-        title: { es: 'Que te encuentren cuando buscan dónde comer' },
+        title: {
+          es: 'Que te encuentren cuando buscan dónde comer',
+          en: 'Be found when people look for somewhere to eat',
+          eu: 'Non jan bilatzen dutenean, aurki zaitzatela',
+        },
         body: {
           es: 'Muchos clientes nuevos buscan dónde comer en Google y Google Maps. Preparamos tu web para el posicionamiento local: datos de empresa coherentes con tu ficha de Google, una página que carga rápido en el móvil y textos que responden a lo que la gente busca en tu zona, como el tipo de cocina, el barrio o si tienes terraza.',
+          en: 'Many new customers look for somewhere to eat on Google and Google Maps. We prepare your website for local search: business details consistent with your Google Business Profile, a page that loads fast on a phone and copy that answers what people search for in your area, such as the type of cuisine, the neighborhood or whether you have a terrace.',
+          eu: 'Bezero berri askok Googlen eta Google Mapsen bilatzen dute non jan. Zure weba tokiko posizionamendurako prestatzen dugu: zure Googleko fitxarekin bat datozen enpresa-datuak, mugikorrean azkar kargatzen den orria eta jendeak zure inguruan bilatzen duenari erantzuten dioten testuak, hala nola sukaldaritza mota, auzoa edo terraza duzun.',
         },
       },
       {
         num: '06',
-        title: { es: 'Reseñas atendidas sin perder tiempo' },
+        title: {
+          es: 'Reseñas atendidas sin perder tiempo',
+          en: 'Reviews answered without losing time',
+          eu: 'Iritziei erantzutea, denborarik galdu gabe',
+        },
         body: {
           es: 'Responder a las reseñas cuida tu imagen, pero pocas veces hay tiempo. El agente puede preparar respuestas a las reseñas nuevas con el tono de tu casa, para que tú solo las revises y las publiques. Tú siempre tienes la última palabra.',
+          en: 'Replying to reviews looks after your image, but there is rarely time. The agent can draft replies to new reviews in your house tone, so you only have to check and publish them. You always have the last word.',
+          eu: 'Iritziei erantzuteak zure irudia zaintzen du, baina gutxitan izaten da astirik. Agenteak iritzi berrientzako erantzunak presta ditzake zure etxeko tonuarekin, zuk berrikusi eta argitaratu besterik egin behar ez dezazun. Azken hitza beti zurea da.',
         },
       },
     ],
-    nearbyLabel: { es: 'Lo que puede hacer tu agente' },
+    nearbyLabel: {
+      es: 'Lo que puede hacer tu agente',
+      en: 'What your agent can do',
+      eu: 'Zure agenteak egin dezakeena',
+    },
     nearby: [
-      { es: 'Reservas por WhatsApp' },
-      { es: 'Mesas para grupos' },
-      { es: 'Horarios y cómo llegar' },
-      { es: 'Alérgenos' },
-      { es: 'Pedidos para llevar' },
-      { es: 'Respuestas a reseñas' },
+      { es: 'Reservas por WhatsApp', en: 'Bookings via WhatsApp', eu: 'Erreserbak WhatsAppez' },
+      { es: 'Mesas para grupos', en: 'Tables for groups', eu: 'Taldeentzako mahaiak' },
+      {
+        es: 'Horarios y cómo llegar',
+        en: 'Opening hours and directions',
+        eu: 'Ordutegiak eta nola iritsi',
+      },
+      { es: 'Alérgenos', en: 'Allergens', eu: 'Alergenoak' },
+      { es: 'Pedidos para llevar', en: 'Takeaway orders', eu: 'Eramateko eskaerak' },
+      { es: 'Respuestas a reseñas', en: 'Replies to reviews', eu: 'Iritziei erantzunak' },
     ],
     faqs: [
       {
-        q: { es: '¿El agente sustituye a mi personal?' },
+        q: {
+          es: '¿El agente sustituye a mi personal?',
+          en: 'Does the agent replace my staff?',
+          eu: 'Agenteak nire langileak ordezkatzen ditu?',
+        },
         a: {
           es: 'No. Se encarga de las preguntas repetitivas y de las reservas sencillas para que tu equipo pueda atender a quien está en la sala. Las peticiones especiales o dudosas te las deja para que decidas tú.',
+          en: 'No. It takes care of repetitive questions and simple bookings so your team can look after the people in the dining room. Special or doubtful requests are left for you to decide.',
+          eu: 'Ez. Galdera errepikakorrez eta erreserba errazez arduratzen da, zure taldeak jangelan dagoenari arreta eman diezaion. Eskaera bereziak edo zalantzazkoak zuri uzten dizkizu, zuk erabaki dezazun.',
         },
       },
       {
-        q: { es: '¿Funciona con mi WhatsApp actual?' },
+        q: {
+          es: '¿Funciona con mi WhatsApp actual?',
+          en: 'Does it work with my current WhatsApp?',
+          eu: 'Nire oraingo WhatsApparekin badabil?',
+        },
         a: {
           es: 'Se conecta a través de WhatsApp Business. Te explicamos qué opción encaja con tu negocio y nos encargamos de la configuración.',
+          en: 'It connects through WhatsApp Business. We explain which option fits your business and take care of the setup.',
+          eu: 'WhatsApp Businessen bidez konektatzen da. Zure negozioari zein aukera egokitzen zaion azaltzen dizugu, eta konfigurazioaz gu arduratzen gara.',
         },
       },
       {
-        q: { es: '¿Y si el agente no sabe algo?' },
+        q: {
+          es: '¿Y si el agente no sabe algo?',
+          en: 'What if the agent doesn\'t know something?',
+          eu: 'Eta agenteak zerbait ez badaki?',
+        },
         a: {
           es: 'Responde que lo consultará con el restaurante y te avisa. Tú decides qué temas puede contestar solo y cuáles no, y puedes cambiarlo cuando quieras.',
+          en: 'It replies that it will check with the restaurant and lets you know. You decide which topics it can answer on its own and which it can\'t, and you can change that whenever you like.',
+          eu: 'Jatetxeari galdetuko diola erantzuten du, eta abisatzen dizu. Zuk erabakitzen duzu zein gairi erantzun diezaiekeen bere kabuz eta zeini ez, eta nahi duzunean alda dezakezu.',
         },
       },
       {
-        q: { es: '¿Trabajáis con restaurantes fuera del País Vasco?' },
+        q: {
+          es: '¿Trabajáis con restaurantes fuera del País Vasco?',
+          en: 'Do you work with restaurants outside the Basque Country?',
+          eu: 'Euskaditik kanpoko jatetxeekin lan egiten duzue?',
+        },
         a: {
           es: 'Sí. Trabajamos en remoto con restaurantes de toda España. Todo se lleva por videollamada, email y WhatsApp, sin que tengas que desplazarte.',
+          en: 'Yes. We work remotely with restaurants across Spain. Everything is handled by video call, email and WhatsApp, with no need for you to travel.',
+          eu: 'Bai. Urrunetik lan egiten dugu Espainia osoko jatetxeekin. Dena bideo-deiz, posta elektronikoz eta WhatsAppez egiten da, zuk inora joan beharrik gabe.',
         },
       },
       {
-        q: { es: '¿Puedo empezar solo con la web y añadir el agente después?' },
+        q: {
+          es: '¿Puedo empezar solo con la web y añadir el agente después?',
+          en: 'Can I start with just the website and add the agent later?',
+          eu: 'Webarekin bakarrik hasi eta agentea geroago gehi dezaket?',
+        },
         a: {
           es: 'Sí. Muchos negocios empiezan con la web y añaden el agente cuando ven dónde se les va el tiempo. Lo preparamos todo para que el paso sea sencillo.',
+          en: 'Yes. Many businesses start with the website and add the agent once they see where their time goes. We set everything up so that step is simple.',
+          eu: 'Bai. Negozio askok webarekin hasi eta agentea gero gehitzen dute, denbora non joaten zaien ikusten dutenean. Dena prestatzen dugu urrats hori erraza izan dadin.',
         },
       },
       {
-        q: { es: '¿Cuánto cuesta?' },
+        q: { es: '¿Cuánto cuesta?', en: 'How much does it cost?', eu: 'Zenbat balio du?' },
         a: {
           es: 'Depende de lo que necesites. Nos cuentas cómo funciona tu restaurante y te preparamos un presupuesto cerrado y por escrito, sin compromiso.',
+          en: 'It depends on what you need. Tell us how your restaurant works and we will prepare a fixed quote in writing, with no obligation.',
+          eu: 'Behar duzunaren araberakoa da. Zure jatetxeak nola funtzionatzen duen kontatzen diguzu, eta aurrekontu itxia prestatzen dizugu, idatziz eta konpromisorik gabe.',
         },
       },
     ],
