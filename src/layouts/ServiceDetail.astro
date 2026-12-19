@@ -1,25 +1,45 @@
 ---
+/**
+ * Marco de las páginas de servicio: cabecera, migas, preguntas frecuentes,
+ * cierre, servicios relacionados y datos estructurados.
+ *
+ * El cuerpo de cada servicio es un componente propio (components/servicios/),
+ * con su hero y sus secciones. Los servicios que aún no lo tienen usan la
+ * plantilla de tres tarjetas.
+ */
+import '../styles/servicios.css';
 import Base from './Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { NAV, SERVICE_PAGE, services, type ServiceDetail } from '../data/copy.ts';
-import { breadcrumbSchema, serviceSchema } from '../data/schema.ts';
+import AgentesIa from '../components/servicios/AgentesIa.astro';
+import DisenoWeb from '../components/servicios/DisenoWeb.astro';
+import { NAV, SERVICE_PAGE, serviceDetails, servicePages, services } from '../data/copy.ts';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../data/schema.ts';
 import { homePath, langOf, serviceAlternates, servicePath, startPath, t } from '../data/i18n.ts';
 
 interface Props {
   service: (typeof services)[number];
-  detail: ServiceDetail;
 }
 
-const { service, detail } = Astro.props;
+const { service } = Astro.props;
 const lang = langOf(Astro.currentLocale);
+
+const BODIES: Record<string, typeof AgentesIa> = {
+  'agentes-ia': AgentesIa,
+  'diseno-web': DisenoWeb,
+};
+const Body = BODIES[service.slug];
+const legacy = serviceDetails.find((d) => d.slug === service.slug);
+
+const page = servicePages[service.slug];
+const faqs = page.faqs ?? [];
+const related = page.related.map((slug) => services.find((s) => s.slug === slug)!);
 
 const alternates = serviceAlternates(service.slug);
 const path = servicePath(service.slug, lang);
 
-// El título ya no es "<nombre del servicio> — arianet": ese formato describe el
-// servicio, no la búsqueda. `service.seo` lo redacta como lo teclea el cliente
-// ("diseño de páginas web en Irún") y añade la ubicación.
+// El título no es "<nombre del servicio> — arianet": ese formato describe el
+// servicio, no la búsqueda. `service.seo` lo redacta como lo teclea el cliente.
 const schema = [
   serviceSchema({
     name: t(service.title, lang),
@@ -30,6 +50,7 @@ const schema = [
     { name: t(NAV.home, lang), path: homePath(lang) },
     { name: t(service.title, lang), path },
   ]),
+  ...(faqs.length ? [faqSchema(faqs, lang)] : []),
 ];
 ---
 
@@ -41,42 +62,75 @@ const schema = [
 >
   <SiteHeader alternates={alternates} />
 
-  <main class="svc">
-    <article class="svc__doc">
-      <a href={homePath(lang)} class="svc__back">{t(SERVICE_PAGE.back, lang)}</a>
-      <span class="kicker svc__num" data-reveal>{service.num} · {t(SERVICE_PAGE.index, lang)}</span>
-      <h1 class="svc__title" data-reveal>{t(service.title, lang)}</h1>
-      <p class="svc__intro" data-reveal>{t(detail.intro, lang)}</p>
+  <main class="svc" data-svc={service.slug}>
+    <nav class="svc__crumbs" aria-label={t(SERVICE_PAGE.crumbs, lang)}>
+      <a href={homePath(lang)}>arianet</a>
+      <span aria-hidden="true">/</span>
+      <span>{t(SERVICE_PAGE.index, lang)}</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{t(service.title, lang)}</span>
+    </nav>
 
-      <h2 class="svc__h2" data-reveal>{t(SERVICE_PAGE.includes, lang)}</h2>
-      <div class="svc__bullets">
-        {
-          detail.bullets.map((b) => (
-            <div class="svc__bullet" data-reveal>
-              <span class="svc__bullet-dot" aria-hidden="true"></span>
-              <h3 class="svc__bullet-title">{t(b.title, lang)}</h3>
-              <p class="svc__bullet-desc">{t(b.desc, lang)}</p>
-            </div>
-          ))
-        }
-      </div>
+    {Body && <Body service={service} />}
 
-      <p class="svc__no-example" data-reveal>{t(detail.exampleNote, lang)}</p>
+    {
+      !Body && legacy && (
+        <article class="svc__doc">
+          <span class="sv-kicker">
+            {service.num} · {t(SERVICE_PAGE.index, lang)}
+          </span>
+          <h1 class="svc__title">{t(service.title, lang)}</h1>
+          <p class="svc__intro">{t(legacy.intro, lang)}</p>
 
-      <div class="svc__end" data-reveal>
-        <a href={startPath(lang)} class="btn btn--blue">{t(SERVICE_PAGE.cta, lang)}</a>
-      </div>
-    </article>
+          <h2 class="svc__h2">{t(SERVICE_PAGE.includes, lang)}</h2>
+          <div class="svc__bullets">
+            {legacy.bullets.map((b) => (
+              <div class="svc__bullet">
+                <span class="svc__bullet-dot" aria-hidden="true" />
+                <h3 class="svc__bullet-title">{t(b.title, lang)}</h3>
+                <p class="svc__bullet-desc">{t(b.desc, lang)}</p>
+              </div>
+            ))}
+          </div>
 
-    <nav class="svc__more" aria-label={t(SERVICE_PAGE.index, lang)}>
-      <span class="svc__more-title">{t(SERVICE_PAGE.index, lang)}</span>
+          <p class="svc__no-example">{t(legacy.exampleNote, lang)}</p>
+        </article>
+      )
+    }
+
+    {
+      faqs.length > 0 && (
+        <section class="sv-sec svc__faqs">
+          <h2 class="sv-h2">{t(SERVICE_PAGE.faqTitle, lang)}</h2>
+          <div class="svc__faq-list">
+            {faqs.map((f) => (
+              <details class="svc__faq">
+                <summary class="svc__faq-q">{t(f.q, lang)}</summary>
+                <p class="svc__faq-a">{t(f.a, lang)}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <section class="svc__end">
+      <h2 class="svc__end-title">{t(page.closing?.title ?? SERVICE_PAGE.closing, lang)}</h2>
+      {page.closing && <p class="svc__end-text">{t(page.closing.text, lang)}</p>}
+      <a href={startPath(lang)} class="btn btn--blue">{t(SERVICE_PAGE.cta, lang)}</a>
+    </section>
+
+    <nav class="svc__more" aria-labelledby="svc-more">
+      <h2 class="svc__more-title" id="svc-more">{t(SERVICE_PAGE.relatedTitle, lang)}</h2>
       <div class="svc__more-list">
         {
-          services.map((s) => (
-            <a
-              href={servicePath(s.slug, lang)}
-              class="svc__chip"
-              aria-current={s.slug === service.slug ? 'page' : undefined}>{t(s.title, lang)}</a>
+          related.map((s) => (
+            <a href={servicePath(s.slug, lang)} class="svc__rel" data-svc={s.slug}>
+              <span class="svc__rel-num">{s.num}</span>
+              <span class="svc__rel-title">{t(s.title, lang)}</span>
+              <span class="svc__rel-desc">{t(s.desc, lang)}</span>
+              <span class="svc__rel-go" aria-hidden="true">→</span>
+            </a>
           ))
         }
       </div>
@@ -88,23 +142,27 @@ const schema = [
 
 <style>
   .svc {
-    max-width: 980px;
+    max-width: 1220px;
     margin: 0 auto;
-    padding: calc(var(--nav-h) + 56px) var(--gutter) 80px;
+    padding: calc(var(--nav-h) + 40px) var(--gutter) 80px;
   }
-  .svc__back {
-    display: inline-block;
+  .svc__crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 36px;
+    font-size: 14px;
+    color: var(--mute);
+  }
+  .svc__crumbs a {
     color: var(--mute);
     text-decoration: none;
-    font-size: 14px;
-    margin-bottom: 36px;
   }
-  .svc__back:hover {
+  .svc__crumbs a:hover {
     color: #fff;
   }
-  .svc__num {
-    display: block;
-    margin-bottom: 16px;
+  .svc__doc {
+    max-width: 980px;
   }
   .svc__title {
     font-size: clamp(44px, 7vw, 96px);
@@ -141,8 +199,8 @@ const schema = [
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, #c3ccff, var(--blue) 60%, #0a1250);
-    box-shadow: 0 0 20px rgba(111, 134, 255, 0.5);
+    background: radial-gradient(circle at 30% 30%, #fff, var(--svc-accent) 60%, #0a1250);
+    box-shadow: 0 0 20px rgba(var(--svc-rgb), 0.5);
     margin-bottom: 18px;
   }
   .svc__bullet-title {
@@ -163,38 +221,134 @@ const schema = [
     border: 1px dashed var(--edge);
     color: var(--mute);
   }
-  .svc__end {
-    margin-top: 56px;
+
+  .svc__faqs {
+    max-width: 900px;
   }
-  .svc__more {
-    margin-top: 96px;
-    padding-top: 32px;
+  .svc__faq-list {
+    margin-top: 28px;
+  }
+  .svc__faq {
     border-top: 1px solid var(--edge);
   }
-  .svc__more-title {
-    display: block;
-    font-size: 14px;
+  .svc__faq:last-child {
+    border-bottom: 1px solid var(--edge);
+  }
+  .svc__faq-q {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 0;
+    font-size: 18px;
     font-weight: 600;
-    color: var(--glow);
+  }
+  .svc__faq-q::-webkit-details-marker {
+    display: none;
+  }
+  .svc__faq-q::after {
+    content: '+';
+    color: var(--svc-accent);
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 1;
+    transition: transform 0.3s;
+  }
+  .svc__faq[open] .svc__faq-q::after {
+    transform: rotate(45deg);
+  }
+  .svc__faq-a {
+    color: var(--grey-body);
+    line-height: 1.6;
+    padding-bottom: 20px;
+    max-width: 780px;
+  }
+
+  .svc__end {
+    margin-top: clamp(88px, 12vw, 150px);
+    padding: clamp(36px, 6vw, 72px) clamp(22px, 5vw, 64px);
+    border-radius: var(--r-lg);
+    border: 1px solid rgba(var(--svc-rgb), 0.28);
+    background:
+      radial-gradient(70% 120% at 50% 0%, rgba(var(--svc-rgb), 0.16), transparent 70%),
+      var(--glass);
+    text-align: center;
+  }
+  .svc__end-title {
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .svc__end-text {
+    margin: 16px auto 0;
+    max-width: 560px;
+    color: var(--grey-body);
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .svc__end .btn {
+    margin-top: 30px;
+  }
+
+  .svc__more {
+    margin-top: 72px;
+  }
+  .svc__more-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--mute);
     margin-bottom: 16px;
   }
   .svc__more-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 14px;
   }
-  .svc__chip {
+  .svc__rel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px 56px 24px 24px;
+    border-radius: var(--r-md);
+    background: var(--glass);
     border: 1px solid var(--edge);
-    border-radius: 999px;
-    padding: 10px 18px;
-    font-size: 15px;
     color: var(--ink);
     text-decoration: none;
-    transition: background 0.2s, color 0.2s;
+    transition:
+      border-color 0.2s,
+      transform 0.2s,
+      box-shadow 0.2s;
   }
-  .svc__chip:hover,
-  .svc__chip[aria-current='page'] {
-    background: #fff;
-    color: #05060a;
+  .svc__rel:hover {
+    border-color: rgba(var(--svc-rgb), 0.6);
+    box-shadow: 0 20px 50px -30px rgba(var(--svc-rgb), 0.7);
+    transform: translateY(-2px);
+  }
+  .svc__rel-num {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--svc-accent);
+  }
+  .svc__rel-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .svc__rel-desc {
+    color: var(--mute);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .svc__rel-go {
+    position: absolute;
+    right: 22px;
+    top: 22px;
+    color: var(--svc-accent);
+    font-size: 20px;
   }
 </style>

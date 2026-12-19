@@ -3,6 +3,19 @@
 El proyecto no usa versiones ni etiquetas: cada push a `main` se publica. Los
 cambios se agrupan por fecha, a partir del historial de Git.
 
+## 2026-12-19
+
+### Cambiado
+- Páginas de servicio: marco nuevo con migas, preguntas frecuentes (también
+  en los datos estructurados), cierre y dos o tres servicios relacionados en
+  lugar de la lista de los nueve. Cada servicio tiene su color de acento.
+- «Agentes de IA y automatización» y «Diseño de páginas web» pasan a tener
+  página propia, con piezas interactivas y negocios ficticios rotulados como
+  «Ejemplo», en castellano, euskera e inglés. Las otras siete siguen con la
+  plantilla anterior dentro del marco nuevo.
+- Títulos y descripciones de los nueve servicios, de ámbito nacional en los
+  tres idiomas.
+
 ## 2026-12-17
 
 ### Cambiado

@@ -1,0 +1,247 @@
+/* =========================================================================
+   Páginas de servicio: piezas comunes a las nueve.
+
+   Cada página tiene su componente (components/servicios/) con sus estilos
+   propios; aquí va lo que comparten para que se note que es la misma web:
+   el acento de cada servicio, el hero, los encabezados de sección, los pasos
+   y la etiqueta «Ejemplo» de las demos. Clases con prefijo `sv-`.
+   ========================================================================= */
+
+/* Acento de cada servicio, sobre el azul de marca. Todos pasan AA como texto
+   sobre el fondo (#05060a). `--svc-rgb` es el mismo color para los brillos. */
+[data-svc='agentes-ia'] { --svc-accent: #b9a2ff; --svc-rgb: 185, 162, 255; }
+[data-svc='branding'] { --svc-accent: #ffc35e; --svc-rgb: 255, 195, 94; }
+[data-svc='diseno-web'] { --svc-accent: #62d8ff; --svc-rgb: 98, 216, 255; }
+[data-svc='tiendas-online'] { --svc-accent: #62e39c; --svc-rgb: 98, 227, 156; }
+[data-svc='landing-pages'] { --svc-accent: #ff937d; --svc-rgb: 255, 147, 125; }
+[data-svc='ux-ui'] { --svc-accent: #ff82d8; --svc-rgb: 255, 130, 216; }
+[data-svc='apps-moviles'] { --svc-accent: #7da2ff; --svc-rgb: 125, 162, 255; }
+[data-svc='seo'] { --svc-accent: #c8f25e; --svc-rgb: 200, 242, 94; }
+[data-svc='mantenimiento'] { --svc-accent: #54e0c9; --svc-rgb: 84, 224, 201; }
+
+/* Sólo para lectores de pantalla. */
+.sv-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- Hero: texto a un lado, pieza interactiva al otro --- */
+.sv-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+  padding-top: 8px;
+}
+.sv-kicker {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--svc-accent);
+  margin-bottom: 16px;
+}
+.sv-h1 {
+  font-size: clamp(40px, 5.6vw, 76px);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.sv-h1 span {
+  display: block;
+}
+.sv-h1 span:last-child {
+  color: var(--svc-accent);
+  text-shadow: 0 0 60px rgba(var(--svc-rgb), 0.35);
+}
+.sv-lead {
+  margin-top: 24px;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.55;
+  color: var(--grey-body);
+  max-width: 560px;
+}
+.sv-hero__cta {
+  margin-top: 30px;
+}
+.sv-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.sv-hint::before {
+  content: '';
+  width: 18px;
+  height: 28px;
+  border: 2px solid var(--mute);
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 30%, var(--svc-accent) 2.5px, transparent 3px);
+  flex: none;
+}
+
+/* --- Secciones --- */
+.sv-sec {
+  margin-top: clamp(88px, 12vw, 150px);
+}
+.sv-head {
+  max-width: 780px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+.sv-h2 {
+  font-size: clamp(30px, 3.8vw, 50px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+.sv-intro {
+  margin-top: 16px;
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.55;
+  color: var(--grey-body);
+}
+
+/* Etiqueta visible de las demos: todo lo que se enseña es un ejemplo. */
+.sv-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(5, 6, 10, 0.72);
+  border: 1px solid var(--edge);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+.sv-badge--real {
+  background: rgba(var(--svc-rgb), 0.16);
+  border-color: rgba(var(--svc-rgb), 0.5);
+  color: var(--svc-accent);
+}
+
+/* Caja de cristal de las demos. */
+.sv-glass {
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-lg);
+  box-shadow:
+    0 30px 80px -40px rgba(var(--svc-rgb), 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* --- Pasos numerados --- */
+.sv-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 14px;
+  counter-reset: sv-step;
+}
+.sv-step {
+  counter-increment: sv-step;
+  position: relative;
+  padding: 24px;
+  border-radius: var(--r-md);
+  background: var(--glass);
+  border: 1px solid var(--edge);
+}
+.sv-step::before {
+  content: counter(sv-step, decimal-leading-zero);
+  display: block;
+  margin-bottom: 18px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--svc-accent);
+}
+.sv-step::after {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 52px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(var(--svc-rgb), 0.7), transparent);
+}
+.sv-step h3 {
+  margin-top: 14px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.sv-step p {
+  margin-top: 8px;
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* --- Tarjetas de texto en dos columnas --- */
+.sv-cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+}
+.sv-card {
+  padding: 24px;
+  border-radius: var(--r-md);
+  background: var(--glass);
+  border: 1px solid var(--edge);
+}
+.sv-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.sv-card p {
+  margin-top: 8px;
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* --- Selector de dos o tres opciones (dispositivo, idioma…) --- */
+.sv-seg {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--edge);
+}
+.sv-seg button {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--grey-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.sv-seg button[aria-pressed='true'] {
+  background: var(--svc-accent);
+  color: #05060a;
+}
+
+@media (min-width: 700px) {
+  .sv-cards--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  .sv-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

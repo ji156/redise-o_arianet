@@ -1,0 +1,290 @@
+---
+/**
+ * Web de ejemplo de la página «Diseño de páginas web»: la portada de un
+ * negocio ficticio, en miniatura.
+ *
+ * Todas las medidas van en unidades del contenedor (`cqw`), así que se ve
+ * igual a cualquier tamaño. `dev` elige cómo se colocan los bloques
+ * (ordenador, tablet o móvil): el script lo cambia en la demo de responsive.
+ * Con `langs`, cada texto se pinta en los tres idiomas y sólo se ve uno: lo
+ * cambia el selector de idioma de la demo.
+ */
+import { SVC_WEB } from '../../data/copy.ts';
+import { langOf, type Lang } from '../../data/i18n.ts';
+
+interface Props {
+  dev?: 'desk' | 'tablet' | 'phone';
+  langs?: boolean;
+}
+
+const { dev = 'desk', langs = false } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const S = SVC_WEB.site;
+type Tri = Record<Lang, string>;
+const ALL: Lang[] = ['es', 'eu', 'en'];
+---
+
+<div class="ms-box">
+  <div class="ms" data-ms data-dev={dev}>
+    <div class="ms__nav">
+      <b>{S.name}</b>
+      <span class="ms__links">
+        {
+          S.nav.map((n: Tri) => (
+            <span>
+              {langs ? ALL.map((l) => <span data-l={l} lang={l} hidden={l !== lang}>{n[l]}</span>) : n[lang]}
+            </span>
+          ))
+        }
+      </span>
+      <i class="ms__burger"></i>
+    </div>
+    <div class="ms__hero">
+      <img src="/demo/salon-hero.jpg" alt="" width="700" height="525" loading="lazy" decoding="async" />
+      <div class="ms__txt">
+        <small>
+          {langs ? ALL.map((l) => <span data-l={l} lang={l} hidden={l !== lang}>{(S.tag as Tri)[l]}</span>) : (S.tag as Tri)[lang]}
+        </small>
+        <strong>
+          {langs ? ALL.map((l) => <span data-l={l} lang={l} hidden={l !== lang}>{(S.title as Tri)[l]}</span>) : (S.title as Tri)[lang]}
+        </strong>
+        <span class="ms__btn">
+          {langs ? ALL.map((l) => <span data-l={l} lang={l} hidden={l !== lang}>{(S.cta as Tri)[l]}</span>) : (S.cta as Tri)[lang]}
+        </span>
+      </div>
+    </div>
+    <div class="ms__cards">
+      {
+        S.cards.map((c: Tri) => (
+          <div class="ms__card">
+            <i></i>
+            {langs ? ALL.map((l) => <span data-l={l} lang={l} hidden={l !== lang}>{c[l]}</span>) : c[lang]}
+          </div>
+        ))
+      }
+    </div>
+    <div class="ms__foot">
+      {langs ? ALL.map((l) => <span data-l={l} lang={l} hidden={l !== lang}>{(S.foot as Tri)[l]}</span>) : (S.foot as Tri)[lang]}
+    </div>
+  </div>
+</div>
+
+<style>
+  .ms-box {
+    container-type: inline-size;
+    width: 100%;
+  }
+  .ms {
+    display: grid;
+    grid-template-rows: auto 1fr auto auto;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #f6f0e8;
+    color: #2a211c;
+    font-size: 2.1cqw;
+    line-height: 1.25;
+    text-align: left;
+  }
+  .ms [hidden] {
+    display: none;
+  }
+  .ms__nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2.4cqw 3.6cqw;
+  }
+  .ms__nav b {
+    font-size: 2.9cqw;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .ms__links {
+    display: flex;
+    gap: 3.2cqw;
+    font-weight: 600;
+  }
+  .ms__burger {
+    display: none;
+    width: 6cqw;
+    height: 4.4cqw;
+    background:
+      linear-gradient(#2a211c, #2a211c) top / 100% 0.8cqw no-repeat,
+      linear-gradient(#2a211c, #2a211c) center / 100% 0.8cqw no-repeat,
+      linear-gradient(#2a211c, #2a211c) bottom / 100% 0.8cqw no-repeat;
+  }
+  .ms__hero {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .ms__hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ms__hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(25, 16, 12, 0.82), rgba(25, 16, 12, 0.1) 75%);
+  }
+  .ms__txt {
+    position: absolute;
+    z-index: 1;
+    left: 4cqw;
+    right: 4cqw;
+    bottom: 4cqw;
+    display: grid;
+    justify-items: start;
+    gap: 1.6cqw;
+    color: #fff;
+  }
+  .ms__txt small {
+    font-size: 1.8cqw;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #f3cdb8;
+  }
+  .ms__txt strong {
+    max-width: 52cqw;
+    font-size: 5.4cqw;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+  .ms__btn {
+    padding: 1.5cqw 3.2cqw;
+    border-radius: 99cqw;
+    background: #c8553d;
+    font-weight: 700;
+    text-align: center;
+  }
+  .ms__cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2cqw;
+    padding: 2.6cqw 3.6cqw 1.6cqw;
+  }
+  .ms__card {
+    display: flex;
+    align-items: center;
+    gap: 1.6cqw;
+    padding: 1.8cqw 2cqw;
+    border-radius: 1.6cqw;
+    background: #fff;
+    font-weight: 700;
+    box-shadow: 0 0.6cqw 2cqw rgba(60, 35, 20, 0.08);
+  }
+  .ms__card i {
+    width: 3.4cqw;
+    height: 3.4cqw;
+    border-radius: 50%;
+    background: #c8553d;
+    flex: none;
+  }
+  .ms__card:nth-child(2) i {
+    background: #d9a441;
+  }
+  .ms__card:nth-child(3) i {
+    background: #6b8f71;
+  }
+  .ms__foot {
+    padding: 0 3.6cqw 2.2cqw;
+    font-size: 1.7cqw;
+    color: #6d5a50;
+  }
+
+  /* Tablet: el titular gana sitio y las tarjetas pasan a dos columnas. */
+  .ms[data-dev='tablet'] {
+    aspect-ratio: 4 / 5;
+    font-size: 3.2cqw;
+  }
+  .ms[data-dev='tablet'] .ms__nav b {
+    font-size: 4.4cqw;
+  }
+  .ms[data-dev='tablet'] .ms__txt small {
+    font-size: 2.7cqw;
+  }
+  .ms[data-dev='tablet'] .ms__txt strong {
+    max-width: none;
+    font-size: 9cqw;
+  }
+  .ms[data-dev='tablet'] .ms__hero::after {
+    background: linear-gradient(0deg, rgba(25, 16, 12, 0.86), rgba(25, 16, 12, 0.05) 80%);
+  }
+  .ms[data-dev='tablet'] .ms__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ms[data-dev='tablet'] .ms__card:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  .ms[data-dev='tablet'] .ms__card i {
+    width: 5cqw;
+    height: 5cqw;
+  }
+  .ms[data-dev='tablet'] .ms__foot {
+    font-size: 2.6cqw;
+  }
+
+  /* Móvil: menú recogido, botón a todo el ancho y tarjetas en lista. */
+  .ms[data-dev='phone'] {
+    aspect-ratio: 9 / 17;
+    font-size: 5.6cqw;
+  }
+  .ms[data-dev='phone'] .ms__nav {
+    padding: 5cqw 6cqw;
+  }
+  .ms[data-dev='phone'] .ms__nav b {
+    font-size: 7.4cqw;
+  }
+  .ms[data-dev='phone'] .ms__links {
+    display: none;
+  }
+  .ms[data-dev='phone'] .ms__burger {
+    display: block;
+    width: 9cqw;
+    height: 6.4cqw;
+  }
+  .ms[data-dev='phone'] .ms__hero::after {
+    background: linear-gradient(0deg, rgba(25, 16, 12, 0.9), rgba(25, 16, 12, 0.05) 85%);
+  }
+  .ms[data-dev='phone'] .ms__txt {
+    left: 6cqw;
+    right: 6cqw;
+    bottom: 6cqw;
+    gap: 3cqw;
+    justify-items: stretch;
+  }
+  .ms[data-dev='phone'] .ms__txt small {
+    font-size: 4.2cqw;
+  }
+  .ms[data-dev='phone'] .ms__txt strong {
+    max-width: none;
+    font-size: 12.5cqw;
+  }
+  .ms[data-dev='phone'] .ms__btn {
+    padding: 3.6cqw;
+  }
+  .ms[data-dev='phone'] .ms__cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3cqw;
+    padding: 5cqw 6cqw 3cqw;
+  }
+  .ms[data-dev='phone'] .ms__card {
+    gap: 3.6cqw;
+    padding: 3.6cqw 4.4cqw;
+    border-radius: 3.4cqw;
+  }
+  .ms[data-dev='phone'] .ms__card i {
+    width: 7cqw;
+    height: 7cqw;
+  }
+  .ms[data-dev='phone'] .ms__foot {
+    padding: 0 6cqw 5cqw;
+    font-size: 4.2cqw;
+  }
+</style>

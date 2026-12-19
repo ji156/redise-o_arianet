@@ -1,0 +1,1204 @@
+---
+/**
+ * Cuerpo de la página «Agentes de IA y automatización».
+ *
+ * Concepto: un día de trabajo del negocio, con el agente haciendo lo
+ * repetitivo. Todas las demos son de un negocio ficticio y llevan la etiqueta
+ * «Ejemplo»; la única real es el enlace final a nuestro WhatsApp.
+ *
+ * Sin JavaScript (o con movimiento reducido) cada pieza se ve en su estado
+ * final: el script añade `live` a lo que anima y sólo entonces se oculta algo.
+ */
+import WhatsApp from '../WhatsApp.astro';
+import { SERVICE_PAGE, SVC_AGENTS as C, type services } from '../../data/copy.ts';
+import { langOf, startPath, t } from '../../data/i18n.ts';
+
+interface Props {
+  service: (typeof services)[number];
+}
+
+const { service } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const example = t(SERVICE_PAGE.example, lang);
+
+/** Días de la semana de ejemplo con trabajo ya apuntado (0 = lunes). */
+const BUSY = [0, 1, 4];
+/** Día en el que el agente apunta la visita. */
+const BOOKED = 3;
+---
+
+<section class="sv-hero">
+  <div>
+    <span class="sv-kicker">{service.num} · {t(service.title, lang)}</span>
+    <h1 class="sv-h1">
+      <span>{t(C.hero.h1[0], lang)}</span>
+      <span>{t(C.hero.h1[1], lang)}</span>
+    </h1>
+    <p class="sv-lead">{t(C.hero.lead, lang)}</p>
+    <div class="sv-hero__cta">
+      <a href={startPath(lang)} class="btn btn--blue">{t(C.hero.cta, lang)}</a>
+    </div>
+    <p class="sv-hint">{t(C.hero.hint, lang)}</p>
+  </div>
+
+  <div class="ag-demo" data-ag-demo data-nosnippet role="group" aria-label={t(C.hero.demoLabel, lang)}>
+    <div class="ag-chat sv-glass">
+      <div class="ag-chat__head">
+        <span class="ag-av" aria-hidden="true">RC</span>
+        <div>
+          <b>{C.chat.name}</b>
+          <small>{t(C.chat.status, lang)}</small>
+        </div>
+        <span class="sv-badge">{example}</span>
+      </div>
+      <div class="ag-ms">
+        {
+          C.chat.msgs.map((m) => (
+            <p class:list={['ag-b', `ag-b--${m.who}`]} data-ag-msg data-task={m.task}>
+              {t(m.text, lang)}
+            </p>
+          ))
+        }
+        <span class="ag-typing" data-ag-typing hidden aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+    </div>
+
+    <div class="ag-panel sv-glass">
+      <div class="ag-panel__head">
+        <div>
+          <b>{t(C.chat.panelTitle, lang)}</b>
+          <small>{t(C.chat.panelSub, lang)}</small>
+        </div>
+        <span class="sv-badge">{example}</span>
+      </div>
+      <ul class="ag-tasks">
+        {
+          C.chat.tasks.map((k) => (
+            <li class:list={['ag-task', `ag-task--${k.kind}`]} data-ag-task>
+              <b>{t(k.title, lang)}</b>
+              <span>{t(k.detail, lang)}</span>
+              <em>{t(k.tag, lang)}</em>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+{/* El día del agente: un reloj que avanza con el scroll y cambia de escena. */}
+<section class="sv-sec ag-day" data-ag-day>
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.day.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.day.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.day.intro, lang)}</p>
+  </div>
+
+  <div class="ag-day__track" data-ag-track>
+    <div class="ag-day__pin">
+      <div class="ag-clock" aria-hidden="true">
+        <span class="ag-clock__time" data-ag-clock>{C.day.scenes[0].time}</span>
+        <span class="ag-clock__bar"><i data-ag-bar></i></span>
+        <span class="ag-clock__ticks">
+          {C.day.scenes.map((s) => <span data-ag-tick>{s.time}</span>)}
+        </span>
+      </div>
+
+      <ol class="ag-scenes">
+        {
+          C.day.scenes.map((s, i) => (
+            <li class="ag-scene" data-ag-scene data-time={s.time}>
+              <div class="ag-scene__txt">
+                <span class="ag-scene__time">{s.time}</span>
+                <h3>{t(s.title, lang)}</h3>
+                <p>{t(s.body, lang)}</p>
+              </div>
+
+              <div class="ag-ui sv-glass" data-nosnippet>
+                <span class="sv-badge ag-ui__badge">{example}</span>
+
+                {i === 0 && (
+                  <div class="ag-mail">
+                    <b class="ag-ui__title">{t(C.day.mail.title, lang)}</b>
+                    <ul>
+                      {C.day.mail.items.map((m) => (
+                        <li class:list={['ag-row', `ag-row--${m.kind}`]}>
+                          <span>
+                            <b>{m.from}</b>
+                            {t(m.subj, lang)}
+                          </span>
+                          <em>{t(m.tag, lang)}</em>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {i === 1 && (
+                  <div class="ag-quote">
+                    <b class="ag-ui__title">{t(C.day.quote.title, lang)}</b>
+                    <small>{t(C.day.quote.client, lang)}</small>
+                    <ul>
+                      {C.day.quote.lines.map((l) => (
+                        <li class="ag-row">
+                          <span>{t(l, lang)}</span>
+                          <i aria-hidden="true" />
+                        </li>
+                      ))}
+                    </ul>
+                    <div class="ag-quote__foot">
+                      <em>{t(C.day.quote.tag, lang)}</em>
+                      <span class="ag-quote__btn">{t(C.day.quote.review, lang)}</span>
+                    </div>
+                  </div>
+                )}
+
+                {i === 2 && (
+                  <div class="ag-cal">
+                    <b class="ag-ui__title">{t(C.day.cal.title, lang)}</b>
+                    <div class="ag-cal__grid">
+                      {C.day.cal.days.map((d, n) => (
+                        <div class="ag-cal__day">
+                          <small>{t(d, lang)}</small>
+                          {BUSY.includes(n) && <span class="ag-cal__busy">{t(C.day.cal.busy, lang)}</span>}
+                          {n === BOOKED && (
+                            <span class="ag-cal__new ag-row">
+                              <em>{t(C.day.cal.isNew, lang)}</em>
+                              {t(C.day.cal.booked, lang)}
+                            </span>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {i === 3 && (
+                  <div class="ag-night">
+                    {C.day.night.msgs.map((m) => (
+                      <p class:list={['ag-b', `ag-b--${m.who}`, 'ag-row']}>{t(m.text, lang)}</p>
+                    ))}
+                    <p class="ag-night__note ag-row">{t(C.day.night.note, lang)}</p>
+                  </div>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+{/* Tú pones el límite: cada tarea se puede mover de columna. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.limits.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.limits.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.limits.intro, lang)}</p>
+  </div>
+
+  <div class="ag-lim" data-ag-lim data-moved={t(C.limits.moved, lang)} data-nosnippet>
+    {
+      C.limits.cols.map((col, n) => (
+        <div class:list={['ag-col', `ag-col--${n}`]} data-ag-col>
+          <h3>{t(col, lang)}</h3>
+          <ul>
+            {C.limits.tasks
+              .filter((k) => k.col === n)
+              .map((k) => (
+                <li>
+                  <button type="button" class="ag-chip" data-ag-chip>
+                    <span>{t(k.text, lang)}</span>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </li>
+              ))}
+          </ul>
+          <p class="ag-col__empty" hidden>{t(C.limits.empty, lang)}</p>
+        </div>
+      ))
+    }
+    <p class="sv-sr" aria-live="polite" data-ag-said></p>
+  </div>
+</section>
+
+{/* Conectado a tus herramientas. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.tools.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.tools.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.tools.intro, lang)}</p>
+  </div>
+
+  <div class="ag-tools">
+    <div class="ag-hub">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+        <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+        <circle cx="12" cy="12" r="3.2" fill="currentColor" />
+      </svg>
+      {t(C.tools.agent, lang)}
+    </div>
+    {/* Líneas del agente a cada herramienta: una base fija y, encima, un
+        pulso de luz que la recorre (todo en CSS). */}
+    <svg class="ag-wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path class="ag-wire" d="M50 0 C50 62 12.5 38 12.5 100" />
+      <path class="ag-wire" d="M50 0 C50 62 37.5 38 37.5 100" />
+      <path class="ag-wire" d="M50 0 C50 62 62.5 38 62.5 100" />
+      <path class="ag-wire" d="M50 0 C50 62 87.5 38 87.5 100" />
+      <path class="ag-pulse" d="M50 0 C50 62 12.5 38 12.5 100" />
+      <path class="ag-pulse" d="M50 0 C50 62 37.5 38 37.5 100" />
+      <path class="ag-pulse" d="M50 0 C50 62 62.5 38 62.5 100" />
+      <path class="ag-pulse" d="M50 0 C50 62 87.5 38 87.5 100" />
+    </svg>
+    <ul class="ag-tool-list">
+      {
+        C.tools.items.map((it) => (
+          <li class="ag-tool">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+              {it.icon === 'cal' && (
+                <path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5zM4 10.5h16M8 4v4M16 4v4" />
+              )}
+              {it.icon === 'mail' && <path d="M4 6.5h16v11H4zM4 7l8 6.5L20 7" />}
+              {it.icon === 'sheet' && <path d="M4 5h16v14H4zM4 10h16M4 14.5h16M10 5v14" />}
+              {it.icon === 'crm' && (
+                <path d="M12 12.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 20c.6-3.4 3.4-5 7-5s6.4 1.6 7 5" />
+              )}
+            </svg>
+            <b>{t(it.name, lang)}</b>
+            <span>{t(it.desc, lang)}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+{/* Cómo lo montamos. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.steps.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.steps.h2, lang)}</h2>
+  </div>
+  <ol class="sv-steps">
+    {
+      C.steps.items.map((s) => (
+        <li class="sv-step">
+          <h3>{t(s.title, lang)}</h3>
+          <p>{t(s.desc, lang)}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+{/* Tus datos. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.data.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.data.h2, lang)}</h2>
+  </div>
+  <ul class="sv-cards sv-cards--2">
+    {
+      C.data.items.map((d) => (
+        <li class="sv-card">
+          <h3>{t(d.title, lang)}</h3>
+          <p>{t(d.desc, lang)}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+{/* La única demo real: nuestro propio agente, en WhatsApp. */}
+<section class="sv-sec ag-try sv-glass">
+  <div>
+    <span class="sv-badge sv-badge--real">{t(C.try.real, lang)}</span>
+    <span class="sv-kicker ag-try__kicker">{t(C.try.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.try.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.try.text, lang)}</p>
+  </div>
+  <WhatsApp variant="inline" />
+</section>
+
+<script>
+  import { initAgentesIa } from '../../scripts/servicios/agentes-ia.ts';
+  initAgentesIa();
+</script>
+
+<style>
+  /* ---------- Hero: chat + panel del dueño ---------- */
+  .ag-demo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .ag-chat,
+  .ag-panel {
+    padding: 16px;
+    border-radius: var(--r-md);
+  }
+  .ag-panel {
+    margin-top: 56px;
+  }
+  .ag-chat__head,
+  .ag-panel__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--edge);
+  }
+  .ag-chat__head > div,
+  .ag-panel__head > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .ag-chat__head b,
+  .ag-panel__head b {
+    display: block;
+    font-size: 15px;
+  }
+  .ag-chat__head small,
+  .ag-panel__head small {
+    display: block;
+    font-size: 12px;
+    color: var(--mute);
+  }
+  .ag-av {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(var(--svc-rgb), 0.2);
+    color: var(--svc-accent);
+    font-size: 12px;
+    font-weight: 800;
+    flex: none;
+  }
+  .ag-ms {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 236px;
+  }
+  .ag-b {
+    max-width: 88%;
+    padding: 9px 12px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .ag-b--u {
+    align-self: flex-end;
+    background: rgba(255, 255, 255, 0.1);
+    border-bottom-right-radius: 4px;
+  }
+  .ag-b--a {
+    align-self: flex-start;
+    background: rgba(var(--svc-rgb), 0.2);
+    border: 1px solid rgba(var(--svc-rgb), 0.3);
+    border-bottom-left-radius: 4px;
+  }
+  .ag-typing {
+    align-self: flex-start;
+    display: flex;
+    gap: 4px;
+    padding: 12px;
+    border-radius: 14px;
+    background: rgba(var(--svc-rgb), 0.14);
+  }
+  .ag-typing[hidden] {
+    display: none;
+  }
+  .ag-typing i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--svc-accent);
+    animation: blink 1s infinite;
+  }
+  .ag-typing i:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .ag-typing i:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  .ag-tasks {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .ag-task {
+    display: grid;
+    gap: 3px;
+    padding: 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--edge);
+    font-size: 13px;
+    transition:
+      opacity 0.5s,
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ag-task b {
+    font-size: 14px;
+  }
+  .ag-task span {
+    color: var(--mute);
+  }
+  .ag-task em {
+    justify-self: start;
+    margin-top: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-style: normal;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .ag-task--ok em {
+    background: rgba(98, 227, 156, 0.16);
+    color: #7ceaae;
+  }
+  .ag-task--wait em {
+    background: rgba(255, 195, 94, 0.16);
+    color: #ffcf7d;
+  }
+  .ag-task--soon em {
+    background: rgba(var(--svc-rgb), 0.18);
+    color: var(--svc-accent);
+  }
+  /* Mientras se reproduce, lo que aún no ha pasado no se ve. */
+  .ag-demo.live [data-ag-msg]:not(.on) {
+    display: none;
+  }
+  .ag-demo.live [data-ag-task]:not(.on) {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  .ag-demo.live [data-ag-msg].on {
+    animation: ag-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes ag-pop {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.97);
+    }
+  }
+
+  /* ---------- El día del agente ---------- */
+  .ag-clock {
+    display: none;
+  }
+  .ag-scenes {
+    list-style: none;
+    display: grid;
+    gap: 16px;
+  }
+  .ag-scene {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(20px, 4vw, 48px);
+    align-items: center;
+    padding: clamp(18px, 3vw, 32px);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--edge);
+    background: rgba(255, 255, 255, 0.025);
+  }
+  .ag-scene__time {
+    display: block;
+    font-size: clamp(34px, 4.4vw, 58px);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--svc-accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .ag-scene h3 {
+    margin-top: 14px;
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .ag-scene__txt p {
+    margin-top: 10px;
+    color: var(--grey-body);
+    font-size: 17px;
+    line-height: 1.55;
+    max-width: 460px;
+  }
+  .ag-ui {
+    position: relative;
+    padding: 22px;
+    border-radius: var(--r-md);
+    min-height: 250px;
+    display: grid;
+    align-content: center;
+  }
+  .ag-ui__badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+  }
+  .ag-ui__title {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 12px;
+    padding-right: 76px;
+  }
+  .ag-ui ul {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .ag-row {
+    transition:
+      opacity 0.5s,
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ag-mail .ag-row,
+  .ag-quote .ag-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 13px;
+    color: var(--grey-body);
+  }
+  .ag-mail .ag-row span {
+    min-width: 0;
+  }
+  .ag-mail .ag-row b {
+    display: block;
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .ag-mail em,
+  .ag-quote em,
+  .ag-cal em {
+    flex: none;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-style: normal;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .ag-row--hi em {
+    background: rgba(255, 147, 125, 0.18);
+    color: #ffa794;
+  }
+  .ag-row--mid em {
+    background: rgba(var(--svc-rgb), 0.18);
+    color: var(--svc-accent);
+  }
+  .ag-row--lo em {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--mute);
+  }
+  .ag-row--hi {
+    box-shadow: inset 3px 0 0 #ff937d;
+  }
+  .ag-quote small {
+    display: block;
+    margin: -8px 0 12px;
+    color: var(--mute);
+    font-size: 13px;
+  }
+  /* Importes sin cifra: el borrador se enseña, los precios no. */
+  .ag-quote .ag-row i {
+    width: 54px;
+    height: 8px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .ag-quote__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .ag-quote em {
+    background: rgba(255, 195, 94, 0.16);
+    color: #ffcf7d;
+  }
+  .ag-quote__btn {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--svc-accent);
+    color: #05060a;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .ag-cal__grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .ag-cal__day {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    min-height: 150px;
+    padding: 8px 6px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 11px;
+  }
+  .ag-cal__day small {
+    color: var(--mute);
+    font-weight: 700;
+    text-align: center;
+  }
+  .ag-cal__busy {
+    padding: 14px 6px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--mute);
+    text-align: center;
+  }
+  .ag-cal__new {
+    display: grid;
+    gap: 5px;
+    padding: 8px 6px;
+    border-radius: 8px;
+    background: rgba(var(--svc-rgb), 0.22);
+    border: 1px solid rgba(var(--svc-rgb), 0.55);
+    box-shadow: 0 0 24px rgba(var(--svc-rgb), 0.35);
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .ag-cal em {
+    justify-self: start;
+    background: var(--svc-accent);
+    color: #05060a;
+  }
+  .ag-night {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 22px;
+  }
+  .ag-night__note {
+    align-self: center;
+    margin-top: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 195, 94, 0.14);
+    color: #ffcf7d;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+  }
+  /* Con el script en marcha, las filas de cada escena entran al activarse. */
+  .ag-day.live .ag-scene:not(.on) .ag-row {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  .ag-scene .ag-row:nth-child(2) {
+    transition-delay: 0.12s;
+  }
+  .ag-scene .ag-row:nth-child(3) {
+    transition-delay: 0.24s;
+  }
+  .ag-scene .ag-row:nth-child(4) {
+    transition-delay: 0.36s;
+  }
+  .ag-clock__time {
+    display: block;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+    color: var(--svc-accent);
+    text-shadow: 0 0 80px rgba(var(--svc-rgb), 0.45);
+  }
+  .ag-clock__bar {
+    display: block;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+  }
+  .ag-clock__bar i {
+    display: block;
+    height: 100%;
+    width: 100%;
+    transform-origin: left;
+    transform: scaleX(0);
+    background: var(--svc-accent);
+  }
+  .ag-clock__ticks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--mute);
+    font-variant-numeric: tabular-nums;
+  }
+  .ag-clock__ticks .on {
+    color: var(--ink);
+  }
+
+  /* Escritorio: la sección se fija y el scroll mueve el reloj. */
+  @media (min-width: 900px) {
+    .ag-day.live .ag-day__track {
+      height: 360vh;
+    }
+    .ag-day.live .ag-day__pin {
+      position: sticky;
+      top: var(--nav-h);
+      height: calc(100vh - var(--nav-h));
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      grid-template-rows: auto auto;
+      column-gap: clamp(28px, 5vw, 72px);
+      row-gap: 28px;
+      align-content: center;
+    }
+    .ag-day.live .ag-clock {
+      display: block;
+      grid-area: 1 / 1;
+    }
+    .ag-day.live .ag-clock__time {
+      font-size: clamp(84px, 11vw, 168px);
+      margin-bottom: 22px;
+    }
+    .ag-day.live .ag-scenes {
+      grid-area: 1 / 1 / -1 / -1;
+      grid-template-columns: subgrid;
+      grid-template-rows: subgrid;
+      gap: 0;
+    }
+    .ag-day.live .ag-scene {
+      grid-area: 1 / 1 / -1 / -1;
+      grid-template-columns: subgrid;
+      grid-template-rows: subgrid;
+      gap: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 0.45s,
+        visibility 0.45s;
+    }
+    .ag-day.live .ag-scene.on {
+      opacity: 1;
+      visibility: visible;
+    }
+    .ag-day.live .ag-scene__txt {
+      grid-area: 2 / 1;
+    }
+    .ag-day.live .ag-scene__time {
+      display: none;
+    }
+    .ag-day.live .ag-scene h3 {
+      margin-top: 0;
+    }
+    .ag-day.live .ag-ui {
+      grid-area: 1 / 2 / -1 / -1;
+      align-self: center;
+      min-height: 320px;
+    }
+  }
+
+  /* Móvil: escenas apiladas y un reloj pequeño fijo arriba. */
+  @media (max-width: 899px) {
+    .ag-demo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ag-panel {
+      margin-top: 0;
+    }
+    .ag-ms {
+      min-height: 0;
+    }
+    .ag-demo.live .ag-ms {
+      min-height: 250px;
+    }
+    .ag-scene {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ag-day.live .ag-clock {
+      position: sticky;
+      top: calc(var(--nav-h) + 6px);
+      z-index: 3;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(var(--svc-rgb), 0.4);
+      background: #0c0d16;
+      box-shadow: 0 10px 24px 6px var(--bg);
+    }
+    .ag-day.live .ag-clock__time {
+      font-size: 22px;
+      letter-spacing: -0.03em;
+      text-shadow: none;
+    }
+    .ag-day.live .ag-clock__ticks {
+      display: none;
+    }
+    .ag-cal__day {
+      min-height: 130px;
+    }
+  }
+
+  /* ---------- Tú pones el límite ---------- */
+  .ag-lim {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .ag-col {
+    padding: 20px;
+    border-radius: var(--r-md);
+    background: var(--glass);
+    border: 1px solid var(--edge);
+    border-top: 3px solid var(--col);
+    min-height: 220px;
+  }
+  .ag-col--0 {
+    --col: #62e39c;
+  }
+  .ag-col--1 {
+    --col: #ffc35e;
+  }
+  .ag-col--2 {
+    --col: #ff937d;
+  }
+  .ag-col h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--col);
+    margin-bottom: 14px;
+  }
+  .ag-col ul {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .ag-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--edge);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--ink);
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color 0.2s,
+      background 0.2s;
+  }
+  .ag-chip:hover {
+    border-color: var(--col);
+    background: rgba(255, 255, 255, 0.09);
+  }
+  .ag-chip svg {
+    flex: none;
+    color: var(--col);
+  }
+  .ag-col--2 .ag-chip svg {
+    transform: rotate(180deg);
+  }
+  .ag-col__empty {
+    color: var(--mute);
+    font-size: 14px;
+  }
+
+  /* ---------- Conectado a tus herramientas ----------
+     Un pulso de luz sale del agente, recorre cada línea y, al llegar, la
+     tarjeta brilla un instante. Cada línea lleva su desfase; la tarjeta usa
+     el mismo ciclo y el mismo desfase que su línea, así que coinciden. */
+  .ag-tools {
+    --cycle: 3.6s;
+    --gap: 14px;
+    /* Para medir las líneas en unidades del ancho de la sección (cqw). */
+    container-type: inline-size;
+    display: grid;
+    justify-items: center;
+  }
+  .ag-hub {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(var(--svc-rgb), 0.6);
+    background: #17142a;
+    box-shadow: 0 0 60px rgba(var(--svc-rgb), 0.4);
+    color: var(--svc-accent);
+    font-weight: 700;
+  }
+  /* El lienzo es un hueco más ancho que la fila de tarjetas (medio espacio
+     por cada lado): así los cuartos del lienzo caen justo en el centro de
+     cada tarjeta. Arriba se mete bajo el botón y abajo toca las tarjetas. */
+  .ag-wires {
+    display: block;
+    width: calc(100% + var(--gap));
+    height: 104px;
+    margin: -6px calc(var(--gap) / -2) 0;
+    overflow: visible;
+  }
+  .ag-wires path {
+    fill: none;
+    stroke: var(--svc-accent);
+    vector-effect: non-scaling-stroke;
+    stroke-linecap: round;
+  }
+  .ag-wire {
+    stroke-width: 1.5;
+    opacity: 0.3;
+  }
+  /* El pulso es un único trazo corto con un hueco enorme detrás. Se mide en
+     píxeles de pantalla (el trazo no escala con el lienzo), así que el
+     recorrido se calcula con el ancho de la sección: las dos líneas de fuera
+     cruzan 3/8 del ancho y las de dentro 1/8, más la bajada. */
+  .ag-pulse {
+    --len: calc(37.5cqw + 56px);
+    stroke-width: 3;
+    stroke-dasharray: 26px 6000px;
+    stroke-dashoffset: 26px;
+    animation: ag-pulse var(--cycle) linear infinite;
+  }
+  .ag-pulse:nth-of-type(6),
+  .ag-pulse:nth-of-type(7) {
+    --len: calc(12.5cqw + 56px);
+  }
+  @keyframes ag-pulse {
+    0% {
+      stroke-dashoffset: 26px;
+    }
+    55%,
+    100% {
+      stroke-dashoffset: calc(var(--len) * -1);
+    }
+  }
+  .ag-tool-list {
+    list-style: none;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+  .ag-tool {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 6px;
+    padding: 22px 14px;
+    border-radius: var(--r-md);
+    background: var(--glass);
+    border: 1px solid rgba(var(--svc-rgb), 0.3);
+    text-align: center;
+    animation: ag-glow var(--cycle) linear infinite;
+  }
+  @keyframes ag-glow {
+    0%,
+    47%,
+    88%,
+    100% {
+      border-color: rgba(var(--svc-rgb), 0.3);
+      box-shadow: 0 0 0 rgba(var(--svc-rgb), 0);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    54% {
+      border-color: var(--svc-accent);
+      box-shadow: 0 0 44px rgba(var(--svc-rgb), 0.6);
+      background-color: rgba(var(--svc-rgb), 0.16);
+    }
+  }
+  .ag-pulse:nth-of-type(6),
+  .ag-tool:nth-child(2) {
+    animation-delay: 1.3s;
+  }
+  .ag-pulse:nth-of-type(7),
+  .ag-tool:nth-child(3) {
+    animation-delay: 0.55s;
+  }
+  .ag-pulse:nth-of-type(8),
+  .ag-tool:nth-child(4) {
+    animation-delay: 2.1s;
+  }
+  .ag-tool svg {
+    fill: none;
+    stroke: var(--svc-accent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    margin-bottom: 6px;
+  }
+  .ag-tool b {
+    font-size: 16px;
+  }
+  .ag-tool span {
+    color: var(--mute);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 899px) {
+    .ag-lim {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ag-col {
+      min-height: 0;
+    }
+    /* En vertical no hay abanico: un raíl baja desde el agente, con un
+       ramal hasta cada tarjeta. El pulso recorre el raíl de arriba abajo y
+       cada tarjeta brilla cuando pasa a su altura. */
+    .ag-tools {
+      --cycle: 4s;
+      justify-items: start;
+    }
+    .ag-hub {
+      margin-left: 0;
+    }
+    .ag-wires {
+      display: none;
+    }
+    .ag-tool-list {
+      position: relative;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      padding: 20px 0 0 40px;
+    }
+    /* Raíl: de debajo del botón al centro de la última tarjeta. */
+    .ag-tool-list::before,
+    .ag-tool-list::after {
+      content: '';
+      position: absolute;
+      left: 21px;
+      width: 2px;
+      margin-left: -1px;
+    }
+    .ag-tool-list::before {
+      top: 0;
+      bottom: 44px;
+      background: rgba(var(--svc-rgb), 0.3);
+    }
+    .ag-tool-list::after {
+      top: 0;
+      height: 46px;
+      border-radius: 2px;
+      background: linear-gradient(transparent, var(--svc-accent));
+      box-shadow: 0 0 14px 1px rgba(var(--svc-rgb), 0.9);
+      animation: ag-rail var(--cycle) linear infinite;
+    }
+    @keyframes ag-rail {
+      0% {
+        top: -46px;
+        opacity: 0;
+      }
+      6% {
+        opacity: 1;
+      }
+      72% {
+        top: calc(100% - 90px);
+        opacity: 1;
+      }
+      80%,
+      100% {
+        top: calc(100% - 90px);
+        opacity: 0;
+      }
+    }
+    .ag-tool {
+      position: relative;
+      grid-template-columns: auto 1fr;
+      justify-items: start;
+      column-gap: 14px;
+      padding: 16px;
+      text-align: left;
+    }
+    /* Ramal del raíl al borde de la tarjeta. */
+    .ag-tool::before {
+      content: '';
+      position: absolute;
+      right: 100%;
+      top: 50%;
+      width: 19px;
+      height: 2px;
+      margin-top: -1px;
+      background: rgba(var(--svc-rgb), 0.45);
+    }
+    .ag-tool svg {
+      grid-row: 1 / 3;
+      align-self: center;
+      margin: 0;
+    }
+    /* El brillo llega al 54 % del ciclo; el pulso pasa por cada tarjeta
+       más tarde cuanto más abajo está. */
+    .ag-tool:nth-child(1) {
+      animation-delay: -1.5s;
+    }
+    .ag-tool:nth-child(2) {
+      animation-delay: -0.85s;
+    }
+    .ag-tool:nth-child(3) {
+      animation-delay: -0.2s;
+    }
+    .ag-tool:nth-child(4) {
+      animation-delay: 0.45s;
+    }
+  }
+
+  /* Sin movimiento: líneas encendidas y tarjetas quietas. */
+  @media (prefers-reduced-motion: reduce) {
+    .ag-pulse,
+    .ag-tool,
+    .ag-tool-list::after {
+      animation: none;
+    }
+    .ag-pulse,
+    .ag-tool-list::after {
+      display: none;
+    }
+    .ag-wire {
+      opacity: 0.7;
+    }
+  }
+
+  /* ---------- Pruébalo de verdad ---------- */
+  .ag-try {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 28px;
+    align-items: center;
+    padding: clamp(24px, 4vw, 48px);
+    border-color: rgba(var(--svc-rgb), 0.35);
+  }
+  .ag-try__kicker {
+    margin-top: 16px;
+  }
+  @media (max-width: 899px) {
+    .ag-try {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -274,7 +274,7 @@ export const SERVICIOS_INTRO = {
  * /servicios/[slug]; `title`/`desc` son el texto visible de la tarjeta.
  *
  * Se separan a propósito: el title debe leerse como la búsqueda que hace el
- * cliente ("diseño de páginas web en Irún"), no como el nombre interno del
+ * cliente ("diseño de páginas web a medida"), no como el nombre interno del
  * servicio. Objetivo: title ≤ 60 caracteres y description 140-160, que es lo
  * que Google muestra sin recortar.
  */
@@ -326,16 +326,16 @@ export const services: {
     },
     seo: {
       title: {
-        es: 'Diseño de logos y branding en Irún, Gipuzkoa',
-        en: 'Logo design and brand identity',
-        eu: 'Logo eta branding diseinua Irunen, Gipuzkoan',
+        es: 'Diseño de logos e identidad de marca para empresas',
+        en: 'Logo design and brand identity for businesses',
+        eu: 'Logo eta marka-identitatearen diseinua enpresentzat',
       },
       description: {
         es:
-          'Diseño de logotipos e identidad de marca para negocios de Irún, San Sebastián y Gipuzkoa. Logo, paleta, tipografías y guía de marca. Presupuesto sin compromiso.',
+          'Diseño de logotipos e identidad de marca: logo, paleta, tipografías, tono de voz y una guía para usarlo todo igual. Para empresas de toda España.',
         en:
-          'Logo, colour palette, typography and brand guidelines for small businesses. Remote studio based in Irún, Basque Country. Free quote, no strings attached.',
-          eu: 'Logotipoen eta marka-identitatearen diseinua Irungo, Donostiako eta Gipuzkoako negozioentzat. Logoa, paleta, tipografiak eta marka-gida. Aurrekontua konpromisorik gabe.',
+          'Logo and brand identity design: logo, colour palette, typography, tone of voice and a guide to use it all consistently. For businesses across Spain.',
+          eu: 'Logotipoen eta marka-identitatearen diseinua: logoa, paleta, tipografiak, ahots-tonua eta dena berdin erabiltzeko gida. Espainia osoko enpresentzat.',
       },
     },
   },
@@ -354,15 +354,15 @@ export const services: {
     seo: {
       title: {
         es: 'Diseño de páginas web a medida, sin plantillas',
-        en: 'Custom web design and development — never templates',
+        en: 'Custom web design and development, never templates',
         eu: 'Neurrira egindako web orrien diseinua, txantiloirik gabe',
       },
       description: {
         es:
-          'Diseñamos y programamos tu web desde cero, adaptada a tu negocio: responsive, rápida y con SEO técnico desde el primer día. Estudio en Irún, Gipuzkoa.',
+          'Diseñamos y programamos tu web desde cero, adaptada a tu negocio: responsive, ligera y con SEO técnico desde el primer día. Para empresas de toda España.',
         en:
-          'We design and build your website from scratch, tailored to your business: responsive, fast and with technical SEO from day one. Remote studio in the Basque Country.',
-          eu: 'Zure weba hutsetik diseinatu eta programatzen dugu, zure negoziora egokituta: responsive, azkarra eta SEO teknikoarekin lehen egunetik. Estudioa Irunen, Gipuzkoan.',
+          'We design and build your website from scratch, tailored to your business: responsive, lightweight and with technical SEO from day one. For businesses across Spain.',
+          eu: 'Zure weba hutsetik diseinatu eta programatzen dugu, zure negoziora egokituta: responsive, arina eta SEO teknikoarekin lehen egunetik. Espainia osoko enpresentzat.',
       },
     },
   },
@@ -377,9 +377,9 @@ export const services: {
     },
     seo: {
       title: {
-        es: 'Crear tienda online en Irún y Gipuzkoa | E-commerce',
+        es: 'Crear tienda online a medida | E-commerce',
         en: 'Online store development | E-commerce',
-        eu: 'Online denda sortu Irunen eta Gipuzkoan | E-commerce',
+        eu: 'Neurrira egindako online denda | E-commerce',
       },
       description: {
         es:
@@ -401,16 +401,16 @@ export const services: {
     },
     seo: {
       title: {
-        es: 'Landing pages para campañas | Irún, Gipuzkoa',
-        en: 'Landing pages for campaigns',
-        eu: 'Kanpainetarako landing orriak | Irun, Gipuzkoa',
+        es: 'Landing pages para campañas y lanzamientos',
+        en: 'Landing pages for campaigns and launches',
+        eu: 'Kanpaina eta abiarazteetarako landing orriak',
       },
       description: {
         es:
-          'Páginas de campaña con un único objetivo: que te contacten. Copy persuasivo, analítica y listas en días. Para negocios de Irún, Donostia y Gipuzkoa.',
+          'Páginas de campaña con un único objetivo: titular claro, una sola llamada a la acción y analítica para medir qué funciona. Para empresas de toda España.',
         en:
-          'Campaign pages with a single goal: getting people to contact you. Persuasive copy, analytics and live in days rather than months.',
-          eu: 'Helburu bakarreko kanpaina-orriak: zurekin harremanetan jar daitezen. Testu limurtzailea, analitika eta egun gutxitan prest. Irungo, Donostiako eta Gipuzkoako negozioentzat.',
+          'Campaign pages with a single goal: a clear headline, one call to action and analytics to measure what works. For businesses across Spain.',
+          eu: 'Helburu bakarreko kanpaina-orriak: titular argia, ekintzarako dei bakarra eta zerk funtzionatzen duen neurtzeko analitika. Espainia osoko enpresentzat.',
       },
     },
   },
@@ -431,10 +431,10 @@ export const services: {
       },
       description: {
         es:
-          'Diseño de interfaces para aplicaciones web y móviles: flujos, sistema de diseño y prototipos navegables antes de programar. Estudio en Irún, Gipuzkoa.',
+          'Diseño de interfaces para aplicaciones web y móviles: flujos, sistema de diseño y prototipos navegables antes de programar. Para empresas de toda España.',
         en:
-          'Interface design for web and mobile applications: user flows, design system and clickable prototypes before a single line of code is written.',
-          eu: 'Web eta mugikorreko aplikazioetarako interfazeen diseinua: fluxuak, diseinu-sistema eta prototipo nabigagarriak programatu aurretik. Estudioa Irunen, Gipuzkoan.',
+          'Interface design for web and mobile applications: user flows, design system and clickable prototypes before any code is written. For businesses across Spain.',
+          eu: 'Web eta mugikorreko aplikazioetarako interfazeen diseinua: fluxuak, diseinu-sistema eta prototipo nabigagarriak programatu aurretik. Espainia osoko enpresentzat.',
       },
     },
   },
@@ -458,10 +458,10 @@ export const services: {
       },
       description: {
         es:
-          'Desarrollo de aplicaciones móviles nativas para iOS y Android: diseño, programación y publicación en App Store y Google Play. Estudio en Irún, Gipuzkoa.',
+          'Desarrollo de aplicaciones móviles para iOS y Android: diseño, programación y publicación en App Store y Google Play. Para empresas de toda España.',
         en:
-          'Native mobile app development for iOS and Android: design, build and publishing on the App Store and Google Play.',
-          eu: 'iOS eta Androiderako mugikorreko aplikazio natiboen garapena: diseinua, programazioa eta App Store eta Google Play-n argitaratzea. Estudioa Irunen, Gipuzkoan.',
+          'Mobile app development for iOS and Android: design, build and publishing on the App Store and Google Play. For businesses across Spain.',
+          eu: 'iOS eta Androiderako mugikorreko aplikazioen garapena: diseinua, programazioa eta App Store eta Google Play-n argitaratzea. Espainia osoko enpresentzat.',
       },
     },
   },
@@ -476,16 +476,16 @@ export const services: {
     },
     seo: {
       title: {
-        es: 'Posicionamiento SEO en Irún y San Sebastián',
-        en: 'SEO and search engine positioning',
-        eu: 'SEO posizionamendua Irunen eta Donostian',
+        es: 'Posicionamiento SEO para empresas | SEO técnico y local',
+        en: 'SEO for businesses | Technical and local SEO',
+        eu: 'SEO posizionamendua enpresentzat | SEO teknikoa eta tokikoa',
       },
       description: {
         es:
-          'SEO técnico y de contenido para salir en Google cuando tu cliente te busca. Posicionamiento local para negocios de Irún, Donostia-San Sebastián y Gipuzkoa.',
+          'SEO técnico, de contenido y local: trabajamos lo que Google lee de tu web y te enseñamos cada mes cómo se mide. Para empresas de toda España.',
         en:
-          'Technical and content SEO so you show up on Google when your customer is searching. Local positioning for small businesses.',
-          eu: 'SEO teknikoa eta edukiarena, zure bezeroak bilatzen zaituenean Googlen agertzeko. Tokiko posizionamendua Irungo, Donostiako eta Gipuzkoako negozioentzat.',
+          'Technical, content and local SEO: we work on what Google reads on your website and show you every month how it is measured. For businesses across Spain.',
+          eu: 'SEO teknikoa, edukiarena eta tokikoa: Googlek zure webean irakurtzen duena lantzen dugu eta hilero erakusten dizugu nola neurtzen den. Espainia osoko enpresentzat.',
       },
     },
   },
@@ -500,22 +500,915 @@ export const services: {
     },
     seo: {
       title: {
-        es: 'Mantenimiento de páginas web | Irún, Gipuzkoa',
-        en: 'Website maintenance and support',
-        eu: 'Web orrien mantentze-lanak | Irun, Gipuzkoa',
+        es: 'Mantenimiento de páginas web para empresas',
+        en: 'Website maintenance and support for businesses',
+        eu: 'Web orrien mantentze-lanak enpresentzat',
       },
       description: {
         es:
           'Mantenimiento web mensual: actualizaciones, seguridad, copias de seguridad y soporte real de las personas que hicieron tu web. Para empresas de toda España.',
         en:
-          'Monthly website maintenance: updates, security, backups and real support from the people who built your site.',
+          'Monthly website maintenance: updates, security, backups and real support from the people who built your site. For businesses across Spain.',
           eu: 'Hileroko web mantentze-lanak: eguneratzeak, segurtasuna, segurtasun-kopiak eta zure weba egin zutenen benetako laguntza. Espainia osoko enpresentzat.',
       },
     },
   },
 ];
 
+/**
+ * Marco común de las páginas de servicio: servicios relacionados, preguntas
+ * frecuentes y cierre. Las preguntas salen también en el JSON-LD (FAQPage),
+ * así que cada una tiene que verse en la página.
+ */
+export type ServicePage = {
+  /** Slugs de los dos o tres servicios que se ofrecen al final. */
+  related: string[];
+  faqs?: { q: Bi; a: Bi }[];
+  closing?: { title: Bi; text: Bi };
+};
+
+export const servicePages: Record<string, ServicePage> = {
+  // EU: revisar
+  'agentes-ia': {
+    related: ['diseno-web', 'tiendas-online', 'mantenimiento'],
+    faqs: [
+      {
+        q: {
+          es: '¿Qué es exactamente un agente de IA?',
+          en: 'What exactly is an AI agent?',
+          eu: 'Zer da zehazki IA agente bat?',
+        },
+        a: {
+          es: 'Es un asistente que trabaja con la información y las reglas de tu negocio. A diferencia de un chatbot de respuestas fijas, entiende lo que le escriben y puede hacer tareas: apuntar una cita, preparar un borrador u ordenar el correo.',
+          en: 'It’s an assistant that works with your business’s information and rules. Unlike a chatbot with fixed answers, it understands what people write and can carry out tasks: book an appointment, prepare a draft or sort the inbox.',
+          eu: 'Zure negozioaren informazioarekin eta arauekin lan egiten duen laguntzailea da. Erantzun finkoak dituen chatbot batek ez bezala, idazten diotena ulertzen du eta zereginak egin ditzake: hitzordu bat apuntatu, zirriborro bat prestatu edo posta ordenatu.',
+        },
+      },
+      {
+        q: { es: '¿Puede equivocarse?', en: 'Can it get things wrong?', eu: 'Oker egon daiteke?' },
+        a: {
+          es: 'Sí, como cualquier herramienta. Por eso lo limitamos a lo que sabe, le hacemos decir «no lo sé» cuando no tiene el dato y dejamos las decisiones delicadas pendientes de tu visto bueno.',
+          en: 'Yes, like any tool. That’s why we limit it to what it knows, make it say “I don’t know” when it doesn’t have the information, and leave sensitive decisions waiting for your approval.',
+          eu: 'Bai, edozein tresna bezala. Horregatik, dakienera mugatzen dugu, daturik ez duenean «ez dakit» esanarazten diogu, eta erabaki delikatuak zure oniritziaren zain uzten ditugu.',
+        },
+      },
+      {
+        q: {
+          es: '¿Mis clientes sabrán que hablan con una IA?',
+          en: 'Will my customers know they’re talking to an AI?',
+          eu: 'Jakingo al dute nire bezeroek IA batekin ari direla hizketan?',
+        },
+        a: {
+          es: 'Sí. El agente se presenta como asistente automático y ofrece pasar la conversación a una persona cuando hace falta.',
+          en: 'Yes. The agent introduces itself as an automated assistant and offers to hand the conversation over to a person when needed.',
+          eu: 'Bai. Agenteak laguntzaile automatiko gisa aurkezten du bere burua, eta behar denean elkarrizketa pertsona bati pasatzea eskaintzen du.',
+        },
+      },
+      {
+        q: {
+          es: '¿Con qué programas se conecta?',
+          en: 'Which software does it connect to?',
+          eu: 'Zein programarekin konektatzen da?',
+        },
+        a: {
+          es: 'Con los habituales de calendario, correo, hojas de cálculo y CRM, y con WhatsApp, tu web o Instagram. Si usas un programa propio, miramos si se puede conectar antes de proponerte nada.',
+          en: 'The usual calendar, email, spreadsheet and CRM tools, plus WhatsApp, your website or Instagram. If you use software of your own, we check whether it can be connected before we propose anything.',
+          eu: 'Egutegi, posta, kalkulu-orri eta CRMko ohiko programekin, eta WhatsAppekin, zure webarekin edo Instagramekin. Programa propio bat erabiltzen baduzu, konekta daitekeen begiratzen dugu ezer proposatu aurretik.',
+        },
+      },
+      {
+        q: {
+          es: '¿Sustituye a una persona de mi equipo?',
+          en: 'Does it replace someone on my team?',
+          eu: 'Nire taldeko pertsona bat ordezkatzen du?',
+        },
+        a: {
+          es: 'No es la idea. Se encarga de lo repetitivo para que tu equipo dedique el tiempo a lo que necesita criterio: atender bien, decidir y hacer el trabajo.',
+          en: 'That’s not the idea. It takes care of the repetitive work so your team can spend its time on what needs judgement: looking after people well, making decisions and doing the job.',
+          eu: 'Ez da hori asmoa. Lan errepikakorraz arduratzen da, zure taldeak irizpidea behar duenari eskain diezaion denbora: arreta ona emateari, erabakitzeari eta lana egiteari.',
+        },
+      },
+      {
+        q: {
+          es: '¿Y si quiero cambiar algo o dejar de usarlo?',
+          en: 'What if I want to change something or stop using it?',
+          eu: 'Eta zerbait aldatu edo erabiltzeari utzi nahi badiot?',
+        },
+        a: {
+          es: 'Las reglas se pueden cambiar en cualquier momento, y puedes pararlo cuando quieras. Tus datos y las conversaciones siguen siendo tuyos.',
+          en: 'The rules can be changed at any time, and you can switch it off whenever you like. Your data and the conversations are still yours.',
+          eu: 'Arauak edozein unetan alda daitezke, eta nahi duzunean geldi dezakezu. Zure datuek eta elkarrizketek zureak izaten jarraitzen dute.',
+        },
+      },
+    ],
+    closing: {
+      title: {
+        es: '¿Qué tarea te gustaría no volver a hacer a mano?',
+        en: 'Which task would you like never to do by hand again?',
+        eu: 'Zein zeregin ez zenuke berriro eskuz egin nahi?',
+      },
+      text: {
+        es: 'Cuéntanoslo y te decimos por dónde empezaríamos.',
+        en: 'Tell us and we’ll let you know where we would start.',
+        eu: 'Kontaiguzu, eta nondik hasiko ginatekeen esango dizugu.',
+      },
+    },
+  },
+  branding: { related: ['diseno-web', 'landing-pages'] },
+  // EU: revisar
+  'diseno-web': {
+    related: ['branding', 'seo', 'mantenimiento'],
+    faqs: [
+      {
+        q: { es: '¿Usáis plantillas?', en: 'Do you use templates?', eu: 'Txantiloiak erabiltzen dituzue?' },
+        a: {
+          es: 'No. Cada web se diseña y se programa para el negocio. Por eso pesa poco y no se parece a la de al lado.',
+          en: 'No. Each website is designed and coded for the business. That’s why it’s light and doesn’t look like the one next door.',
+          eu: 'Ez. Web bakoitza negoziorako diseinatzen eta programatzen da. Horregatik pisu gutxi du eta ez du ondokoaren antzik.',
+        },
+      },
+      {
+        q: {
+          es: '¿La web la hace una IA?',
+          en: 'Is the website made by an AI?',
+          eu: 'IA batek egiten du weba?',
+        },
+        a: {
+          es: 'No. La diseñamos y la programamos nosotros. Usamos herramientas, como cualquier estudio, pero las decisiones de diseño y lo que se publica lo revisa una persona.',
+          en: 'No. We design and code it ourselves. We use tools, like any studio, but the design decisions and what gets published are reviewed by a person.',
+          eu: 'Ez. Guk diseinatzen eta programatzen dugu. Tresnak erabiltzen ditugu, edozein estudiok bezala, baina diseinuko erabakiak eta argitaratzen dena pertsona batek berrikusten ditu.',
+        },
+      },
+      {
+        q: {
+          es: '¿Podré cambiar yo los textos y las fotos?',
+          en: 'Will I be able to change the text and photos myself?',
+          eu: 'Testuak eta argazkiak nik aldatu ahal izango ditut?',
+        },
+        a: {
+          es: 'Depende de lo que necesites. Si vas a cambiar contenido a menudo, te montamos un panel para hacerlo tú. Si son cambios puntuales, suele ser más cómodo pedírnoslos.',
+          en: 'It depends on what you need. If you’re going to change content often, we set up a panel so you can do it yourself. If it’s the occasional change, it’s usually easier to ask us.',
+          eu: 'Behar duzunaren araberakoa da. Edukia maiz aldatuko baduzu, panel bat jartzen dizugu zeuk egin dezazun. Noizbehinkako aldaketak badira, erosoagoa izaten da guri eskatzea.',
+        },
+      },
+      {
+        q: {
+          es: '¿Qué pasa con el dominio y el alojamiento?',
+          en: 'What about the domain and hosting?',
+          eu: 'Zer gertatzen da domeinuarekin eta ostatatzearekin?',
+        },
+        a: {
+          es: 'Te ayudamos a registrar el dominio a tu nombre y nos ocupamos del alojamiento. El dominio es siempre tuyo.',
+          en: 'We help you register the domain in your name and we take care of the hosting. The domain is always yours.',
+          eu: 'Domeinua zure izenean erregistratzen laguntzen dizugu, eta ostatatzeaz gu arduratzen gara. Domeinua beti da zurea.',
+        },
+      },
+      {
+        q: {
+          es: 'Ya tengo una web. ¿Hay que empezar de cero?',
+          en: 'I already have a website. Do we have to start from scratch?',
+          eu: 'Badut web bat. Zerotik hasi behar da?',
+        },
+        a: {
+          es: 'Aprovechamos lo que sirve: textos, fotos y las direcciones que ya conoce Google. El diseño y el código se hacen nuevos.',
+          en: 'We reuse what works: text, photos and the addresses Google already knows. The design and the code are made new.',
+          eu: 'Balio duena aprobetxatzen dugu: testuak, argazkiak eta Googlek dagoeneko ezagutzen dituen helbideak. Diseinua eta kodea berriak egiten dira.',
+        },
+      },
+      {
+        q: {
+          es: '¿Con la web nueva saldré en Google?',
+          en: 'Will the new website get me on Google?',
+          eu: 'Web berriarekin Googlen agertuko naiz?',
+        },
+        a: {
+          es: 'La web sale preparada para que Google la lea bien: estructura, velocidad y datos estructurados. La posición depende también del contenido, de la competencia y del tiempo, y eso se trabaja con SEO.',
+          en: 'The website is built so Google can read it properly: structure, speed and structured data. Your position also depends on the content, the competition and time, and that is what SEO work is for.',
+          eu: 'Weba Googlek ondo irakurtzeko prestatuta ateratzen da: egitura, abiadura eta datu egituratuak. Posizioa edukiaren, lehiaren eta denboraren araberakoa ere bada, eta hori SEOarekin lantzen da.',
+        },
+      },
+    ],
+    closing: {
+      title: {
+        es: '¿Empezamos por el plano?',
+        en: 'Shall we start with the blueprint?',
+        eu: 'Planotik hasiko gara?',
+      },
+      text: {
+        es: 'Cuéntanos tu negocio y te enseñamos cómo lo plantearíamos.',
+        en: 'Tell us about your business and we’ll show you how we would approach it.',
+        eu: 'Kontaiguzu zure negozioa, eta nola planteatuko genukeen erakutsiko dizugu.',
+      },
+    },
+  },
+  'tiendas-online': { related: ['diseno-web', 'seo', 'mantenimiento'] },
+  'landing-pages': { related: ['diseno-web', 'seo', 'branding'] },
+  'ux-ui': { related: ['apps-moviles', 'diseno-web'] },
+  'apps-moviles': { related: ['ux-ui', 'agentes-ia'] },
+  seo: { related: ['diseno-web', 'landing-pages', 'mantenimiento'] },
+  mantenimiento: { related: ['diseno-web', 'seo', 'agentes-ia'] },
+};
+
+/**
+ * Página «Agentes de IA y automatización». Los negocios y las personas de las
+ * demos son ficticios y van rotulados como «Ejemplo».
+ */
+export const SVC_AGENTS = {
+  // EU: revisar
+  hero: {
+    h1: [
+      { es: 'Un día de trabajo,', en: 'A working day,', eu: 'Lanegun bat,' },
+      { es: 'sin lo repetitivo', en: 'without the repetitive work', eu: 'lan errepikakorrik gabe' },
+    ] as [Bi, Bi],
+    lead: {
+      es: 'Diseñamos agentes de IA que atienden a tus clientes y preparan el trabajo repetitivo con tus datos y tus reglas. Tú decides qué hacen solos y qué te dejan para revisar.',
+      en: 'We design AI agents that look after your customers and prepare the repetitive work using your data and your rules. You decide what they do on their own and what they leave for you to review.',
+      eu: 'Zure bezeroei erantzuten dieten eta lan errepikakorra zure datuekin eta zure arauekin prestatzen duten IA agenteak diseinatzen ditugu. Zuk erabakitzen duzu zer egiten duten beren kabuz eta zer uzten dizuten berrikusteko.',
+    } as Bi,
+    cta: {
+      es: 'Cuéntanos qué te quita tiempo',
+      en: 'Tell us what eats up your time',
+      eu: 'Kontaiguzu zerk kentzen dizun denbora',
+    } as Bi,
+    hint: {
+      es: 'Baja y mira un día de ejemplo',
+      en: 'Scroll down to see a sample day',
+      eu: 'Jaitsi eta ikusi adibideko egun bat',
+    } as Bi,
+    demoLabel: {
+      es: 'Demostración: un chat de ejemplo y el panel del negocio',
+      en: 'Demo: a sample chat and the business dashboard',
+      eu: 'Erakustaldia: adibideko txat bat eta negozioaren panela',
+    } as Bi,
+  },
+  // EU: revisar
+  chat: {
+    name: 'Reformas Castaño',
+    status: { es: 'Agente de IA · en línea', en: 'AI agent · online', eu: 'IA agentea · konektatuta' } as Bi,
+    /** `task` es la tarea del panel que aparece tras ese mensaje. */
+    msgs: [
+      {
+        who: 'u',
+        text: {
+          es: 'Hola, quiero reformar el baño. ¿Podéis venir a verlo?',
+          en: 'Hi, I’d like to redo my bathroom. Could you come and take a look?',
+          eu: 'Kaixo, komuna berritu nahi dut. Etor zaitezkete ikustera?',
+        },
+      },
+      {
+        who: 'a',
+        text: {
+          es: 'Hola. Claro. ¿Te va bien el jueves a las 17:00 para la visita?',
+          en: 'Hi. Of course. Would Thursday at 17:00 suit you for the visit?',
+          eu: 'Kaixo. Bai, noski. Ostegunean 17:00etan ondo datorkizu bisita egiteko?',
+        },
+      },
+      {
+        who: 'u',
+        text: {
+          es: 'Sí, perfecto. Soy Lucía.',
+          en: 'Yes, perfect. I’m Lucía.',
+          eu: 'Bai, primeran. Lucía naiz.',
+        },
+      },
+      {
+        who: 'a',
+        text: {
+          es: 'Apuntado, Lucía: jueves a las 17:00. Después de la visita te preparamos el presupuesto.',
+          en: 'Booked, Lucía: Thursday at 17:00. After the visit we’ll prepare your quote.',
+          eu: 'Apuntatuta, Lucía: osteguna, 17:00etan. Bisitaren ondoren aurrekontua prestatuko dizugu.',
+        },
+        task: 0,
+      },
+    ] as { who: 'u' | 'a'; text: Bi; task?: number }[],
+    panelTitle: { es: 'Panel del negocio', en: 'Business dashboard', eu: 'Negozioaren panela' } as Bi,
+    panelSub: { es: 'Lo que ha pasado hoy', en: 'What happened today', eu: 'Gaur gertatutakoa' } as Bi,
+    tasks: [
+      {
+        title: { es: 'Visita apuntada', en: 'Visit booked', eu: 'Bisita apuntatuta' },
+        detail: { es: 'Lucía · jueves 17:00', en: 'Lucía · Thursday 17:00', eu: 'Lucía · osteguna 17:00' },
+        tag: { es: 'Hecho', en: 'Done', eu: 'Eginda' },
+        kind: 'ok',
+      },
+      {
+        title: { es: 'Presupuesto de baño', en: 'Bathroom quote', eu: 'Komunaren aurrekontua' },
+        detail: {
+          es: 'Borrador con lo que ha contado Lucía',
+          en: 'Draft based on what Lucía said',
+          eu: 'Zirriborroa, Lucíak kontatutakoarekin',
+        },
+        tag: {
+          es: 'Pendiente de tu visto bueno',
+          en: 'Awaiting your approval',
+          eu: 'Zure oniritziaren zain',
+        },
+        kind: 'wait',
+      },
+      {
+        title: { es: 'Recordatorio de la visita', en: 'Visit reminder', eu: 'Bisitaren gogorarazpena' },
+        detail: {
+          es: 'Se enviará el miércoles por la tarde',
+          en: 'Will be sent on Wednesday afternoon',
+          eu: 'Asteazken arratsaldean bidaliko da',
+        },
+        tag: { es: 'Programado', en: 'Scheduled', eu: 'Programatuta' },
+        kind: 'soon',
+      },
+    ] as { title: Bi; detail: Bi; tag: Bi; kind: 'ok' | 'wait' | 'soon' }[],
+  },
+  // EU: revisar
+  day: {
+    kicker: { es: 'El día del agente', en: 'The agent’s day', eu: 'Agentearen eguna' } as Bi,
+    h2: {
+      es: 'Mientras tú trabajas, él adelanta',
+      en: 'While you work, it gets ahead',
+      eu: 'Zu lanean ari zaren bitartean, hark lana aurreratzen du',
+    } as Bi,
+    intro: {
+      es: 'Un día de ejemplo en un negocio ficticio. A cada hora, una tarea que hoy se hace a mano.',
+      en: 'A sample day at a fictional business. At each hour, a task that is done by hand today.',
+      eu: 'Adibideko egun bat fikziozko negozio batean. Ordu bakoitzean, gaur egun eskuz egiten den zeregin bat.',
+    } as Bi,
+    scenes: [
+      {
+        time: '08:00',
+        title: { es: 'El correo, ordenado', en: 'The inbox, sorted', eu: 'Posta, ordenatuta' },
+        body: {
+          es: 'Antes de que llegues, el agente ha leído los emails de la noche y los ha ordenado por prioridad. Lo urgente arriba, la publicidad aparte.',
+          en: 'Before you arrive, the agent has read the overnight emails and sorted them by priority. Urgent ones at the top, advertising to one side.',
+          eu: 'Zu iritsi aurretik, agenteak gaueko emailak irakurri eta lehentasunaren arabera ordenatu ditu. Premiazkoa goian, publizitatea aparte.',
+        },
+      },
+      {
+        time: '11:30',
+        title: { es: 'Un presupuesto en borrador', en: 'A draft quote', eu: 'Aurrekontu bat zirriborroan' },
+        body: {
+          es: 'Con los datos del cliente y tus tarifas prepara el presupuesto. No lo envía: te lo deja listo para que lo revises y decidas tú.',
+          en: 'Using the customer’s details and your rates, it prepares the quote. It doesn’t send it: it leaves it ready for you to review and decide.',
+          eu: 'Bezeroaren datuekin eta zure tarifekin aurrekontua prestatzen du. Ez du bidaltzen: prest uzten dizu, zuk berrikusi eta erabaki dezazun.',
+        },
+      },
+      {
+        time: '16:00',
+        title: {
+          es: 'Una cita en el calendario',
+          en: 'An appointment in the calendar',
+          eu: 'Hitzordu bat egutegian',
+        },
+        body: {
+          es: 'Un cliente pide visita desde la web. El agente mira tu agenda, propone un hueco libre y lo apunta. Al cliente le llega la confirmación.',
+          en: 'A customer asks for a visit through the website. The agent checks your diary, suggests a free slot and books it. The customer receives the confirmation.',
+          eu: 'Bezero batek bisita eskatu du webetik. Agenteak zure agenda begiratu, tarte libre bat proposatu eta apuntatu egiten du. Bezeroari baieztapena iristen zaio.',
+        },
+      },
+      {
+        time: '23:40',
+        title: { es: 'Un WhatsApp a deshoras', en: 'A WhatsApp out of hours', eu: 'WhatsApp bat ezorduan' },
+        body: {
+          es: 'Alguien escribe de noche. El agente responde con tu información, y lo que no sabe o no le toca te lo deja anotado para mañana.',
+          en: 'Someone writes at night. The agent replies using your information, and anything it doesn’t know or isn’t its job is noted down for you for the morning.',
+          eu: 'Norbaitek gauez idatzi du. Agenteak zure informazioarekin erantzuten du, eta ez dakiena edo ez dagokiona biharko apuntatuta uzten dizu.',
+        },
+      },
+    ] as { time: string; title: Bi; body: Bi }[],
+    mail: {
+      title: { es: 'Bandeja de entrada', en: 'Inbox', eu: 'Sarrerako ontzia' } as Bi,
+      items: [
+        {
+          from: 'Gestoría Lozano',
+          subj: {
+            es: 'Falta una firma antes del viernes',
+            en: 'Signature needed before Friday',
+            eu: 'Sinadura bat falta da ostirala baino lehen',
+          },
+          tag: { es: 'Urgente', en: 'Urgent', eu: 'Premiazkoa' },
+          kind: 'hi',
+        },
+        {
+          from: 'Marina Ortega',
+          subj: {
+            es: '¿Podéis pasar a medir esta semana?',
+            en: 'Could you come and measure up this week?',
+            eu: 'Aste honetan neurriak hartzera etor zaitezkete?',
+          },
+          tag: { es: 'Cliente', en: 'Customer', eu: 'Bezeroa' },
+          kind: 'mid',
+        },
+        {
+          from: 'Suministros Vera',
+          subj: { es: 'Catálogo de otoño', en: 'Autumn catalogue', eu: 'Udazkeneko katalogoa' },
+          tag: { es: 'Puede esperar', en: 'Can wait', eu: 'Itxaron dezake' },
+          kind: 'lo',
+        },
+      ] as { from: string; subj: Bi; tag: Bi; kind: 'hi' | 'mid' | 'lo' }[],
+    },
+    quote: {
+      title: {
+        es: 'Presupuesto · reforma de baño',
+        en: 'Quote · bathroom renovation',
+        eu: 'Aurrekontua · komuna berritzea',
+      } as Bi,
+      client: { es: 'Para Lucía Román', en: 'For Lucía Román', eu: 'Lucía Románentzat' } as Bi,
+      lines: [
+        { es: 'Alicatado y suelo', en: 'Wall and floor tiling', eu: 'Azulejuak eta zorua' },
+        { es: 'Fontanería', en: 'Plumbing', eu: 'Iturgintza' },
+        { es: 'Mampara', en: 'Shower screen', eu: 'Dutxako manpara' },
+      ] as Bi[],
+      tag: {
+        es: 'Borrador · pendiente de tu visto bueno',
+        en: 'Draft · awaiting your approval',
+        eu: 'Zirriborroa · zure oniritziaren zain',
+      } as Bi,
+      review: { es: 'Revisar', en: 'Review', eu: 'Berrikusi' } as Bi,
+    },
+    cal: {
+      title: { es: 'Esta semana', en: 'This week', eu: 'Aste honetan' } as Bi,
+      days: [
+        { es: 'Lun', en: 'Mon', eu: 'Al' },
+        { es: 'Mar', en: 'Tue', eu: 'Ar' },
+        { es: 'Mié', en: 'Wed', eu: 'Az' },
+        { es: 'Jue', en: 'Thu', eu: 'Og' },
+        { es: 'Vie', en: 'Fri', eu: 'Or' },
+      ] as Bi[],
+      busy: { es: 'Obra', en: 'On site', eu: 'Obra' } as Bi,
+      booked: {
+        es: 'Visita · Lucía · 17:00',
+        en: 'Visit · Lucía · 17:00',
+        eu: 'Bisita · Lucía · 17:00',
+      } as Bi,
+      isNew: { es: 'Nueva', en: 'New', eu: 'Berria' } as Bi,
+    },
+    night: {
+      msgs: [
+        {
+          who: 'u',
+          text: {
+            es: '¿Trabajáis en Albacete capital?',
+            en: 'Do you work in Albacete city?',
+            eu: 'Albacete hirian lan egiten duzue?',
+          },
+        },
+        {
+          who: 'a',
+          text: {
+            es: 'Sí, en Albacete y alrededores. ¿Te llamamos mañana por la mañana?',
+            en: 'Yes, in Albacete and the surrounding area. Shall we call you tomorrow morning?',
+            eu: 'Bai, Albaceten eta inguruetan. Bihar goizean deituko dizugu?',
+          },
+        },
+        {
+          who: 'u',
+          text: {
+            es: 'Vale, a partir de las 10.',
+            en: 'OK, from 10 onwards.',
+            eu: 'Ados, 10etatik aurrera.',
+          },
+        },
+      ] as { who: 'u' | 'a'; text: Bi }[],
+      note: {
+        es: 'Anotado para ti: llamar mañana a partir de las 10',
+        en: 'Noted for you: call tomorrow from 10 onwards',
+        eu: 'Zuretzat apuntatuta: bihar deitu, 10etatik aurrera',
+      } as Bi,
+    },
+  },
+  // EU: revisar
+  limits: {
+    kicker: { es: 'Tú pones el límite', en: 'You set the limit', eu: 'Muga zuk jartzen duzu' } as Bi,
+    h2: {
+      es: 'Qué hace solo, qué te pregunta y qué no hace nunca',
+      en: 'What it does on its own, what it asks you about and what it never does',
+      eu: 'Zer egiten duen bere kabuz, zer galdetzen dizun eta zer ez duen inoiz egiten',
+    } as Bi,
+    intro: {
+      es: 'Antes de activarlo decidimos contigo dónde va cada tarea. Pulsa una para cambiarla de columna.',
+      en: 'Before switching it on, we decide with you where each task goes. Tap one to move it to another column.',
+      eu: 'Aktibatu aurretik, zeregin bakoitza non doan erabakitzen dugu zurekin. Sakatu bat zutabez aldatzeko.',
+    } as Bi,
+    cols: [
+      { es: 'Lo hace solo', en: 'Does it alone', eu: 'Bere kabuz egiten du' },
+      { es: 'Te pregunta antes', en: 'Asks you first', eu: 'Aurretik galdetzen dizu' },
+      { es: 'Nunca lo hace', en: 'Never does it', eu: 'Ez du inoiz egiten' },
+    ] as [Bi, Bi, Bi],
+    /** `col` es la columna en la que empieza la tarea. */
+    tasks: [
+      {
+        text: {
+          es: 'Responder horarios y dirección',
+          en: 'Give opening hours and address',
+          eu: 'Ordutegia eta helbidea eman',
+        },
+        col: 0,
+      },
+      { text: { es: 'Apuntar una cita', en: 'Book an appointment', eu: 'Hitzordu bat apuntatu' }, col: 0 },
+      { text: { es: 'Enviar un presupuesto', en: 'Send a quote', eu: 'Aurrekontu bat bidali' }, col: 1 },
+      { text: { es: 'Contestar una reseña', en: 'Reply to a review', eu: 'Iritzi bati erantzun' }, col: 1 },
+      { text: { es: 'Hacer un descuento', en: 'Give a discount', eu: 'Deskontu bat egin' }, col: 2 },
+      { text: { es: 'Dar un diagnóstico', en: 'Give a diagnosis', eu: 'Diagnostiko bat eman' }, col: 2 },
+    ] as { text: Bi; col: 0 | 1 | 2 }[],
+    /** Aviso al mover una tarea: `{t}` es la tarea y `{c}` la columna. */
+    moved: { es: '«{t}» pasa a «{c}»', en: '“{t}” moves to “{c}”', eu: '«{t}»: orain «{c}» zutabean' } as Bi,
+    empty: { es: 'Nada por ahora', en: 'Nothing for now', eu: 'Oraingoz ezer ez' } as Bi,
+  },
+  // EU: revisar
+  tools: {
+    kicker: {
+      es: 'Conectado a tus herramientas',
+      en: 'Connected to your tools',
+      eu: 'Zure tresnekin konektatuta',
+    } as Bi,
+    h2: {
+      es: 'Trabaja donde ya trabajas tú',
+      en: 'It works where you already work',
+      eu: 'Zuk lehendik lan egiten duzun tokian lan egiten du',
+    } as Bi,
+    intro: {
+      es: 'No tienes que cambiar de programas. El agente se conecta a los que ya usas y solo ve lo que necesita para su tarea.',
+      en: 'You don’t have to switch software. The agent connects to the tools you already use and only sees what it needs for its task.',
+      eu: 'Ez duzu programaz aldatu beharrik. Agentea lehendik erabiltzen dituzunekin konektatzen da, eta bere zereginerako behar duena bakarrik ikusten du.',
+    } as Bi,
+    agent: { es: 'Tu agente', en: 'Your agent', eu: 'Zure agentea' } as Bi,
+    items: [
+      {
+        name: { es: 'Calendario', en: 'Calendar', eu: 'Egutegia' },
+        desc: {
+          es: 'Mira huecos y apunta citas',
+          en: 'Checks free slots and books appointments',
+          eu: 'Tarte libreak begiratu eta hitzorduak apuntatzen ditu',
+        },
+        icon: 'cal',
+      },
+      {
+        name: { es: 'Correo', en: 'Email', eu: 'Posta' },
+        desc: {
+          es: 'Ordena y prepara respuestas',
+          en: 'Sorts mail and drafts replies',
+          eu: 'Posta ordenatu eta erantzunak prestatzen ditu',
+        },
+        icon: 'mail',
+      },
+      {
+        name: { es: 'Hojas de cálculo', en: 'Spreadsheets', eu: 'Kalkulu-orriak' },
+        desc: {
+          es: 'Lee tarifas y anota datos',
+          en: 'Reads rates and records data',
+          eu: 'Tarifak irakurri eta datuak jasotzen ditu',
+        },
+        icon: 'sheet',
+      },
+      {
+        name: { es: 'CRM', en: 'CRM', eu: 'CRM' },
+        desc: {
+          es: 'Guarda cada contacto en su ficha',
+          en: 'Saves each contact in its own record',
+          eu: 'Kontaktu bakoitza bere fitxan gordetzen du',
+        },
+        icon: 'crm',
+      },
+    ] as { name: Bi; desc: Bi; icon: 'cal' | 'mail' | 'sheet' | 'crm' }[],
+  },
+  // EU: revisar
+  steps: {
+    kicker: { es: 'Cómo lo montamos', en: 'How we set it up', eu: 'Nola muntatzen dugun' } as Bi,
+    h2: {
+      es: 'Cuatro pasos, contigo en todos',
+      en: 'Four steps, with you in every one',
+      eu: 'Lau urrats, eta zu guztietan',
+    } as Bi,
+    items: [
+      {
+        title: {
+          es: 'Nos cuentas qué te quita tiempo',
+          en: 'You tell us what eats up your time',
+          eu: 'Zerk kentzen dizun denbora kontatzen diguzu',
+        },
+        desc: {
+          es: 'Una conversación para entender tu día: qué se repite, qué se te escapa y qué preferirías no hacer tú.',
+          en: 'A conversation to understand your day: what repeats, what slips through and what you’d rather not do yourself.',
+          eu: 'Elkarrizketa bat zure eguna ulertzeko: zer errepikatzen den, zerk ihes egiten dizun eta zer nahiago zenukeen zuk ez egin.',
+        },
+      },
+      {
+        title: { es: 'Diseñamos las reglas', en: 'We design the rules', eu: 'Arauak diseinatzen ditugu' },
+        desc: {
+          es: 'Escribimos qué sabe el agente, cómo habla, qué puede hacer solo y cuándo tiene que avisarte.',
+          en: 'We write down what the agent knows, how it speaks, what it can do on its own and when it has to let you know.',
+          eu: 'Idatziz jasotzen dugu agenteak zer dakien, nola hitz egiten duen, zer egin dezakeen bere kabuz eta noiz abisatu behar dizun.',
+        },
+      },
+      {
+        title: { es: 'Lo probamos contigo', en: 'We test it with you', eu: 'Zurekin probatzen dugu' },
+        desc: {
+          es: 'Antes de que hable con un cliente lo pones a prueba tú, con casos reales, y corregimos lo que no encaje.',
+          en: 'Before it talks to a customer, you put it to the test yourself with real cases, and we fix whatever doesn’t fit.',
+          eu: 'Bezero batekin hitz egin aurretik, zuk zeuk jartzen duzu proban, benetako kasuekin, eta egokitzen ez dena zuzentzen dugu.',
+        },
+      },
+      {
+        title: {
+          es: 'Lo activamos y lo ajustamos',
+          en: 'We switch it on and fine-tune it',
+          eu: 'Aktibatu eta doitu egiten dugu',
+        },
+        desc: {
+          es: 'Empieza con pocas tareas. Revisamos contigo sus conversaciones y lo afinamos con el uso.',
+          en: 'It starts with a few tasks. We review its conversations with you and refine it as it is used.',
+          eu: 'Zeregin gutxirekin hasten da. Haren elkarrizketak zurekin berrikusten ditugu, eta erabiliaren erabiliaz fintzen dugu.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+  },
+  // EU: revisar
+  data: {
+    kicker: { es: 'Tus datos', en: 'Your data', eu: 'Zure datuak' } as Bi,
+    h2: {
+      es: 'Sabes qué ve y qué hace',
+      en: 'You know what it sees and what it does',
+      eu: 'Badakizu zer ikusten duen eta zer egiten duen',
+    } as Bi,
+    items: [
+      {
+        title: { es: 'Dónde se guardan', en: 'Where it is stored', eu: 'Non gordetzen diren' },
+        desc: {
+          es: 'Te explicamos por escrito qué datos usa el agente, dónde se guardan y durante cuánto tiempo. Solo los necesarios para su tarea.',
+          en: 'We explain in writing which data the agent uses, where it is stored and for how long. Only what it needs for its task.',
+          eu: 'Idatziz azaltzen dizugu agenteak zer datu erabiltzen dituen, non gordetzen diren eta zenbat denboran. Bere zereginerako beharrezkoak bakarrik.',
+        },
+      },
+      {
+        title: { es: 'Quién los ve', en: 'Who sees it', eu: 'Nork ikusten dituen' },
+        desc: {
+          es: 'Tú y las personas de tu equipo que tú decidas. No usamos los datos de tus clientes para nada más.',
+          en: 'You and the people on your team you choose. We don’t use your customers’ data for anything else.',
+          eu: 'Zuk eta zuk erabakitzen dituzun zure taldeko pertsonek. Ez ditugu zure bezeroen datuak beste ezertarako erabiltzen.',
+        },
+      },
+      {
+        title: { es: 'RGPD', en: 'GDPR', eu: 'DBEO' },
+        desc: {
+          es: 'Lo montamos conforme al RGPD: el cliente sabe que habla con un asistente automático y el encargo de tratamiento queda por escrito.',
+          en: 'We set it up in line with the GDPR: the customer knows they are talking to an automated assistant and the data processing agreement is put in writing.',
+          eu: 'DBEOren arabera muntatzen dugu: bezeroak badaki laguntzaile automatiko batekin ari dela hizketan, eta tratamendu-enkargua idatziz jasota geratzen da.',
+        },
+      },
+      {
+        title: {
+          es: 'Siempre puedes revisarlo',
+          en: 'You can always review it',
+          eu: 'Beti berrikus dezakezu',
+        },
+        desc: {
+          es: 'Cada conversación y cada acción quedan registradas. Puedes leerlas, corregir al agente o pararlo cuando quieras.',
+          en: 'Every conversation and every action is logged. You can read them, correct the agent or switch it off whenever you like.',
+          eu: 'Elkarrizketa eta ekintza bakoitza erregistratuta geratzen da. Irakur ditzakezu, agentea zuzen dezakezu edo nahi duzunean geldi dezakezu.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+  },
+  // EU: revisar
+  try: {
+    kicker: { es: 'Pruébalo de verdad', en: 'Try it for real', eu: 'Probatu benetan' } as Bi,
+    h2: { es: 'Escribe a nuestro agente', en: 'Message our agent', eu: 'Idatzi gure agenteari' } as Bi,
+    text: {
+      es: 'Todo lo de arriba son ejemplos. Esto no: en nuestro WhatsApp te contesta primero nuestro propio agente. Pregúntale lo que quieras sobre el estudio; cuando hace falta, pasa la conversación a una persona.',
+      en: 'Everything above is an example. This isn’t: on our WhatsApp, our own agent answers you first. Ask it anything you like about the studio; when needed, it hands the conversation over to a person.',
+      eu: 'Goiko guztia adibideak dira. Hau ez: gure WhatsAppean gure agenteak berak erantzuten dizu lehenik. Galdetu nahi duzuna estudioari buruz; behar denean, elkarrizketa pertsona bati pasatzen dio.',
+    } as Bi,
+    real: { es: 'Demo real', en: 'Real demo', eu: 'Benetako demoa' } as Bi,
+  },
+};
+
+/**
+ * Página «Diseño de páginas web». La web de ejemplo («Salón Alba», ficticio)
+ * tiene sus textos en los tres idiomas con independencia del idioma de la
+ * página: el selector de idiomas de la demo los recorre.
+ */
+export const SVC_WEB = {
+  // EU: revisar
+  hero: {
+    h1: [
+      { es: 'Del plano', en: 'From the blueprint', eu: 'Planotik' },
+      { es: 'a la web terminada', en: 'to the finished website', eu: 'amaitutako webera' },
+    ] as [Bi, Bi],
+    lead: {
+      es: 'Diseñamos y programamos tu web desde cero, sin plantillas. Primero el plano, después el diseño y al final una web ligera, que se ve bien en cualquier pantalla.',
+      en: 'We design and code your website from scratch, with no templates. First the blueprint, then the design, and finally a lightweight website that looks good on any screen.',
+      eu: 'Zure weba zerotik diseinatzen eta programatzen dugu, txantiloirik gabe. Lehenik planoa, gero diseinua, eta azkenik web arin bat, edozein pantailatan ondo ikusten dena.',
+    } as Bi,
+    cta: { es: 'Empezar un proyecto', en: 'Start a project', eu: 'Hasi proiektu bat' } as Bi,
+    hint: {
+      es: 'Baja y mira cómo el boceto se convierte en web',
+      en: 'Scroll down and watch the sketch become a website',
+      eu: 'Jaitsi eta ikusi bozetoa nola bihurtzen den web',
+    } as Bi,
+    sketch: { es: 'Boceto', en: 'Sketch', eu: 'Bozetoa' } as Bi,
+    done: { es: 'Web terminada', en: 'Finished website', eu: 'Web amaitua' } as Bi,
+    demoLabel: {
+      es: 'Demostración: del boceto a la web de un negocio de ejemplo',
+      en: 'Demo: from sketch to website for a sample business',
+      eu: 'Erakustaldia: bozetotik adibideko negozio baten webera',
+    } as Bi,
+  },
+  /** Web de ejemplo. Aquí `es`, `eu` y `en` son las tres versiones de la demo. */
+  site: {
+    name: 'Salón Alba',
+    nav: [
+      { es: 'Servicios', eu: 'Zerbitzuak', en: 'Services' },
+      { es: 'Equipo', eu: 'Taldea', en: 'Team' },
+      { es: 'Reservar', eu: 'Erreserbatu', en: 'Book' },
+    ],
+    tag: { es: 'Peluquería en Valencia', eu: 'Ile-apaindegia Valentzian', en: 'Hair salon in Valencia' },
+    title: { es: 'Tu pelo, en buenas manos', eu: 'Zure ilea, esku onetan', en: 'Your hair, in good hands' },
+    cta: { es: 'Pedir cita', eu: 'Hitzordua eskatu', en: 'Book a visit' },
+    cards: [
+      { es: 'Corte', eu: 'Mozketa', en: 'Cut' },
+      { es: 'Color', eu: 'Kolorea', en: 'Colour' },
+      { es: 'Peinados', eu: 'Orrazkerak', en: 'Styling' },
+    ],
+    foot: {
+      es: 'Abierto de martes a sábado',
+      eu: 'Asteartetik larunbatera irekita',
+      en: 'Open Tuesday to Saturday',
+    },
+  },
+  // EU: revisar
+  layers: {
+    kicker: { es: 'Cada capa', en: 'Each layer', eu: 'Geruza bakoitza' } as Bi,
+    h2: {
+      es: 'Una web son cinco trabajos, uno encima de otro',
+      en: 'A website is five jobs, one on top of another',
+      eu: 'Web bat bost lan dira, bata bestearen gainean',
+    } as Bi,
+    intro: {
+      es: 'Lo que ves es solo la capa de arriba. Debajo hay decisiones que hacen que la web se entienda, pese poco y Google la lea bien.',
+      en: 'What you see is only the top layer. Underneath are decisions that make the website easy to understand, light and easy for Google to read.',
+      eu: 'Ikusten duzuna goiko geruza baino ez da. Azpian erabakiak daude, weba erraz ulertzea, arina izatea eta Googlek ondo irakurtzea eragiten dutenak.',
+    } as Bi,
+    items: [
+      {
+        title: { es: 'Estructura', en: 'Structure', eu: 'Egitura' },
+        desc: {
+          es: 'Qué páginas hay y en qué orden se cuenta cada cosa. Lo decidimos antes de dibujar nada, para que quien llega encuentre lo que busca sin pensar.',
+          en: 'Which pages there are and in what order each thing is told. We decide this before drawing anything, so whoever arrives finds what they are looking for without having to think.',
+          eu: 'Zer orri dauden eta gauza bakoitza zer ordenatan kontatzen den. Ezer marraztu aurretik erabakitzen dugu, iristen denak bilatzen duena pentsatu beharrik gabe aurki dezan.',
+        },
+      },
+      {
+        title: { es: 'Textos', en: 'Text', eu: 'Testuak' },
+        desc: {
+          es: 'Titulares claros y frases cortas, escritos para tus clientes. Si no tienes textos, los escribimos contigo.',
+          en: 'Clear headlines and short sentences, written for your customers. If you have no text, we write it with you.',
+          eu: 'Izenburu argiak eta esaldi laburrak, zure bezeroentzat idatziak. Testurik ez baduzu, zurekin batera idazten ditugu.',
+        },
+      },
+      {
+        title: { es: 'Imágenes', en: 'Images', eu: 'Irudiak' },
+        desc: {
+          es: 'Fotos y gráficos que enseñan tu trabajo, recortados y comprimidos para cada pantalla.',
+          en: 'Photos and graphics that show your work, cropped and compressed for each screen.',
+          eu: 'Zure lana erakusten duten argazkiak eta grafikoak, pantaila bakoitzerako moztuak eta konprimituak.',
+        },
+      },
+      {
+        title: { es: 'Velocidad', en: 'Speed', eu: 'Abiadura' },
+        desc: {
+          es: 'Código propio y ligero, sin plantillas ni complementos que sobran. La página pesa poco y se abre bien también con mala cobertura.',
+          en: 'Our own lightweight code, with no templates or unnecessary plugins. The page is light and opens well even with poor signal.',
+          eu: 'Kode propioa eta arina, txantiloirik eta soberako gehigarririk gabe. Orriak pisu gutxi du eta ondo irekitzen da estaldura txarra dagoenean ere.',
+        },
+      },
+      {
+        title: { es: 'SEO', en: 'SEO', eu: 'SEO' },
+        desc: {
+          es: 'Títulos, descripciones, encabezados y datos estructurados en su sitio desde el primer día, para que Google entienda de qué va cada página.',
+          en: 'Titles, descriptions, headings and structured data in place from day one, so Google understands what each page is about.',
+          eu: 'Izenburuak, deskribapenak, goiburuak eta datu egituratuak bere lekuan lehen egunetik, Googlek orri bakoitza zeri buruzkoa den uler dezan.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+  },
+  // EU: revisar
+  responsive: {
+    kicker: { es: 'Responsive en directo', en: 'Responsive, live', eu: 'Responsive zuzenean' } as Bi,
+    h2: {
+      es: 'La misma web en cada pantalla',
+      en: 'The same website on every screen',
+      eu: 'Web bera pantaila guztietan',
+    } as Bi,
+    intro: {
+      es: 'No son tres webs: es una sola que se recoloca. Cambia de dispositivo y mira cómo se mueven los bloques.',
+      en: 'It isn’t three websites: it’s one that rearranges itself. Switch device and watch the blocks move.',
+      eu: 'Ez dira hiru web: bakarra da, eta berrantolatu egiten da. Aldatu gailua eta ikusi nola mugitzen diren blokeak.',
+    } as Bi,
+    group: { es: 'Dispositivo', en: 'Device', eu: 'Gailua' } as Bi,
+    devices: [
+      { es: 'Ordenador', en: 'Desktop', eu: 'Ordenagailua' },
+      { es: 'Tablet', en: 'Tablet', eu: 'Tableta' },
+      { es: 'Móvil', en: 'Mobile', eu: 'Mugikorra' },
+    ] as [Bi, Bi, Bi],
+  },
+  // EU: revisar
+  langs: {
+    kicker: { es: 'Varios idiomas', en: 'Several languages', eu: 'Hainbat hizkuntza' } as Bi,
+    h2: {
+      es: 'En castellano, euskera, inglés o los que necesites',
+      en: 'In Spanish, Basque, English or whichever you need',
+      eu: 'Gaztelaniaz, euskaraz, ingelesez edo behar dituzun hizkuntzetan',
+    } as Bi,
+    intro: {
+      es: 'Cada idioma tiene su propia dirección y sus propios textos, para que Google enseñe a cada persona la versión que le corresponde. Cambia el idioma de la web de ejemplo.',
+      en: 'Each language has its own address and its own text, so Google shows each person the version meant for them. Change the language of the sample website.',
+      eu: 'Hizkuntza bakoitzak bere helbidea eta bere testuak ditu, Googlek pertsona bakoitzari dagokion bertsioa erakuts diezaion. Aldatu adibideko webaren hizkuntza.',
+    } as Bi,
+    group: {
+      es: 'Idioma de la web de ejemplo',
+      en: 'Language of the sample website',
+      eu: 'Adibideko webaren hizkuntza',
+    } as Bi,
+    note: {
+      es: 'Cada idioma se revisa antes de publicarse.',
+      en: 'Each language is reviewed before it is published.',
+      eu: 'Hizkuntza bakoitza argitaratu aurretik berrikusten da.',
+    } as Bi,
+  },
+  // EU: revisar
+  process: {
+    kicker: { es: 'Proceso', en: 'Process', eu: 'Prozesua' } as Bi,
+    h2: { es: 'Cómo trabajamos', en: 'How we work', eu: 'Nola lan egiten dugun' } as Bi,
+    items: [
+      {
+        title: { es: 'Escuchamos', en: 'We listen', eu: 'Entzun egiten dugu' },
+        desc: {
+          es: 'Nos cuentas qué haces, a quién vendes y para qué quieres la web.',
+          en: 'You tell us what you do, who you sell to and what you want the website for.',
+          eu: 'Zer egiten duzun, nori saltzen diozun eta weba zertarako nahi duzun kontatzen diguzu.',
+        },
+      },
+      {
+        title: { es: 'El plano', en: 'The blueprint', eu: 'Planoa' },
+        desc: {
+          es: 'Te enseñamos la estructura y los textos principales antes de diseñar.',
+          en: 'We show you the structure and the main text before designing.',
+          eu: 'Egitura eta testu nagusiak erakusten dizkizugu diseinatu aurretik.',
+        },
+      },
+      {
+        title: { es: 'El diseño', en: 'The design', eu: 'Diseinua' },
+        desc: {
+          es: 'Diseñamos las páginas con tu marca y lo ajustamos contigo.',
+          en: 'We design the pages with your brand and adjust it with you.',
+          eu: 'Orriak zure markarekin diseinatzen ditugu, eta zurekin doitzen dugu.',
+        },
+      },
+      {
+        title: {
+          es: 'Programación y lanzamiento',
+          en: 'Coding and launch',
+          eu: 'Programazioa eta abiaraztea',
+        },
+        desc: {
+          es: 'La programamos, la probamos en móviles y ordenadores y la publicamos.',
+          en: 'We code it, test it on phones and computers, and publish it.',
+          eu: 'Programatu, mugikorretan eta ordenagailuetan probatu eta argitaratu egiten dugu.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+  },
+  // EU: revisar
+  need: {
+    h2: { es: 'Qué necesitamos de ti', en: 'What we need from you', eu: 'Zer behar dugun zuregandik' } as Bi,
+    items: [
+      {
+        es: 'Un rato para contarnos tu negocio',
+        en: 'A little time to tell us about your business',
+        eu: 'Tarte bat zure negozioa guri kontatzeko',
+      },
+      {
+        es: 'Tu logo y tus colores, si los tienes',
+        en: 'Your logo and colours, if you have them',
+        eu: 'Zure logoa eta zure koloreak, badituzu',
+      },
+      {
+        es: 'Fotos de tu trabajo, las que tengas',
+        en: 'Photos of your work, whichever you have',
+        eu: 'Zure lanaren argazkiak, dituzunak',
+      },
+      {
+        es: 'Una persona que decida y nos responda',
+        en: 'One person who decides and replies to us',
+        eu: 'Erabaki eta erantzungo digun pertsona bat',
+      },
+    ] as Bi[],
+    note: {
+      es: 'Si te falta algo de esto, también es parte del trabajo: lo resolvemos por el camino.',
+      en: 'If any of this is missing, that’s part of the job too: we sort it out along the way.',
+      eu: 'Hauetakoren bat falta bazaizu, hori ere lanaren parte da: bidean konpontzen dugu.',
+    } as Bi,
+  },
+};
+
 /** Contenido de las páginas de detalle de cada servicio (/servicios/[slug]). */
+/** Páginas que aún usan la plantilla de tres tarjetas. */
 export type ServiceDetail = {
   slug: string;
   intro: Bi;
@@ -524,45 +1417,6 @@ export type ServiceDetail = {
 };
 
 export const serviceDetails: ServiceDetail[] = [
-  {
-    slug: 'agentes-ia',
-    intro: {
-      es: 'Un agente de IA es un asistente que trabaja con tus datos y tus reglas. Contesta a tus clientes a cualquier hora, reserva citas, prepara presupuestos y se encarga del trabajo repetitivo que hoy te quita horas. Lo diseñamos para tu negocio, y tú decides qué hace solo y qué te deja para revisar.',
-      en: 'An AI agent is an assistant that works with your data and your rules. It answers your customers at any hour, books appointments, drafts quotes and takes care of the repetitive work that eats up your day. We design it for your business, and you decide what it does on its own and what it leaves for you to review.',
-      eu: 'IA agente bat zure datuekin eta zure arauekin lan egiten duen laguntzailea da. Zure bezeroei edozein ordutan erantzuten die, hitzorduak hartzen ditu, aurrekontuak prestatzen ditu eta gaur egun orduak kentzen dizkizun lan errepikakorraz arduratzen da. Zure negoziorako diseinatzen dugu, eta zuk erabakitzen duzu zer egiten duen bere kabuz eta zer uzten dizun berrikusteko.',
-    },
-    bullets: [
-      {
-        title: { es: 'Atención al cliente 24/7', en: '24/7 customer service', eu: 'Bezeroarentzako arreta 24/7' },
-        desc: {
-          es: 'Por WhatsApp, en tu web o en Instagram: responde dudas, reserva citas y hace seguimiento con tu tono.',
-          en: 'On WhatsApp, your website or Instagram: it answers questions, books appointments and follows up in your tone.',
-          eu: 'WhatsAppen, zure webean edo Instagramen: zalantzak argitzen ditu, hitzorduak hartzen ditu eta jarraipena egiten du zure tonuarekin.',
-        },
-      },
-      {
-        title: { es: 'Trabajo repetitivo, automatizado', en: 'Repetitive work, automated', eu: 'Lan errepikakorra, automatizatuta' },
-        desc: {
-          es: 'Emails, presupuestos, facturas, agenda e informes, preparados antes de que llegues.',
-          en: 'Emails, quotes, invoices, scheduling and reports, ready before you arrive.',
-          eu: 'Emailak, aurrekontuak, fakturak, agenda eta txostenak, zu iritsi aurretik prestatuta.',
-        },
-      },
-      {
-        title: { es: 'Con tus reglas y bajo control', en: 'Your rules, under your control', eu: 'Zure arauekin eta kontrolpean' },
-        desc: {
-          es: 'Conectado a tus herramientas, con límites claros y avisos cuando algo necesita tu visto bueno.',
-          en: 'Connected to your tools, with clear limits and alerts when something needs your approval.',
-          eu: 'Zure tresnei konektatuta, muga argiekin eta zerbaitek zure oniritzia behar duenean abisuekin.',
-        },
-      },
-    ],
-    exampleNote: {
-      es: 'Cada agente se diseña a medida. Cuéntanos qué te quita tiempo y te proponemos por dónde empezar.',
-      en: 'Every agent is custom-built. Tell us what eats up your time and we will suggest where to start.',
-      eu: 'Agente bakoitza neurrira diseinatzen da. Kontaiguzu zerk kentzen dizun denbora eta nondik hasi proposatuko dizugu.',
-    },
-  },
   {
     slug: 'branding',
     intro: {
@@ -604,49 +1458,6 @@ export const serviceDetails: ServiceDetail[] = [
       es: 'Cada marca se diseña a medida. Cuéntanos qué hace distinto a tu negocio y te proponemos por dónde empezar.',
       en: "Every brand is custom-designed. Tell us what makes your business different and we'll suggest where to start.",
       eu: 'Marka bakoitza neurrira diseinatzen da. Kontaiguzu zerk egiten duen zure negozioa desberdin eta nondik hasi proposatuko dizugu.',
-    },
-  },
-  {
-    slug: 'diseno-web',
-    intro: {
-      es: 'Diseñamos cada pantalla pensando en tu negocio real, no en una plantilla genérica. Estructura, jerarquía visual y texto persuasivo — todo colocado con intención.',
-      en: 'We design every screen thinking about your actual business, not a generic template. Structure, visual hierarchy and persuasive copy — all placed with intention.',
-      eu: 'Pantaila bakoitza zure benetako negozioan pentsatuz diseinatzen dugu, ez txantiloi generiko batean. Egitura, hierarkia bisuala eta testu limurtzailea — dena asmoz jarrita.',
-    },
-    bullets: [
-      {
-        title: { es: 'Diseño a medida', en: 'Custom design', eu: 'Neurrirako diseinua' },
-        desc: {
-          es: 'Cada sección pensada para tu contenido real, no rellenada con texto de relleno.',
-          en: 'Every section designed for your real content, not filled with placeholder text.',
-          eu: 'Atal bakoitza zure benetako edukirako pentsatua, ez betegarrizko testuz betea.',
-        },
-      },
-      {
-        title: { es: '100% responsive', en: '100% responsive', eu: '% 100 responsive' },
-        desc: {
-          es: 'Se ve bien en el móvil de tu cliente igual que en tu portátil.',
-          en: "Looks good on your customer's phone just as well as on your laptop.",
-          eu: 'Zure bezeroaren mugikorrean zure ordenagailu eramangarrian bezain ondo ikusten da.',
-        },
-      },
-      {
-        title: {
-          es: 'SEO técnico desde la base',
-          en: 'Technical SEO from day one',
-          eu: 'SEO teknikoa oinarritik',
-        },
-        desc: {
-          es: 'Estructura y velocidad pensadas para que Google te encuentre desde el primer día.',
-          en: 'Structure and speed built so Google finds you from day one.',
-          eu: 'Egitura eta abiadura Googlek lehen egunetik aurki zaitzan pentsatuak.',
-        },
-      },
-    ],
-    exampleNote: {
-      es: 'Cada web se diseña a medida. Cuéntanos tu negocio y te enseñamos por dónde iría.',
-      en: "Every website is custom-designed. Tell us about your business and we'll show you where it could go.",
-      eu: 'Web bakoitza neurrira diseinatzen da. Kontaiguzu zure negozioa eta nondik joan litekeen erakutsiko dizugu.',
     },
   },
   {
@@ -939,14 +1750,18 @@ export const serviceDetails: ServiceDetail[] = [
 
 /** Textos de interfaz compartidos por las páginas de detalle de servicio. */
 export const SERVICE_PAGE = {
-  back: { es: '← Volver al inicio', en: '← Back to home', eu: '← Hasierara itzuli' },
+  crumbs: { es: 'Migas de pan', en: 'Breadcrumbs', eu: 'Ogi-apurrak' },
   index: { es: 'Servicios', en: 'Services', eu: 'Zerbitzuak' },
   includes: { es: 'Qué incluye', en: "What's included", eu: 'Zer sartzen den' },
-  cta: {
-    es: '¿Hablamos de tu proyecto? →',
-    en: "Let's talk about your project →",
-    eu: 'Zure proiektuaz hitz egingo dugu? →',
+  example: { es: 'Ejemplo', en: 'Example', eu: 'Adibidea' },
+  faqTitle: { es: 'Preguntas frecuentes', en: 'Frequently asked questions', eu: 'Ohiko galderak' },
+  relatedTitle: { es: 'Servicios relacionados', en: 'Related services', eu: 'Lotutako zerbitzuak' },
+  closing: {
+    es: '¿Hablamos de tu proyecto?',
+    en: "Shall we talk about your project?",
+    eu: 'Zure proiektuaz hitz egingo dugu?',
   },
+  cta: { es: 'Empezar un proyecto', en: 'Start a project', eu: 'Proiektu bat hasi' },
 };
 
 /** Qué te llevas / deliverables. */
