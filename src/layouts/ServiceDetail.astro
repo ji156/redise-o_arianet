@@ -13,6 +13,9 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import AgentesIa from '../components/servicios/AgentesIa.astro';
 import DisenoWeb from '../components/servicios/DisenoWeb.astro';
+import LandingPages from '../components/servicios/LandingPages.astro';
+import TiendasOnline from '../components/servicios/TiendasOnline.astro';
+import Branding from '../components/servicios/Branding.astro';
 import { NAV, SERVICE_PAGE, serviceDetails, servicePages, services } from '../data/copy.ts';
 import { breadcrumbSchema, faqSchema, serviceSchema } from '../data/schema.ts';
 import { homePath, langOf, serviceAlternates, servicePath, startPath, t } from '../data/i18n.ts';
@@ -27,6 +30,9 @@ const lang = langOf(Astro.currentLocale);
 const BODIES: Record<string, typeof AgentesIa> = {
   'agentes-ia': AgentesIa,
   'diseno-web': DisenoWeb,
+  'landing-pages': LandingPages,
+  'tiendas-online': TiendasOnline,
+  branding: Branding,
 };
 const Body = BODIES[service.slug];
 const legacy = serviceDetails.find((d) => d.slug === service.slug);

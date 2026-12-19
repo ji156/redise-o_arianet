@@ -1,0 +1,244 @@
+---
+/**
+ * Ficha de producto de la tienda de ejemplo de «Tiendas online» (una taza de
+ * cerámica dibujada en SVG, sin fotos). Se usa dos veces: en el hero, con el
+ * botón «Añadir» de verdad (`buy`), y junto al panel de gestión, donde sólo
+ * refleja el precio y el stock que se cambian en él.
+ */
+import { SERVICE_PAGE, SVC_SHOP } from '../../data/copy.ts';
+import { langOf, t } from '../../data/i18n.ts';
+import { money } from '../../scripts/servicios/money.ts';
+
+interface Props {
+  buy?: boolean;
+}
+
+const { buy = false } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const P = SVC_SHOP.product;
+---
+
+<div class:list={['sc', buy && 'sc--buy']} data-to-card>
+  <div class="sc__top">
+    <div>
+      <b>{P.shop}</b>
+      <small>{t(P.shopTag, lang)}</small>
+    </div>
+    {
+      buy && (
+        <span class="sc__basket">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M5 9h14l-1.4 9.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8zM9 9V7a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span class="sv-sr">{t(P.basket, lang)}</span>
+          <b data-to-count aria-hidden="true">0</b>
+        </span>
+      )
+    }
+    <span class="sv-badge">{t(SERVICE_PAGE.example, lang)}</span>
+  </div>
+
+  <div class="sc__pic" aria-hidden="true">
+    <svg viewBox="0 0 200 150" class="sc__mug">
+      <ellipse cx="96" cy="132" rx="62" ry="7" class="sc__shadow"></ellipse>
+      <path class="sc__handle" d="M138 58h10a20 20 0 0 1 0 40h-12" />
+      <path class="sc__body" d="M50 36h92v62a30 30 0 0 1-30 30H80a30 30 0 0 1-30-30z" />
+      <path class="sc__glaze" d="M50 36h92v22c-14 8-26-6-44 2s-30-4-48 4z" />
+      <ellipse cx="96" cy="36" rx="46" ry="7" class="sc__rim"></ellipse>
+    </svg>
+  </div>
+
+  <div class="sc__info">
+    <b class="sc__name">{t(P.name, lang)}</b>
+    <small>{t(P.desc, lang)}</small>
+    <div class="sc__row">
+      <span class="sc__price" data-to-price-out>{money(P.price, lang)}</span>
+      <span class="sc__stock" data-to-stock-out>{t(P.inStock, lang)}</span>
+    </div>
+    {
+      buy ? (
+        <button type="button" class="sc__add" data-to-add data-added={t(P.added, lang)}>
+          {t(P.add, lang)}
+        </button>
+      ) : (
+        <span class="sc__add" data-to-fake>{t(P.add, lang)}</span>
+      )
+    }
+    {buy && <p class="sv-sr" aria-live="polite" data-to-said data-tpl={t(P.inBasket, lang)}></p>}
+  </div>
+</div>
+
+<style>
+  .sc {
+    display: grid;
+    gap: 14px;
+    padding: 18px;
+    border-radius: var(--r-lg);
+    background: #f4efe7;
+    color: #2b2420;
+    box-shadow: 0 40px 90px -40px rgba(var(--svc-rgb), 0.55);
+  }
+  .sc__top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sc__top > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .sc__top b {
+    display: block;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+  }
+  .sc__top small {
+    display: block;
+    font-size: 12px;
+    color: #6b5d54;
+  }
+  .sc__basket {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .sc__basket svg {
+    fill: none;
+    stroke: #2b2420;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .sc__basket b {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 10px;
+    background: #1f6b47;
+    color: #fff;
+    font-size: 12px;
+    line-height: 20px;
+    text-align: center;
+  }
+  .sc__basket.bump b {
+    animation: sc-bump 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes sc-bump {
+    40% {
+      transform: scale(1.5);
+    }
+  }
+  .sc__pic {
+    display: grid;
+    place-items: center;
+    border-radius: var(--r-md);
+    background: radial-gradient(circle at 50% 35%, #fff, #e6dccd);
+    aspect-ratio: 16 / 10;
+  }
+  .sc__mug {
+    width: 62%;
+  }
+  .sc__shadow {
+    fill: rgba(60, 40, 25, 0.16);
+  }
+  .sc__body {
+    fill: #e9e1d4;
+    stroke: #cdbfac;
+    stroke-width: 1.5;
+  }
+  .sc__glaze {
+    fill: #3f8f6c;
+  }
+  .sc__rim {
+    fill: #2f6e53;
+  }
+  .sc__handle {
+    fill: none;
+    stroke: #d9cebd;
+    stroke-width: 11;
+    stroke-linecap: round;
+  }
+  .sc__info {
+    display: grid;
+    gap: 6px;
+  }
+  .sc__name {
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+  .sc__info small {
+    font-size: 13px;
+    color: #6b5d54;
+  }
+  .sc__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .sc__price {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .sc__stock {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #dcefe4;
+    color: #17563a;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .sc__stock.low {
+    background: #fbe7c4;
+    color: #7a4b00;
+  }
+  .sc__stock.out {
+    background: #f6d5cd;
+    color: #8a2415;
+  }
+  .sc__add {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 8px;
+    padding: 13px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: #1f6b47;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    transition:
+      background 0.2s,
+      transform 0.2s;
+  }
+  button.sc__add {
+    cursor: pointer;
+  }
+  button.sc__add:hover {
+    background: #185739;
+  }
+  button.sc__add:focus-visible {
+    outline: 3px solid #2b2420;
+    outline-offset: 3px;
+  }
+  .sc__add.done {
+    background: #2b2420;
+  }
+  .sc__add.off {
+    background: #cfc6ba;
+    color: #5e534b;
+    text-decoration: line-through;
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+/**
+ * Símbolo de la marca de ejemplo de la página «Branding» («Panadería Olmo»):
+ * una hogaza con tres cortes y una hoja de olmo. Los colores salen de las
+ * variables de la paleta elegida (`--b1`, `--b2`, `--bp`, `--bk`), que
+ * define el componente Branding.
+ */
+interface Props {
+  /** `color`: sobre fondo claro; `neg`: sobre fondo oscuro; `mono`: a una tinta. */
+  tone?: 'color' | 'neg' | 'mono';
+}
+
+const { tone = 'color' } = Astro.props;
+---
+
+<svg class:list={['bm', `bm--${tone}`]} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <circle class="bm__a" cx="50" cy="58" r="34"></circle>
+  <path class="bm__b" d="M50 24 C56 6 74 4 82 8 C83 22 70 34 50 24 Z"></path>
+  <path class="bm__c" d="M34 62 L52 44 M44 72 L62 54 M55 80 L70 65"></path>
+</svg>
+
+<style>
+  .bm {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .bm__a {
+    fill: var(--b1);
+  }
+  .bm__b {
+    fill: var(--b2);
+  }
+  .bm__c {
+    fill: none;
+    stroke: var(--bp);
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+  .bm--neg .bm__a {
+    fill: var(--bp);
+  }
+  .bm--neg .bm__c {
+    stroke: var(--bk);
+  }
+  .bm--mono .bm__a,
+  .bm--mono .bm__b {
+    fill: #15161c;
+  }
+  .bm--mono .bm__c {
+    stroke: #fff;
+  }
+</style>

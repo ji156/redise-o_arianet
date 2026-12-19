@@ -1,0 +1,127 @@
+---
+/**
+ * Uno de los cuatro bloques de la landing de ejemplo («Pilates Arenal»,
+ * ficticio) de la página «Landing pages»: titular, prueba, respuesta a la
+ * duda o llamada a la acción.
+ *
+ * Se pinta dos veces: dentro de la página de ejemplo entera (escritorio) y
+ * suelto junto a su explicación (móvil).
+ */
+import { SVC_LANDING as C } from '../../data/copy.ts';
+import { langOf, t } from '../../data/i18n.ts';
+
+interface Props {
+  /** 0 titular · 1 prueba · 2 duda · 3 llamada a la acción. */
+  part: number;
+}
+
+const { part } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+---
+
+{
+  part === 0 && (
+    <div class="lz lz--head">
+      <small>{t(C.mock.tag, lang)}</small>
+      <strong>{t(C.mock.title, lang)}</strong>
+      <span class="lz__btn">{t(C.mock.button, lang)}</span>
+    </div>
+  )
+}
+{
+  part === 1 && (
+    <ul class="lz lz--proof">
+      {C.anatomy.proof.map((p) => <li>{t(p, lang)}</li>)}
+    </ul>
+  )
+}
+{
+  part === 2 && (
+    <div class="lz lz--doubt">
+      <b>{t(C.anatomy.doubtQ, lang)}</b>
+      <span>{t(C.anatomy.doubtA, lang)}</span>
+    </div>
+  )
+}
+{
+  part === 3 && (
+    <div class="lz lz--cta">
+      {C.anatomy.fields.map((f) => <span class="lz__field">{t(f, lang)}</span>)}
+      <span class="lz__btn">{t(C.mock.button, lang)}</span>
+    </div>
+  )
+}
+
+<style>
+  .lz {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    color: #2b1d18;
+    font-size: 13px;
+    line-height: 1.3;
+    text-align: left;
+  }
+  .lz--head {
+    justify-items: start;
+  }
+  .lz--head small {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #a2452f;
+  }
+  .lz--head strong {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .lz__btn {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #c8452b;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .lz--proof {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .lz--proof li {
+    padding: 10px 8px;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(70, 35, 20, 0.08);
+  }
+  .lz--proof li::before {
+    content: '';
+    display: block;
+    width: 14px;
+    height: 14px;
+    margin: 0 auto 6px;
+    border-radius: 50%;
+    background: #c8452b;
+  }
+  .lz--doubt {
+    padding: 12px;
+    border-radius: 10px;
+    background: #f1e3d8;
+  }
+  .lz--doubt span {
+    color: #5c4840;
+  }
+  .lz__field {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #d8c7bb;
+    background: #fff;
+    color: #6d5a50;
+    font-size: 11px;
+  }
+</style>

@@ -614,7 +614,72 @@ export const servicePages: Record<string, ServicePage> = {
       },
     },
   },
-  branding: { related: ['diseno-web', 'landing-pages'] },
+  // EU: revisar
+  branding: {
+    related: ['diseno-web', 'landing-pages'],
+    faqs: [
+      {
+        q: {
+          es: 'Ya tengo logo. ¿Hay que empezar de cero?',
+          en: 'I already have a logo. Do we have to start from scratch?',
+          eu: 'Badut logoa. Hutsetik hasi behar da?',
+        },
+        a: {
+          es: 'No siempre. A veces basta con ordenarlo: redibujarlo bien, fijar colores y letra y escribir las reglas. Te decimos con franqueza qué haríamos.',
+          en: 'Not always. Sometimes it is enough to tidy it up: redraw it properly, fix the colours and type and write down the rules. We tell you frankly what we would do.',
+          eu: 'Ez beti. Batzuetan nahikoa da txukuntzea: ondo birmarraztea, koloreak eta letra finkatzea eta arauak idaztea. Argi esango dizugu zer egingo genukeen.',
+        },
+      },
+      {
+        q: {
+          es: '¿Cuántas propuestas veré?',
+          en: 'How many proposals will I see?',
+          eu: 'Zenbat proposamen ikusiko ditut?',
+        },
+        a: {
+          es: 'Tres direcciones distintas. Después afinamos contigo la que elijas, con las rondas de cambios que acordemos al empezar.',
+          en: 'Three different directions. Then we refine the one you choose with you, with the rounds of changes we agree at the start.',
+          eu: 'Hiru norabide desberdin. Ondoren, aukeratzen duzuna zurekin fintzen dugu, hasieran adostutako aldaketa-txandekin.',
+        },
+      },
+      {
+        q: { es: '¿De quién es el logo?', en: 'Who owns the logo?', eu: 'Norena da logoa?' },
+        a: {
+          es: 'Tuyo. Al terminar te entregamos los archivos originales y los derechos para usarlo.',
+          en: 'You do. When we finish we hand over the original files and the rights to use it.',
+          eu: 'Zurea. Amaitzean, jatorrizko fitxategiak eta erabiltzeko eskubideak ematen dizkizugu.',
+        },
+      },
+      {
+        q: { es: '¿Qué archivos recibo?', en: 'Which files do I get?', eu: 'Zein fitxategi jasoko ditut?' },
+        a: {
+          es: 'Vectoriales para imprenta, versiones para pantalla y redes, la paleta con sus códigos y la mini guía en PDF.',
+          en: 'Vector files for print, versions for screen and social media, the palette with its codes and the mini guide as a PDF.',
+          eu: 'Inprentarako fitxategi bektorialak, pantailarako eta sareetarako bertsioak, paleta bere kodeekin eta gida laburra PDFan.',
+        },
+      },
+      {
+        q: { es: '¿Registráis la marca?', en: 'Do you register the trade mark?', eu: 'Marka erregistratzen duzue?' },
+        a: {
+          es: 'No somos agentes de la propiedad industrial. Te orientamos sobre cómo registrarla y te recomendamos hacerlo antes de imprimir nada.',
+          en: 'We are not trade mark attorneys. We point you to how to register it and recommend doing so before printing anything.',
+          eu: 'Ez gara jabetza industrialeko agenteak. Nola erregistratu azalduko dizugu, eta ezer inprimatu aurretik egitea gomendatzen dizugu.',
+        },
+      },
+    ],
+    closing: {
+      title: {
+        es: '¿Cómo quieres que te recuerden?',
+        en: 'How do you want to be remembered?',
+        eu: 'Nola nahi duzu gogoan har zaitzaten?',
+      },
+      text: {
+        es: 'Cuéntanos qué hace distinto a tu negocio y te proponemos por dónde empezar.',
+        en: 'Tell us what makes your business different and we will suggest where to start.',
+        eu: 'Kontaiguzu zerk egiten duen desberdin zure negozioa, eta nondik hasi proposatuko dizugu.',
+      },
+    },
+  },
   // EU: revisar
   'diseno-web': {
     related: ['branding', 'seo', 'mantenimiento'],
@@ -701,8 +766,158 @@ export const servicePages: Record<string, ServicePage> = {
       },
     },
   },
-  'tiendas-online': { related: ['diseno-web', 'seo', 'mantenimiento'] },
-  'landing-pages': { related: ['diseno-web', 'seo', 'branding'] },
+  // EU: revisar
+  'tiendas-online': {
+    related: ['diseno-web', 'seo', 'mantenimiento'],
+    faqs: [
+      {
+        q: { es: '¿Qué plataforma usáis?', en: 'Which platform do you use?', eu: 'Zein plataforma erabiltzen duzue?' },
+        a: {
+          es: 'Depende de la tienda. Con pocos productos solemos programarla a medida; con un catálogo grande o necesidades muy concretas, partimos de una plataforma de comercio electrónico y diseñamos encima. Te lo explicamos antes de empezar.',
+          en: 'It depends on the shop. With a few products we usually build it from scratch; with a large catalogue or very specific needs, we start from an e-commerce platform and design on top of it. We explain it before we start.',
+          eu: 'Dendaren araberakoa da. Produktu gutxirekin neurrira programatu ohi dugu; katalogo handiarekin edo behar oso zehatzekin, merkataritza elektronikoko plataforma batetik abiatu eta haren gainean diseinatzen dugu. Hasi aurretik azaltzen dizugu.',
+        },
+      },
+      {
+        q: { es: '¿Podré gestionarla yo sin saber de informática?', en: 'Will I be able to run it without technical knowledge?', eu: 'Informatikaz jakin gabe kudeatu ahal izango dut?' },
+        a: {
+          es: 'Sí. El panel está pensado para el día a día: productos, precios, stock y pedidos. Te enseñamos a usarlo con tus propios productos y nos tienes para las dudas.',
+          en: 'Yes. The panel is made for day-to-day work: products, prices, stock and orders. We show you how to use it with your own products and we are here for questions.',
+          eu: 'Bai. Panela egunerokorako pentsatuta dago: produktuak, prezioak, stocka eta eskaerak. Zure produktuekin erabiltzen erakusten dizugu, eta zalantzetarako hemen gaituzu.',
+        },
+      },
+      {
+        q: { es: '¿Quién guarda los datos de las tarjetas?', en: 'Who stores the card details?', eu: 'Nork gordetzen ditu txartelen datuak?' },
+        a: {
+          es: 'La pasarela de pago, que está certificada para eso. Tu tienda no los ve ni los guarda.',
+          en: 'The payment gateway, which is certified to do so. Your shop never sees or stores them.',
+          eu: 'Ordainketa-pasabideak, horretarako ziurtatuta baitago. Zure dendak ez ditu ikusten, ezta gordetzen ere.',
+        },
+      },
+      {
+        q: { es: 'Ya vendo en una tienda física. ¿Se puede conectar el stock?', en: 'I already sell in a physical shop. Can stock be connected?', eu: 'Denda fisiko batean saltzen dut jada. Stocka lotu daiteke?' },
+        a: {
+          es: 'Muchas veces sí, según el programa que uses en el local. Lo miramos antes de proponerte nada, para no prometer una conexión que luego no se pueda hacer.',
+          en: 'Often yes, depending on the software you use in store. We check before proposing anything, so we never promise a connection that cannot be built.',
+          eu: 'Askotan bai, lokalean erabiltzen duzun programaren arabera. Ezer proposatu aurretik begiratzen dugu, gero egin ezin den lotura bat ez agintzeko.',
+        },
+      },
+      {
+        q: { es: '¿Puedo vender fuera de España?', en: 'Can I sell outside Spain?', eu: 'Espainiatik kanpo sal dezaket?' },
+        a: {
+          es: 'Sí. Se configuran los países, los impuestos y las tarifas de envío de cada zona, y la tienda puede estar en varios idiomas.',
+          en: 'Yes. Countries, taxes and shipping rates are set up per zone, and the shop can be in several languages.',
+          eu: 'Bai. Herrialdeak, zergak eta eremu bakoitzeko bidalketa-tarifak konfiguratzen dira, eta denda hainbat hizkuntzatan egon daiteke.',
+        },
+      },
+      {
+        q: { es: '¿Y cuando la tienda esté abierta?', en: 'And once the shop is open?', eu: 'Eta denda irekita dagoenean?' },
+        a: {
+          es: 'Puedes llevarla tú con el panel. Si quieres, nos ocupamos del mantenimiento: actualizaciones, copias de seguridad y cambios.',
+          en: 'You can run it yourself with the panel. If you like, we take care of maintenance: updates, backups and changes.',
+          eu: 'Zuk zeuk kudea dezakezu panelarekin. Nahi baduzu, mantentze-lanez arduratzen gara: eguneratzeak, segurtasun-kopiak eta aldaketak.',
+        },
+      },
+    ],
+    closing: {
+      title: { es: '¿Qué te gustaría vender online?', en: 'What would you like to sell online?', eu: 'Zer saldu nahi zenuke online?' },
+      text: {
+        es: 'Cuéntanos tu catálogo y te decimos cómo lo plantearíamos.',
+        en: 'Tell us about your catalogue and we will explain how we would approach it.',
+        eu: 'Kontaiguzu zure katalogoa eta nola planteatuko genukeen esango dizugu.',
+      },
+    },
+  },
+  // EU: revisar
+  'landing-pages': {
+    related: ['diseno-web', 'seo', 'branding'],
+    faqs: [
+      {
+        q: {
+          es: '¿Qué diferencia hay entre una landing y una web?',
+          en: 'What is the difference between a landing page and a website?',
+          eu: 'Zer alde dago landing orri baten eta web baten artean?',
+        },
+        a: {
+          es: 'La web presenta todo tu negocio y deja elegir por dónde seguir. La landing habla de una sola cosa y propone una sola acción: no tiene menú ni enlaces que saquen de ella.',
+          en: 'A website presents your whole business and lets people choose where to go next. A landing page is about one thing and proposes one action: it has no menu and no links leading away.',
+          eu: 'Webak zure negozio osoa aurkezten du eta nondik jarraitu aukeratzen uzten du. Landing orriak gauza bakarraz hitz egiten du eta ekintza bakarra proposatzen du: ez du menurik, ezta handik ateratzen duen estekarik ere.',
+        },
+      },
+      {
+        q: {
+          es: '¿Necesito tener ya una web?',
+          en: 'Do I need to have a website already?',
+          eu: 'Weba lehendik eduki behar al dut?',
+        },
+        a: {
+          es: 'No. Una landing puede funcionar sola, con su propia dirección. Si ya tienes web, la hacemos con el mismo diseño para que se note que es la misma marca.',
+          en: 'No. A landing page can work on its own, at its own address. If you already have a website, we build it in the same design so it is clearly the same brand.',
+          eu: 'Ez. Landing orri batek bakarrik funtziona dezake, bere helbidearekin. Weba baduzu, diseinu berarekin egiten dugu, marka bera dela nabari dadin.',
+        },
+      },
+      {
+        q: {
+          es: '¿Sirve si no hago anuncios?',
+          en: 'Is it any use if I don’t run ads?',
+          eu: 'Balio al du iragarkirik egiten ez badut?',
+        },
+        a: {
+          es: 'Sí. A una landing se llega también desde un email, un código QR en un cartel, una publicación en redes o un enlace por WhatsApp. Lo que importa es que quien llegue venga a por eso.',
+          en: 'Yes. People also reach a landing page from an email, a QR code on a poster, a social post or a WhatsApp link. What matters is that whoever arrives has come for that.',
+          eu: 'Bai. Landing orri batera email batetik, kartel bateko QR kode batetik, sareetako argitalpen batetik edo WhatsAppeko esteka batetik ere iristen da. Garrantzitsuena da iristen dena horren bila etortzea.',
+        },
+      },
+      {
+        q: {
+          es: '¿Cuánto se tarda en tenerla?',
+          en: 'How long does it take?',
+          eu: 'Zenbat denbora behar da prest edukitzeko?',
+        },
+        a: {
+          es: 'Es un trabajo corto: una sola página. El plazo depende sobre todo de tener claro el objetivo y de disponer de los textos y las fotos; te damos una fecha cuando lo vemos contigo.',
+          en: 'It is a short job: a single page. The timing depends mostly on having a clear goal and on having the copy and photos ready; we give you a date once we have looked at it with you.',
+          eu: 'Lan laburra da: orri bakarra. Epea batez ere helburua argi edukitzearen eta testuak eta argazkiak eskura izatearen araberakoa da; zurekin ikusten dugunean ematen dizugu data.',
+        },
+      },
+      {
+        q: {
+          es: '¿Me garantizáis resultados?',
+          en: 'Do you guarantee results?',
+          eu: 'Emaitzak bermatzen al dizkidazue?',
+        },
+        a: {
+          es: 'No, y desconfía de quien lo haga. Depende de la oferta, del público y de los anuncios. Lo que sí hacemos es dejarla clara, ligera y medida, para que se vea qué funciona y qué hay que cambiar.',
+          en: 'No, and be wary of anyone who does. It depends on the offer, the audience and the ads. What we do is make it clear, lightweight and measured, so you can see what works and what needs changing.',
+          eu: 'Ez, eta ez fidatu hori egiten duenaz. Eskaintzaren, publikoaren eta iragarkien araberakoa da. Guk egiten duguna da orria argi, arin eta neurtuta uztea, zerk funtzionatzen duen eta zer aldatu behar den ikusteko.',
+        },
+      },
+      {
+        q: {
+          es: '¿A dónde llegan los contactos?',
+          en: 'Where do the enquiries go?',
+          eu: 'Nora iristen dira kontaktuak?',
+        },
+        a: {
+          es: 'A donde te venga mejor: tu correo, una hoja de cálculo o tu programa de clientes. Y el formulario pide el consentimiento como exige la normativa de protección de datos.',
+          en: 'Wherever suits you best: your email, a spreadsheet or your customer software. And the form asks for consent as data protection rules require.',
+          eu: 'Zuri ondoen datorkizun tokira: zure emailera, kalkulu-orri batera edo zure bezeroen programara. Eta formularioak baimena eskatzen du, datuak babesteko araudiak eskatzen duen bezala.',
+        },
+      },
+    ],
+    closing: {
+      title: {
+        es: '¿Qué quieres que haga quien llegue?',
+        en: 'What do you want visitors to do?',
+        eu: 'Zer nahi duzu iristen denak egitea?',
+      },
+      text: {
+        es: 'Cuéntanos la campaña y te proponemos la página.',
+        en: 'Tell us about the campaign and we will propose the page.',
+        eu: 'Kontaiguzu kanpaina eta orria proposatuko dizugu.',
+      },
+    },
+  },
   'ux-ui': { related: ['apps-moviles', 'diseno-web'] },
   'apps-moviles': { related: ['ux-ui', 'agentes-ia'] },
   seo: { related: ['diseno-web', 'landing-pages', 'mantenimiento'] },
@@ -1408,6 +1623,915 @@ export const SVC_WEB = {
 };
 
 /** Contenido de las páginas de detalle de cada servicio (/servicios/[slug]). */
+/**
+ * Página «Branding e identidad». La marca de ejemplo («Panadería Olmo») es
+ * ficticia y va rotulada como «Ejemplo»; su nombre no se traduce.
+ */
+export const SVC_BRAND = {
+  // EU: revisar
+  hero: {
+    h1: [
+      { es: 'Tu marca,', en: 'Your brand,', eu: 'Zure marka,' },
+      { es: 'pieza a pieza', en: 'piece by piece', eu: 'piezaz pieza' },
+    ] as [Bi, Bi],
+    lead: {
+      es: 'Diseñamos tu logo, tus colores, tu tipografía y tu tono de voz, y te lo entregamos listo para usar en la web, en el local y en el papel.',
+      en: 'We design your logo, your colours, your typography and your tone of voice, and hand it over ready to use on your website, in your premises and on paper.',
+      eu: 'Zure logoa, zure koloreak, zure tipografia eta zure ahots-tonua diseinatzen ditugu, eta webean, lokalean eta paperean erabiltzeko prest ematen dizkizugu.',
+    } as Bi,
+    hint: {
+      es: 'Baja y mira cómo se arma la marca de una panadería de ejemplo',
+      en: 'Scroll down and watch the brand of a sample bakery come together',
+      eu: 'Jaitsi eta ikusi nola osatzen den adibidezko okindegi baten marka',
+    } as Bi,
+    demoLabel: {
+      es: 'Demostración: la marca de una panadería de ejemplo se arma por pasos',
+      en: 'Demo: the brand of a sample bakery comes together step by step',
+      eu: 'Erakustaldia: adibidezko okindegi baten marka urratsez urrats osatzen da',
+    } as Bi,
+    stages: [
+      { es: 'Forma', en: 'Shape', eu: 'Forma' },
+      { es: 'Tipografía', en: 'Typography', eu: 'Tipografia' },
+      { es: 'Color', en: 'Colour', eu: 'Kolorea' },
+    ] as [Bi, Bi, Bi],
+  },
+  // EU: revisar
+  palette: {
+    label: { es: 'Prueba otra paleta', en: 'Try another palette', eu: 'Probatu beste paleta bat' } as Bi,
+    group: {
+      es: 'Paleta de la marca de ejemplo',
+      en: 'Palette of the sample brand',
+      eu: 'Adibidezko markaren paleta',
+    } as Bi,
+    names: [
+      { es: 'Horno', en: 'Oven', eu: 'Labea' },
+      { es: 'Trigo', en: 'Wheat', eu: 'Garia' },
+      { es: 'Olmo', en: 'Elm', eu: 'Zumarra' },
+      { es: 'Noche', en: 'Night', eu: 'Gaua' },
+      { es: 'Fresa', en: 'Berry', eu: 'Marrubia' },
+    ] as Bi[],
+  },
+  // EU: revisar
+  everywhere: {
+    kicker: { es: 'Tu marca en todas partes', en: 'Your brand everywhere', eu: 'Zure marka leku guztietan' } as Bi,
+    h2: {
+      es: 'El mismo logo, del toldo a la factura',
+      en: 'The same logo, from the awning to the invoice',
+      eu: 'Logo bera, olanatik fakturara',
+    } as Bi,
+    intro: {
+      es: 'Una marca funciona cuando se reconoce igual en un cartel de tres metros y en un sello de dos centímetros. La diseñamos pensando en dónde va a vivir.',
+      en: 'A brand works when it is recognised just the same on a three-metre sign and on a two-centimetre stamp. We design it with the places it will live in mind.',
+      eu: 'Marka batek funtzionatzen du hiru metroko kartel batean eta bi zentimetroko zigilu batean berdin ezagutzen denean. Non biziko den pentsatuz diseinatzen dugu.',
+    } as Bi,
+    group: {
+      es: 'Aplicaciones de la marca de ejemplo',
+      en: 'Uses of the sample brand',
+      eu: 'Adibidezko markaren aplikazioak',
+    } as Bi,
+    items: [
+      { es: 'Tarjeta', en: 'Business card', eu: 'Txartela' },
+      { es: 'Toldo', en: 'Awning', eu: 'Olana' },
+      { es: 'Perfil de Instagram', en: 'Instagram profile', eu: 'Instagrameko profila' },
+      { es: 'Factura', en: 'Invoice', eu: 'Faktura' },
+      { es: 'Furgoneta', en: 'Van', eu: 'Furgoneta' },
+    ] as Bi[],
+    tagline: { es: 'Pan de cada día', en: 'Daily bread', eu: 'Eguneroko ogia' } as Bi,
+    invoice: { es: 'Factura', en: 'Invoice', eu: 'Faktura' } as Bi,
+    follow: { es: 'Seguir', en: 'Follow', eu: 'Jarraitu' } as Bi,
+    pause: { es: 'Pausar', en: 'Pause', eu: 'Pausatu' } as Bi,
+    play: { es: 'Reanudar', en: 'Resume', eu: 'Jarraitu' } as Bi,
+    prev: { es: 'Anterior', en: 'Previous', eu: 'Aurrekoa' } as Bi,
+    next: { es: 'Siguiente', en: 'Next', eu: 'Hurrengoa' } as Bi,
+  },
+  // EU: revisar
+  tone: {
+    kicker: { es: 'El tono de voz', en: 'Tone of voice', eu: 'Ahots-tonua' } as Bi,
+    h2: {
+      es: 'El mismo aviso, dicho de dos maneras',
+      en: 'The same notice, said in two ways',
+      eu: 'Ohar bera, bi modutan esanda',
+    } as Bi,
+    intro: {
+      es: 'La marca también es cómo escribes. Definimos contigo un tono y te dejamos ejemplos para que cualquiera de tu equipo escriba igual.',
+      en: 'Your brand is also how you write. We define a tone with you and leave you examples so anyone on your team writes the same way.',
+      eu: 'Marka idazteko modua ere bada. Zurekin tonu bat zehazten dugu, eta adibideak uzten dizkizugu, zure taldeko edonork berdin idatz dezan.',
+    } as Bi,
+    group: { es: 'Tono del mensaje', en: 'Tone of the message', eu: 'Mezuaren tonua' } as Bi,
+    context: { es: 'Cartel de vacaciones', en: 'Holiday notice', eu: 'Oporretako kartela' } as Bi,
+    options: [
+      {
+        name: { es: 'Cercano', en: 'Friendly', eu: 'Hurbila' },
+        text: {
+          es: '¡Nos vamos de vacaciones! Volvemos el 2 de septiembre con el horno encendido. Guárdanos un hueco.',
+          en: 'We’re off on holiday! Back on 2 September with the oven on. Save us a spot.',
+          eu: 'Oporretan goaz! Irailaren 2an itzuliko gara, labea piztuta. Gorde iezaguzu tarte bat.',
+        },
+      },
+      {
+        name: { es: 'Sobrio', en: 'Formal', eu: 'Soila' },
+        text: {
+          es: 'Cerramos por vacaciones del 12 de agosto al 1 de septiembre. Volveremos a atenderle el día 2.',
+          en: 'We will be closed for holidays from 12 August to 1 September. We reopen on 2 September.',
+          eu: 'Oporrengatik itxita egongo gara abuztuaren 12tik irailaren 1era. Irailaren 2an irekiko dugu berriro.',
+        },
+      },
+    ] as { name: Bi; text: Bi }[],
+  },
+  // EU: revisar
+  kit: {
+    kicker: { es: 'El kit que te llevas', en: 'The kit you take away', eu: 'Eramango duzun kita' } as Bi,
+    h2: {
+      es: 'Todo lo que necesitas para usarla bien',
+      en: 'Everything you need to use it well',
+      eu: 'Ondo erabiltzeko behar duzun guztia',
+    } as Bi,
+    intro: {
+      es: 'No te entregamos solo un dibujo. Te llevas los archivos y las reglas para que la marca se use igual la uses tú, la imprenta o quien te lleve las redes.',
+      en: 'We don’t just hand over a drawing. You get the files and the rules so the brand is used the same way by you, by the printer or by whoever runs your social media.',
+      eu: 'Ez dizugu marrazki bat bakarrik ematen. Fitxategiak eta arauak eramaten dituzu, marka berdin erabil dadin zuk, inprentak edo zure sareak daramatzanak erabili.',
+    } as Bi,
+    items: [
+      {
+        title: { es: 'Logo y variantes', en: 'Logo and variants', eu: 'Logoa eta aldaerak' },
+        desc: {
+          es: 'En positivo, en negativo y a una tinta, en los formatos que piden la imprenta y la web.',
+          en: 'Positive, negative and single-colour, in the formats printers and websites ask for.',
+          eu: 'Positiboan, negatiboan eta tinta bakarrean, inprentak eta webak eskatzen dituzten formatuetan.',
+        },
+      },
+      {
+        title: { es: 'Paleta', en: 'Palette', eu: 'Paleta' },
+        desc: {
+          es: 'Los colores con sus códigos para pantalla y para imprenta, y cuáles combinan entre sí.',
+          en: 'The colours with their codes for screen and for print, and which ones go together.',
+          eu: 'Koloreak, pantailarako eta inprentarako kodeekin, eta zein konbinatzen diren elkarrekin.',
+        },
+      },
+      {
+        title: { es: 'Tipografías', en: 'Typefaces', eu: 'Tipografiak' },
+        desc: {
+          es: 'Una para titulares y otra para texto, con las licencias claras.',
+          en: 'One for headlines and one for body text, with the licences made clear.',
+          eu: 'Bat titularretarako eta beste bat testurako, lizentziak argi dituztela.',
+        },
+      },
+      {
+        title: { es: 'Mini guía', en: 'Mini guide', eu: 'Gida laburra' },
+        desc: {
+          es: 'Unas pocas páginas con lo que sí y lo que no: tamaños mínimos, márgenes y ejemplos.',
+          en: 'A few pages with the dos and don’ts: minimum sizes, margins and examples.',
+          eu: 'Orrialde gutxi batzuk, zer bai eta zer ez azalduz: gutxieneko tamainak, marjinak eta adibideak.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+    variants: [
+      { es: 'Positivo', en: 'Positive', eu: 'Positiboa' },
+      { es: 'Negativo', en: 'Negative', eu: 'Negatiboa' },
+      { es: 'Una tinta', en: 'One colour', eu: 'Tinta bakarra' },
+    ] as [Bi, Bi, Bi],
+    headline: { es: 'Titulares', en: 'Headlines', eu: 'Titularrak' } as Bi,
+    body: { es: 'Texto', en: 'Body text', eu: 'Testua' } as Bi,
+    yes: { es: 'Sí', en: 'Do', eu: 'Bai' } as Bi,
+    no: { es: 'No', en: 'Don’t', eu: 'Ez' } as Bi,
+  },
+  // EU: revisar
+  when: {
+    kicker: { es: 'Cuándo hace falta', en: 'When you need it', eu: 'Noiz behar den' } as Bi,
+    h2: {
+      es: 'Tres momentos en los que una marca se queda corta',
+      en: 'Three moments when a brand falls short',
+      eu: 'Marka bat motz geratzen den hiru une',
+    } as Bi,
+    items: [
+      {
+        title: { es: 'Empiezas de cero', en: 'You are starting out', eu: 'Hutsetik hasten zara' },
+        desc: {
+          es: 'Abres un negocio y necesitas nombre visible, rótulo, tarjetas y web. Hacerlo todo con una misma idea desde el primer día te evita rehacerlo después.',
+          en: 'You are opening a business and need a visible name, a sign, cards and a website. Doing it all around one idea from day one saves you redoing it later.',
+          eu: 'Negozio bat irekitzen duzu, eta izen ikusgarria, errotulua, txartelak eta webgunea behar dituzu. Lehen egunetik dena ideia beraren inguruan egiteak geroago berregitea saihesten dizu.',
+        },
+      },
+      {
+        title: { es: 'Has crecido a trozos', en: 'You grew in bits and pieces', eu: 'Zatika hazi zara' },
+        desc: {
+          es: 'El logo lo hizo un conocido, la web otra persona y el cartel la imprenta. Cada pieza va por su lado y el conjunto no parece el mismo negocio.',
+          en: 'A friend made the logo, someone else the website and the printer the sign. Each piece goes its own way and together they don’t look like the same business.',
+          eu: 'Logoa ezagun batek egin zuen, webgunea beste norbaitek eta kartela inprentak. Pieza bakoitza bere aldetik doa, eta multzoak ez du negozio bera ematen.',
+        },
+      },
+      {
+        title: { es: 'Has cambiado', en: 'You have changed', eu: 'Aldatu egin zara' },
+        desc: {
+          es: 'Ofreces otra cosa, hay relevo en el negocio o te diriges a otro público, y la imagen de siempre cuenta una historia que ya no es la tuya.',
+          en: 'You offer something different, the business has changed hands or you speak to a new audience, and the old image tells a story that is no longer yours.',
+          eu: 'Beste zerbait eskaintzen duzu, negozioan erreleboa egon da edo beste publiko bati zuzentzen zatzaizkio, eta betiko irudiak jada zurea ez den istorio bat kontatzen du.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+  },
+  // EU: revisar
+  process: {
+    kicker: { es: 'Proceso', en: 'Process', eu: 'Prozesua' } as Bi,
+    h2: {
+      es: 'De la primera charla a los archivos finales',
+      en: 'From the first chat to the final files',
+      eu: 'Lehen solasalditik azken fitxategietara',
+    } as Bi,
+    items: [
+      {
+        title: { es: 'Escuchar', en: 'Listen', eu: 'Entzun' },
+        desc: {
+          es: 'Nos cuentas qué haces, a quién te diriges y qué marcas te gustan y cuáles no.',
+          en: 'You tell us what you do, who you are talking to and which brands you like and which you don’t.',
+          eu: 'Zer egiten duzun, nori zuzentzen zatzaizkion eta zein marka gustatzen zaizkizun eta zein ez kontatzen diguzu.',
+        },
+      },
+      {
+        title: { es: 'Tres caminos', en: 'Three routes', eu: 'Hiru bide' },
+        desc: {
+          es: 'Te enseñamos tres direcciones distintas, aplicadas a casos de tu negocio y no solo el logo suelto.',
+          en: 'We show you three different directions, applied to situations from your business and not just the logo on its own.',
+          eu: 'Hiru norabide desberdin erakusten dizkizugu, zure negozioko kasuetan aplikatuta eta ez logoa soilik.',
+        },
+      },
+      {
+        title: { es: 'Afinar', en: 'Refine', eu: 'Findu' },
+        desc: {
+          es: 'Eliges una y la trabajamos contigo hasta que encaja: formas, color, letra y tono.',
+          en: 'You choose one and we work on it with you until it fits: shapes, colour, type and tone.',
+          eu: 'Bat aukeratzen duzu, eta zurekin lantzen dugu egokitu arte: formak, kolorea, letra eta tonua.',
+        },
+      },
+      {
+        title: { es: 'Entregar', en: 'Deliver', eu: 'Entregatu' },
+        desc: {
+          es: 'Recibes el kit completo y te explicamos cómo usarlo.',
+          en: 'You receive the complete kit and we explain how to use it.',
+          eu: 'Kit osoa jasotzen duzu, eta nola erabili azaltzen dizugu.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+  },
+};
+
+/**
+ * Página «Tiendas online». La tienda («Alfar Montiel»), la clienta y el pedido
+ * de las demos son ficticios y van rotulados como «Ejemplo». El precio que se
+ * ve es el del producto de la demo, no el de nuestro trabajo.
+ */
+export const SVC_SHOP = {
+  // EU: revisar
+  hero: {
+    h1: [
+      { es: 'Sigue un pedido', en: 'Follow an order', eu: 'Jarraitu eskaera bati' },
+      { es: 'de principio a\u00a0fin', en: 'from start to\u00a0finish', eu: 'hasieratik amaierara' },
+    ] as [Bi, Bi],
+    lead: {
+      es: 'Diseñamos y programamos tu tienda online a medida: catálogo, cesta, pagos, envíos y un panel para que la lleves tú. Aquí abajo puedes ver qué pasa desde que alguien pulsa «Añadir» hasta que el paquete sale.',
+      en: 'We design and build your online shop to fit your business: catalogue, basket, payments, shipping and a panel so you can run it yourself. Below you can see what happens from the moment someone presses “Add” until the parcel leaves.',
+      eu: 'Zure online denda neurrira diseinatu eta programatzen dugu: katalogoa, saskia, ordainketak, bidalketak eta zuk zeuk kudeatzeko panela. Behean ikus dezakezu zer gertatzen den norbaitek «Gehitu» sakatzen duenetik paketea atera arte.',
+    } as Bi,
+    cta: { es: 'Cuéntanos qué vendes', en: 'Tell us what you sell', eu: 'Kontaiguzu zer saltzen duzun' } as Bi,
+    hint: {
+      es: 'Añade la taza a la cesta y baja para seguir el pedido',
+      en: 'Add the mug to the basket and scroll to follow the order',
+      eu: 'Gehitu katilua saskira eta jaitsi eskaerari jarraitzeko',
+    } as Bi,
+    demoLabel: {
+      es: 'Demostración: ficha de producto de una tienda de ejemplo',
+      en: 'Demo: product page of a sample shop',
+      eu: 'Erakustaldia: adibideko denda baten produktu-fitxa',
+    } as Bi,
+  },
+  // EU: revisar
+  product: {
+    shop: 'Alfar Montiel',
+    shopTag: { es: 'Cerámica hecha a mano', en: 'Handmade ceramics', eu: 'Eskuz egindako zeramika' } as Bi,
+    name: { es: 'Taza de gres Brisa', en: 'Brisa stoneware mug', eu: 'Brisa gres-katilua' } as Bi,
+    desc: {
+      es: 'Torneada a mano · 30 cl · apta para lavavajillas',
+      en: 'Hand-thrown · 30 cl · dishwasher safe',
+      eu: 'Eskuz tornuan egina · 30 cl · ontzi-garbigailurako egokia',
+    } as Bi,
+    /** Precio y existencias del producto de la demo. */
+    price: 18,
+    stock: 12,
+    add: { es: 'Añadir a la cesta', en: 'Add to basket', eu: 'Gehitu saskira' } as Bi,
+    added: { es: 'Añadida', en: 'Added', eu: 'Gehituta' } as Bi,
+    basket: { es: 'Cesta', en: 'Basket', eu: 'Saskia' } as Bi,
+    /** Aviso para lectores de pantalla: `{n}` es el número de unidades. */
+    inBasket: {
+      es: '{n} en la cesta',
+      en: '{n} in the basket',
+      eu: '{n} saskian',
+    } as Bi,
+    inStock: { es: 'En stock', en: 'In stock', eu: 'Stockean' } as Bi,
+    /** Quedan pocas: `{n}` unidades. */
+    low: { es: 'Quedan {n}', en: 'Only {n} left', eu: '{n} geratzen dira' } as Bi,
+    out: { es: 'Agotada', en: 'Sold out', eu: 'Agortuta' } as Bi,
+  },
+  // EU: revisar
+  journey: {
+    kicker: { es: 'El recorrido del pedido', en: 'The order’s journey', eu: 'Eskaeraren ibilbidea' } as Bi,
+    h2: {
+      es: 'Cinco paradas entre el clic y el paquete',
+      en: 'Five stops between the click and the parcel',
+      eu: 'Bost geldialdi kliketik paketera',
+    } as Bi,
+    intro: {
+      es: 'Un pedido de ejemplo en una tienda ficticia. Cada parada es una pieza que diseñamos y conectamos con la siguiente, para que no tengas que copiar nada a mano.',
+      en: 'A sample order in a fictional shop. Each stop is a piece we design and connect to the next one, so you never have to copy anything by hand.',
+      eu: 'Adibideko eskaera bat, fikziozko denda batean. Geldialdi bakoitza guk diseinatu eta hurrengoarekin lotzen dugun pieza bat da, ezer eskuz kopiatu behar ez dezazun.',
+    } as Bi,
+    stops: [
+      {
+        title: { es: 'La cesta', en: 'The basket', eu: 'Saskia' },
+        body: {
+          es: 'El cliente ve qué lleva, cuánto cuesta el envío y cuándo llega, antes de dar ningún dato.',
+          en: 'The customer sees what they are buying, what shipping costs and when it arrives, before giving any details.',
+          eu: 'Bezeroak zer daraman, bidalketak zenbat balio duen eta noiz iritsiko den ikusten du, daturik eman aurretik.',
+        },
+      },
+      {
+        title: { es: 'El pago', en: 'The payment', eu: 'Ordainketa' },
+        body: {
+          es: 'Paga con el método que ya usa. El cobro lo hace una pasarela de pago: los datos de la tarjeta no pasan por tu tienda.',
+          en: 'They pay with the method they already use. A payment gateway takes the payment: card details never go through your shop.',
+          eu: 'Lehendik erabiltzen duen moduan ordaintzen du. Kobrantza ordainketa-pasabide batek egiten du: txartelaren datuak ez dira zure dendatik pasatzen.',
+        },
+      },
+      {
+        title: { es: 'El email de confirmación', en: 'The confirmation email', eu: 'Baieztapen-emaila' },
+        body: {
+          es: 'Al momento le llega un email con tu marca, el resumen del pedido y la factura.',
+          en: 'Straight away they get an email with your branding, the order summary and the invoice.',
+          eu: 'Berehala email bat jasotzen du zure markarekin, eskaeraren laburpenarekin eta fakturarekin.',
+        },
+      },
+      {
+        title: { es: 'Tu panel', en: 'Your panel', eu: 'Zure panela' },
+        body: {
+          es: 'A ti te aparece «Nuevo pedido» en el panel y el stock baja solo. Si quieres, también te avisa por email.',
+          en: '“New order” shows up in your panel and stock goes down on its own. It can also email you if you want.',
+          eu: 'Zuri «Eskaera berria» agertzen zaizu panelean eta stocka bere kabuz jaisten da. Nahi baduzu, emailez ere abisatzen dizu.',
+        },
+      },
+      {
+        title: { es: 'La etiqueta de envío', en: 'The shipping label', eu: 'Bidalketa-etiketa' },
+        body: {
+          es: 'La etiqueta sale con los datos del pedido, lista para imprimir y pegar. El cliente recibe el enlace de seguimiento.',
+          en: 'The label comes out with the order details, ready to print and stick on. The customer gets the tracking link.',
+          eu: 'Etiketa eskaeraren datuekin ateratzen da, inprimatzeko eta itsasteko prest. Bezeroak jarraipen-esteka jasotzen du.',
+        },
+      },
+    ] as { title: Bi; body: Bi }[],
+    ui: {
+      customer: 'Elena Marín',
+      city: 'Cáceres',
+      order: { es: 'Pedido n.º 1042', en: 'Order no. 1042', eu: '1042 zk.ko eskaera' } as Bi,
+      qty: { es: '1 unidad', en: '1 item', eu: 'Unitate 1' } as Bi,
+      shipping: { es: 'Envío', en: 'Shipping', eu: 'Bidalketa' } as Bi,
+      shippingWhen: { es: 'Llega en 2 o 3 días', en: 'Arrives in 2–3 days', eu: '2 edo 3 egunetan iritsiko da' } as Bi,
+      total: { es: 'Total', en: 'Total', eu: 'Guztira' } as Bi,
+      pay: { es: 'Pagar', en: 'Pay', eu: 'Ordaindu' } as Bi,
+      card: { es: 'Tarjeta', en: 'Card', eu: 'Txartela' } as Bi,
+      secure: { es: 'Pago seguro', en: 'Secure payment', eu: 'Ordainketa segurua' } as Bi,
+      paid: { es: 'Pago aceptado', en: 'Payment accepted', eu: 'Ordainketa onartuta' } as Bi,
+      mailSubject: {
+        es: 'Gracias, Elena. Hemos recibido tu pedido',
+        en: 'Thank you, Elena. We have received your order',
+        eu: 'Eskerrik asko, Elena. Zure eskaera jaso dugu',
+      } as Bi,
+      mailBody: {
+        es: 'Lo preparamos hoy. Te escribiremos cuando salga.',
+        en: 'We will pack it today and write to you when it ships.',
+        eu: 'Gaur prestatuko dugu. Ateratzen denean idatziko dizugu.',
+      } as Bi,
+      invoice: { es: 'Factura adjunta', en: 'Invoice attached', eu: 'Faktura erantsita' } as Bi,
+      panel: { es: 'Pedidos', en: 'Orders', eu: 'Eskaerak' } as Bi,
+      newOrder: { es: 'Nuevo pedido', en: 'New order', eu: 'Eskaera berria' } as Bi,
+      stock: { es: 'Stock', en: 'Stock', eu: 'Stocka' } as Bi,
+      label: { es: 'Etiqueta de envío', en: 'Shipping label', eu: 'Bidalketa-etiketa' } as Bi,
+      to: { es: 'Para', en: 'To', eu: 'Norentzat' } as Bi,
+      pickup: { es: 'Recogida: mañana', en: 'Pick-up: tomorrow', eu: 'Jasotzea: bihar' } as Bi,
+    },
+  },
+  // EU: revisar
+  admin: {
+    kicker: { es: 'Tú mandas en tu tienda', en: 'You run your shop', eu: 'Zure dendan zuk agintzen duzu' } as Bi,
+    h2: {
+      es: 'Cambia un precio y míralo en la tienda',
+      en: 'Change a price and see it in the shop',
+      eu: 'Aldatu prezio bat eta ikusi dendan',
+    } as Bi,
+    intro: {
+      es: 'El panel es tuyo: añades productos, cambias precios y stock, y ves los pedidos sin escribirnos. Pruébalo: toca el precio o las unidades y mira la ficha de al lado.',
+      en: 'The panel is yours: you add products, change prices and stock, and see orders without writing to us. Try it: change the price or the units and watch the product page next to it.',
+      eu: 'Panela zurea da: produktuak gehitzen dituzu, prezioak eta stocka aldatzen dituzu eta eskaerak ikusten dituzu, guri idatzi gabe. Probatu: aldatu prezioa edo unitateak eta begiratu ondoko fitxari.',
+    } as Bi,
+    panelTitle: { es: 'Panel de gestión', en: 'Admin panel', eu: 'Kudeaketa-panela' } as Bi,
+    price: { es: 'Precio (€)', en: 'Price (€)', eu: 'Prezioa (€)' } as Bi,
+    stock: { es: 'Unidades en stock', en: 'Units in stock', eu: 'Stockeko unitateak' } as Bi,
+    less: { es: 'Bajar', en: 'Decrease', eu: 'Jaitsi' } as Bi,
+    more: { es: 'Subir', en: 'Increase', eu: 'Igo' } as Bi,
+    saved: { es: 'Guardado. Ya se ve en la tienda', en: 'Saved. It is live in the shop', eu: 'Gordeta. Dendan ikusten da jada' } as Bi,
+    storeTitle: { es: 'Así lo ve tu cliente', en: 'What your customer sees', eu: 'Horrela ikusten du zure bezeroak' } as Bi,
+  },
+  // EU: revisar
+  pay: {
+    kicker: { es: 'Pagos y envíos', en: 'Payments and shipping', eu: 'Ordainketak eta bidalketak' } as Bi,
+    h2: {
+      es: 'Que cada uno pague como ya paga',
+      en: 'Let everyone pay the way they already do',
+      eu: 'Bakoitzak lehendik ordaintzen duen moduan ordain dezala',
+    } as Bi,
+    intro: {
+      es: 'Conectamos la tienda con una pasarela de pago y activamos los métodos que usan tus clientes. Los envíos se calculan solos según el peso y el destino.',
+      en: 'We connect the shop to a payment gateway and switch on the methods your customers use. Shipping is worked out automatically by weight and destination.',
+      eu: 'Denda ordainketa-pasabide batekin lotzen dugu eta zure bezeroek erabiltzen dituzten moduak aktibatzen ditugu. Bidalketak bere kabuz kalkulatzen dira, pisuaren eta helmugaren arabera.',
+    } as Bi,
+    methods: [
+      { label: { es: 'Tarjeta', en: 'Card', eu: 'Txartela' }, desc: { es: 'Débito y crédito', en: 'Debit and credit', eu: 'Zordunketa eta kreditua' }, icon: 'card' },
+      { label: { es: 'Bizum', en: 'Bizum', eu: 'Bizum' }, desc: { es: 'Desde el móvil', en: 'From a phone', eu: 'Mugikorretik' }, icon: 'phone' },
+      { label: { es: 'Apple Pay', en: 'Apple Pay', eu: 'Apple Pay' }, desc: { es: 'Con un toque', en: 'With one tap', eu: 'Ukitu batekin' }, icon: 'tap' },
+      { label: { es: 'Google Pay', en: 'Google Pay', eu: 'Google Pay' }, desc: { es: 'Con un toque', en: 'With one tap', eu: 'Ukitu batekin' }, icon: 'tap' },
+    ] as { label: Bi; desc: Bi; icon: 'card' | 'phone' | 'tap' }[],
+    ship: [
+      {
+        title: { es: 'Tarifas por peso y zona', en: 'Rates by weight and zone', eu: 'Tarifak pisuaren eta eremuaren arabera' },
+        desc: {
+          es: 'El coste del envío se calcula en la cesta, sin sorpresas al final.',
+          en: 'The shipping cost is worked out in the basket, with no surprises at the end.',
+          eu: 'Bidalketaren kostua saskian kalkulatzen da, amaieran ezustekorik gabe.',
+        },
+      },
+      {
+        title: { es: 'Tu agencia de transporte', en: 'Your courier', eu: 'Zure garraio-agentzia' },
+        desc: {
+          es: 'Trabajamos con la que ya uses, o te ayudamos a elegir una.',
+          en: 'We work with the one you already use, or help you choose one.',
+          eu: 'Lehendik erabiltzen duzunarekin lan egiten dugu, edo bat aukeratzen laguntzen dizugu.',
+        },
+      },
+      {
+        title: { es: 'Recogida en tienda', en: 'Collect in store', eu: 'Dendan jasotzea' },
+        desc: {
+          es: 'Si tienes local, el cliente puede pagar online y pasar a recoger.',
+          en: 'If you have premises, the customer can pay online and come to collect.',
+          eu: 'Lokala baduzu, bezeroak online ordaindu eta jasotzera etor daiteke.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+  },
+  // EU: revisar
+  hidden: {
+    kicker: { es: 'Lo que no se ve', en: 'What you don’t see', eu: 'Ikusten ez dena' } as Bi,
+    h2: {
+      es: 'El trabajo que hay detrás del botón de comprar',
+      en: 'The work behind the buy button',
+      eu: 'Erosteko botoiaren atzean dagoen lana',
+    } as Bi,
+    intro: {
+      es: 'Una tienda es bastante más que un escaparate. Esto también lo dejamos resuelto antes de abrir.',
+      en: 'A shop is a lot more than a shop window. We sort all of this out too before opening.',
+      eu: 'Denda bat erakusleiho bat baino askoz gehiago da. Hau ere konponduta uzten dugu ireki aurretik.',
+    } as Bi,
+    items: [
+      {
+        title: { es: 'Impuestos', en: 'Taxes', eu: 'Zergak' },
+        desc: {
+          es: 'El IVA de cada producto, bien calculado y desglosado en la factura.',
+          en: 'VAT on each product, correctly calculated and itemised on the invoice.',
+          eu: 'Produktu bakoitzaren BEZa, ondo kalkulatuta eta fakturan xehatuta.',
+        },
+      },
+      {
+        title: { es: 'Textos legales', en: 'Legal texts', eu: 'Lege-testuak' },
+        desc: {
+          es: 'Condiciones de venta, privacidad y cookies, en su sitio y enlazados donde toca.',
+          en: 'Terms of sale, privacy and cookies, in place and linked where they should be.',
+          eu: 'Salmenta-baldintzak, pribatutasuna eta cookieak, bere lekuan eta dagokion tokian estekatuta.',
+        },
+      },
+      {
+        title: { es: 'Devoluciones', en: 'Returns', eu: 'Itzulketak' },
+        desc: {
+          es: 'Un proceso claro para el cliente y un aviso para ti cuando alguien la pide.',
+          en: 'A clear process for the customer and a notice for you when someone asks for one.',
+          eu: 'Prozesu argia bezeroarentzat eta abisu bat zuretzat norbaitek eskatzen duenean.',
+        },
+      },
+      {
+        title: { es: 'Avisos de stock', en: 'Stock alerts', eu: 'Stock-abisuak' },
+        desc: {
+          es: 'Te avisa cuando un producto está a punto de agotarse y deja de venderlo si no queda.',
+          en: 'It tells you when a product is about to run out and stops selling it when none are left.',
+          eu: 'Produktu bat agortzear dagoenean abisatzen dizu, eta ez du saltzen bat ere geratzen ez bada.',
+        },
+      },
+      {
+        title: { es: 'Emails de cada paso', en: 'Emails at every step', eu: 'Urrats bakoitzeko emailak' },
+        desc: {
+          es: 'Pedido recibido, enviado y entregado, escritos con tu tono.',
+          en: 'Order received, shipped and delivered, written in your tone.',
+          eu: 'Eskaera jasota, bidalita eta entregatuta, zure tonuan idatzita.',
+        },
+      },
+      {
+        title: { es: 'Copias de seguridad', en: 'Backups', eu: 'Segurtasun-kopiak' },
+        desc: {
+          es: 'Productos, pedidos y clientes se copian cada día.',
+          en: 'Products, orders and customers are backed up every day.',
+          eu: 'Produktuak, eskaerak eta bezeroak egunero kopiatzen dira.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+  },
+  // EU: revisar
+  steps: {
+    kicker: { es: 'Cómo la montamos', en: 'How we build it', eu: 'Nola muntatzen dugun' } as Bi,
+    h2: { es: 'De tu catálogo a la tienda abierta', en: 'From your catalogue to an open shop', eu: 'Zure katalogotik denda irekira' } as Bi,
+    items: [
+      {
+        title: { es: 'Tu catálogo', en: 'Your catalogue', eu: 'Zure katalogoa' },
+        desc: {
+          es: 'Vemos qué vendes, cómo lo envías y cómo cobras hoy.',
+          en: 'We look at what you sell, how you ship it and how you get paid today.',
+          eu: 'Zer saltzen duzun, nola bidaltzen duzun eta gaur nola kobratzen duzun ikusten dugu.',
+        },
+      },
+      {
+        title: { es: 'Diseño a medida', en: 'Custom design', eu: 'Neurrirako diseinua' },
+        desc: {
+          es: 'Diseñamos la tienda con tu marca: portada, categorías, ficha y cesta.',
+          en: 'We design the shop with your brand: home page, categories, product page and basket.',
+          eu: 'Denda zure markarekin diseinatzen dugu: azala, kategoriak, fitxa eta saskia.',
+        },
+      },
+      {
+        title: { es: 'Pagos, envíos y pruebas', en: 'Payments, shipping and testing', eu: 'Ordainketak, bidalketak eta probak' },
+        desc: {
+          es: 'Conectamos todo y hacemos pedidos de prueba contigo, de principio a fin.',
+          en: 'We connect everything and place test orders with you, from start to finish.',
+          eu: 'Dena lotzen dugu eta probako eskaerak egiten ditugu zurekin, hasieratik amaierara.',
+        },
+      },
+      {
+        title: { es: 'Abrimos y te enseñamos', en: 'We open and show you how', eu: 'Ireki eta erakutsi egiten dizugu' },
+        desc: {
+          es: 'Publicamos la tienda y te enseñamos a usar el panel con tus propios productos.',
+          en: 'We publish the shop and show you how to use the panel with your own products.',
+          eu: 'Denda argitaratzen dugu eta panela zure produktuekin erabiltzen erakusten dizugu.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+  },
+};
+
+/**
+ * Página «Landing pages». El negocio de las demos («Pilates Arenal») es
+ * ficticio y va rotulado como «Ejemplo». Ninguna demo enseña cifras: se
+ * explica cómo se mide, no qué se va a conseguir.
+ */
+export const SVC_LANDING = {
+  // EU: revisar
+  hero: {
+    h1: [
+      { es: 'Una página,', en: 'One page,', eu: 'Orri bat,' },
+      { es: 'un objetivo', en: 'one goal', eu: 'helburu bat' },
+    ] as [Bi, Bi],
+    lead: {
+      es: 'Diseñamos landing pages para campañas, lanzamientos y eventos: una sola página, sin menús ni salidas, pensada para que quien llega haga una cosa. Y con la medición preparada para saber qué pasa.',
+      en: 'We design landing pages for campaigns, launches and events: a single page, with no menus and no exits, built so that whoever arrives does one thing. And with measurement set up so you know what happens.',
+      eu: 'Landing orriak diseinatzen ditugu kanpaina, aurkezpen eta ekitaldietarako: orri bakarra, menurik eta irteerarik gabe, iristen denak gauza bakarra egin dezan pentsatua. Eta neurketa prest, zer gertatzen den jakiteko.',
+    } as Bi,
+    cta: { es: 'Empezar un proyecto', en: 'Start a project', eu: 'Proiektu bat hasi' } as Bi,
+    hint: {
+      es: 'Baja y mira cómo se quita el ruido',
+      en: 'Scroll down and watch the noise go',
+      eu: 'Jaitsi eta ikusi zarata nola kentzen den',
+    } as Bi,
+    demoLabel: {
+      es: 'Demostración: una web de ejemplo que se queda solo con el titular y el botón',
+      en: 'Demo: a sample website stripped down to its headline and button',
+      eu: 'Erakustaldia: adibideko web bat, titularra eta botoia bakarrik geratzen zaizkiola',
+    } as Bi,
+    /** Contador bajo la demo: `{n}` son los elementos que aún distraen. */
+    some: {
+      es: '{n} cosas compiten con el botón',
+      en: '{n} things competing with the button',
+      eu: '{n} gauza botoiarekin lehian',
+    } as Bi,
+    none: {
+      es: 'Solo queda una cosa que hacer',
+      en: 'Only one thing left to do',
+      eu: 'Gauza bakarra geratzen da egiteko',
+    } as Bi,
+  },
+  // EU: revisar
+  mock: {
+    name: 'Pilates Arenal',
+    tag: { es: 'Apertura en Zaragoza', en: 'Opening in Zaragoza', eu: 'Irekiera Zaragozan' } as Bi,
+    title: {
+      es: 'Tu primera clase de pilates, esta semana',
+      en: 'Your first pilates class, this week',
+      eu: 'Zure lehen pilates-klasea, aste honetan',
+    } as Bi,
+    button: { es: 'Reservar mi clase', en: 'Book my class', eu: 'Nire klasea erreserbatu' } as Bi,
+    /** Lo que sobra en una landing: cada elemento cae por separado. */
+    noise: [
+      { es: 'Inicio', en: 'Home', eu: 'Hasiera' },
+      { es: 'Clases', en: 'Classes', eu: 'Klaseak' },
+      { es: 'Horarios', en: 'Timetable', eu: 'Ordutegia' },
+      { es: 'Blog', en: 'Blog', eu: 'Bloga' },
+      { es: 'Tienda', en: 'Shop', eu: 'Denda' },
+      { es: 'Síguenos en redes', en: 'Follow us on social media', eu: 'Jarraitu gaitzazu sareetan' },
+      { es: 'Últimas noticias', en: 'Latest news', eu: 'Azken berriak' },
+      { es: 'Galería de fotos', en: 'Photo gallery', eu: 'Argazki-galeria' },
+      { es: 'Suscríbete al boletín', en: 'Subscribe to the newsletter', eu: 'Harpidetu buletinera' },
+      { es: 'Otros centros', en: 'Other studios', eu: 'Beste zentroak' },
+      { es: 'Trabaja con nosotros', en: 'Work with us', eu: 'Egin lan gurekin' },
+      { es: 'Descarga la app', en: 'Download the app', eu: 'Deskargatu appa' },
+    ] as Bi[],
+  },
+  // EU: revisar
+  anatomy: {
+    kicker: { es: 'Anatomía de una landing', en: 'Anatomy of a landing page', eu: 'Landing orri baten anatomia' } as Bi,
+    h2: {
+      es: 'Cuatro piezas, en este orden',
+      en: 'Four parts, in this order',
+      eu: 'Lau pieza, ordena honetan',
+    } as Bi,
+    intro: {
+      es: 'Una landing se lee de arriba abajo, como una conversación. Cada bloque responde a lo que la persona se está preguntando en ese momento.',
+      en: 'A landing page is read from top to bottom, like a conversation. Each block answers what the person is wondering at that moment.',
+      eu: 'Landing orri bat goitik behera irakurtzen da, elkarrizketa bat bezala. Bloke bakoitzak pertsonak une horretan duen galderari erantzuten dio.',
+    } as Bi,
+    items: [
+      {
+        title: { es: 'El titular', en: 'The headline', eu: 'Titularra' },
+        desc: {
+          es: 'Dice qué ofreces y para quién, con las mismas palabras del anuncio que ha traído a esa persona. Si tiene que pensar dónde está, se va.',
+          en: 'It says what you offer and who it is for, in the same words as the ad that brought that person here. If they have to work out where they are, they leave.',
+          eu: 'Zer eskaintzen duzun eta norentzat esaten du, pertsona hori ekarri duen iragarkiaren hitz berberekin. Non dagoen pentsatu behar badu, joan egiten da.',
+        },
+      },
+      {
+        title: { es: 'La prueba', en: 'The proof', eu: 'Froga' },
+        desc: {
+          es: 'Datos concretos que se pueden comprobar: qué incluye, cómo es, quién lo hace. Hechos de tu negocio, no adjetivos.',
+          en: 'Specific details that can be checked: what is included, what it is like, who does it. Facts about your business, not adjectives.',
+          eu: 'Egiazta daitezkeen datu zehatzak: zer sartzen den, nolakoa den, nork egiten duen. Zure negozioaren egitateak, ez adjektiboak.',
+        },
+      },
+      {
+        title: { es: 'La respuesta a la duda', en: 'The answer to the doubt', eu: 'Zalantzaren erantzuna' },
+        desc: {
+          es: 'Siempre hay una pregunta que frena: «¿y si no es para mí?». La página la contesta antes de que haga falta escribir para preguntarla.',
+          en: 'There is always one question holding people back: “what if it’s not for me?” The page answers it before anyone has to write in and ask.',
+          eu: 'Beti dago galdera bat jendea geldiarazten duena: «eta niretzat ez bada?». Orriak erantzuten dio, galdetzeko idatzi behar izan aurretik.',
+        },
+      },
+      {
+        title: { es: 'La llamada a la acción', en: 'The call to action', eu: 'Ekintzarako deia' },
+        desc: {
+          es: 'Un solo botón y un formulario corto, con los campos imprescindibles. El contacto te llega al momento, a donde tú nos digas.',
+          en: 'One button and a short form, with only the essential fields. The enquiry reaches you straight away, wherever you tell us.',
+          eu: 'Botoi bakarra eta formulario labur bat, ezinbesteko eremuekin. Kontaktua berehala iristen zaizu, zuk esaten diguzun tokira.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+    proof: [
+      { es: 'Grupos de seis personas', en: 'Groups of six', eu: 'Sei laguneko taldeak' },
+      { es: 'Monitoras tituladas', en: 'Qualified instructors', eu: 'Monitore tituludunak' },
+      { es: 'Material incluido', en: 'Equipment included', eu: 'Materiala barne' },
+    ] as Bi[],
+    doubtQ: {
+      es: '¿Y si nunca he hecho pilates?',
+      en: 'What if I’ve never done pilates?',
+      eu: 'Eta inoiz pilatesik egin ez badut?',
+    } as Bi,
+    doubtA: {
+      es: 'La primera clase es de iniciación.',
+      en: 'The first class is for beginners.',
+      eu: 'Lehen klasea hastapenekoa da.',
+    } as Bi,
+    fields: [
+      { es: 'Nombre', en: 'Name', eu: 'Izena' },
+      { es: 'Teléfono', en: 'Phone', eu: 'Telefonoa' },
+    ] as Bi[],
+  },
+  // EU: revisar
+  ab: {
+    kicker: { es: 'Versión A y B', en: 'Version A and B', eu: 'A eta B bertsioak' } as Bi,
+    h2: {
+      es: 'Dos titulares, y que decidan las visitas',
+      en: 'Two headlines, and the visitors decide',
+      eu: 'Bi titular, eta bisitek erabaki dezatela',
+    } as Bi,
+    intro: {
+      es: 'Cuando hay dudas entre dos formas de decirlo, no se discute: se prueba. La misma página con un solo cambio, y se mira cuál recibe más formularios.',
+      en: 'When there is doubt between two ways of saying it, you don’t argue: you test. The same page with a single change, and you see which one gets more forms.',
+      eu: 'Gauza bera esateko bi moduren artean zalantza dagoenean, ez da eztabaidatzen: probatu egiten da. Orri bera aldaketa bakar batekin, eta zeinek formulario gehiago jasotzen dituen begiratzen da.',
+    } as Bi,
+    visits: { es: 'Visitas', en: 'Visits', eu: 'Bisitak' } as Bi,
+    versions: [
+      {
+        label: { es: 'Versión A', en: 'Version A', eu: 'A bertsioa' },
+        title: {
+          es: 'Tu primera clase de pilates, esta semana',
+          en: 'Your first pilates class, this week',
+          eu: 'Zure lehen pilates-klasea, aste honetan',
+        },
+      },
+      {
+        label: { es: 'Versión B', en: 'Version B', eu: 'B bertsioa' },
+        title: {
+          es: 'Prueba el pilates antes de apuntarte',
+          en: 'Try pilates before you sign up',
+          eu: 'Probatu pilatesa izena eman aurretik',
+        },
+      },
+    ] as { label: Bi; title: Bi }[],
+    forms: { es: 'Formularios enviados', en: 'Forms sent', eu: 'Bidalitako formularioak' } as Bi,
+    note: {
+      es: 'Las barras son un dibujo de ejemplo, no datos reales.',
+      en: 'The bars are a sample drawing, not real data.',
+      eu: 'Barrak adibideko marrazki bat dira, ez benetako datuak.',
+    } as Bi,
+    steps: [
+      {
+        title: { es: 'Un solo cambio', en: 'A single change', eu: 'Aldaketa bakarra' },
+        desc: {
+          es: 'Las dos versiones son iguales salvo en una cosa: el titular, la foto o el texto del botón. Así se sabe a qué se debe la diferencia.',
+          en: 'The two versions are identical except for one thing: the headline, the photo or the button text. That way you know what the difference is down to.',
+          eu: 'Bi bertsioak berdinak dira gauza batean izan ezik: titularra, argazkia edo botoiaren testua. Horrela badakigu aldea zeri zor zaion.',
+        },
+      },
+      {
+        title: { es: 'Visitas a partes iguales', en: 'Visits split evenly', eu: 'Bisitak erdibana' },
+        desc: {
+          es: 'La mitad de las personas ve una versión y la otra mitad, la otra. Al mismo tiempo y con los mismos anuncios.',
+          en: 'Half the people see one version and the other half see the other. At the same time and from the same ads.',
+          eu: 'Pertsonen erdiak bertsio bat ikusten du, eta beste erdiak bestea. Aldi berean eta iragarki berberekin.',
+        },
+      },
+      {
+        title: { es: 'Se decide con datos', en: 'Decided with data', eu: 'Datuekin erabakitzen da' },
+        desc: {
+          es: 'Se cuentan los formularios de cada una. Con pocas visitas la diferencia puede ser casualidad, y te lo decimos antes de sacar conclusiones.',
+          en: 'We count the forms from each one. With few visits the difference can be chance, and we tell you so before drawing conclusions.',
+          eu: 'Bakoitzaren formularioak zenbatzen dira. Bisita gutxirekin aldea kasualitatea izan daiteke, eta hala esaten dizugu ondorioak atera aurretik.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+  },
+  // EU: revisar
+  uses: {
+    kicker: { es: 'Para qué se usa', en: 'What it is for', eu: 'Zertarako erabiltzen den' } as Bi,
+    h2: {
+      es: 'Cuando quieres que pase una cosa concreta',
+      en: 'When you want one specific thing to happen',
+      eu: 'Gauza zehatz bat gertatzea nahi duzunean',
+    } as Bi,
+    items: [
+      {
+        title: { es: 'Campaña', en: 'Campaign', eu: 'Kanpaina' },
+        desc: {
+          es: 'Anuncios en buscadores o en redes que llevan a una página que habla solo de eso, no a la portada de tu web.',
+          en: 'Search or social ads that lead to a page about that one thing only, not to your homepage.',
+          eu: 'Bilatzaileetako edo sareetako iragarkiak, horretaz bakarrik hitz egiten duen orri batera daramatenak, ez zure webaren hasierara.',
+        },
+      },
+      {
+        title: { es: 'Lanzamiento', en: 'Launch', eu: 'Aurkezpena' },
+        desc: {
+          es: 'Un producto, un servicio o un local nuevo, con su propia página mientras dura la novedad.',
+          en: 'A new product, service or premises, with its own page for as long as it is news.',
+          eu: 'Produktu, zerbitzu edo lokal berri bat, bere orriarekin, berritasunak dirauen bitartean.',
+        },
+      },
+      {
+        title: { es: 'Evento', en: 'Event', eu: 'Ekitaldia' },
+        desc: {
+          es: 'Fecha, lugar, programa e inscripción en un solo sitio, fácil de compartir por WhatsApp o con un código QR.',
+          en: 'Date, place, programme and sign-up in one place, easy to share on WhatsApp or with a QR code.',
+          eu: 'Data, lekua, egitaraua eta izen-ematea toki bakarrean, WhatsApp bidez edo QR kode batekin erraz partekatzeko.',
+        },
+      },
+      {
+        title: { es: 'Captación', en: 'Lead capture', eu: 'Kontaktuak biltzea' },
+        desc: {
+          es: 'Una guía, una visita o una primera consulta a cambio de un contacto, con el consentimiento bien pedido.',
+          en: 'A guide, a visit or a first consultation in exchange for contact details, with consent properly requested.',
+          eu: 'Gida bat, bisita bat edo lehen kontsulta bat kontaktu baten truke, baimena behar bezala eskatuta.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+  },
+  // EU: revisar
+  measure: {
+    kicker: { es: 'Cómo se mide', en: 'How it is measured', eu: 'Nola neurtzen den' } as Bi,
+    h2: {
+      es: 'Del anuncio al formulario, paso a paso',
+      en: 'From the ad to the form, step by step',
+      eu: 'Iragarkitik formulariora, urratsez urrats',
+    } as Bi,
+    intro: {
+      es: 'Dejamos la medición montada desde el primer día. En cada parada se sabe cuánta gente llega y cuánta sigue, y así se ve dónde hay que mejorar.',
+      en: 'We set up measurement from day one. At each stop you know how many people arrive and how many carry on, so you can see where to improve.',
+      eu: 'Neurketa lehen egunetik muntatuta uzten dugu. Geltoki bakoitzean jakiten da zenbat jende iristen den eta zenbatek jarraitzen duen, eta horrela ikusten da non hobetu behar den.',
+    } as Bi,
+    stops: [
+      {
+        title: { es: 'El anuncio', en: 'The ad', eu: 'Iragarkia' },
+        desc: {
+          es: 'Cuántas personas lo ven y cuántas lo pulsan.',
+          en: 'How many people see it and how many click it.',
+          eu: 'Zenbat pertsonak ikusten duten eta zenbatek sakatzen duten.',
+        },
+      },
+      {
+        title: { es: 'La llegada', en: 'The arrival', eu: 'Iritsiera' },
+        desc: {
+          es: 'Cuántas llegan a la página y desde dónde.',
+          en: 'How many reach the page and where from.',
+          eu: 'Zenbat iristen diren orrira eta nondik.',
+        },
+      },
+      {
+        title: { es: 'La lectura', en: 'The read', eu: 'Irakurketa' },
+        desc: {
+          es: 'Hasta dónde bajan y en qué bloque se quedan.',
+          en: 'How far they scroll and which block they stop at.',
+          eu: 'Noraino jaisten diren eta zein bloketan gelditzen diren.',
+        },
+      },
+      {
+        title: { es: 'El botón', en: 'The button', eu: 'Botoia' },
+        desc: {
+          es: 'Cuántas lo pulsan y empiezan el formulario.',
+          en: 'How many press it and start the form.',
+          eu: 'Zenbatek sakatzen duten eta formularioa hasten duten.',
+        },
+      },
+      {
+        title: { es: 'El formulario', en: 'The form', eu: 'Formularioa' },
+        desc: {
+          es: 'Cuántas lo envían. El contacto te llega al momento.',
+          en: 'How many send it. The enquiry reaches you straight away.',
+          eu: 'Zenbatek bidaltzen duten. Kontaktua berehala iristen zaizu.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+    note: {
+      es: 'La analítica respeta el aviso de cookies: solo mide con consentimiento cuando la herramienta lo exige.',
+      en: 'Analytics respects the cookie notice: it only measures with consent when the tool requires it.',
+      eu: 'Analitikak cookie-oharra errespetatzen du: tresnak hala eskatzen duenean, baimenarekin bakarrik neurtzen du.',
+    } as Bi,
+  },
+  // EU: revisar
+  process: {
+    kicker: { es: 'Proceso', en: 'Process', eu: 'Prozesua' } as Bi,
+    h2: { es: 'Cómo la hacemos', en: 'How we build it', eu: 'Nola egiten dugun' } as Bi,
+    items: [
+      {
+        title: { es: 'El objetivo', en: 'The goal', eu: 'Helburua' },
+        desc: {
+          es: 'Decidimos contigo la única cosa que tiene que hacer quien llegue, y a quién le hablamos.',
+          en: 'We decide with you the one thing a visitor has to do, and who we are talking to.',
+          eu: 'Zurekin erabakitzen dugu iristen denak egin behar duen gauza bakarra, eta nori ari garen hizketan.',
+        },
+      },
+      {
+        title: { es: 'El texto', en: 'The copy', eu: 'Testua' },
+        desc: {
+          es: 'Escribimos el titular, la prueba y las respuestas antes de diseñar. El diseño sale del texto, no al revés.',
+          en: 'We write the headline, the proof and the answers before designing. The design comes from the copy, not the other way round.',
+          eu: 'Titularra, froga eta erantzunak diseinatu aurretik idazten ditugu. Diseinua testutik ateratzen da, ez alderantziz.',
+        },
+      },
+      {
+        title: { es: 'Diseño y montaje', en: 'Design and build', eu: 'Diseinua eta muntaketa' },
+        desc: {
+          es: 'La diseñamos con tu marca y la programamos ligera, pensada primero para el móvil.',
+          en: 'We design it with your brand and build it lightweight, mobile first.',
+          eu: 'Zure markarekin diseinatzen dugu eta arin programatzen dugu, lehenik mugikorrerako pentsatuta.',
+        },
+      },
+      {
+        title: { es: 'Medir y ajustar', en: 'Measure and adjust', eu: 'Neurtu eta doitu' },
+        desc: {
+          es: 'Con la campaña en marcha miramos los datos contigo y cambiamos lo que haga falta.',
+          en: 'With the campaign running we look at the data with you and change whatever is needed.',
+          eu: 'Kanpaina martxan dela, datuak zurekin begiratzen ditugu eta behar dena aldatzen dugu.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+  },
+};
+
 /** Páginas que aún usan la plantilla de tres tarjetas. */
 export type ServiceDetail = {
   slug: string;
@@ -1417,143 +2541,6 @@ export type ServiceDetail = {
 };
 
 export const serviceDetails: ServiceDetail[] = [
-  {
-    slug: 'branding',
-    intro: {
-      es: 'Antes de escribir una sola línea de código, definimos quién eres: el logo, los colores, la tipografía y el tono con el que hablas a tus clientes. Todo lo que viene después — la web, las redes, hasta las facturas — parte de aquí.',
-      en: "Before writing a single line of code, we define who you are: the logo, the colours, the type and the tone you use with your customers. Everything that comes after — the website, social media, even invoices — starts here.",
-      eu: 'Kode-lerro bakar bat idatzi aurretik, nor zaren definitzen dugu: logoa, koloreak, tipografia eta zure bezeroekin erabiltzen duzun tonua. Ondoren datorren guztia — weba, sare sozialak, fakturak ere — hemendik abiatzen da.',
-    },
-    bullets: [
-      {
-        title: { es: 'Logo y variantes', en: 'Logo and variants', eu: 'Logoa eta aldaerak' },
-        desc: {
-          es: 'Tu marca en positivo, en negativo y a una sola tinta, lista para cualquier soporte.',
-          en: 'Your mark in positive, negative and single-colour versions, ready for any medium.',
-          eu: 'Zure marka positiboan, negatiboan eta tinta bakarrean, edozein euskarritarako prest.',
-        },
-      },
-      {
-        title: {
-          es: 'Paleta y tipografía',
-          en: 'Colour palette and type',
-          eu: 'Paleta eta tipografia',
-        },
-        desc: {
-          es: 'Los colores y las fuentes que te van a representar en todas partes, no solo en la web.',
-          en: 'The colours and typefaces that represent you everywhere, not just on the website.',
-          eu: 'Nonahi ordezkatuko zaituzten koloreak eta letra-tipoak, ez soilik weban.',
-        },
-      },
-      {
-        title: { es: 'Mini guía de marca', en: 'Mini brand guide', eu: 'Marka-gida laburra' },
-        desc: {
-          es: 'Un documento corto con las reglas básicas, para que quien use tu marca no la desvirtúe.',
-          en: 'A short document with the basic rules, so anyone using your brand keeps it consistent.',
-          eu: 'Oinarrizko arauak biltzen dituen dokumentu labur bat, zure marka erabiltzen duenak desitxura ez dezan.',
-        },
-      },
-    ],
-    exampleNote: {
-      es: 'Cada marca se diseña a medida. Cuéntanos qué hace distinto a tu negocio y te proponemos por dónde empezar.',
-      en: "Every brand is custom-designed. Tell us what makes your business different and we'll suggest where to start.",
-      eu: 'Marka bakoitza neurrira diseinatzen da. Kontaiguzu zerk egiten duen zure negozioa desberdin eta nondik hasi proposatuko dizugu.',
-    },
-  },
-  {
-    slug: 'tiendas-online',
-    intro: {
-      es: 'Catálogo, carrito, pagos y gestión — todo conectado para que puedas vender desde el primer día, sin depender de nosotros para cada cambio de precio.',
-      en: 'Catalogue, cart, payments and management — all connected so you can start selling from day one, without depending on us for every price change.',
-      eu: 'Katalogoa, saskia, ordainketak eta kudeaketa — dena konektatuta lehen egunetik saltzeko, prezio-aldaketa bakoitzerako gure mende egon gabe.',
-    },
-    bullets: [
-      {
-        title: {
-          es: 'Catálogo y categorías',
-          en: 'Catalogue and categories',
-          eu: 'Katalogoa eta kategoriak',
-        },
-        desc: {
-          es: 'Organiza tus productos como tiene sentido para tus clientes, no para una plantilla.',
-          en: 'Organise your products the way your customers expect, not the way a template dictates.',
-          eu: 'Antolatu zure produktuak zure bezeroentzat zentzuzkoa den moduan, ez txantiloi batentzat.',
-        },
-      },
-      {
-        title: {
-          es: 'Pasarela de pago segura',
-          en: 'Secure payment gateway',
-          eu: 'Ordainketa-pasabide segurua',
-        },
-        desc: {
-          es: 'Cobros online con los proveedores habituales, sin que tengas que gestionar tarjetas tú mismo.',
-          en: "Online payments with standard providers, without you having to handle card data yourself.",
-          eu: 'Online kobrantzak ohiko hornitzaileekin, txartelak zuk zeuk kudeatu beharrik gabe.',
-        },
-      },
-      {
-        title: {
-          es: 'Panel de gestión propio',
-          en: 'Your own admin panel',
-          eu: 'Kudeaketa-panel propioa',
-        },
-        desc: {
-          es: 'Añade productos, cambia precios y stock tú mismo, sin escribirnos cada vez.',
-          en: 'Add products, change prices and stock yourself, without writing to us every time.',
-          eu: 'Gehitu produktuak, aldatu prezioak eta stocka zuk zeuk, aldiro guri idatzi gabe.',
-        },
-      },
-    ],
-    exampleNote: {
-      es: 'Cada web se diseña a medida. Cuéntanos tu negocio y te enseñamos por dónde iría.',
-      en: "Every website is custom-designed. Tell us about your business and we'll show you where it could go.",
-      eu: 'Web bakoitza neurrira diseinatzen da. Kontaiguzu zure negozioa eta nondik joan litekeen erakutsiko dizugu.',
-    },
-  },
-  {
-    slug: 'landing-pages',
-    intro: {
-      es: 'Una página, un objetivo. Ideal para campañas, lanzamientos o anuncios — lista en días, no en semanas.',
-      en: 'One page, one goal. Ideal for campaigns, launches or ads — ready in days, not weeks.',
-      eu: 'Orri bat, helburu bat. Kanpainetarako, aurkezpenetarako edo iragarkietarako ezin hobea — egun gutxitan prest, ez asteetan.',
-    },
-    bullets: [
-      {
-        title: { es: 'Un solo objetivo', en: 'A single goal', eu: 'Helburu bakarra' },
-        desc: {
-          es: 'Nada de menús ni enlaces de salida — todo empuja hacia la misma acción.',
-          en: 'No menus or exit links — everything pushes toward the same action.',
-          eu: 'Menurik eta irteera-estekarik ez — dena ekintza berera bultzatzen du.',
-        },
-      },
-      {
-        title: { es: 'Copy persuasivo', en: 'Persuasive copy', eu: 'Testu limurtzailea' },
-        desc: {
-          es: 'Texto escrito para convertir, no solo para informar.',
-          en: 'Copy written to convert, not just to inform.',
-          eu: 'Bihurtzeko idatzitako testua, ez soilik informatzeko.',
-        },
-      },
-      {
-        title: {
-          es: 'Medible desde el día uno',
-          en: 'Measurable from day one',
-          eu: 'Neurgarria lehen egunetik',
-        },
-        desc: {
-          es: 'Lista para conectar analítica y medir qué funciona de verdad.',
-          en: 'Ready to connect analytics and measure what actually works.',
-          eu: 'Analitika konektatzeko eta zerk funtzionatzen duen benetan neurtzeko prest.',
-        },
-      },
-    ],
-    exampleNote: {
-      es: 'Cada landing se diseña a medida. Cuéntanos qué quieres conseguir con ella y te proponemos por dónde empezar.',
-      en: "Every landing page is custom-designed. Tell us what you want it to achieve and we'll suggest where to start.",
-      eu: 'Landing orri bakoitza neurrira diseinatzen da. Kontaiguzu zer lortu nahi duzun harekin eta nondik hasi proposatuko dizugu.',
-    },
-  },
   {
     slug: 'ux-ui',
     intro: {

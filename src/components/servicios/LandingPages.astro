@@ -1,0 +1,880 @@
+---
+/**
+ * Cuerpo de la página «Landing pages».
+ *
+ * Concepto: una página, un objetivo. En el hero, una web de ejemplo cargada
+ * de menús y banners los va perdiendo con el scroll hasta quedarse con el
+ * titular y el botón. Después: la anatomía de una landing, la prueba A/B y el
+ * recorrido que se mide, del anuncio al formulario.
+ *
+ * Ninguna demo enseña cifras. Sin JavaScript (o con movimiento reducido)
+ * cada pieza se ve en su estado final.
+ */
+import LandingZone from './LandingZone.astro';
+import { SERVICE_PAGE, SVC_LANDING as C, type services } from '../../data/copy.ts';
+import { langOf, startPath, t } from '../../data/i18n.ts';
+
+interface Props {
+  service: (typeof services)[number];
+}
+
+const { service } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const example = t(SERVICE_PAGE.example, lang);
+/** Visitas que se reparten entre las dos versiones (decorativo). */
+const VISITS = Array.from({ length: 10 });
+---
+
+<section class="lp-hero" data-lp-hero>
+  <div class="sv-hero lp-hero__pin">
+    <div>
+      <span class="sv-kicker">{service.num} · {t(service.title, lang)}</span>
+      <h1 class="sv-h1">
+        <span>{t(C.hero.h1[0], lang)}</span>
+        <span>{t(C.hero.h1[1], lang)}</span>
+      </h1>
+      <p class="sv-lead">{t(C.hero.lead, lang)}</p>
+      <div class="sv-hero__cta">
+        <a href={startPath(lang)} class="btn btn--blue">{t(C.hero.cta, lang)}</a>
+      </div>
+      <p class="sv-hint">{t(C.hero.hint, lang)}</p>
+    </div>
+
+    <div class="lp-stage" data-lp-stage data-nosnippet role="group" aria-label={t(C.hero.demoLabel, lang)}>
+      <div class="lp-stage__pin">
+      <div class="lp-frame sv-glass">
+        <div class="lp-bar">
+          <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+          <b>{C.mock.name}</b>
+          <span class="sv-badge">{example}</span>
+        </div>
+        <div class="lp-canvas" data-lp-canvas>
+          <div class="lp-core" data-lp-core>
+            <small>{t(C.mock.tag, lang)}</small>
+            <strong>{t(C.mock.title, lang)}</strong>
+            <span class="lp-btn" data-lp-btn>{t(C.mock.button, lang)}</span>
+          </div>
+          {
+            C.mock.noise.map((n, i) => (
+              <span class:list={['lp-n', `lp-n--${i}`]} data-lp-noise aria-hidden="true">
+                {t(n, lang)}
+              </span>
+            ))
+          }
+        </div>
+      </div>
+      <p class="lp-count" data-lp-count data-some={t(C.hero.some, lang)} data-none={t(C.hero.none, lang)}>
+        {t(C.hero.none, lang)}
+      </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* Anatomía: la página de ejemplo, con el bloque que se está leyendo encendido. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.anatomy.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.anatomy.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.anatomy.intro, lang)}</p>
+  </div>
+
+  <div class="lp-an" data-lp-an>
+    <div class="lp-an__side" aria-hidden="true" data-nosnippet>
+      <div class="lp-page">
+        <span class="sv-badge lp-page__badge">{example}</span>
+        {
+          C.anatomy.items.map((_, i) => (
+            <div class="lp-zone" data-lp-zone>
+              <i class="lp-dot">{i + 1}</i>
+              <LandingZone part={i} />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <ol class="lp-an__list">
+      {
+        C.anatomy.items.map((it, i) => (
+          <li class="lp-an__item" data-lp-item>
+            <div class="lp-an__mini" aria-hidden="true" data-nosnippet>
+              <span class="sv-badge">{example}</span>
+              <LandingZone part={i} />
+            </div>
+            <h3>{t(it.title, lang)}</h3>
+            <p>{t(it.desc, lang)}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+{/* Versión A y B: se enseña el mecanismo, sin cifras. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.ab.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.ab.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.ab.intro, lang)}</p>
+  </div>
+
+  <div class="lp-ab sv-glass" data-lp-ab data-nosnippet>
+    <span class="sv-badge lp-ab__badge">{example}</span>
+    <div class="lp-flow" aria-hidden="true">
+      <b>{t(C.ab.visits, lang)}</b>
+      <div class="lp-flow__dots">{VISITS.map(() => <i />)}</div>
+    </div>
+    <div class="lp-ab__cards">
+      {
+        C.ab.versions.map((v, i) => (
+          <div class:list={['lp-ver', `lp-ver--${i}`]}>
+            <span class="lp-ver__label">{t(v.label, lang)}</span>
+            <strong>{t(v.title, lang)}</strong>
+            <span class="lp-ver__btn">{t(C.mock.button, lang)}</span>
+            <div class="lp-ver__meter">
+              <small>{t(C.ab.forms, lang)}</small>
+              <span class="lp-ver__bar"><i></i></span>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+    <p class="lp-ab__note">{t(C.ab.note, lang)}</p>
+  </div>
+
+  <ol class="sv-steps lp-ab__steps">
+    {
+      C.ab.steps.map((s) => (
+        <li class="sv-step">
+          <h3>{t(s.title, lang)}</h3>
+          <p>{t(s.desc, lang)}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+{/* Para qué se usa. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.uses.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.uses.h2, lang)}</h2>
+  </div>
+  <ul class="sv-cards sv-cards--2">
+    {
+      C.uses.items.map((u) => (
+        <li class="sv-card">
+          <h3>{t(u.title, lang)}</h3>
+          <p>{t(u.desc, lang)}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+{/* Cómo se mide: un camino con paradas que se ilumina al bajar. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.measure.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.measure.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.measure.intro, lang)}</p>
+  </div>
+
+  <ol class="lp-path" data-lp-path>
+    {
+      C.measure.stops.map((s) => (
+        <li class="lp-stop" data-lp-stop>
+          <h3>{t(s.title, lang)}</h3>
+          <p>{t(s.desc, lang)}</p>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="lp-path__note">{t(C.measure.note, lang)}</p>
+</section>
+
+{/* Proceso. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.process.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.process.h2, lang)}</h2>
+  </div>
+  <ol class="sv-steps">
+    {
+      C.process.items.map((s) => (
+        <li class="sv-step">
+          <h3>{t(s.title, lang)}</h3>
+          <p>{t(s.desc, lang)}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<script>
+  import { initLandingPages } from '../../scripts/servicios/landing-pages.ts';
+  initLandingPages();
+</script>
+
+<style>
+  /* ---------- Hero: quitar ruido ---------- */
+  .lp-frame {
+    overflow: hidden;
+    padding: 0;
+    border-radius: var(--r-md);
+  }
+  .lp-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--edge);
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .lp-bar i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22);
+  }
+  .lp-bar b {
+    margin-left: 8px;
+    font-size: 13px;
+    color: var(--grey-body);
+  }
+  .lp-bar .sv-badge {
+    margin-left: auto;
+  }
+  .lp-canvas {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: #fbf5ee;
+    color: #2b1d18;
+  }
+  .lp-core {
+    --k: 1;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    width: 76%;
+    text-align: center;
+    transform: scale(calc(0.8 + 0.2 * var(--k)));
+    opacity: calc(0.45 + 0.55 * var(--k));
+  }
+  .lp-core small {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #a2452f;
+  }
+  .lp-core strong {
+    font-size: clamp(24px, 3vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+  }
+  .lp-btn {
+    padding: 13px 26px;
+    border-radius: 999px;
+    background: #c8452b;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow:
+      0 0 0 6px rgba(200, 69, 43, 0.18),
+      0 0 44px 8px rgba(255, 147, 125, 0.75);
+    transition: box-shadow 0.5s;
+  }
+  .lp-stage.live .lp-btn:not(.on) {
+    box-shadow: none;
+  }
+  .lp-stage.live .lp-btn.on {
+    animation: lp-glow 2.2s ease-in-out infinite;
+  }
+  @keyframes lp-glow {
+    50% {
+      box-shadow:
+        0 0 0 10px rgba(200, 69, 43, 0.12),
+        0 0 60px 14px rgba(255, 147, 125, 0.95);
+    }
+  }
+  /* El ruido sólo existe mientras el script lo hace caer: sin él, la página
+     ya se ve limpia. */
+  .lp-n {
+    display: none;
+    position: absolute;
+    z-index: 2;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid #d9c8bc;
+    background: #fff;
+    color: #4a3930;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    will-change: transform;
+  }
+  .lp-stage.live .lp-n {
+    display: block;
+  }
+  /* Menú. */
+  .lp-n--0 { top: 4%; left: 3%; }
+  .lp-n--1 { top: 4%; left: 20%; }
+  .lp-n--2 { top: 4%; left: 37%; }
+  .lp-n--3 { top: 4%; left: 58%; }
+  .lp-n--4 { top: 4%; left: 74%; }
+  /* Banner de redes. */
+  .lp-n--5 {
+    top: 15%;
+    left: 3%;
+    right: 3%;
+    border-radius: 8px;
+    border: 0;
+    background: #2f4a7a;
+    color: #fff;
+    text-align: center;
+  }
+  /* Cajas laterales. */
+  .lp-n--6,
+  .lp-n--7 {
+    width: 25%;
+    height: 27%;
+    border-radius: 10px;
+    white-space: normal;
+    background:
+      repeating-linear-gradient(#e6d8cc 0 6px, transparent 6px 16px) 12px 40px / calc(100% - 24px) 60% no-repeat,
+      #fff;
+  }
+  .lp-n--6 { top: 27%; left: 3%; }
+  .lp-n--7 { top: 30%; right: 3%; }
+  /* Ventana emergente, encima del titular. */
+  .lp-n--8 {
+    z-index: 3;
+    top: 36%;
+    left: 24%;
+    right: 24%;
+    padding: 18px 14px 30px;
+    border-radius: 12px;
+    border: 0;
+    background: #fff7c9;
+    color: #4a3a00;
+    font-size: 14px;
+    text-align: center;
+    white-space: normal;
+    box-shadow: 0 16px 40px rgba(40, 20, 10, 0.35);
+  }
+  .lp-n--8::after {
+    content: '×';
+    position: absolute;
+    top: 4px;
+    right: 10px;
+    font-size: 16px;
+  }
+  .lp-n--9 { bottom: 16%; left: 3%; }
+  .lp-n--10 { bottom: 16%; right: 3%; }
+  .lp-n--11 {
+    bottom: 3%;
+    left: 3%;
+    right: 3%;
+    border-radius: 8px;
+    border: 0;
+    background: #2b1d18;
+    color: #fff;
+    text-align: center;
+  }
+  .lp-count {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--svc-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 900px) {
+    /* El hero se queda fijo mientras la página se va quedando limpia. */
+    .lp-hero.live {
+      height: 210vh;
+    }
+    .lp-hero.live .lp-hero__pin {
+      position: sticky;
+      top: var(--nav-h);
+      min-height: calc(100vh - var(--nav-h) - 40px);
+    }
+  }
+  @media (max-width: 899px) {
+    /* En vertical la página de ejemplo es alta, como en un móvil, y el ruido
+       se reparte en columna. La demo se queda fija bajo la cabecera mientras
+       se limpia. */
+    .lp-stage.live {
+      height: 165vh;
+    }
+    .lp-stage.live .lp-stage__pin {
+      position: sticky;
+      top: calc(var(--nav-h) + 12px);
+    }
+    .lp-canvas {
+      aspect-ratio: 4 / 5;
+    }
+    .lp-core {
+      width: 84%;
+    }
+    .lp-n {
+      font-size: 11px;
+      padding: 5px 10px;
+    }
+    .lp-n--0 { top: 3%; left: 4%; }
+    .lp-n--1 { top: 3%; left: 30%; }
+    .lp-n--2 { top: 3%; left: 60%; }
+    .lp-n--3 { top: 11%; left: 12%; }
+    .lp-n--4 { top: 11%; left: 52%; }
+    .lp-n--5 { top: 19%; left: 4%; right: 4%; }
+    .lp-n--6,
+    .lp-n--7 {
+      width: 40%;
+      height: 17%;
+    }
+    .lp-n--6 { top: 28%; left: 4%; }
+    .lp-n--7 { top: 28%; right: 4%; }
+    .lp-n--8 { top: 44%; left: 12%; right: 12%; }
+    .lp-n--9 { bottom: 13%; left: 4%; }
+    .lp-n--10 { bottom: 13%; right: 4%; }
+    .lp-n--11 { bottom: 3%; left: 4%; right: 4%; }
+  }
+
+  /* ---------- Anatomía ---------- */
+  .lp-an {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: start;
+  }
+  .lp-an__side {
+    position: sticky;
+    top: calc(var(--nav-h) + 3vh);
+  }
+  .lp-page {
+    position: relative;
+    max-width: 380px;
+    margin: 0 auto;
+    padding: 34px 20px 20px 44px;
+    display: grid;
+    gap: 10px;
+    border-radius: var(--r-md);
+    background: #fbf5ee;
+    box-shadow: 0 30px 80px -30px rgba(var(--svc-rgb), 0.6);
+  }
+  .lp-page__badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+  }
+  .lp-zone {
+    position: relative;
+    padding: 12px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    transition:
+      border-color 0.35s,
+      opacity 0.35s,
+      background 0.35s;
+  }
+  .lp-dot {
+    position: absolute;
+    left: -34px;
+    top: 12px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #c8452b;
+    color: #fff;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 800;
+    transition:
+      box-shadow 0.35s,
+      background 0.35s;
+  }
+  .lp-an.live .lp-zone:not(.on) {
+    opacity: 0.4;
+  }
+  .lp-an.live .lp-zone:not(.on) .lp-dot {
+    background: #b9a89c;
+  }
+  .lp-an.live .lp-zone.on {
+    border-color: #c8452b;
+    background: #fff;
+  }
+  .lp-an.live .lp-zone.on .lp-dot {
+    box-shadow: 0 0 0 6px rgba(200, 69, 43, 0.22);
+  }
+  .lp-an__list {
+    list-style: none;
+    counter-reset: lp-an;
+  }
+  .lp-an__item {
+    counter-increment: lp-an;
+    padding: 30px 0;
+    border-top: 1px solid var(--edge);
+    transition: opacity 0.4s;
+  }
+  .lp-an__item h3 {
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .lp-an__item h3::before {
+    content: counter(lp-an, decimal-leading-zero);
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--svc-accent);
+  }
+  .lp-an__item p {
+    margin-top: 10px;
+    color: var(--grey-body);
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  .lp-an__mini {
+    display: none;
+  }
+  .lp-an.live .lp-an__item:not(.on) {
+    opacity: 0.45;
+  }
+  @media (min-width: 900px) {
+    .lp-an__item {
+      padding: 9vh 0;
+    }
+  }
+  @media (max-width: 899px) {
+    /* En móvil no hay página fija: cada explicación lleva su bloque encima. */
+    .lp-an {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .lp-an__side {
+      display: none;
+    }
+    .lp-an__mini {
+      position: relative;
+      display: block;
+      margin-bottom: 20px;
+      padding: 36px 16px 16px;
+      border-radius: var(--r-md);
+      background: #fbf5ee;
+    }
+    .lp-an__mini .sv-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+    }
+    .lp-an.live .lp-an__item:not(.on) {
+      opacity: 1;
+    }
+  }
+
+  /* ---------- Versión A y B ---------- */
+  .lp-ab {
+    position: relative;
+    padding: clamp(20px, 4vw, 40px);
+  }
+  .lp-ab__badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+  }
+  .lp-flow {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .lp-flow b {
+    font-size: 14px;
+    color: var(--grey-body);
+  }
+  /* Visitas que caen desde el centro y se reparten: las impares a la versión
+     A y las pares a la B. */
+  .lp-flow__dots {
+    position: relative;
+    width: 100%;
+    height: 64px;
+  }
+  .lp-flow__dots i {
+    --dx: -1;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background: var(--svc-accent);
+    opacity: 0;
+    animation: lp-visit 3s linear infinite;
+  }
+  .lp-flow__dots i:nth-child(even) {
+    --dx: 1;
+    background: #ffd7a1;
+  }
+  .lp-flow__dots i:nth-child(2) { animation-delay: 0.3s; }
+  .lp-flow__dots i:nth-child(3) { animation-delay: 0.6s; }
+  .lp-flow__dots i:nth-child(4) { animation-delay: 0.9s; }
+  .lp-flow__dots i:nth-child(5) { animation-delay: 1.2s; }
+  .lp-flow__dots i:nth-child(6) { animation-delay: 1.5s; }
+  .lp-flow__dots i:nth-child(7) { animation-delay: 1.8s; }
+  .lp-flow__dots i:nth-child(8) { animation-delay: 2.1s; }
+  .lp-flow__dots i:nth-child(9) { animation-delay: 2.4s; }
+  .lp-flow__dots i:nth-child(10) { animation-delay: 2.7s; }
+  @keyframes lp-visit {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0);
+    }
+    15% {
+      opacity: 1;
+    }
+    45% {
+      transform: translate(0, 26px);
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(calc(var(--dx) * min(22vw, 250px)), 60px);
+    }
+  }
+  .lp-ab__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .lp-ver {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    gap: 12px;
+    padding: 20px;
+    border-radius: var(--r-md);
+    background: #fbf5ee;
+    color: #2b1d18;
+    border-top: 4px solid var(--svc-accent);
+  }
+  .lp-ver--1 {
+    border-top-color: #ffd7a1;
+  }
+  .lp-ver__label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #8a3a26;
+  }
+  .lp-ver strong {
+    font-size: clamp(19px, 2.2vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+  .lp-ver__btn {
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: #c8452b;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .lp-ver__meter {
+    width: 100%;
+    margin-top: 6px;
+    padding-top: 14px;
+    border-top: 1px solid #e2d3c7;
+  }
+  .lp-ver__meter small {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #5c4840;
+  }
+  .lp-ver__bar {
+    display: block;
+    height: 12px;
+    border-radius: 6px;
+    background: #e8dbd0;
+    overflow: hidden;
+  }
+  .lp-ver__bar i {
+    display: block;
+    width: 52%;
+    height: 100%;
+    border-radius: 6px;
+    background: #c8452b;
+    transform-origin: left;
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+  }
+  .lp-ver--1 .lp-ver__bar i {
+    width: 78%;
+  }
+  .lp-ab.live:not(.on) .lp-ver__bar i {
+    transform: scaleX(0);
+  }
+  .lp-ab__note {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--mute);
+    text-align: center;
+  }
+  .lp-ab__steps {
+    margin-top: 14px;
+  }
+  @media (max-width: 899px) {
+    /* En vertical las versiones van una debajo de otra y las visitas caen
+       rectas. */
+    .lp-ab__cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .lp-flow__dots {
+      height: 48px;
+    }
+    @keyframes lp-visit {
+      0% {
+        opacity: 0;
+        transform: translate(calc(var(--dx) * 14px), 0);
+      }
+      15%,
+      85% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(var(--dx) * 14px), 46px);
+      }
+    }
+  }
+
+  /* ---------- Cómo se mide ---------- */
+  .lp-path {
+    --p: 1;
+    position: relative;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .lp-path::before,
+  .lp-path::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+  }
+  .lp-path::before {
+    background: var(--edge);
+  }
+  .lp-path::after {
+    background: var(--svc-accent);
+    box-shadow: 0 0 14px rgba(var(--svc-rgb), 0.9);
+    transform-origin: left;
+    transform: scaleX(var(--p));
+  }
+  .lp-stop {
+    position: relative;
+    z-index: 1;
+    padding-top: 40px;
+    text-align: center;
+    transition: opacity 0.4s;
+  }
+  .lp-stop::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 22px;
+    height: 22px;
+    margin-left: -11px;
+    border-radius: 50%;
+    border: 2px solid var(--svc-accent);
+    background: var(--svc-accent);
+    box-shadow: 0 0 22px rgba(var(--svc-rgb), 0.8);
+    transition:
+      background 0.4s,
+      box-shadow 0.4s;
+  }
+  .lp-stop h3 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .lp-stop p {
+    margin-top: 8px;
+    color: var(--grey-body);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .lp-path.live .lp-stop:not(.on) {
+    opacity: 0.45;
+  }
+  .lp-path.live .lp-stop:not(.on)::before {
+    background: var(--bg);
+    box-shadow: none;
+  }
+  .lp-path__note {
+    margin-top: 28px;
+    max-width: 780px;
+    color: var(--mute);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  @media (max-width: 899px) {
+    /* En vertical el camino baja por la izquierda. */
+    .lp-path {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    .lp-path::before,
+    .lp-path::after {
+      top: 10px;
+      bottom: 40px;
+      left: 10px;
+      right: auto;
+      width: 2px;
+      height: auto;
+    }
+    .lp-path::after {
+      transform-origin: top;
+      transform: scaleY(var(--p));
+    }
+    .lp-stop {
+      padding: 0 0 28px 44px;
+      text-align: left;
+    }
+    .lp-stop::before {
+      left: 0;
+      margin-left: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lp-flow__dots i {
+      animation: none;
+      opacity: 1;
+      top: 26px;
+      left: calc(50% + var(--dx) * 60px);
+    }
+    .lp-flow__dots i:nth-child(n + 3) {
+      display: none;
+    }
+  }
+</style>

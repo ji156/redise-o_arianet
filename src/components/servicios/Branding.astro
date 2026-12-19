@@ -1,0 +1,1155 @@
+---
+/**
+ * Cuerpo de la página «Branding e identidad».
+ *
+ * Concepto: una marca que se construye delante de ti. Con el scroll, unas
+ * formas sueltas se juntan en el logo de una panadería ficticia, entra la
+ * tipografía y después el color; la paleta elegida recolorea toda la página.
+ *
+ * Sin JavaScript (o con movimiento reducido) cada pieza se ve en su estado
+ * final: el logo armado y en color, el kit desplegado y los dos tonos de voz.
+ */
+import BrandMark from './BrandMark.astro';
+import { SERVICE_PAGE, SVC_BRAND as C, type services } from '../../data/copy.ts';
+import { langOf, startPath, t } from '../../data/i18n.ts';
+
+interface Props {
+  service: (typeof services)[number];
+}
+
+const { service } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const example = t(SERVICE_PAGE.example, lang);
+
+/** Nombre de la marca de ejemplo: no se traduce. */
+const NAME = 'Olmo';
+const KIND = 'Panadería';
+const APPS = ['card', 'awning', 'insta', 'invoice', 'van'] as const;
+---
+
+<div class="br" data-br data-pal="0">
+  <section class="br-hero" data-br-hero>
+    <div class="sv-hero br-hero__pin">
+      <div>
+        <span class="sv-kicker">{service.num} · {t(service.title, lang)}</span>
+        <h1 class="sv-h1">
+          <span>{t(C.hero.h1[0], lang)}</span>
+          <span>{t(C.hero.h1[1], lang)}</span>
+        </h1>
+        <p class="sv-lead">{t(C.hero.lead, lang)}</p>
+        <div class="sv-hero__cta">
+          <a href={startPath(lang)} class="btn btn--blue">{t(SERVICE_PAGE.cta, lang)}</a>
+        </div>
+        <p class="sv-hint">{t(C.hero.hint, lang)}</p>
+      </div>
+
+      <div class="br-stage" data-br-stage data-nosnippet>
+        <div class="br-forge" role="img" aria-label={t(C.hero.demoLabel, lang)}>
+          <span class="sv-badge br-forge__badge">{example}</span>
+          {/* Cada pieza del símbolo empieza suelta y viaja a su sitio. */}
+          <svg class="br-forge__mark" viewBox="-40 -30 180 160" aria-hidden="true" focusable="false">
+            <circle class="br-pc br-pc--loaf" cx="50" cy="58" r="34"></circle>
+            <path class="br-pc br-pc--leaf" d="M50 24 C56 6 74 4 82 8 C83 22 70 34 50 24 Z"></path>
+            <path class="br-pc br-pc--cut" d="M34 62 L52 44"></path>
+            <path class="br-pc br-pc--cut" d="M44 72 L62 54"></path>
+            <path class="br-pc br-pc--cut" d="M55 80 L70 65"></path>
+          </svg>
+          <div class="br-forge__word" aria-hidden="true">
+            <b>{NAME}</b>
+            <small>{KIND}</small>
+          </div>
+        </div>
+
+        <ol class="br-stages" aria-hidden="true">
+          {C.hero.stages.map((s) => <li data-br-step>{t(s, lang)}</li>)}
+        </ol>
+
+        <div class="br-pal">
+          <span class="br-pal__label" id="br-pal">{t(C.palette.label, lang)}</span>
+          <div class="br-pal__list" role="group" aria-labelledby="br-pal" data-br-pal>
+            {
+              C.palette.names.map((n, i) => (
+                <button type="button" class:list={['br-sw', `br-sw--${i}`]} aria-pressed={i === 0 ? 'true' : 'false'}>
+                  <i aria-hidden="true" />
+                  <span>{t(n, lang)}</span>
+                </button>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Tu marca en todas partes: carrusel que pasa solo y se puede pausar. */}
+  <section class="sv-sec">
+    <div class="sv-head">
+      <span class="sv-kicker">{t(C.everywhere.kicker, lang)}</span>
+      <h2 class="sv-h2">{t(C.everywhere.h2, lang)}</h2>
+      <p class="sv-intro">{t(C.everywhere.intro, lang)}</p>
+    </div>
+
+    <div class="br-car" data-br-car data-nosnippet>
+      <ul class="br-car__track" data-br-track tabindex="0" role="group" aria-label={t(C.everywhere.group, lang)}>
+        {
+          APPS.map((app, i) => (
+            <li class="br-slide" data-br-slide>
+              <div class:list={['br-app', `br-app--${app}`]}>
+                <span class="sv-badge br-app__badge">{example}</span>
+
+                {app === 'card' && (
+                  <div class="br-card">
+                    <div class="br-card__mark"><BrandMark /></div>
+                    <b>{NAME}</b>
+                    <small>{KIND}</small>
+                    <i></i><i></i>
+                  </div>
+                )}
+
+                {app === 'awning' && (
+                  <div class="br-shop">
+                    <div class="br-shop__awning"></div>
+                    <div class="br-shop__sign">
+                      <span class="br-shop__mark"><BrandMark tone="neg" /></span>
+                      <b>{NAME}</b>
+                    </div>
+                    <div class="br-shop__front"><i></i><i></i></div>
+                  </div>
+                )}
+
+                {app === 'insta' && (
+                  <div class="br-ig">
+                    <div class="br-ig__top">
+                      <span class="br-ig__av"><BrandMark /></span>
+                      <div>
+                        <b>@panaderiaolmo</b>
+                        <small>{t(C.everywhere.tagline, lang)}</small>
+                      </div>
+                      <em>{t(C.everywhere.follow, lang)}</em>
+                    </div>
+                    <div class="br-ig__grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  </div>
+                )}
+
+                {app === 'invoice' && (
+                  <div class="br-inv">
+                    <div class="br-inv__head">
+                      <span class="br-inv__mark"><BrandMark /></span>
+                      <b>{t(C.everywhere.invoice, lang)}</b>
+                    </div>
+                    <i></i><i></i><i></i><i></i>
+                    <span class="br-inv__total"></span>
+                  </div>
+                )}
+
+                {app === 'van' && (
+                  <div class="br-van">
+                    <svg viewBox="0 0 240 120" aria-hidden="true" focusable="false">
+                      <path class="br-van__body" d="M8 30 Q8 18 20 18 H150 Q160 18 166 26 L190 56 H214 Q230 56 230 72 V90 Q230 96 224 96 H8 Z" />
+                      <path class="br-van__glass" d="M156 30 H162 L182 56 H156 Z" />
+                      <circle class="br-van__wheel" cx="58" cy="98" r="15" />
+                      <circle class="br-van__wheel" cx="188" cy="98" r="15" />
+                      <circle class="br-van__hub" cx="58" cy="98" r="6" />
+                      <circle class="br-van__hub" cx="188" cy="98" r="6" />
+                    </svg>
+                    <div class="br-van__logo">
+                      <span><BrandMark tone="neg" /></span>
+                      <b>{NAME}</b>
+                    </div>
+                  </div>
+                )}
+              </div>
+              <span class="br-slide__cap">{t(C.everywhere.items[i], lang)}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="br-car__ctl" data-br-ctl>
+        <button type="button" class="br-ctl" data-br-prev aria-label={t(C.everywhere.prev, lang)}>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+        </button>
+        <button
+          type="button"
+          class="br-ctl br-ctl--txt"
+          data-br-pause
+          data-pause={t(C.everywhere.pause, lang)}
+          data-play={t(C.everywhere.play, lang)}
+        >
+          {t(C.everywhere.pause, lang)}
+        </button>
+        <button type="button" class="br-ctl" data-br-next aria-label={t(C.everywhere.next, lang)}>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  {/* El tono de voz: el mismo aviso en dos tonos. */}
+  <section class="sv-sec br-tone">
+    <div class="sv-head">
+      <span class="sv-kicker">{t(C.tone.kicker, lang)}</span>
+      <h2 class="sv-h2">{t(C.tone.h2, lang)}</h2>
+      <p class="sv-intro">{t(C.tone.intro, lang)}</p>
+    </div>
+
+    <div class="br-tone__demo" data-br-tone data-nosnippet>
+      <div class="sv-seg" role="group" aria-label={t(C.tone.group, lang)}>
+        {
+          C.tone.options.map((o, i) => (
+            <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>
+              {t(o.name, lang)}
+            </button>
+          ))
+        }
+      </div>
+      <div class="br-note">
+        <span class="sv-badge br-note__badge">{example}</span>
+        <div class="br-note__head">
+          <span class="br-note__mark"><BrandMark /></span>
+          <small>{t(C.tone.context, lang)}</small>
+        </div>
+        {
+          C.tone.options.map((o, i) => (
+            <p class:list={['br-note__msg', `br-note__msg--${i}`]} data-br-msg>
+              <span class="br-note__tone">{t(o.name, lang)}</span>
+              {t(o.text, lang)}
+            </p>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* El kit que te llevas: las cuatro piezas, que se despliegan al llegar. */}
+  <section class="sv-sec">
+    <div class="sv-head">
+      <span class="sv-kicker">{t(C.kit.kicker, lang)}</span>
+      <h2 class="sv-h2">{t(C.kit.h2, lang)}</h2>
+      <p class="sv-intro">{t(C.kit.intro, lang)}</p>
+    </div>
+
+    <ul class="br-kit" data-br-kit>
+      {
+        C.kit.items.map((it, i) => (
+          <li class="br-kit__item">
+            <div class="br-kit__art" aria-hidden="true" data-nosnippet>
+              {i === 0 && (
+                <div class="br-vars">
+                  <span class="br-var br-var--pos"><BrandMark /><small>{t(C.kit.variants[0], lang)}</small></span>
+                  <span class="br-var br-var--neg"><BrandMark tone="neg" /><small>{t(C.kit.variants[1], lang)}</small></span>
+                  <span class="br-var br-var--mono"><BrandMark tone="mono" /><small>{t(C.kit.variants[2], lang)}</small></span>
+                </div>
+              )}
+              {i === 1 && <div class="br-chips"><i></i><i></i><i></i><i></i></div>}
+              {i === 2 && (
+                <div class="br-type">
+                  <b>Aa</b>
+                  <span>{t(C.kit.headline, lang)}</span>
+                  <em>Aa</em>
+                  <span>{t(C.kit.body, lang)}</span>
+                </div>
+              )}
+              {i === 3 && (
+                <div class="br-guide">
+                  <span class="br-guide__ok"><BrandMark /><small>{t(C.kit.yes, lang)}</small></span>
+                  <span class="br-guide__ko"><BrandMark /><small>{t(C.kit.no, lang)}</small></span>
+                </div>
+              )}
+            </div>
+            <h3>{t(it.title, lang)}</h3>
+            <p>{t(it.desc, lang)}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {/* Cuándo hace falta. */}
+  <section class="sv-sec">
+    <div class="sv-head">
+      <span class="sv-kicker">{t(C.when.kicker, lang)}</span>
+      <h2 class="sv-h2">{t(C.when.h2, lang)}</h2>
+    </div>
+    <ul class="sv-cards">
+      {
+        C.when.items.map((w) => (
+          <li class="sv-card">
+            <h3>{t(w.title, lang)}</h3>
+            <p>{t(w.desc, lang)}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {/* Proceso. */}
+  <section class="sv-sec">
+    <div class="sv-head">
+      <span class="sv-kicker">{t(C.process.kicker, lang)}</span>
+      <h2 class="sv-h2">{t(C.process.h2, lang)}</h2>
+    </div>
+    <ol class="sv-steps">
+      {
+        C.process.items.map((s) => (
+          <li class="sv-step">
+            <h3>{t(s.title, lang)}</h3>
+            <p>{t(s.desc, lang)}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</div>
+
+<script>
+  import { initBranding } from '../../scripts/servicios/branding.ts';
+  initBranding();
+</script>
+
+<style>
+  /* ---------- Paletas de la marca de ejemplo ----------
+     Cuatro colores por paleta: fondo, principal, secundario y tinta. El
+     script cambia `data-pal` y toda la página se recolorea. */
+  .br {
+    --bp: #f6ead8;
+    --b1: #c2552d;
+    --b2: #e2a33b;
+    --bk: #3a2418;
+  }
+  .br[data-pal='1'],
+  .br-sw--1 {
+    --bp: #fbf3d9;
+    --b1: #a9781a;
+    --b2: #6f8f4e;
+    --bk: #2e2a1a;
+  }
+  .br[data-pal='2'],
+  .br-sw--2 {
+    --bp: #eef2e2;
+    --b1: #3f6b3a;
+    --b2: #c9a227;
+    --bk: #1f2e1c;
+  }
+  .br[data-pal='3'],
+  .br-sw--3 {
+    --bp: #1d2233;
+    --b1: #f0b85a;
+    --b2: #9fb4e8;
+    --bk: #f4efe4;
+  }
+  .br[data-pal='4'],
+  .br-sw--4 {
+    --bp: #fbe9e6;
+    --b1: #b3404a;
+    --b2: #f0b27a;
+    --bk: #3b1d22;
+  }
+  .br-sw--0 {
+    --bp: #f6ead8;
+    --b1: #c2552d;
+    --b2: #e2a33b;
+    --bk: #3a2418;
+  }
+
+  /* ---------- Hero: el logo se arma ----------
+     `--p` (0 a 1) lo pone el script según el scroll. De él salen tres tramos:
+     `--a` junta las formas, `--b` trae la tipografía y `--c` el color. Sin
+     script vale 1: el logo terminado. */
+  .br-stage {
+    --p: 1;
+    --a: clamp(0, calc(var(--p) * 2.2), 1);
+    --b: clamp(0, calc((var(--p) - 0.45) * 4), 1);
+    --c: clamp(0, calc((var(--p) - 0.72) * 4), 1);
+    display: grid;
+    gap: 16px;
+  }
+  .br-forge {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 6px;
+    min-height: clamp(300px, 34vw, 420px);
+    padding: 28px 20px;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--edge);
+    background: color-mix(in srgb, var(--bp) calc(var(--c) * 100%), #0d0f18);
+    box-shadow: 0 30px 80px -40px rgba(var(--svc-rgb), 0.5);
+    overflow: hidden;
+    transition: background-color 0.4s;
+  }
+  .br-forge__badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+  }
+  .br-forge__mark {
+    width: min(64%, 250px);
+    overflow: visible;
+  }
+  .br-pc {
+    --dx: 0px;
+    --dy: 0px;
+    --rot: 0deg;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: translate(calc(var(--dx) * (1 - var(--a))), calc(var(--dy) * (1 - var(--a))))
+      rotate(calc(var(--rot) * (1 - var(--a))));
+    fill: color-mix(in srgb, var(--fill) calc(var(--c) * 100%), transparent);
+    stroke: color-mix(in srgb, var(--line) calc(var(--c) * 100%), #e9ecff);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition:
+      fill 0.4s,
+      stroke 0.4s;
+  }
+  .br-pc--loaf {
+    --fill: var(--b1);
+    --line: var(--b1);
+    --dx: -52px;
+    --dy: 34px;
+  }
+  .br-pc--leaf {
+    --fill: var(--b2);
+    --line: var(--b2);
+    --dx: 62px;
+    --dy: -8px;
+    --rot: 150deg;
+  }
+  .br-pc--cut {
+    --fill: transparent;
+    --line: var(--bp);
+    stroke-width: 6;
+    --dx: 70px;
+    --dy: 46px;
+    --rot: 100deg;
+  }
+  .br-pc--cut:nth-of-type(3) {
+    --dx: -74px;
+    --dy: -70px;
+    --rot: -140deg;
+  }
+  .br-pc--cut:nth-of-type(4) {
+    --dx: 26px;
+    --dy: -84px;
+    --rot: 220deg;
+  }
+  .br-forge__word {
+    display: grid;
+    justify-items: center;
+    color: color-mix(in srgb, var(--bk) calc(var(--c) * 100%), #fff);
+    opacity: var(--b);
+    transform: translateY(calc((1 - var(--b)) * 18px));
+    transition: color 0.4s;
+  }
+  .br-forge__word b {
+    font-size: clamp(44px, 6vw, 76px);
+    line-height: 1;
+    font-weight: calc(300 + var(--b) * 600);
+    letter-spacing: calc((1 - var(--b)) * 0.45em - 0.045em);
+  }
+  .br-forge__word small {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: calc(0.34em + (1 - var(--b)) * 0.5em);
+    /* El espaciado deja un hueco tras la última letra: se compensa. */
+    margin-right: -0.34em;
+  }
+  .br-stages {
+    list-style: none;
+    display: flex;
+    gap: 8px;
+  }
+  .br-stages li {
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--edge);
+    background: var(--glass);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mute);
+    transition:
+      color 0.3s,
+      border-color 0.3s;
+  }
+  .br-stages li.on {
+    color: var(--svc-accent);
+    border-color: rgba(var(--svc-rgb), 0.6);
+  }
+  .br-stage:not(.live) .br-stages {
+    display: none;
+  }
+  .br-pal {
+    display: grid;
+    gap: 10px;
+  }
+  .br-pal__label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--grey-body);
+  }
+  .br-pal__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .br-sw {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 6px 14px 6px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--edge);
+    background: var(--glass);
+    color: var(--grey-body);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      border-color 0.2s,
+      color 0.2s;
+  }
+  .br-sw i {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: conic-gradient(var(--b1) 0 40%, var(--b2) 40% 70%, var(--bp) 70% 100%);
+  }
+  .br-sw[aria-pressed='true'] {
+    border-color: var(--svc-accent);
+    color: #fff;
+  }
+
+  @media (min-width: 900px) {
+    /* El hero se queda fijo mientras el logo se arma. */
+    .br-hero.live {
+      height: 210vh;
+    }
+    .br-hero.live .br-hero__pin {
+      position: sticky;
+      top: var(--nav-h);
+      min-height: calc(100vh - var(--nav-h) - 40px);
+    }
+  }
+
+  /* ---------- Tu marca en todas partes ---------- */
+  .br-car__track {
+    position: relative;
+    list-style: none;
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 4px var(--gutter) 8px;
+    scroll-padding-left: var(--gutter);
+  }
+  .br-car__track::-webkit-scrollbar {
+    display: none;
+  }
+  .br-slide {
+    flex: none;
+    width: min(78vw, 340px);
+    scroll-snap-align: start;
+    display: grid;
+    gap: 12px;
+  }
+  .br-slide__cap {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--grey-body);
+  }
+  .br-app {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 250px;
+    padding: 22px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--edge);
+    background: radial-gradient(120% 90% at 50% 0%, rgba(var(--svc-rgb), 0.12), transparent 70%), var(--glass);
+    overflow: hidden;
+  }
+  .br-app__badge {
+    position: absolute;
+    z-index: 2;
+    top: 10px;
+    right: 10px;
+  }
+  .br-app b {
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+  .br-app i {
+    display: block;
+  }
+  /* Tarjeta */
+  .br-card {
+    display: grid;
+    justify-items: start;
+    align-content: center;
+    width: 220px;
+    height: 132px;
+    padding: 18px;
+    border-radius: 10px;
+    background: var(--bp);
+    color: var(--bk);
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+    transform: rotate(-4deg);
+    transition: background-color 0.4s;
+  }
+  .br-card__mark {
+    width: 34px;
+    margin-bottom: 6px;
+  }
+  .br-card b {
+    font-size: 22px;
+    line-height: 1;
+  }
+  .br-card small {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+  .br-card i {
+    width: 90px;
+    height: 4px;
+    margin-top: 8px;
+    border-radius: 2px;
+    background: var(--bk);
+    opacity: 0.3;
+  }
+  .br-card i:last-child {
+    width: 60px;
+    margin-top: 5px;
+  }
+  /* Toldo */
+  .br-shop {
+    width: 240px;
+    align-self: end;
+    margin-bottom: -22px;
+  }
+  .br-shop__awning {
+    height: 50px;
+    border-radius: 6px 6px 0 0;
+    background: repeating-linear-gradient(90deg, var(--b1) 0 24px, var(--bp) 24px 48px);
+    clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+    transition: background 0.4s;
+  }
+  .br-shop__sign {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 12px;
+    padding: 8px;
+    background: var(--bk);
+    color: var(--bp);
+  }
+  .br-shop__mark {
+    width: 26px;
+  }
+  .br-shop__sign b {
+    font-size: 20px;
+  }
+  .br-shop__front {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 10px;
+    height: 92px;
+    margin: 0 12px;
+    padding: 12px 12px 0;
+    background: #20222e;
+  }
+  .br-shop__front i {
+    border-radius: 4px 4px 0 0;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.06));
+  }
+  /* Perfil de Instagram */
+  .br-ig {
+    width: 100%;
+    max-width: 280px;
+    display: grid;
+    gap: 14px;
+  }
+  .br-ig__top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .br-ig__top > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .br-ig__av {
+    width: 54px;
+    height: 54px;
+    padding: 9px;
+    border-radius: 50%;
+    background: var(--bp);
+    box-shadow: 0 0 0 2px #0d0f18, 0 0 0 4px var(--b1);
+    flex: none;
+  }
+  .br-ig b {
+    display: block;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+  }
+  .br-ig small {
+    display: block;
+    font-size: 12px;
+    color: var(--mute);
+  }
+  .br-ig em {
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--b1);
+    color: var(--bp);
+    font-style: normal;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .br-ig__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+  .br-ig__grid i {
+    aspect-ratio: 1.5;
+    border-radius: 6px;
+    background: var(--b1);
+  }
+  .br-ig__grid i:nth-child(2n) {
+    background: var(--b2);
+  }
+  .br-ig__grid i:nth-child(3n) {
+    background: var(--bp);
+  }
+  /* Factura */
+  .br-inv {
+    display: grid;
+    align-content: start;
+    gap: 9px;
+    width: 190px;
+    height: 250px;
+    margin-bottom: -60px;
+    padding: 18px;
+    border-radius: 6px 6px 0 0;
+    background: #fff;
+    color: #1b1c22;
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+  }
+  .br-inv__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--b1);
+  }
+  .br-inv__mark {
+    width: 30px;
+  }
+  .br-inv b {
+    font-size: 15px;
+  }
+  .br-inv i {
+    height: 5px;
+    border-radius: 3px;
+    background: #d6d8e0;
+  }
+  .br-inv i:nth-of-type(2n) {
+    width: 70%;
+  }
+  .br-inv__total {
+    justify-self: end;
+    width: 64px;
+    height: 12px;
+    margin-top: 6px;
+    border-radius: 3px;
+    background: var(--b1);
+  }
+  /* Furgoneta */
+  .br-van {
+    position: relative;
+    width: 100%;
+    max-width: 290px;
+  }
+  .br-van svg {
+    display: block;
+    width: 100%;
+  }
+  .br-van__body {
+    fill: var(--bp);
+    transition: fill 0.4s;
+  }
+  .br-van__glass {
+    fill: #252839;
+  }
+  .br-van__wheel {
+    fill: #0c0d14;
+    stroke: #3a3d4f;
+    stroke-width: 2;
+  }
+  .br-van__hub {
+    fill: #8a8fa6;
+  }
+  .br-van__logo {
+    position: absolute;
+    left: 10%;
+    top: 26%;
+    width: 46%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6%;
+    padding: 4% 3%;
+    border-radius: 6px;
+    background: var(--bk);
+    color: var(--bp);
+  }
+  .br-van__logo span {
+    width: 24%;
+  }
+  .br-van__logo b {
+    font-size: clamp(16px, 5.4vw, 22px);
+  }
+  .br-car__ctl {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .br-ctl {
+    display: inline-grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--edge);
+    background: var(--glass);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .br-ctl:hover {
+    border-color: var(--svc-accent);
+  }
+  .br-ctl svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .br-ctl--txt {
+    padding: 0 18px;
+  }
+  /* Sin script no hay nada que pausar: basta con deslizar. */
+  .br-car:not(.live) .br-car__ctl,
+  .br-ctl[hidden] {
+    display: none;
+  }
+
+  /* ---------- El tono de voz ---------- */
+  .br-tone {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+  }
+  .br-tone .sv-head {
+    margin-bottom: 0;
+  }
+  .br-tone__demo {
+    display: grid;
+    justify-items: start;
+    gap: 16px;
+  }
+  .br-tone__demo:not(.live) .sv-seg {
+    display: none;
+  }
+  .br-note {
+    position: relative;
+    width: 100%;
+    display: grid;
+    gap: 16px;
+    padding: clamp(22px, 3vw, 36px);
+    border-radius: var(--r-md);
+    background: var(--bp);
+    color: var(--bk);
+    box-shadow: 0 30px 70px -40px rgba(var(--svc-rgb), 0.7);
+    transition: background-color 0.4s;
+  }
+  .br-note__badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+  }
+  .br-note__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .br-note__mark {
+    width: 44px;
+  }
+  .br-note small {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+  .br-note__msg {
+    font-size: clamp(20px, 2.2vw, 27px);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+  .br-note__msg--0 {
+    font-weight: 800;
+  }
+  .br-note__msg--1 {
+    font-weight: 400;
+    font-style: italic;
+  }
+  .br-note__tone {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    font-style: normal;
+    letter-spacing: 0.04em;
+    color: var(--b1);
+  }
+  /* Con el selector en marcha se ve un tono cada vez. */
+  .br-tone__demo.live .br-note__msg[hidden] {
+    display: none;
+  }
+  .br-tone__demo.live .br-note__tone {
+    display: none;
+  }
+  .br-tone__demo.live .br-note__msg {
+    min-height: 5.2em;
+  }
+
+  /* ---------- El kit que te llevas ----------
+     `--k` (0 a 1) lo pone el script: a 0 las cuatro piezas están apiladas en
+     el centro, a 1 cada una en su sitio. */
+  .br-kit {
+    --k: 1;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .br-kit__item {
+    --kx: 0%;
+    --kr: 0deg;
+    padding: 18px;
+    border-radius: var(--r-md);
+    background: #10121c;
+    border: 1px solid var(--edge);
+    transform: translateX(calc(var(--kx) * (1 - var(--k)))) rotate(calc(var(--kr) * (1 - var(--k))));
+  }
+  .br-kit__item:nth-child(1) {
+    --kx: 156%;
+    --kr: -9deg;
+  }
+  .br-kit__item:nth-child(2) {
+    --kx: 52%;
+    --kr: -3deg;
+  }
+  .br-kit__item:nth-child(3) {
+    --kx: -52%;
+    --kr: 3deg;
+  }
+  .br-kit__item:nth-child(4) {
+    --kx: -156%;
+    --kr: 9deg;
+  }
+  .br-kit__item h3 {
+    margin-top: 16px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .br-kit__item p {
+    margin-top: 8px;
+    color: var(--mute);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .br-kit__art {
+    display: grid;
+    place-items: center;
+    height: 150px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    overflow: hidden;
+  }
+  .br-kit__art small {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--mute);
+  }
+  .br-vars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    width: 100%;
+    padding: 0 10px;
+  }
+  .br-var {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    text-align: center;
+  }
+  .br-var :global(svg) {
+    box-sizing: border-box;
+    max-width: 84px;
+    padding: 14%;
+    border-radius: 10px;
+    background: var(--bp);
+  }
+  .br-var--neg :global(svg) {
+    background: var(--bk);
+  }
+  .br-var--mono :global(svg) {
+    background: #fff;
+  }
+  .br-chips {
+    display: grid;
+    grid-template-columns: 2fr 1.4fr 1fr 1fr;
+    width: 84%;
+    height: 96px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .br-chips i {
+    background: var(--b1);
+    transition: background-color 0.4s;
+  }
+  .br-chips i:nth-child(2) {
+    background: var(--b2);
+  }
+  .br-chips i:nth-child(3) {
+    background: var(--bp);
+  }
+  .br-chips i:nth-child(4) {
+    background: var(--bk);
+  }
+  .br-type {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    gap: 2px 14px;
+    color: var(--bk);
+    background: var(--bp);
+    padding: 16px 20px;
+    border-radius: 12px;
+  }
+  .br-type b {
+    font-size: 46px;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .br-type em {
+    font-size: 30px;
+    font-weight: 300;
+    line-height: 1.2;
+  }
+  .br-type span {
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.75;
+  }
+  .br-guide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    justify-items: center;
+    width: 86%;
+  }
+  .br-guide span {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    width: min(100%, 92px);
+  }
+  .br-guide :global(svg) {
+    box-sizing: border-box;
+    padding: 18%;
+    border-radius: 8px;
+    background: var(--bp);
+  }
+  /* Lo que no: el logo estirado. */
+  .br-guide__ko :global(svg) {
+    padding: 6% 18%;
+    transform: scale(1, 0.72);
+  }
+  .br-guide__ok small {
+    color: #7ceaae;
+  }
+  .br-guide__ko small {
+    color: #ffa794;
+  }
+  .br-guide__ko::after {
+    content: '';
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    top: 38%;
+    height: 3px;
+    border-radius: 2px;
+    background: #ff6b55;
+    transform: rotate(-32deg);
+  }
+
+  @media (max-width: 1099px) {
+    .br-kit {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .br-kit__item:nth-child(odd) {
+      --kx: 52%;
+      --kr: -5deg;
+    }
+    .br-kit__item:nth-child(even) {
+      --kx: -52%;
+      --kr: 5deg;
+    }
+  }
+  @media (max-width: 899px) {
+    .br-forge {
+      min-height: 300px;
+    }
+    .br-tone {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 599px) {
+    /* En vertical las piezas del kit entran alternas desde los lados. */
+    .br-kit {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .br-kit__item:nth-child(odd) {
+      --kx: -18%;
+      --kr: -4deg;
+    }
+    .br-kit__item:nth-child(even) {
+      --kx: 18%;
+      --kr: 4deg;
+    }
+  }
+</style>

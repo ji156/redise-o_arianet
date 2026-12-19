@@ -1,0 +1,996 @@
+---
+/**
+ * Cuerpo de la página «Tiendas online».
+ *
+ * Concepto: seguir un pedido de principio a fin. El hero es una ficha de
+ * producto con su botón «Añadir»; después un recorrido horizontal fijado al
+ * scroll pasa por las cinco paradas del pedido, y un panel de gestión deja
+ * cambiar el precio y el stock y verlo en la tienda.
+ *
+ * Tienda, clienta y pedido son ficticios y van rotulados como «Ejemplo».
+ * Sin JavaScript (o con movimiento reducido) el recorrido es una lista
+ * vertical con todas las paradas a la vista.
+ */
+import ShopCard from './ShopCard.astro';
+import { SERVICE_PAGE, SVC_SHOP as C, type services } from '../../data/copy.ts';
+import { langOf, startPath, t } from '../../data/i18n.ts';
+import { money } from '../../scripts/servicios/money.ts';
+
+interface Props {
+  service: (typeof services)[number];
+}
+
+const { service } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const example = t(SERVICE_PAGE.example, lang);
+const P = C.product;
+const U = C.journey.ui;
+
+/** Gastos de envío del pedido de ejemplo. */
+const SHIPPING = 4.9;
+const price = money(P.price, lang);
+const total = money(P.price + SHIPPING, lang);
+---
+
+<section class="sv-hero">
+  <div>
+    <span class="sv-kicker">{service.num} · {t(service.title, lang)}</span>
+    <h1 class="sv-h1">
+      <span>{t(C.hero.h1[0], lang)}</span>
+      <span>{t(C.hero.h1[1], lang)}</span>
+    </h1>
+    <p class="sv-lead">{t(C.hero.lead, lang)}</p>
+    <div class="sv-hero__cta">
+      <a href={startPath(lang)} class="btn btn--blue">{t(C.hero.cta, lang)}</a>
+    </div>
+    <p class="sv-hint">{t(C.hero.hint, lang)}</p>
+  </div>
+
+  <div class="to-hero" data-to-hero data-nosnippet role="group" aria-label={t(C.hero.demoLabel, lang)}>
+    <ShopCard buy />
+  </div>
+</section>
+
+{/* El recorrido del pedido: cinco paradas, en horizontal y fijado al scroll. */}
+<section class="sv-sec to-jr" data-to-jr>
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.journey.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.journey.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.journey.intro, lang)}</p>
+  </div>
+
+  <div class="to-jr__track" data-to-track>
+    <div class="to-jr__pin">
+      <div class="to-line" aria-hidden="true">
+        <i data-to-fill></i>
+        {C.journey.stops.map(() => <span class="to-line__dot" data-to-dot />)}
+        <span class="to-line__box" data-to-box>
+          <svg viewBox="0 0 24 24" width="20" height="20">
+            <path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5 12 12l8.5-4.5M12 12v9" />
+          </svg>
+        </span>
+      </div>
+
+      <ol class="to-rail" data-to-rail>
+        {
+          C.journey.stops.map((s, i) => (
+            <li class="to-stop" data-to-stop>
+              <div class="to-stop__txt">
+                <span class="to-stop__num">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{t(s.title, lang)}</h3>
+                <p>{t(s.body, lang)}</p>
+              </div>
+
+              <div class="to-ui" data-nosnippet>
+                <span class="sv-badge to-ui__badge">{example}</span>
+
+                {i === 0 && (
+                  <div class="to-cart">
+                    <b class="to-ui__title">{t(P.basket, lang)}</b>
+                    <div class="to-item">
+                      <span class="to-item__pic" aria-hidden="true" />
+                      <span>
+                        <b>{t(P.name, lang)}</b>
+                        <small>{t(U.qty, lang)}</small>
+                      </span>
+                      <span>{price}</span>
+                    </div>
+                    <div class="to-sum">
+                      <span>
+                        {t(U.shipping, lang)}
+                        <small>{t(U.shippingWhen, lang)}</small>
+                      </span>
+                      <span>{money(SHIPPING, lang)}</span>
+                    </div>
+                    <div class="to-sum to-sum--total">
+                      <span>{t(U.total, lang)}</span>
+                      <span>{total}</span>
+                    </div>
+                    <span class="to-btn">{t(U.pay, lang)}</span>
+                  </div>
+                )}
+
+                {i === 1 && (
+                  <div class="to-pay">
+                    <b class="to-ui__title">{t(U.secure, lang)}</b>
+                    <div class="to-pay__methods">
+                      {C.pay.methods.map((m, n) => (
+                        <span class:list={[n === 1 && 'on']}>{t(m.label, lang)}</span>
+                      ))}
+                    </div>
+                    <div class="to-sum to-sum--total">
+                      <span>{t(U.total, lang)}</span>
+                      <span>{total}</span>
+                    </div>
+                    <span class="to-ok">
+                      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                      </svg>
+                      {t(U.paid, lang)}
+                    </span>
+                  </div>
+                )}
+
+                {i === 2 && (
+                  <div class="to-mail">
+                    <div class="to-mail__head">
+                      <span class="to-mail__av" aria-hidden="true">AM</span>
+                      <span>
+                        <b>{P.shop}</b>
+                        <small>{t(U.order, lang)}</small>
+                      </span>
+                    </div>
+                    <b class="to-mail__subj">{t(U.mailSubject, lang)}</b>
+                    <p>{t(U.mailBody, lang)}</p>
+                    <div class="to-item">
+                      <span class="to-item__pic" aria-hidden="true" />
+                      <span>
+                        <b>{t(P.name, lang)}</b>
+                        <small>{t(U.qty, lang)}</small>
+                      </span>
+                      <span>{total}</span>
+                    </div>
+                    <span class="to-chip">{t(U.invoice, lang)}</span>
+                  </div>
+                )}
+
+                {i === 3 && (
+                  <div class="to-panel">
+                    <b class="to-ui__title">{t(U.panel, lang)}</b>
+                    <div class="to-order">
+                      <em>{t(U.newOrder, lang)}</em>
+                      <span>
+                        <b>{t(U.order, lang)}</b>
+                        <small>
+                          {U.customer} · {U.city}
+                        </small>
+                      </span>
+                      <span>{total}</span>
+                    </div>
+                    <div class="to-stockrow">
+                      <span>
+                        {t(U.stock, lang)} · {t(P.name, lang)}
+                      </span>
+                      <span class="to-stock">
+                        <s>{P.stock}</s>
+                        <b>{P.stock - 1}</b>
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {i === 4 && (
+                  <div class="to-label">
+                    <div class="to-label__head">
+                      <b>{t(U.label, lang)}</b>
+                      <small>{t(U.order, lang)}</small>
+                    </div>
+                    <div class="to-label__to">
+                      <small>{t(U.to, lang)}</small>
+                      <b>{U.customer}</b>
+                      <span>{U.city}</span>
+                    </div>
+                    <span class="to-label__bars" aria-hidden="true" />
+                    <span class="to-chip">{t(U.pickup, lang)}</span>
+                  </div>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+{/* Tú mandas en tu tienda: el panel cambia la ficha. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.admin.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.admin.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.admin.intro, lang)}</p>
+  </div>
+
+  <div
+    class="to-adm"
+    data-to-adm
+    data-nosnippet
+    data-in={t(P.inStock, lang)}
+    data-low={t(P.low, lang)}
+    data-out={t(P.out, lang)}
+    data-saved={t(C.admin.saved, lang)}
+  >
+    <div class="to-adm__panel sv-glass">
+      <div class="to-adm__head">
+        <b>{t(C.admin.panelTitle, lang)}</b>
+        <span class="sv-badge">{example}</span>
+      </div>
+      <p class="to-adm__prod">{t(P.name, lang)}</p>
+
+      <div class="to-field">
+        <label for="to-price">{t(C.admin.price, lang)}</label>
+        <div class="to-stepper">
+          <button type="button" data-to-step="-0.5" data-for="to-price" aria-label={`${t(C.admin.less, lang)}: ${t(C.admin.price, lang)}`}>−</button>
+          <input id="to-price" type="number" inputmode="decimal" min="1" max="99" step="0.5" value={P.price} data-to-price />
+          <button type="button" data-to-step="0.5" data-for="to-price" aria-label={`${t(C.admin.more, lang)}: ${t(C.admin.price, lang)}`}>+</button>
+        </div>
+      </div>
+
+      <div class="to-field">
+        <label for="to-stock">{t(C.admin.stock, lang)}</label>
+        <div class="to-stepper">
+          <button type="button" data-to-step="-1" data-for="to-stock" aria-label={`${t(C.admin.less, lang)}: ${t(C.admin.stock, lang)}`}>−</button>
+          <input id="to-stock" type="number" inputmode="numeric" min="0" max="99" step="1" value={P.stock} data-to-stock />
+          <button type="button" data-to-step="1" data-for="to-stock" aria-label={`${t(C.admin.more, lang)}: ${t(C.admin.stock, lang)}`}>+</button>
+        </div>
+      </div>
+
+      <p class="to-adm__saved" role="status" data-to-saved></p>
+    </div>
+
+    <div class="to-adm__link" aria-hidden="true"></div>
+
+    <div class="to-adm__store">
+      <small>{t(C.admin.storeTitle, lang)}</small>
+      <ShopCard />
+    </div>
+  </div>
+</section>
+
+{/* Pagos y envíos. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.pay.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.pay.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.pay.intro, lang)}</p>
+  </div>
+
+  <ul class="to-methods">
+    {
+      C.pay.methods.map((m) => (
+        <li class="to-method">
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            {m.icon === 'card' && <path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h14A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17zM3.5 10h17M7 14.5h4" />}
+            {m.icon === 'phone' && <path d="M8 3.5h8a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 19V5A1.5 1.5 0 0 1 8 3.5zM10.5 17.5h3" />}
+            {m.icon === 'tap' && <path d="M8.5 8.5a5 5 0 0 1 0 7M12 6a8.5 8.5 0 0 1 0 12M15.5 3.5a12 12 0 0 1 0 17M5 11.900v.2" />}
+          </svg>
+          <b>{t(m.label, lang)}</b>
+          <span>{t(m.desc, lang)}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <ul class="sv-cards to-ship">
+    {
+      C.pay.ship.map((s) => (
+        <li class="sv-card">
+          <h3>{t(s.title, lang)}</h3>
+          <p>{t(s.desc, lang)}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+{/* Lo que no se ve: una lista que se va marcando al bajar. */}
+<section class="sv-sec to-hid">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.hidden.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.hidden.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.hidden.intro, lang)}</p>
+  </div>
+
+  <ul class="to-checks" data-to-checks>
+    {
+      C.hidden.items.map((it) => (
+        <li class="to-check" data-to-check>
+          <span class="to-check__box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18">
+              <path d="M5 12.5l4.5 4.5L19 7.5" />
+            </svg>
+          </span>
+          <div>
+            <h3>{t(it.title, lang)}</h3>
+            <p>{t(it.desc, lang)}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+{/* Cómo la montamos. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.steps.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.steps.h2, lang)}</h2>
+  </div>
+  <ol class="sv-steps">
+    {
+      C.steps.items.map((s) => (
+        <li class="sv-step">
+          <h3>{t(s.title, lang)}</h3>
+          <p>{t(s.desc, lang)}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<script>
+  import { initTiendasOnline } from '../../scripts/servicios/tiendas-online.ts';
+  initTiendasOnline();
+</script>
+
+<style>
+  /* ---------- Hero ---------- */
+  .to-hero {
+    max-width: 430px;
+    width: 100%;
+    justify-self: center;
+  }
+
+  /* ---------- Recorrido del pedido ----------
+     Por defecto, una lista vertical con una línea a la izquierda. */
+  .to-line {
+    display: none;
+  }
+  .to-rail {
+    list-style: none;
+    position: relative;
+    display: grid;
+    gap: 18px;
+    padding-left: 34px;
+  }
+  .to-rail::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: rgba(var(--svc-rgb), 0.3);
+  }
+  .to-stop {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(18px, 4vw, 44px);
+    align-items: center;
+    padding: clamp(18px, 3vw, 30px);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--edge);
+    background: rgba(255, 255, 255, 0.025);
+    transition:
+      opacity 0.45s,
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.45s;
+  }
+  .to-stop::before {
+    content: '';
+    position: absolute;
+    left: -31px;
+    top: 34px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--svc-accent);
+    box-shadow: 0 0 0 4px var(--bg), 0 0 16px rgba(var(--svc-rgb), 0.9);
+    transition:
+      background 0.4s,
+      box-shadow 0.4s;
+  }
+  .to-stop__num {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--svc-accent);
+  }
+  .to-stop h3 {
+    margin-top: 10px;
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .to-stop__txt p {
+    margin-top: 10px;
+    color: var(--grey-body);
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  /* Las cinco maquetas. */
+  .to-ui {
+    position: relative;
+    padding: 20px;
+    border-radius: var(--r-md);
+    background: #f4efe7;
+    color: #2b2420;
+    font-size: 14px;
+    min-height: 236px;
+    display: grid;
+    align-content: center;
+  }
+  .to-ui__badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+  }
+  .to-ui__title {
+    display: block;
+    margin-bottom: 12px;
+    padding-right: 76px;
+    font-size: 16px;
+  }
+  .to-ui small {
+    display: block;
+    color: #6b5d54;
+    font-size: 12px;
+  }
+  .to-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 12px;
+    background: #fff;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .to-item__pic {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background:
+      radial-gradient(circle at 50% 30%, #2f6e53 0 30%, transparent 31%),
+      radial-gradient(circle at 50% 62%, #e9e1d4 0 46%, transparent 47%), #e6dccd;
+  }
+  .to-sum {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 9px 2px 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .to-sum--total {
+    margin-top: 9px;
+    padding-top: 10px;
+    border-top: 1px solid #dcd2c4;
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .to-btn,
+  .to-ok {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 11px;
+    border-radius: 999px;
+    background: #1f6b47;
+    color: #fff;
+    font-weight: 700;
+  }
+  .to-ok {
+    background: #dcefe4;
+    color: #17563a;
+  }
+  .to-ok svg,
+  .to-check__box svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .to-pay__methods {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .to-pay__methods span {
+    padding: 10px 8px;
+    border-radius: 10px;
+    border: 1.5px solid #dcd2c4;
+    background: #fff;
+    font-weight: 700;
+    text-align: center;
+  }
+  .to-pay__methods .on {
+    border-color: #1f6b47;
+    box-shadow: inset 0 0 0 1px #1f6b47;
+  }
+  .to-mail__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 76px;
+  }
+  .to-mail__av {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #1f6b47;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    flex: none;
+  }
+  .to-mail__subj {
+    display: block;
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  .to-mail p {
+    margin: 6px 0 12px;
+    color: #4a3f38;
+    line-height: 1.45;
+  }
+  .to-chip {
+    justify-self: start;
+    display: inline-block;
+    margin-top: 12px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: #e6dccd;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .to-order {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 12px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: inset 3px 0 0 #1f6b47;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .to-order em {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #1f6b47;
+    color: #fff;
+    font-style: normal;
+    font-size: 11px;
+  }
+  .to-stockrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    background: #fff;
+  }
+  .to-stock {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .to-stock s {
+    color: #8a7b70;
+  }
+  .to-stock b {
+    padding: 2px 10px;
+    border-radius: 8px;
+    background: #dcefe4;
+    color: #17563a;
+    font-size: 18px;
+  }
+  .to-label {
+    display: grid;
+    gap: 10px;
+    padding: 14px;
+    border: 2px dashed #2b2420;
+    border-radius: 10px;
+    background: #fff;
+  }
+  .to-label__head {
+    padding-right: 70px;
+  }
+  .to-label__to {
+    display: grid;
+    padding: 10px 0;
+    border-top: 1px solid #dcd2c4;
+    border-bottom: 1px solid #dcd2c4;
+  }
+  .to-label__to b {
+    font-size: 18px;
+  }
+  .to-label__bars {
+    height: 44px;
+    background: repeating-linear-gradient(
+      90deg,
+      #2b2420 0 2px,
+      transparent 2px 5px,
+      #2b2420 5px 9px,
+      transparent 9px 11px,
+      #2b2420 11px 12px,
+      transparent 12px 16px
+    );
+  }
+  .to-label .to-chip {
+    margin-top: 0;
+  }
+
+  /* Con el script, en vertical: las paradas se encienden según se llega. */
+  .to-jr.live .to-stop:not(.on) {
+    opacity: 0.4;
+  }
+  .to-jr.live .to-stop:not(.on)::before {
+    background: #2a2f3d;
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+
+  @media (min-width: 900px) {
+    /* Escritorio: la sección se fija y las paradas pasan en horizontal. */
+    .to-jr.live .to-jr__track {
+      height: 430vh;
+    }
+    .to-jr.live .to-jr__pin {
+      position: sticky;
+      top: var(--nav-h);
+      height: calc(100vh - var(--nav-h));
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: center;
+      gap: clamp(20px, 4vh, 40px);
+      /* La fila es más ancha que la página: se recorta a los lados. */
+      overflow-x: clip;
+    }
+    .to-jr.live .to-line {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 36px;
+      margin: 0 18px;
+    }
+    .to-line::before,
+    .to-line i {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      margin-top: -1px;
+      background: rgba(var(--svc-rgb), 0.25);
+    }
+    .to-line i {
+      background: var(--svc-accent);
+      box-shadow: 0 0 12px rgba(var(--svc-rgb), 0.9);
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+    .to-line__dot {
+      position: relative;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #2a2f3d;
+      box-shadow: 0 0 0 4px var(--bg);
+      transition: background 0.3s;
+    }
+    .to-line__dot.on {
+      background: var(--svc-accent);
+    }
+    .to-line__box {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      margin: -18px 0 0 -18px;
+      border-radius: 10px;
+      background: var(--svc-accent);
+      box-shadow: 0 0 30px rgba(var(--svc-rgb), 0.8);
+    }
+    .to-line__box svg {
+      fill: none;
+      stroke: #05060a;
+      stroke-width: 1.8;
+      stroke-linejoin: round;
+    }
+    .to-jr.live .to-rail {
+      display: flex;
+      gap: 28px;
+      width: max-content;
+      padding-left: 0;
+      will-change: transform;
+    }
+    .to-jr.live .to-rail::before,
+    .to-jr.live .to-stop::before {
+      display: none;
+    }
+    .to-jr.live .to-stop {
+      flex: none;
+      width: min(74vw, 900px);
+      min-height: min(52vh, 420px);
+    }
+    .to-jr.live .to-stop:not(.on) {
+      opacity: 0.32;
+      transform: scale(0.96);
+    }
+    .to-jr.live .to-stop.on {
+      border-color: rgba(var(--svc-rgb), 0.5);
+    }
+  }
+
+  @media (max-width: 899px) {
+    .to-hero {
+      justify-self: start;
+    }
+    .to-rail {
+      padding-left: 26px;
+    }
+    .to-rail::before {
+      left: 6px;
+    }
+    .to-stop {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .to-stop::before {
+      left: -27px;
+    }
+  }
+
+  /* ---------- Tú mandas en tu tienda ---------- */
+  .to-adm {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 70px minmax(0, 1fr);
+    align-items: center;
+  }
+  .to-adm__panel {
+    padding: clamp(20px, 3vw, 30px);
+  }
+  .to-adm__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 17px;
+  }
+  .to-adm__prod {
+    margin-top: 6px;
+    color: var(--mute);
+    font-size: 15px;
+  }
+  .to-field {
+    margin-top: 22px;
+  }
+  .to-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--grey-body);
+  }
+  .to-stepper {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) 52px;
+    gap: 8px;
+  }
+  .to-stepper button,
+  .to-stepper input {
+    min-height: 52px;
+    border-radius: 14px;
+    border: 1px solid var(--edge);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--ink);
+    font: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .to-stepper button {
+    cursor: pointer;
+    color: var(--svc-accent);
+    transition:
+      background 0.2s,
+      border-color 0.2s;
+  }
+  .to-stepper button:hover {
+    background: rgba(var(--svc-rgb), 0.16);
+    border-color: rgba(var(--svc-rgb), 0.6);
+  }
+  .to-stepper input {
+    width: 100%;
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+  .to-stepper input::-webkit-inner-spin-button,
+  .to-stepper input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+  .to-adm__saved {
+    min-height: 22px;
+    margin-top: 16px;
+    color: var(--svc-accent);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  /* El cable entre el panel y la tienda: se enciende al guardar. */
+  .to-adm__link {
+    height: 2px;
+    background: rgba(var(--svc-rgb), 0.3);
+  }
+  .to-adm.sync .to-adm__link {
+    animation: to-sync 0.7s ease-out;
+  }
+  @keyframes to-sync {
+    30% {
+      background: var(--svc-accent);
+      box-shadow: 0 0 18px 2px rgba(var(--svc-rgb), 0.9);
+    }
+  }
+  .to-adm__store small {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--mute);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .to-adm__store {
+    max-width: 430px;
+    width: 100%;
+    justify-self: end;
+  }
+  @media (max-width: 899px) {
+    /* En vertical: panel arriba, cable hacia abajo y la ficha debajo. */
+    .to-adm {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .to-adm__link {
+      width: 2px;
+      height: 36px;
+      margin-left: 36px;
+    }
+    .to-adm__store {
+      justify-self: start;
+    }
+  }
+
+  /* ---------- Pagos y envíos ---------- */
+  .to-methods {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .to-method {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+    padding: 22px;
+    border-radius: var(--r-md);
+    border: 1px solid rgba(var(--svc-rgb), 0.3);
+    background: var(--glass);
+  }
+  .to-method svg {
+    margin-bottom: 10px;
+    fill: none;
+    stroke: var(--svc-accent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .to-method b {
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+  .to-method span {
+    color: var(--mute);
+    font-size: 14px;
+  }
+  .to-ship {
+    margin-top: 14px;
+  }
+  @media (max-width: 899px) {
+    .to-methods {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .to-method {
+      padding: 16px;
+    }
+  }
+
+  /* ---------- Lo que no se ve ---------- */
+  .to-checks {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(24px, 5vw, 64px);
+  }
+  .to-check {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    padding: 22px 0;
+    border-top: 1px solid var(--edge);
+  }
+  .to-check__box {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    border: 2px solid var(--svc-accent);
+    background: var(--svc-accent);
+    color: #05060a;
+    transition:
+      background 0.35s,
+      border-color 0.35s,
+      box-shadow 0.35s;
+  }
+  .to-check__box svg {
+    transition:
+      opacity 0.3s,
+      transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .to-check h3 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .to-check p {
+    margin-top: 6px;
+    color: var(--grey-body);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .to-check.on .to-check__box {
+    box-shadow: 0 0 22px rgba(var(--svc-rgb), 0.6);
+  }
+  .to-checks.live .to-check:not(.on) .to-check__box {
+    background: transparent;
+    border-color: var(--mute);
+  }
+  .to-checks.live .to-check:not(.on) svg {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  @media (max-width: 899px) {
+    .to-checks {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
