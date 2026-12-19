@@ -10,7 +10,7 @@
  * El marcado ya trae el estado final; `live` activa lo que depende del scroll.
  * Con movimiento reducido no se activa nada.
  */
-import { clamp, mobile, onFrame, passProgress, pinProgress, reading, rm, whenSeen } from './common.ts';
+import { clamp, mobile, onFrame, passProgress, pinProgress, reading, rm } from './common.ts';
 
 const all = <T extends HTMLElement = HTMLElement>(root: ParentNode, sel: string) =>
   Array.from(root.querySelectorAll<T>(sel));
@@ -94,13 +94,8 @@ export function initLandingPages(): void {
   if (rm) return;
   const h = document.querySelector<HTMLElement>('[data-lp-hero]');
   const an = document.querySelector<HTMLElement>('[data-lp-an]');
-  const ab = document.querySelector<HTMLElement>('[data-lp-ab]');
   const pt = document.querySelector<HTMLElement>('[data-lp-path]');
   if (h) hero(h);
   if (an) anatomy(an);
-  if (ab) {
-    ab.classList.add('live');
-    whenSeen(ab, () => ab.classList.add('on'), 0.7);
-  }
   if (pt) path(pt);
 }

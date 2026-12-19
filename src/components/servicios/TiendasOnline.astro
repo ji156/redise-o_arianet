@@ -115,7 +115,7 @@ const total = money(P.price + SHIPPING, lang);
                     <b class="to-ui__title">{t(U.secure, lang)}</b>
                     <div class="to-pay__methods">
                       {C.pay.methods.map((m, n) => (
-                        <span class:list={[n === 1 && 'on']}>{t(m.label, lang)}</span>
+                        <span class:list={[n === 1 && 'on']}>{t(m, lang)}</span>
                       ))}
                     </div>
                     <div class="to-sum to-sum--total">
@@ -264,22 +264,6 @@ const total = money(P.price + SHIPPING, lang);
     <h2 class="sv-h2">{t(C.pay.h2, lang)}</h2>
     <p class="sv-intro">{t(C.pay.intro, lang)}</p>
   </div>
-
-  <ul class="to-methods">
-    {
-      C.pay.methods.map((m) => (
-        <li class="to-method">
-          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-            {m.icon === 'card' && <path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h14A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17zM3.5 10h17M7 14.5h4" />}
-            {m.icon === 'phone' && <path d="M8 3.5h8a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 19V5A1.5 1.5 0 0 1 8 3.5zM10.5 17.5h3" />}
-            {m.icon === 'tap' && <path d="M8.5 8.5a5 5 0 0 1 0 7M12 6a8.5 8.5 0 0 1 0 12M15.5 3.5a12 12 0 0 1 0 17M5 11.900v.2" />}
-          </svg>
-          <b>{t(m.label, lang)}</b>
-          <span>{t(m.desc, lang)}</span>
-        </li>
-      ))
-    }
-  </ul>
 
   <ul class="sv-cards to-ship">
     {
@@ -890,47 +874,10 @@ const total = money(P.price + SHIPPING, lang);
   }
 
   /* ---------- Pagos y envíos ---------- */
-  .to-methods {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-  }
-  .to-method {
-    display: grid;
-    justify-items: start;
-    gap: 4px;
-    padding: 22px;
-    border-radius: var(--r-md);
-    border: 1px solid rgba(var(--svc-rgb), 0.3);
-    background: var(--glass);
-  }
-  .to-method svg {
-    margin-bottom: 10px;
-    fill: none;
-    stroke: var(--svc-accent);
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .to-method b {
-    font-size: 18px;
-    letter-spacing: -0.02em;
-  }
-  .to-method span {
-    color: var(--mute);
-    font-size: 14px;
-  }
   .to-ship {
     margin-top: 14px;
   }
   @media (max-width: 899px) {
-    .to-methods {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .to-method {
-      padding: 16px;
-    }
   }
 
   /* ---------- Lo que no se ve ---------- */

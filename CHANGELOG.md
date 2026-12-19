@@ -14,8 +14,12 @@ cambios se agrupan por fecha, a partir del historial de Git.
   «Ejemplo», en castellano, euskera e inglés.
 - «Branding e identidad», «Tiendas online» y «Landing pages» estrenan también
   página propia: una marca que se arma pieza a pieza, un pedido seguido de
-  principio a fin y una web a la que se le quita el ruido. Las otras cuatro
-  siguen con la plantilla anterior dentro del marco nuevo.
+  principio a fin y una web a la que se le quita el ruido.
+- «UX / UI de apps» y «Aplicaciones móviles» también: un mapa de pantallas
+  que se ordena, un prototipo que se puede tocar y un comparador de antes y
+  después; y un móvil en el que cae el icono y se abre la app, con las
+  diferencias entre iOS y Android. Quedan con la plantilla anterior «SEO» y
+  «Mantenimiento».
 - Títulos y descripciones de los nueve servicios, de ámbito nacional en los
   tres idiomas.
 

@@ -1,0 +1,1335 @@
+---
+/**
+ * Cuerpo de la página «UX / UI de apps».
+ *
+ * Concepto: del caos al flujo. En el hero, el mapa de pantallas de una app de
+ * ejemplo está enredado y se ordena con el scroll. Después: un prototipo que
+ * se puede tocar, un comparador de antes y después, un botón despiezado en
+ * su sistema de diseño y el proceso.
+ *
+ * Sin JavaScript cada pieza se ve entera: el mapa ya ordenado, las tres
+ * pantallas del prototipo una junto a otra y el antes y el después lado a
+ * lado. Con movimiento reducido el mapa se queda ordenado y lo que maneja el
+ * visitante (prototipo, comparador, tema) sigue funcionando.
+ */
+import { SERVICE_PAGE, SVC_UX as C, type services } from '../../data/copy.ts';
+import { langOf, startPath, t } from '../../data/i18n.ts';
+
+interface Props {
+  service: (typeof services)[number];
+}
+
+const { service } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const example = t(SERVICE_PAGE.example, lang);
+/** Horas libres de la pantalla de reserva. */
+const TIMES = ['18:00', '19:30', '21:00'];
+const P = C.proto;
+const detail = (h: string) => t(P.done.detail, lang).replace('{h}', h);
+const status = (n: number) => t(P.status, lang).replace('{n}', String(n));
+---
+
+<section class="ux-hero" data-ux-hero>
+  <div class="sv-hero ux-hero__pin">
+    <div>
+      <span class="sv-kicker">{service.num} · {t(service.title, lang)}</span>
+      <h1 class="sv-h1">
+        <span>{t(C.hero.h1[0], lang)}</span>
+        <span>{t(C.hero.h1[1], lang)}</span>
+      </h1>
+      <p class="sv-lead">{t(C.hero.lead, lang)}</p>
+      <div class="sv-hero__cta">
+        <a href={startPath(lang)} class="btn btn--blue">{t(SERVICE_PAGE.cta, lang)}</a>
+      </div>
+      <p class="sv-hint">{t(C.hero.hint, lang)}</p>
+    </div>
+
+    <div class="ux-stage" data-ux-stage data-nosnippet role="group" aria-label={t(C.hero.demoLabel, lang)}>
+      <div class="ux-stage__pin">
+        <div class="ux-map sv-glass">
+          <div class="ux-map__bar">
+            <b>{C.app}</b>
+            <span>{t(C.hero.mapTitle, lang)}</span>
+            <span class="sv-badge">{example}</span>
+          </div>
+          <div class="ux-board" data-ux-board>
+            <svg class="ux-wires" data-ux-wires aria-hidden="true" focusable="false">
+              <defs>
+                <marker
+                  id="ux-arrow"
+                  class="ux-arrow"
+                  markerUnits="userSpaceOnUse"
+                  markerWidth="12"
+                  markerHeight="12"
+                  refX="9"
+                  refY="6"
+                  orient="auto"
+                >
+                  <path d="M1 1 L10 6 L1 11 Z"></path>
+                </marker>
+              </defs>
+            </svg>
+            <ol class="ux-nodes">
+              {
+                C.hero.nodes.map((n, i) => (
+                  <li class="ux-node" data-ux-node>
+                    <i class="ux-node__n" aria-hidden="true">
+                      {i + 1}
+                    </i>
+                    <span class:list={['ux-node__scr', `ux-node__scr--${i}`]} aria-hidden="true">
+                      <b />
+                      <b />
+                      <b />
+                    </span>
+                    <span class="ux-node__t">{t(n, lang)}</span>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+        <p class="ux-state" data-ux-state data-before={t(C.hero.before, lang)} data-after={t(C.hero.after, lang)}>
+          {t(C.hero.after, lang)}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* Prototipo navegable: tres pantallas que se pueden tocar. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(P.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(P.h2, lang)}</h2>
+    <p class="sv-intro">{t(P.intro, lang)}</p>
+  </div>
+
+  <div class="ux-proto" data-ux-proto>
+    <div class="ux-phones" data-nosnippet role="group" aria-label={t(P.label, lang)}>
+      <span class="sv-badge ux-phones__badge">{example}</span>
+
+      <div class="ux-phone" data-ux-screen>
+        <div class="ux-phone__top"><b>{C.app}</b><small>{t(P.home.name, lang)}</small></div>
+        <h3 class="ux-phone__h" tabindex="-1">{t(P.home.hello, lang)}</h3>
+        <div class="ux-next">
+          <small>{t(P.home.next, lang)}</small>
+          <span data-ux-next data-empty={t(P.home.empty, lang)}>{t(P.home.empty, lang)}</span>
+        </div>
+        <button type="button" class="ux-app-btn" data-ux-go="1">{t(P.home.cta, lang)}</button>
+      </div>
+
+      <div class="ux-phone" data-ux-screen>
+        <div class="ux-phone__top"><b>{C.app}</b><small>{t(P.slots.name, lang)}</small></div>
+        <h3 class="ux-phone__h" tabindex="-1">{t(P.slots.title, lang)}</h3>
+        <p class="ux-phone__sub">{t(P.slots.day, lang)}</p>
+        <ul class="ux-slots">
+          {
+            TIMES.map((h) => (
+              <li>
+                <button type="button" class="ux-slot" data-ux-go="2" data-ux-hour={h} data-ux-detail={detail(h)}>
+                  <b>{h}</b>
+                  <small>{t(P.slots.free, lang)}</small>
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="ux-phone" data-ux-screen>
+        <div class="ux-phone__top"><b>{C.app}</b><small>{t(P.done.name, lang)}</small></div>
+        <span class="ux-ok" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+        </span>
+        <h3 class="ux-phone__h ux-phone__h--c" tabindex="-1">{t(P.done.title, lang)}</h3>
+        <p class="ux-phone__sub ux-phone__sub--c" data-ux-done>{detail(TIMES[1])}</p>
+        <button type="button" class="ux-app-btn ux-app-btn--ghost" data-ux-go="0">{t(P.done.back, lang)}</button>
+      </div>
+    </div>
+
+    <div class="ux-proto__side">
+      <p class="ux-status" data-ux-status role="status" data-s1={status(1)} data-s2={status(2)} data-s3={status(3)}>
+        {status(1)}
+      </p>
+      <ol class="ux-notes">
+        {
+          P.notes.map((n) => (
+            <li class="ux-note" data-ux-note>
+              <h3>{t(n.title, lang)}</h3>
+              <p>{t(n.desc, lang)}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="ux-proto__after">{t(P.after, lang)}</p>
+    </div>
+  </div>
+</section>
+
+{/* Antes y después: barra arrastrable entre la pantalla saturada y la nueva. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.compare.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.compare.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.compare.intro, lang)}</p>
+  </div>
+
+  <div class="ux-cmp-wrap">
+    <div class="ux-cmp" data-ux-cmp data-nosnippet>
+      <div class="ux-pane ux-pane--after" aria-hidden="true">
+        <span class="ux-pane__tag">{t(C.compare.after, lang)}</span>
+        <div class="ux-new">
+          <div class="ux-new__top"><b>{C.app}</b><i></i></div>
+          <strong>{t(P.home.hello, lang)}</strong>
+          <span class="ux-new__btn">{t(P.home.cta, lang)}</span>
+          <div class="ux-new__card">
+            <small>{t(P.home.next, lang)}</small>
+            <b>{t(C.compare.fresh.booked, lang)}</b>
+          </div>
+          <div class="ux-new__links">{C.compare.fresh.links.map((l) => <span>{t(l, lang)}</span>)}</div>
+        </div>
+      </div>
+      <div class="ux-pane ux-pane--before" data-ux-before aria-hidden="true">
+        <span class="ux-pane__tag">{t(C.compare.before, lang)}</span>
+        <div class="ux-old">
+          <div class="ux-old__nav">{C.compare.old.nav.map((l) => <span>{t(l, lang)}</span>)}</div>
+          <div class="ux-old__banner">{t(C.compare.old.banner, lang)}</div>
+          <div class="ux-old__tiles">{C.compare.old.tiles.map((l) => <span>{t(l, lang)}</span>)}</div>
+          <div class="ux-old__update">{t(C.compare.old.update, lang)}</div>
+          <div class="ux-old__foot">{t(C.compare.old.foot, lang)}</div>
+        </div>
+      </div>
+      <input
+        class="ux-cmp__range"
+        data-ux-range
+        type="range"
+        min="0"
+        max="100"
+        step="1"
+        value="50"
+        aria-label={t(C.compare.range, lang)}
+      />
+      <span class="ux-cmp__handle" data-ux-handle aria-hidden="true"><i></i></span>
+      <span class="sv-badge ux-cmp__badge">{example}</span>
+    </div>
+
+    <ul class="ux-points">
+      {
+        C.compare.points.map((p) => (
+          <li>
+            <h3>{t(p.title, lang)}</h3>
+            <p>{t(p.desc, lang)}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+{/* Sistema de diseño: un botón despiezado, en claro y en oscuro. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.system.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.system.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.system.intro, lang)}</p>
+  </div>
+
+  <div class="ux-ds" data-ux-ds data-theme="dark" data-nosnippet>
+    <div class="ux-ds__top">
+      <span class="sv-badge">{example}</span>
+      <button type="button" class="ux-switch" role="switch" aria-checked="true" data-ux-theme>
+        <span class="ux-switch__track" aria-hidden="true"><i></i></span>
+        {t(C.system.dark, lang)}
+      </button>
+    </div>
+    <div class="ux-ds__grid">
+      <div class="ux-ds__main" aria-hidden="true">
+        <span class="ux-b">{t(P.home.cta, lang)}</span>
+      </div>
+      <ul class="ux-parts">
+        <li class="ux-part">
+          <h3>{t(C.system.colours.title, lang)}</h3>
+          <div class="ux-sw">
+            {
+              C.system.colours.names.map((n, i) => (
+                <span>
+                  <i class:list={['ux-sw__c', `ux-sw__c--${i}`]} aria-hidden="true" />
+                  {t(n, lang)}
+                </span>
+              ))
+            }
+          </div>
+        </li>
+        <li class="ux-part">
+          <h3>{t(C.system.type.title, lang)}</h3>
+          <p class="ux-aa" aria-hidden="true">Aa</p>
+          <small>{t(C.system.type.spec, lang)}</small>
+        </li>
+        <li class="ux-part">
+          <h3>{t(C.system.shape.title, lang)}</h3>
+          <span class="ux-shape" aria-hidden="true"><i></i></span>
+          <small>{t(C.system.shape.spec, lang)}</small>
+        </li>
+        <li class="ux-part">
+          <h3>{t(C.system.states.title, lang)}</h3>
+          <div class="ux-states">
+            {
+              C.system.states.names.map((n, i) => (
+                <span class:list={['ux-b', 'ux-b--sm', `ux-b--${i}`]}>{t(n, lang)}</span>
+              ))
+            }
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <p class="ux-ds__note">{t(C.system.note, lang)}</p>
+</section>
+
+{/* Proceso. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.process.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.process.h2, lang)}</h2>
+  </div>
+  <ol class="sv-steps">
+    {
+      C.process.items.map((s) => (
+        <li class="sv-step">
+          <h3>{t(s.title, lang)}</h3>
+          <p>{t(s.desc, lang)}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<script>
+  import { initUxUi } from '../../scripts/servicios/ux-ui.ts';
+  initUxUi();
+</script>
+
+<style>
+  /* ---------- Hero: el mapa de pantallas ---------- */
+  .ux-map {
+    overflow: hidden;
+  }
+  .ux-map__bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--edge);
+    font-size: 14px;
+    color: var(--mute);
+  }
+  .ux-map__bar b {
+    color: var(--ink);
+  }
+  .ux-map__bar .sv-badge {
+    margin-left: auto;
+  }
+  .ux-board {
+    position: relative;
+    padding: 22px 18px;
+    background:
+      radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1.5px) 0 0 / 22px 22px,
+      rgba(5, 6, 10, 0.35);
+  }
+  /* Sin script: las seis pantallas ya en orden, numeradas. */
+  .ux-nodes {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px 18px;
+  }
+  .ux-node {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 14px;
+    background: #12131f;
+    border: 1px solid rgba(var(--svc-rgb), 0.35);
+    box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.8);
+  }
+  .ux-node__n {
+    position: absolute;
+    top: -9px;
+    left: -9px;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--svc-accent);
+    color: #05060a;
+    font-size: 12px;
+    font-weight: 800;
+    font-style: normal;
+  }
+  .ux-node__scr {
+    display: grid;
+    align-content: start;
+    gap: 5px;
+    height: 46px;
+    padding: 7px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .ux-node__scr b {
+    height: 5px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.22);
+  }
+  .ux-node__scr b:nth-child(1) {
+    width: 55%;
+  }
+  .ux-node__scr b:nth-child(2) {
+    width: 85%;
+  }
+  .ux-node__scr b:nth-child(3) {
+    width: 40%;
+    height: 9px;
+    margin-top: 2px;
+    background: rgba(var(--svc-rgb), 0.75);
+  }
+  /* Cada miniatura, un poco distinta, para que no parezcan la misma pantalla. */
+  .ux-node__scr--1 b:nth-child(2),
+  .ux-node__scr--4 b:nth-child(2) {
+    width: 60%;
+  }
+  .ux-node__scr--2 b:nth-child(1),
+  .ux-node__scr--5 b:nth-child(1) {
+    width: 35%;
+  }
+  .ux-node__scr--3 b:nth-child(3),
+  .ux-node__scr--5 b:nth-child(3) {
+    width: 70%;
+  }
+  .ux-node__t {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .ux-wires {
+    display: none;
+  }
+  .ux-state {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--svc-accent);
+  }
+
+  /* Con script: las pantallas se colocan desde el script y las flechas se
+     dibujan entre ellas. */
+  .ux-board.live {
+    padding: 0;
+    aspect-ratio: 5 / 4;
+  }
+  .ux-board.live .ux-wires {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .ux-board.live .ux-nodes {
+    display: block;
+  }
+  .ux-board.live .ux-node {
+    position: absolute;
+    width: 23%;
+    margin: 0;
+    will-change: transform;
+  }
+  .ux-board.live .ux-node__n {
+    opacity: var(--k, 1);
+    transform: scale(calc(0.6 + 0.4 * var(--k, 1)));
+  }
+  .ux-board.live .ux-node {
+    border-color: rgba(var(--svc-rgb), calc(0.12 + 0.3 * var(--k, 1)));
+  }
+  .ux-wires :global(path) {
+    fill: none;
+    stroke-linecap: round;
+  }
+  .ux-wires :global(.ux-wire) {
+    stroke: var(--svc-accent);
+    stroke-width: 2;
+  }
+  .ux-wires :global(.ux-wire--noise) {
+    stroke: #8a8fa6;
+    stroke-width: 1.5;
+    stroke-dasharray: 5 6;
+  }
+  .ux-arrow path {
+    fill: var(--svc-accent);
+    stroke: none;
+  }
+
+  @media (min-width: 900px) {
+    /* El hero se queda fijo mientras el mapa se ordena. */
+    .ux-hero.live {
+      height: 200vh;
+    }
+    .ux-hero.live .ux-hero__pin {
+      position: sticky;
+      top: var(--nav-h);
+      min-height: calc(100vh - var(--nav-h) - 40px);
+    }
+  }
+  @media (max-width: 899px) {
+    /* En vertical el mapa es alto, en dos columnas, y se queda fijo bajo la
+       cabecera mientras se ordena. */
+    .ux-nodes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ux-stage.live {
+      height: 150vh;
+    }
+    .ux-stage.live .ux-stage__pin {
+      position: sticky;
+      top: calc(var(--nav-h) + 10px);
+    }
+    .ux-board.live {
+      aspect-ratio: 4 / 5;
+    }
+    .ux-board.live .ux-node {
+      width: 36%;
+    }
+    .ux-state {
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 899px) and (max-height: 700px) {
+    .ux-board.live {
+      aspect-ratio: 1 / 1;
+    }
+    .ux-board.live .ux-node__scr {
+      height: 30px;
+    }
+  }
+
+  /* ---------- Prototipo ---------- */
+  .ux-proto {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 64px);
+    align-items: center;
+  }
+  /* Sin script: las tres pantallas, una junto a otra. */
+  .ux-phones {
+    position: relative;
+    display: flex;
+    gap: 14px;
+    padding: 34px 4px 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .ux-phones__badge {
+    position: absolute;
+    top: 0;
+    left: 4px;
+  }
+  .ux-phone {
+    --app: #0f7a5f;
+    --app-ink: #14201b;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: min(250px, 72vw);
+    min-height: 420px;
+    padding: 18px 18px 22px;
+    border-radius: 34px;
+    background: #f4f7f3;
+    color: var(--app-ink);
+    border: 6px solid #1b1d2a;
+    box-shadow:
+      0 30px 70px -30px rgba(var(--svc-rgb), 0.55),
+      0 0 0 1px rgba(255, 255, 255, 0.12);
+    scroll-snap-align: center;
+  }
+  .ux-phone[hidden] {
+    display: none;
+  }
+  .ux-phone__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(20, 32, 27, 0.12);
+    font-size: 13px;
+  }
+  .ux-phone__top small {
+    font-size: 12px;
+    color: #4c5a54;
+  }
+  .ux-phone__h {
+    margin-top: 10px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    outline: none;
+  }
+  .ux-phone__h--c,
+  .ux-phone__sub--c {
+    text-align: center;
+  }
+  .ux-phone__h--c {
+    margin-top: 0;
+  }
+  .ux-phone__sub {
+    font-size: 14px;
+    color: #4c5a54;
+  }
+  .ux-next {
+    display: grid;
+    gap: 4px;
+    padding: 14px;
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid rgba(20, 32, 27, 0.1);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .ux-next small {
+    font-size: 12px;
+    font-weight: 500;
+    color: #4c5a54;
+  }
+  .ux-app-btn {
+    margin-top: auto;
+    min-height: 52px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--app);
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .ux-app-btn--ghost {
+    background: transparent;
+    color: var(--app);
+    box-shadow: inset 0 0 0 2px var(--app);
+  }
+  .ux-app-btn:active,
+  .ux-slot:active {
+    transform: scale(0.97);
+  }
+  .ux-app-btn:focus-visible,
+  .ux-slot:focus-visible {
+    outline: 3px solid #14201b;
+    outline-offset: 3px;
+  }
+  .ux-slots {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .ux-slot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    min-height: 54px;
+    padding: 0 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(20, 32, 27, 0.14);
+    background: #fff;
+    color: var(--app-ink);
+    font: inherit;
+    cursor: pointer;
+    transition:
+      transform 0.15s,
+      border-color 0.15s;
+  }
+  .ux-slot:hover {
+    border-color: var(--app);
+  }
+  .ux-slot b {
+    font-size: 18px;
+    font-variant-numeric: tabular-nums;
+  }
+  .ux-slot small {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(15, 122, 95, 0.12);
+    color: #0b5c48;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .ux-ok {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: 34px auto 6px;
+    border-radius: 50%;
+    background: var(--app);
+  }
+  .ux-ok svg {
+    width: 32px;
+    height: 32px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ux-status {
+    display: none;
+    width: fit-content;
+    margin-bottom: 18px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(var(--svc-rgb), 0.5);
+    background: rgba(var(--svc-rgb), 0.12);
+    color: var(--svc-accent);
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .ux-notes {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    counter-reset: ux-note;
+  }
+  .ux-note {
+    counter-increment: ux-note;
+    position: relative;
+    padding: 16px 18px 16px 56px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--edge);
+    background: var(--glass);
+    transition:
+      border-color 0.25s,
+      background 0.25s;
+  }
+  .ux-note::before {
+    content: counter(ux-note);
+    position: absolute;
+    left: 18px;
+    top: 16px;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid rgba(var(--svc-rgb), 0.6);
+    color: var(--svc-accent);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .ux-note h3 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .ux-note p {
+    margin-top: 4px;
+    color: var(--mute);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .ux-proto__after {
+    margin-top: 20px;
+    color: var(--grey-body);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  /* Con script: un solo móvil, con la pantalla en la que se está. */
+  .ux-proto.live .ux-phones {
+    justify-content: center;
+    overflow: visible;
+    padding-top: 0;
+  }
+  .ux-proto.live .ux-phones__badge {
+    left: 50%;
+    top: -12px;
+    transform: translateX(-50%);
+    z-index: 1;
+  }
+  .ux-proto.live .ux-phone {
+    width: min(270px, 78vw);
+    min-height: 460px;
+  }
+  .ux-proto.live .ux-status {
+    display: block;
+  }
+  .ux-proto.live .ux-note.on {
+    border-color: rgba(var(--svc-rgb), 0.6);
+    background: rgba(var(--svc-rgb), 0.09);
+  }
+  .ux-proto.live .ux-note.on::before {
+    background: var(--svc-accent);
+    color: #05060a;
+  }
+  .ux-phone.in {
+    animation: ux-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @keyframes ux-in {
+    from {
+      opacity: 0;
+      transform: translateX(26px);
+    }
+  }
+
+  /* ---------- Antes y después ---------- */
+  .ux-cmp-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 64px);
+    align-items: center;
+  }
+  /* Sin script: las dos pantallas, lado a lado. */
+  .ux-cmp {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    container-type: inline-size;
+  }
+  .ux-pane {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--r-md);
+    font-size: clamp(8px, 2.5cqw, 13px);
+  }
+  .ux-pane__tag {
+    position: absolute;
+    z-index: 2;
+    bottom: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(5, 6, 10, 0.8);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .ux-pane--before .ux-pane__tag {
+    left: 12px;
+  }
+  .ux-pane--after .ux-pane__tag {
+    right: 12px;
+  }
+  .ux-cmp__range,
+  .ux-cmp__handle {
+    display: none;
+  }
+  .ux-cmp__badge {
+    position: absolute;
+    z-index: 4;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* La pantalla de antes: todo pide atención a la vez. */
+  .ux-old {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7em;
+    height: 100%;
+    padding: 3.6em 1em 3.4em;
+    background: #e9e4d6;
+    color: #23201a;
+  }
+  .ux-old__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3em 0.9em;
+    font-size: 0.85em;
+    text-decoration: underline;
+    color: #1a3fb0;
+  }
+  .ux-old__banner {
+    padding: 0.7em;
+    background: #ffd21f;
+    color: #7a1010;
+    font-weight: 800;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 0.95em;
+  }
+  .ux-old__tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5em;
+    flex: 1;
+  }
+  .ux-old__tiles span {
+    display: grid;
+    place-items: center;
+    padding: 0.3em;
+    border-radius: 0.3em;
+    background: #2f6fd6;
+    color: #fff;
+    font-size: 0.8em;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+  .ux-old__tiles span:nth-child(3n + 2) {
+    background: #c7392f;
+  }
+  .ux-old__tiles span:nth-child(4n + 3) {
+    background: #2f8f4a;
+  }
+  .ux-old__tiles span:nth-child(5) {
+    background: #7b3fc4;
+  }
+  .ux-old__update {
+    padding: 0.6em;
+    border: 0.15em dashed #c7392f;
+    background: #fff;
+    color: #9a1c14;
+    font-weight: 700;
+    text-align: center;
+  }
+  .ux-old__foot {
+    font-size: 0.75em;
+    color: #55503f;
+    text-align: center;
+  }
+
+  /* La rediseñada: una cosa principal y aire. */
+  .ux-new {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1em;
+    height: 100%;
+    padding: 3.6em 1.6em 3.4em;
+    background: #f4f7f3;
+    color: #14201b;
+  }
+  .ux-new__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95em;
+  }
+  .ux-new__top i {
+    width: 2em;
+    height: 2em;
+    border-radius: 50%;
+    background: rgba(15, 122, 95, 0.18);
+  }
+  .ux-new strong {
+    font-size: 2.1em;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .ux-new__btn {
+    padding: 1em;
+    border-radius: 1em;
+    background: #0f7a5f;
+    color: #fff;
+    font-size: 1.25em;
+    font-weight: 700;
+    text-align: center;
+  }
+  .ux-new__card {
+    display: grid;
+    gap: 0.25em;
+    padding: 1em;
+    border-radius: 1em;
+    background: #fff;
+    border: 1px solid rgba(20, 32, 27, 0.1);
+  }
+  .ux-new__card small {
+    font-size: 0.85em;
+    color: #4c5a54;
+  }
+  .ux-new__card b {
+    font-size: 1.1em;
+  }
+  .ux-new__links {
+    display: flex;
+    gap: 1.6em;
+    margin-top: auto;
+    font-size: 1em;
+    font-weight: 600;
+    color: #0b5c48;
+  }
+
+  /* Con script: una encima de otra, con la barra que las separa. */
+  .ux-cmp.live {
+    display: block;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    border: 1px solid var(--edge);
+    box-shadow: 0 30px 80px -40px rgba(var(--svc-rgb), 0.5);
+    touch-action: pan-y;
+  }
+  .ux-cmp.live .ux-pane {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    border-radius: 0;
+    font-size: clamp(9px, 2.4cqw, 15px);
+  }
+  .ux-cmp.live .ux-old,
+  .ux-cmp.live .ux-new {
+    padding-left: max(1.2em, 13%);
+    padding-right: max(1.2em, 13%);
+  }
+  .ux-cmp.live .ux-pane--before {
+    z-index: 1;
+    clip-path: inset(0 50% 0 0);
+  }
+  .ux-cmp.live .ux-cmp__range {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+  .ux-cmp.live .ux-cmp__handle {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    margin-left: -1.5px;
+    background: var(--svc-accent);
+    box-shadow: 0 0 18px rgba(var(--svc-rgb), 0.9);
+  }
+  .ux-cmp__handle i {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    border-radius: 50%;
+    background:
+      linear-gradient(#05060a, #05060a) 50% 50% / 2px 14px no-repeat,
+      var(--svc-accent);
+    border: 3px solid #05060a;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  }
+  .ux-cmp__range:focus-visible + .ux-cmp__handle i {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+  .ux-points {
+    list-style: none;
+    display: grid;
+    gap: 22px;
+  }
+  .ux-points li {
+    padding-left: 18px;
+    border-left: 2px solid rgba(var(--svc-rgb), 0.6);
+  }
+  .ux-points h3 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .ux-points p {
+    margin-top: 6px;
+    color: var(--mute);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  /* ---------- Sistema de diseño ---------- */
+  .ux-ds {
+    --ds-bg: #10121c;
+    --ds-card: #181b29;
+    --ds-ink: #f4f5fa;
+    --ds-mute: #a5aac0;
+    --ds-line: rgba(255, 255, 255, 0.12);
+    --ds-btn: #ff82d8;
+    --ds-btn-ink: #1c0616;
+    --ds-focus: #ffffff;
+    padding: clamp(18px, 3vw, 30px);
+    border-radius: var(--r-lg);
+    background: var(--ds-bg);
+    color: var(--ds-ink);
+    border: 1px solid var(--edge);
+    box-shadow: 0 30px 80px -40px rgba(var(--svc-rgb), 0.45);
+    transition:
+      background 0.3s,
+      color 0.3s;
+  }
+  .ux-ds[data-theme='light'] {
+    --ds-bg: #f6f2f7;
+    --ds-card: #ffffff;
+    --ds-ink: #1d1420;
+    --ds-mute: #5b5361;
+    --ds-line: rgba(29, 20, 32, 0.14);
+    --ds-btn: #a8107a;
+    --ds-btn-ink: #ffffff;
+    --ds-focus: #1d1420;
+  }
+  .ux-ds__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+  }
+  .ux-switch {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--ds-ink);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ux-ds.live .ux-switch {
+    display: inline-flex;
+  }
+  .ux-switch__track {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--ds-mute);
+    transition: background 0.2s;
+  }
+  .ux-switch__track i {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--ds-bg);
+    transition: transform 0.2s;
+  }
+  .ux-switch[aria-checked='true'] .ux-switch__track {
+    background: var(--ds-btn);
+  }
+  .ux-switch[aria-checked='true'] .ux-switch__track i {
+    transform: translateX(20px);
+  }
+  .ux-switch:focus-visible {
+    outline: 2px solid var(--ds-focus);
+    outline-offset: 4px;
+    border-radius: 8px;
+  }
+  .ux-ds__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    gap: clamp(18px, 3vw, 36px);
+    align-items: center;
+    margin-top: 18px;
+  }
+  .ux-ds__main {
+    display: grid;
+    place-items: center;
+    min-height: 200px;
+    border-radius: var(--r-md);
+    border: 1px dashed var(--ds-line);
+  }
+  .ux-b {
+    display: inline-block;
+    padding: 14px 22px;
+    border-radius: 12px;
+    background: var(--ds-btn);
+    color: var(--ds-btn-ink);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+      background 0.3s,
+      color 0.3s;
+  }
+  .ux-ds__main .ux-b {
+    transform: scale(1.25);
+  }
+  .ux-b--sm {
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+  .ux-b--1 {
+    outline: 2px solid var(--ds-focus);
+    outline-offset: 3px;
+  }
+  .ux-b--2 {
+    filter: brightness(0.78);
+    transform: scale(0.96);
+  }
+  .ux-b--3 {
+    background: var(--ds-line);
+    color: var(--ds-mute);
+  }
+  .ux-parts {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .ux-part {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding: 18px;
+    border-radius: var(--r-md);
+    background: var(--ds-card);
+    border: 1px solid var(--ds-line);
+    transition:
+      background 0.3s,
+      opacity 0.5s,
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .ux-part h3 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ds-mute);
+  }
+  .ux-part small {
+    font-size: 13px;
+    color: var(--ds-mute);
+  }
+  .ux-sw {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    font-size: 13px;
+  }
+  .ux-sw span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ux-sw__c {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid var(--ds-line);
+    background: var(--ds-btn);
+    transition: background 0.3s;
+  }
+  .ux-sw__c--1 {
+    background: var(--ds-btn-ink);
+  }
+  .ux-sw__c--2 {
+    background: var(--ds-focus);
+  }
+  .ux-aa {
+    font-size: 44px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .ux-shape {
+    position: relative;
+    display: block;
+    width: 120px;
+    height: 48px;
+    border-radius: 12px;
+    border: 2px solid var(--ds-btn);
+  }
+  .ux-shape i {
+    position: absolute;
+    inset: 12px 20px;
+    border-radius: 3px;
+    background: var(--ds-line);
+  }
+  .ux-states {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 10px;
+    align-items: center;
+  }
+  /* Antes de llegar, las piezas están recogidas junto al botón. */
+  .ux-ds.pre .ux-part {
+    opacity: 0;
+    transform: translateX(-70px) scale(0.85);
+  }
+  .ux-part:nth-child(2) {
+    transition-delay: 0s, 0.1s, 0.1s;
+  }
+  .ux-part:nth-child(3) {
+    transition-delay: 0s, 0.2s, 0.2s;
+  }
+  .ux-part:nth-child(4) {
+    transition-delay: 0s, 0.3s, 0.3s;
+  }
+  .ux-ds__note {
+    max-width: 780px;
+    margin-top: 20px;
+    color: var(--grey-body);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 899px) {
+    .ux-proto,
+    .ux-cmp-wrap,
+    .ux-ds__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ux-cmp.live {
+      aspect-ratio: 4 / 5;
+    }
+    .ux-cmp.live .ux-pane {
+      font-size: clamp(9px, 3.4cqw, 15px);
+    }
+    .ux-cmp.live .ux-old,
+    .ux-cmp.live .ux-new {
+      padding-left: 1.4em;
+      padding-right: 1.4em;
+    }
+    .ux-ds__main {
+      min-height: 130px;
+    }
+    .ux-ds.pre .ux-part {
+      transform: translateY(-40px) scale(0.9);
+    }
+  }
+  @media (max-width: 520px) {
+    .ux-parts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ux-phone.in {
+      animation: none;
+    }
+    .ux-part,
+    .ux-ds,
+    .ux-b,
+    .ux-switch__track i {
+      transition: none;
+    }
+  }
+</style>

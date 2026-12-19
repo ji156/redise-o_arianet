@@ -22,7 +22,6 @@ const { service } = Astro.props;
 const lang = langOf(Astro.currentLocale);
 const example = t(SERVICE_PAGE.example, lang);
 /** Visitas que se reparten entre las dos versiones (decorativo). */
-const VISITS = Array.from({ length: 10 });
 ---
 
 <section class="lp-hero" data-lp-hero>
@@ -108,50 +107,6 @@ const VISITS = Array.from({ length: 10 });
       }
     </ol>
   </div>
-</section>
-
-{/* Versión A y B: se enseña el mecanismo, sin cifras. */}
-<section class="sv-sec">
-  <div class="sv-head">
-    <span class="sv-kicker">{t(C.ab.kicker, lang)}</span>
-    <h2 class="sv-h2">{t(C.ab.h2, lang)}</h2>
-    <p class="sv-intro">{t(C.ab.intro, lang)}</p>
-  </div>
-
-  <div class="lp-ab sv-glass" data-lp-ab data-nosnippet>
-    <span class="sv-badge lp-ab__badge">{example}</span>
-    <div class="lp-flow" aria-hidden="true">
-      <b>{t(C.ab.visits, lang)}</b>
-      <div class="lp-flow__dots">{VISITS.map(() => <i />)}</div>
-    </div>
-    <div class="lp-ab__cards">
-      {
-        C.ab.versions.map((v, i) => (
-          <div class:list={['lp-ver', `lp-ver--${i}`]}>
-            <span class="lp-ver__label">{t(v.label, lang)}</span>
-            <strong>{t(v.title, lang)}</strong>
-            <span class="lp-ver__btn">{t(C.mock.button, lang)}</span>
-            <div class="lp-ver__meter">
-              <small>{t(C.ab.forms, lang)}</small>
-              <span class="lp-ver__bar"><i></i></span>
-            </div>
-          </div>
-        ))
-      }
-    </div>
-    <p class="lp-ab__note">{t(C.ab.note, lang)}</p>
-  </div>
-
-  <ol class="sv-steps lp-ab__steps">
-    {
-      C.ab.steps.map((s) => (
-        <li class="sv-step">
-          <h3>{t(s.title, lang)}</h3>
-          <p>{t(s.desc, lang)}</p>
-        </li>
-      ))
-    }
-  </ol>
 </section>
 
 {/* Para qué se usa. */}
@@ -582,184 +537,11 @@ const VISITS = Array.from({ length: 10 });
   }
 
   /* ---------- Versión A y B ---------- */
-  .lp-ab {
-    position: relative;
-    padding: clamp(20px, 4vw, 40px);
-  }
-  .lp-ab__badge {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-  }
-  .lp-flow {
-    display: grid;
-    justify-items: center;
-    gap: 10px;
-    margin-bottom: 8px;
-  }
-  .lp-flow b {
-    font-size: 14px;
-    color: var(--grey-body);
-  }
   /* Visitas que caen desde el centro y se reparten: las impares a la versión
      A y las pares a la B. */
-  .lp-flow__dots {
-    position: relative;
-    width: 100%;
-    height: 64px;
-  }
-  .lp-flow__dots i {
-    --dx: -1;
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 10px;
-    height: 10px;
-    margin-left: -5px;
-    border-radius: 50%;
-    background: var(--svc-accent);
-    opacity: 0;
-    animation: lp-visit 3s linear infinite;
-  }
-  .lp-flow__dots i:nth-child(even) {
-    --dx: 1;
-    background: #ffd7a1;
-  }
-  .lp-flow__dots i:nth-child(2) { animation-delay: 0.3s; }
-  .lp-flow__dots i:nth-child(3) { animation-delay: 0.6s; }
-  .lp-flow__dots i:nth-child(4) { animation-delay: 0.9s; }
-  .lp-flow__dots i:nth-child(5) { animation-delay: 1.2s; }
-  .lp-flow__dots i:nth-child(6) { animation-delay: 1.5s; }
-  .lp-flow__dots i:nth-child(7) { animation-delay: 1.8s; }
-  .lp-flow__dots i:nth-child(8) { animation-delay: 2.1s; }
-  .lp-flow__dots i:nth-child(9) { animation-delay: 2.4s; }
-  .lp-flow__dots i:nth-child(10) { animation-delay: 2.7s; }
-  @keyframes lp-visit {
-    0% {
-      opacity: 0;
-      transform: translate(0, 0);
-    }
-    15% {
-      opacity: 1;
-    }
-    45% {
-      transform: translate(0, 26px);
-    }
-    90% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-      transform: translate(calc(var(--dx) * min(22vw, 250px)), 60px);
-    }
-  }
-  .lp-ab__cards {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-  .lp-ver {
-    display: grid;
-    justify-items: start;
-    align-content: start;
-    gap: 12px;
-    padding: 20px;
-    border-radius: var(--r-md);
-    background: #fbf5ee;
-    color: #2b1d18;
-    border-top: 4px solid var(--svc-accent);
-  }
-  .lp-ver--1 {
-    border-top-color: #ffd7a1;
-  }
-  .lp-ver__label {
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: #8a3a26;
-  }
-  .lp-ver strong {
-    font-size: clamp(19px, 2.2vw, 28px);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.08;
-  }
-  .lp-ver__btn {
-    padding: 9px 18px;
-    border-radius: 999px;
-    background: #c8452b;
-    color: #fff;
-    font-size: 13px;
-    font-weight: 700;
-  }
-  .lp-ver__meter {
-    width: 100%;
-    margin-top: 6px;
-    padding-top: 14px;
-    border-top: 1px solid #e2d3c7;
-  }
-  .lp-ver__meter small {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    color: #5c4840;
-  }
-  .lp-ver__bar {
-    display: block;
-    height: 12px;
-    border-radius: 6px;
-    background: #e8dbd0;
-    overflow: hidden;
-  }
-  .lp-ver__bar i {
-    display: block;
-    width: 52%;
-    height: 100%;
-    border-radius: 6px;
-    background: #c8452b;
-    transform-origin: left;
-    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
-  }
-  .lp-ver--1 .lp-ver__bar i {
-    width: 78%;
-  }
-  .lp-ab.live:not(.on) .lp-ver__bar i {
-    transform: scaleX(0);
-  }
-  .lp-ab__note {
-    margin-top: 16px;
-    font-size: 14px;
-    color: var(--mute);
-    text-align: center;
-  }
-  .lp-ab__steps {
-    margin-top: 14px;
-  }
   @media (max-width: 899px) {
     /* En vertical las versiones van una debajo de otra y las visitas caen
        rectas. */
-    .lp-ab__cards {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .lp-flow__dots {
-      height: 48px;
-    }
-    @keyframes lp-visit {
-      0% {
-        opacity: 0;
-        transform: translate(calc(var(--dx) * 14px), 0);
-      }
-      15%,
-      85% {
-        opacity: 1;
-      }
-      100% {
-        opacity: 0;
-        transform: translate(calc(var(--dx) * 14px), 46px);
-      }
-    }
   }
 
   /* ---------- Cómo se mide ---------- */
@@ -867,14 +649,5 @@ const VISITS = Array.from({ length: 10 });
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .lp-flow__dots i {
-      animation: none;
-      opacity: 1;
-      top: 26px;
-      left: calc(50% + var(--dx) * 60px);
-    }
-    .lp-flow__dots i:nth-child(n + 3) {
-      display: none;
-    }
   }
 </style>

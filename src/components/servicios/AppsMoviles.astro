@@ -1,0 +1,1206 @@
+---
+/**
+ * Cuerpo de la página «Aplicaciones móviles».
+ *
+ * Concepto: del icono a la tienda. En el hero un móvil gira con el scroll,
+ * el icono de la app cae en la pantalla de inicio, se toca y la app se abre
+ * con zoom desde el icono. Después, la misma app en iOS y en Android, las
+ * piezas del teléfono que usa una app y el camino hasta publicarla.
+ *
+ * La app «Ribera» y su club son ficticios y van rotulados como «Ejemplo».
+ * Sin JavaScript (o con movimiento reducido) el móvil está de frente con la
+ * app abierta, las diferencias de los dos sistemas se leen juntas y el
+ * camino está completo.
+ */
+import AppScreen from './AppScreen.astro';
+import { SERVICE_PAGE, SVC_APPS as C, type services } from '../../data/copy.ts';
+import { langOf, startPath, t } from '../../data/i18n.ts';
+
+interface Props {
+  service: (typeof services)[number];
+}
+
+const { service } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const example = t(SERVICE_PAGE.example, lang);
+
+/** Hueco de la pantalla de inicio donde cae el icono (de 12 celdas). */
+const SLOT = 5;
+const cells = Array.from({ length: 12 }, (_, i) => i);
+
+/** Trazo del camino: una curva por paso, alternando a izquierda y derecha. */
+const STEP = 100;
+const stops = C.road.stops;
+const way =
+  'M50 0' +
+  stops
+    .map((_, i) => {
+      const x = i % 2 ? 96 : 4;
+      const y = i * STEP;
+      return ` C${x} ${y + STEP / 3} ${x} ${y + (STEP * 2) / 3} 50 ${y + STEP}`;
+    })
+    .join('');
+const wayBox = `0 0 100 ${stops.length * STEP}`;
+---
+
+<section class="am-hero" data-am-hero>
+  <div class="sv-hero am-hero__pin">
+    <div>
+      <span class="sv-kicker">{service.num} · {t(service.title, lang)}</span>
+      <h1 class="sv-h1">
+        <span>{t(C.hero.h1[0], lang)}</span>
+        <span>{t(C.hero.h1[1], lang)}</span>
+      </h1>
+      <p class="sv-lead">{t(C.hero.lead, lang)}</p>
+      <div class="sv-hero__cta">
+        <a href={startPath(lang)} class="btn btn--blue">{t(C.hero.cta, lang)}</a>
+      </div>
+      <p class="sv-hint">{t(C.hero.hint, lang)}</p>
+    </div>
+
+    <div class="am-stage" data-am-stage data-nosnippet role="group" aria-label={t(C.hero.demoLabel, lang)}>
+      <div class="am-stage__pin">
+        <div class="am-scene" aria-hidden="true">
+          <div class="am-phone" data-am-phone>
+            <span class="am-phone__cam"></span>
+            <div class="am-screen">
+              <div class="am-home">
+                <span class="am-home__time">9:41</span>
+                <div class="am-grid">
+                  {
+                    cells.map((i) =>
+                      i === SLOT ? (
+                        <span class="am-slot on" data-am-slot>
+                          <span class="am-icon" data-am-icon>
+                            <svg viewBox="0 0 24 24" width="26" height="26">
+                              <circle cx="12" cy="12" r="8.5" />
+                              <path d="M5.5 6.5c3 2.5 3 8.5 0 11M18.5 6.5c-3 2.5-3 8.5 0 11" />
+                            </svg>
+                            <span class="am-tap" data-am-tap />
+                          </span>
+                          <small>{C.app.name}</small>
+                        </span>
+                      ) : (
+                        <span class:list={['am-cell', `am-cell--${i % 5}`]} />
+                      ),
+                    )
+                  }
+                </div>
+                <div class="am-dock">
+                  <span class="am-cell am-cell--1"></span>
+                  <span class="am-cell am-cell--3"></span>
+                  <span class="am-cell am-cell--0"></span>
+                  <span class="am-cell am-cell--4"></span>
+                </div>
+              </div>
+              <div class="am-app" data-am-app>
+                <AppScreen />
+              </div>
+            </div>
+            <span class="am-phone__bar"></span>
+          </div>
+        </div>
+        <span class="sv-badge am-stage__badge">{example}</span>
+        <ol class="am-chips" aria-hidden="true">
+          {C.hero.stages.map((s, i) => <li class:list={[i === 2 && 'on']} data-am-chip>{t(s, lang)}</li>)}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* iOS y Android: la misma app, con las costumbres de cada sistema. */}
+<section class="sv-sec am-os" data-am-os data-os="ios">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.os.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.os.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.os.intro, lang)}</p>
+  </div>
+
+  <div class="am-os__grid">
+    <div class="am-os__demo" data-nosnippet>
+      <div class="sv-seg am-os__pick" role="group" aria-label={t(C.os.label, lang)} data-am-pick>
+        <button type="button" aria-pressed="true">iOS</button>
+        <button type="button" aria-pressed="false">Android</button>
+      </div>
+      <div class="am-os__phone">
+        <div class="am-phone" aria-hidden="true">
+          <span class="am-phone__cam"></span>
+          <div class="am-screen">
+            <AppScreen />
+          </div>
+          <span class="am-phone__bar"></span>
+        </div>
+        <span class="sv-badge am-os__badge">{example}</span>
+      </div>
+    </div>
+
+    <div class="am-os__txt">
+      <ul class="am-difs" aria-live="polite">
+        {
+          C.os.diffs.map((d) => (
+            <li class="am-dif">
+              <h3>{t(d.title, lang)}</h3>
+              <p class="am-dif__ios">
+                <b>iOS</b>
+                {t(d.ios, lang)}
+              </p>
+              <p class="am-dif__and">
+                <b>Android</b>
+                {t(d.android, lang)}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="am-os__note">{t(C.os.note, lang)}</p>
+    </div>
+  </div>
+</section>
+
+{/* Lo que va dentro: cada pieza con su microanimación. */}
+<section class="sv-sec am-in">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.inside.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.inside.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.inside.intro, lang)}</p>
+  </div>
+
+  <ul class="am-in__list">
+    {
+      C.inside.items.map((it) => (
+        <li class="am-piece">
+          <div class:list={['am-mini', `am-mini--${it.key}`]} data-nosnippet aria-hidden="true">
+            {it.key === 'notif' && (
+              <>
+                <span class="am-mini__clock">18:00</span>
+                <span class="am-mini__note">
+                  <i />
+                  <span>
+                    <b>{C.app.name}</b>
+                    {t(it.ui, lang)}
+                  </span>
+                </span>
+              </>
+            )}
+            {it.key === 'pay' && (
+              <>
+                <span class="am-mini__card">
+                  <i />
+                  <i />
+                </span>
+                <span class="am-mini__ok">
+                  <svg viewBox="0 0 24 24" width="22" height="22">
+                    <path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1" />
+                  </svg>
+                </span>
+                <span class="am-mini__tag">{t(it.ui, lang)}</span>
+              </>
+            )}
+            {it.key === 'map' && (
+              <>
+                <span class="am-mini__roads" />
+                <span class="am-mini__ring" />
+                <svg class="am-mini__pin" viewBox="0 0 24 30" width="26" height="32">
+                  <path d="M12 1C6 1 2 5.4 2 10.6 2 18 12 29 12 29s10-11 10-18.4C22 5.4 18 1 12 1z" />
+                  <circle cx="12" cy="10.5" r="3.6" />
+                </svg>
+                <span class="am-mini__tag">{t(it.ui, lang)}</span>
+              </>
+            )}
+            {it.key === 'cam' && (
+              <>
+                <span class="am-mini__frame">
+                  <span class="am-mini__qr" />
+                  <span class="am-mini__scan" />
+                </span>
+                <span class="am-mini__tag">{t(it.ui, lang)}</span>
+              </>
+            )}
+            {it.key === 'off' && (
+              <>
+                <svg class="am-mini__wifi" viewBox="0 0 32 26" width="44" height="36">
+                  <path d="M3 9.5a19 19 0 0 1 26 0M7.5 14.5a12.5 12.5 0 0 1 17 0M12 19.5a6 6 0 0 1 8 0" />
+                  <circle cx="16" cy="23" r="1.6" />
+                  <path class="am-mini__slash" d="M5 2l22 22" />
+                </svg>
+                <span class="am-mini__tag">{t(it.ui, lang)}</span>
+              </>
+            )}
+          </div>
+          <h3>{t(it.title, lang)}</h3>
+          <p>{t(it.desc, lang)}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+{/* El camino a la tienda: un trazo que se dibuja al bajar. */}
+<section class="sv-sec am-road" data-am-road>
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.road.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.road.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.road.intro, lang)}</p>
+  </div>
+
+  <div class="am-way" data-am-way>
+    <svg class="am-way__line" viewBox={wayBox} preserveAspectRatio="none" aria-hidden="true">
+      <path d={way}></path>
+    </svg>
+    <svg class="am-way__line am-way__line--on" viewBox={wayBox} preserveAspectRatio="none" aria-hidden="true" data-am-fill>
+      <path d={way}></path>
+    </svg>
+    <ol class="am-way__list">
+      {
+        stops.map((s, i) => (
+          <li class="am-stop on" data-am-stop>
+            <span class="am-stop__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{t(s.title, lang)}</h3>
+            <p>{t(s.desc, lang)}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+
+  <div class="am-store on" data-am-store data-nosnippet aria-hidden="true">
+    <span class="am-icon am-store__icon">
+      <svg viewBox="0 0 24 24" width="26" height="26">
+        <circle cx="12" cy="12" r="8.5"></circle>
+        <path d="M5.5 6.5c3 2.5 3 8.5 0 11M18.5 6.5c-3 2.5-3 8.5 0 11"></path>
+      </svg>
+    </span>
+    <span class="am-store__txt">
+      <b>{C.app.name}</b>
+      <small>{t(C.road.store, lang)}</small>
+    </span>
+    <span class="am-store__get">{t(C.road.get, lang)}</span>
+    <span class="sv-badge am-store__badge">{example}</span>
+  </div>
+</section>
+
+{/* ¿App o web? */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.fit.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.fit.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.fit.intro, lang)}</p>
+  </div>
+  <ul class="sv-cards">
+    {
+      C.fit.items.map((f) => (
+        <li class="sv-card">
+          <h3>{t(f.title, lang)}</h3>
+          <p>{t(f.desc, lang)}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<script>
+  import '../../scripts/servicios/apps-moviles.ts';
+</script>
+
+<style>
+  /* ===== El móvil (hero y comparador de sistemas) ===== */
+  .am-phone {
+    --pw: 264px;
+    position: relative;
+    width: var(--pw);
+    height: calc(var(--pw) * 2.06);
+    padding: 7px;
+    border-radius: 42px;
+    background: #10121b;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow:
+      0 40px 90px -30px rgba(var(--svc-rgb), 0.55),
+      0 0 0 1px #000,
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    transition: border-radius 0.3s;
+  }
+  .am-screen {
+    position: relative;
+    height: 100%;
+    border-radius: 35px;
+    overflow: hidden;
+    background: #0b0d18;
+    transition: border-radius 0.3s;
+  }
+  .am-phone__cam {
+    position: absolute;
+    z-index: 3;
+    top: 17px;
+    left: 50%;
+    width: 72px;
+    height: 20px;
+    margin-left: -36px;
+    border-radius: 999px;
+    background: #000;
+    transition:
+      width 0.3s,
+      margin 0.3s,
+      height 0.3s;
+  }
+  .am-phone__bar {
+    position: absolute;
+    z-index: 3;
+    bottom: 15px;
+    left: 50%;
+    width: 92px;
+    height: 4px;
+    margin-left: -46px;
+    border-radius: 999px;
+    background: rgba(19, 26, 51, 0.55);
+    transition:
+      width 0.3s,
+      margin 0.3s;
+  }
+
+  /* ===== Hero ===== */
+  .am-stage__pin {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+  }
+  .am-scene {
+    perspective: 1200px;
+  }
+  .am-stage .am-phone {
+    will-change: transform;
+  }
+  .am-stage__badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+
+  /* Pantalla de inicio: iconos sin marca y el hueco de la app. */
+  .am-home {
+    height: 100%;
+    padding: 20px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(120% 60% at 20% 0%, rgba(125, 162, 255, 0.55), transparent 60%),
+      radial-gradient(90% 60% at 100% 100%, rgba(120, 80, 255, 0.5), transparent 65%), #0b0f2a;
+    color: #fff;
+  }
+  .am-home__time {
+    font-size: 12px;
+    font-weight: 700;
+    padding-left: 12px;
+  }
+  .am-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 44px);
+    justify-content: space-between;
+    row-gap: 24px;
+    margin-top: 34px;
+  }
+  .am-cell {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .am-cell--1 {
+    background: rgba(255, 255, 255, 0.3);
+  }
+  .am-cell--2 {
+    background: rgba(160, 190, 255, 0.34);
+  }
+  .am-cell--3 {
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .am-cell--4 {
+    background: rgba(190, 160, 255, 0.3);
+  }
+  .am-dock {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+    padding: 10px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .am-slot {
+    width: 44px;
+    height: 44px;
+    text-align: center;
+  }
+  .am-slot small {
+    display: block;
+    margin: 4px -10px 0;
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: opacity 0.25s;
+  }
+  .am-stage.live .am-slot:not(.on) small {
+    opacity: 0;
+  }
+  .am-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(150deg, #3d63ff, #1b2fb0);
+    box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.6);
+  }
+  .am-icon svg {
+    fill: #d8f25e;
+    stroke: #1f3fd0;
+    stroke-width: 1.5;
+  }
+  .am-icon path {
+    fill: none;
+  }
+  .am-tap {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    background: rgba(255, 255, 255, 0.25);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .am-app {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+  }
+
+  /* Las tres fases, bajo el móvil. */
+  .am-chips {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .am-chips li {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--edge);
+    background: var(--glass);
+    color: var(--grey-body);
+    font-size: 13px;
+    font-weight: 600;
+    transition:
+      color 0.25s,
+      border-color 0.25s;
+  }
+  .am-chips li.on {
+    color: var(--svc-accent);
+    border-color: rgba(var(--svc-rgb), 0.6);
+  }
+  .am-stage:not(.live) .am-chips {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    /* El hero se queda fijo mientras el móvil gira y la app se abre. */
+    .am-hero.live {
+      height: 230vh;
+    }
+    .am-hero.live .am-hero__pin {
+      position: sticky;
+      top: var(--nav-h);
+      min-height: calc(100vh - var(--nav-h) - 40px);
+    }
+  }
+  @media (min-width: 900px) and (max-height: 860px) {
+    /* En pantallas bajas el móvil encoge para que quepa con sus rótulos. */
+    .am-stage .am-phone {
+      --pw: 236px;
+    }
+  }
+  @media (max-width: 899px) {
+    .am-phone {
+      --pw: 232px;
+    }
+    .am-stage {
+      margin-top: 8px;
+    }
+    /* En vertical sólo se fija el móvil, bajo la cabecera. */
+    .am-stage.live {
+      height: 190vh;
+    }
+    .am-stage.live .am-stage__pin {
+      position: sticky;
+      top: calc(var(--nav-h) + 12px);
+    }
+    .am-scene {
+      perspective: 900px;
+    }
+  }
+
+  /* ===== iOS y Android ===== */
+  .am-os__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+  }
+  .am-os__demo {
+    display: grid;
+    justify-items: center;
+    gap: 22px;
+  }
+  .am-os:not(.live) .am-os__pick {
+    display: none;
+  }
+  .am-os__phone {
+    position: relative;
+  }
+  .am-os__badge {
+    position: absolute;
+    top: -12px;
+    right: -34px;
+  }
+  /* Android: esquinas más cerradas, cámara en un punto y barra de gestos corta. */
+  .am-os[data-os='android'] .am-phone {
+    border-radius: 30px;
+  }
+  .am-os[data-os='android'] .am-screen {
+    border-radius: 23px;
+  }
+  .am-os[data-os='android'] .am-phone__cam {
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+  }
+  .am-os[data-os='android'] .am-phone__bar {
+    width: 56px;
+    margin-left: -28px;
+  }
+
+  .am-difs {
+    display: grid;
+    gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .am-dif {
+    padding: 18px 0;
+    border-top: 1px solid var(--edge);
+  }
+  .am-dif h3 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .am-dif p {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    margin-top: 8px;
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: var(--grey-body);
+  }
+  .am-dif p b {
+    flex: none;
+    min-width: 62px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--svc-accent);
+  }
+  /* Con el interruptor activo se lee sólo el sistema elegido. */
+  .am-os.live[data-os='ios'] .am-dif__and,
+  .am-os.live[data-os='android'] .am-dif__ios {
+    display: none;
+  }
+  .am-os__note {
+    padding-top: 18px;
+    border-top: 1px solid var(--edge);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  @media (max-width: 899px) {
+    .am-os__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .am-os__badge {
+      right: -20px;
+    }
+    /* Altura fija para que el texto de abajo no salte al cambiar de sistema. */
+    .am-os.live .am-dif p {
+      min-height: 3em;
+    }
+  }
+
+  /* ===== Lo que va dentro ===== */
+  .am-in__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (min-width: 620px) {
+    .am-in__list {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .am-piece {
+      grid-column: span 2;
+    }
+    /* Tres arriba y dos abajo, a lo ancho. */
+    .am-piece:nth-child(n + 4) {
+      grid-column: span 3;
+    }
+  }
+  @media (min-width: 1100px) {
+    .am-in__list {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .am-piece,
+    .am-piece:nth-child(n + 4) {
+      grid-column: auto;
+    }
+  }
+  .am-piece {
+    padding: 14px 14px 20px;
+    border-radius: var(--r-md);
+    background: var(--glass);
+    border: 1px solid var(--edge);
+  }
+  .am-piece h3 {
+    margin-top: 16px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .am-piece p {
+    margin-top: 6px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--grey-body);
+  }
+  .am-mini {
+    --loop: 4.5s;
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 132px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0d1024;
+    border: 1px solid rgba(var(--svc-rgb), 0.22);
+    color: #fff;
+    font-size: 12px;
+  }
+  .am-mini__tag {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #dfe6ff;
+  }
+
+  /* Notificaciones: el aviso baja sobre la pantalla bloqueada. */
+  .am-mini__clock {
+    font-size: 34px;
+    font-weight: 200;
+    letter-spacing: -0.02em;
+    opacity: 0.5;
+    transform: translateY(28px);
+  }
+  .am-mini__note {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.94);
+    color: #131a33;
+    font-size: 11.5px;
+    line-height: 1.3;
+    text-align: left;
+  }
+  .am-mini__note i {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: linear-gradient(150deg, #3d63ff, #1b2fb0);
+  }
+  .am-mini__note b {
+    display: block;
+    font-size: 10.5px;
+  }
+
+  /* Pagos: la tarjeta y la marca de pago hecho. */
+  .am-mini__card {
+    display: grid;
+    align-content: end;
+    gap: 5px;
+    width: 96px;
+    height: 60px;
+    padding: 10px;
+    border-radius: 9px;
+    background: linear-gradient(140deg, #4a6dff, #23389f);
+    transform: translateY(-14px) rotate(-6deg);
+  }
+  .am-mini__card i {
+    height: 5px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.7);
+  }
+  .am-mini__card i:last-child {
+    width: 55%;
+    opacity: 0.6;
+  }
+  .am-mini__ok {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    margin: -22px 0 0 26px;
+    border-radius: 50%;
+    background: #2e9d62;
+    box-shadow: 0 0 0 4px #0d1024;
+  }
+  .am-mini__ok path {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+  }
+
+  /* Mapa: la chincheta cae y deja una onda. */
+  .am-mini__roads {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(115deg, transparent 46%, rgba(255, 255, 255, 0.14) 46% 52%, transparent 52%),
+      linear-gradient(20deg, transparent 58%, rgba(255, 255, 255, 0.1) 58% 62%, transparent 62%),
+      linear-gradient(75deg, transparent 24%, rgba(255, 255, 255, 0.08) 24% 27%, transparent 27%);
+  }
+  .am-mini__pin {
+    position: relative;
+    margin-top: -22px;
+    fill: var(--svc-accent);
+  }
+  .am-mini__pin circle {
+    fill: #0d1024;
+  }
+  .am-mini__ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 46px;
+    height: 20px;
+    margin: 0 0 0 -23px;
+    border-radius: 50%;
+    border: 2px solid rgba(var(--svc-rgb), 0.7);
+  }
+
+  /* Cámara: el visor y la línea que lee el código. */
+  .am-mini__frame {
+    position: relative;
+    width: 70px;
+    height: 70px;
+    margin-top: -18px;
+    border-radius: 10px;
+    background:
+      linear-gradient(var(--svc-accent), var(--svc-accent)) 0 0 / 16px 3px,
+      linear-gradient(var(--svc-accent), var(--svc-accent)) 0 0 / 3px 16px,
+      linear-gradient(var(--svc-accent), var(--svc-accent)) 100% 0 / 16px 3px,
+      linear-gradient(var(--svc-accent), var(--svc-accent)) 100% 0 / 3px 16px,
+      linear-gradient(var(--svc-accent), var(--svc-accent)) 0 100% / 16px 3px,
+      linear-gradient(var(--svc-accent), var(--svc-accent)) 0 100% / 3px 16px,
+      linear-gradient(var(--svc-accent), var(--svc-accent)) 100% 100% / 16px 3px,
+      linear-gradient(var(--svc-accent), var(--svc-accent)) 100% 100% / 3px 16px;
+    background-repeat: no-repeat;
+  }
+  .am-mini__qr {
+    position: absolute;
+    inset: 13px;
+    background:
+      conic-gradient(#fff 25%, transparent 0 50%, #fff 0 75%, transparent 0) 0 0 / 11px 11px,
+      linear-gradient(#fff, #fff) 0 0 / 14px 14px no-repeat,
+      linear-gradient(#fff, #fff) 100% 0 / 14px 14px no-repeat,
+      linear-gradient(#fff, #fff) 0 100% / 14px 14px no-repeat;
+    opacity: 0.85;
+  }
+  .am-mini__scan {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 50%;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--svc-accent);
+    box-shadow: 0 0 12px 2px rgba(var(--svc-rgb), 0.8);
+  }
+
+  /* Sin conexión: la señal se va y lo hecho queda guardado. */
+  .am-mini__wifi {
+    margin-top: -20px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    opacity: 0.45;
+  }
+  .am-mini__wifi circle {
+    fill: #fff;
+    stroke: none;
+  }
+  .am-mini__slash {
+    stroke: var(--svc-accent);
+    stroke-width: 2.8;
+  }
+  .am-mini--off .am-mini__tag::before {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--svc-accent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .am-mini__note {
+      animation: am-note var(--loop) ease-in-out infinite;
+    }
+    .am-mini__ok {
+      animation: am-pop var(--loop) ease-out infinite 0.6s both;
+    }
+    .am-mini__ok path {
+      animation: am-check var(--loop) ease-out infinite 0.6s both;
+    }
+    .am-mini--pay .am-mini__tag,
+    .am-mini--cam .am-mini__tag {
+      animation: am-tag var(--loop) ease-out infinite 0.6s both;
+    }
+    .am-mini__pin {
+      animation: am-pin var(--loop) cubic-bezier(0.3, 0, 0.5, 1) infinite 1.2s both;
+    }
+    .am-mini__ring {
+      animation: am-ring var(--loop) ease-out infinite 1.2s both;
+    }
+    .am-mini__scan {
+      animation: am-scan var(--loop) ease-in-out infinite 1.8s both;
+    }
+    .am-mini__slash {
+      stroke-dasharray: 32;
+      animation: am-slash var(--loop) ease-out infinite 2.4s both;
+    }
+    .am-mini--off .am-mini__tag::before {
+      animation: am-blink 1.2s ease-in-out infinite;
+    }
+  }
+  @keyframes am-note {
+    0%,
+    8% {
+      transform: translateY(-150%);
+    }
+    20%,
+    82% {
+      transform: none;
+    }
+    94%,
+    100% {
+      transform: translateY(-150%);
+    }
+  }
+  @keyframes am-pop {
+    0%,
+    30% {
+      transform: scale(0);
+    }
+    40%,
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes am-check {
+    0%,
+    38% {
+      stroke-dashoffset: 1;
+    }
+    52%,
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes am-tag {
+    0%,
+    45% {
+      opacity: 0;
+    }
+    58%,
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes am-pin {
+    0%,
+    12% {
+      transform: translateY(-90px);
+    }
+    24% {
+      transform: none;
+    }
+    28% {
+      transform: translateY(-7px);
+    }
+    33%,
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes am-ring {
+    0%,
+    24% {
+      transform: scale(0.2);
+      opacity: 0;
+    }
+    30% {
+      opacity: 1;
+    }
+    60%,
+    100% {
+      transform: scale(1.5);
+      opacity: 0;
+    }
+  }
+  @keyframes am-scan {
+    0%,
+    100% {
+      transform: translateY(-30px);
+    }
+    25% {
+      transform: translateY(30px);
+    }
+    50% {
+      transform: translateY(-30px);
+    }
+    75% {
+      transform: translateY(30px);
+    }
+  }
+  @keyframes am-slash {
+    0%,
+    20% {
+      stroke-dashoffset: 32;
+    }
+    40%,
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes am-blink {
+    50% {
+      opacity: 0.25;
+    }
+  }
+
+  /* ===== El camino a la tienda ===== */
+  .am-way {
+    --col: 150px;
+    position: relative;
+  }
+  .am-way__line {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: var(--col);
+    height: 100%;
+    margin-left: calc(var(--col) / -2);
+    overflow: visible;
+  }
+  .am-way__line path {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.14);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+  .am-way__line--on path {
+    stroke: var(--svc-accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .am-way__list {
+    display: grid;
+    grid-auto-rows: 1fr;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .am-stop {
+    position: relative;
+    display: grid;
+    align-content: center;
+    width: calc(50% - var(--col) / 2 - 8px);
+    min-height: 150px;
+    padding: 12px 0;
+    transition: opacity 0.35s;
+  }
+  .am-stop:nth-child(odd) {
+    text-align: right;
+  }
+  .am-stop:nth-child(even) {
+    margin-left: auto;
+  }
+  .am-stop__num {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--svc-accent);
+  }
+  .am-stop h3 {
+    margin-top: 4px;
+    font-size: clamp(19px, 2vw, 24px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .am-stop p {
+    margin-top: 6px;
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: var(--grey-body);
+  }
+  /* El punto de cada paso, sobre la panza de la curva. */
+  .am-stop::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+    border-radius: 50%;
+    background: var(--svc-accent);
+    box-shadow: 0 0 0 5px #05060a, 0 0 18px 4px rgba(var(--svc-rgb), 0.6);
+    transition:
+      background 0.3s,
+      box-shadow 0.3s;
+  }
+  .am-stop:nth-child(odd)::after {
+    right: calc(var(--col) * -0.155 - 15px);
+  }
+  .am-stop:nth-child(even)::after {
+    left: calc(var(--col) * -0.155 - 15px);
+  }
+  .am-road.live .am-stop:not(.on) {
+    opacity: 0.4;
+  }
+  .am-road.live .am-stop:not(.on)::after {
+    background: #3a4160;
+    box-shadow: 0 0 0 5px #05060a;
+  }
+
+  /* La ficha de la tienda, al final del camino. */
+  .am-store {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: min(100%, 400px);
+    margin: 22px auto 0;
+    padding: 16px 18px;
+    border-radius: var(--r-md);
+    background: var(--glass);
+    border: 1px solid rgba(var(--svc-rgb), 0.55);
+    box-shadow: 0 24px 60px -30px rgba(var(--svc-rgb), 0.8);
+    transition:
+      opacity 0.4s,
+      transform 0.4s;
+  }
+  .am-road.live .am-store:not(.on) {
+    opacity: 0.25;
+    transform: translateY(14px) scale(0.97);
+  }
+  .am-store__icon {
+    flex: none;
+  }
+  .am-store__txt {
+    min-width: 0;
+  }
+  .am-store__txt b {
+    display: block;
+    font-size: 17px;
+  }
+  .am-store__txt small {
+    display: block;
+    font-size: 13px;
+    color: var(--grey-body);
+  }
+  .am-store__get {
+    margin-left: auto;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: var(--svc-accent);
+    color: #05060a;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .am-store__badge {
+    position: absolute;
+    top: -11px;
+    right: 14px;
+  }
+
+  @media (max-width: 899px) {
+    /* En vertical el trazo va a la izquierda y los pasos, en una columna. */
+    .am-way {
+      --col: 56px;
+    }
+    .am-way__line {
+      left: 0;
+      margin-left: 0;
+    }
+    .am-stop,
+    .am-stop:nth-child(odd) {
+      width: auto;
+      min-height: 138px;
+      margin-left: 0;
+      padding-left: calc(var(--col) + 18px);
+      text-align: left;
+    }
+    .am-stop:nth-child(odd)::after {
+      right: auto;
+      left: calc(var(--col) * 0.155 - 7px);
+    }
+    .am-stop:nth-child(even)::after {
+      left: calc(var(--col) * 0.845 - 7px);
+    }
+    .am-store {
+      margin-left: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .am-phone,
+    .am-screen,
+    .am-phone__cam,
+    .am-phone__bar,
+    .am-stop,
+    .am-store {
+      transition: none;
+    }
+  }
+</style>

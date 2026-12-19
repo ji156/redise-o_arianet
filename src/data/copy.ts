@@ -443,9 +443,9 @@ export const services: {
     slug: 'apps-moviles',
     title: { es: 'Aplicaciones móviles', en: 'Mobile apps', eu: 'Mugikorreko aplikazioak' },
     desc: {
-      es: 'Apps nativas para iOS y Android, del diseño a la publicación.',
-      en: 'Native iOS and Android apps, from design to release.',
-      eu: 'iOS eta Androiderako app natiboak, diseinutik argitalpenera.',
+      es: 'Apps para iPhone y Android, del diseño a la publicación.',
+      en: 'Apps for iPhone and Android, from design to release.',
+      eu: 'iPhone eta Androiderako appak, diseinutik argitalpenera.',
     },
     /* Va justo detrás de UX/UI y con title distinto a propósito: aquel cubre
        "diseño de interfaces de apps" y éste "desarrollo de apps nativas". Con
@@ -453,7 +453,7 @@ export const services: {
     seo: {
       title: {
         es: 'Desarrollo de apps para iOS y Android | arianet',
-        en: 'Native iOS and Android app development',
+        en: 'iOS and Android app development',
         eu: 'iOS eta Androiderako appen garapena | arianet',
       },
       description: {
@@ -637,9 +637,9 @@ export const servicePages: Record<string, ServicePage> = {
           eu: 'Zenbat proposamen ikusiko ditut?',
         },
         a: {
-          es: 'Tres direcciones distintas. Después afinamos contigo la que elijas, con las rondas de cambios que acordemos al empezar.',
-          en: 'Three different directions. Then we refine the one you choose with you, with the rounds of changes we agree at the start.',
-          eu: 'Hiru norabide desberdin. Ondoren, aukeratzen duzuna zurekin fintzen dugu, hasieran adostutako aldaketa-txandekin.',
+          es: 'Varias propuestas distintas. Después afinamos contigo la que elijas, con las rondas de cambios que acordemos al empezar.',
+          en: 'Several different proposals. Then we refine the one you choose with you, with the rounds of changes we agree at the start.',
+          eu: 'Hainbat proposamen desberdin. Ondoren, aukeratzen duzuna zurekin fintzen dugu, hasieran adostutako aldaketa-txandekin.',
         },
       },
       {
@@ -771,11 +771,11 @@ export const servicePages: Record<string, ServicePage> = {
     related: ['diseno-web', 'seo', 'mantenimiento'],
     faqs: [
       {
-        q: { es: '¿Qué plataforma usáis?', en: 'Which platform do you use?', eu: 'Zein plataforma erabiltzen duzue?' },
+        q: { es: '¿Cómo se adapta la tienda a lo que vendo?', en: 'How is the shop adapted to what I sell?', eu: 'Nola egokitzen da denda saltzen dudanera?' },
         a: {
-          es: 'Depende de la tienda. Con pocos productos solemos programarla a medida; con un catálogo grande o necesidades muy concretas, partimos de una plataforma de comercio electrónico y diseñamos encima. Te lo explicamos antes de empezar.',
-          en: 'It depends on the shop. With a few products we usually build it from scratch; with a large catalogue or very specific needs, we start from an e-commerce platform and design on top of it. We explain it before we start.',
-          eu: 'Dendaren araberakoa da. Produktu gutxirekin neurrira programatu ohi dugu; katalogo handiarekin edo behar oso zehatzekin, merkataritza elektronikoko plataforma batetik abiatu eta haren gainean diseinatzen dugu. Hasi aurretik azaltzen dizugu.',
+          es: 'Adaptamos la tienda a tu catálogo y a las formas de pago y envío que necesites. Te explicamos cómo la plantearíamos antes de empezar.',
+          en: 'We adapt the shop to your catalogue and to the payment and shipping options you need. We explain how we would approach it before we start.',
+          eu: 'Denda zure katalogora eta behar dituzun ordainketa- eta bidalketa-moduetara egokitzen dugu. Hasi aurretik azaltzen dizugu nola planteatuko genukeen.',
         },
       },
       {
@@ -800,14 +800,6 @@ export const servicePages: Record<string, ServicePage> = {
           es: 'Muchas veces sí, según el programa que uses en el local. Lo miramos antes de proponerte nada, para no prometer una conexión que luego no se pueda hacer.',
           en: 'Often yes, depending on the software you use in store. We check before proposing anything, so we never promise a connection that cannot be built.',
           eu: 'Askotan bai, lokalean erabiltzen duzun programaren arabera. Ezer proposatu aurretik begiratzen dugu, gero egin ezin den lotura bat ez agintzeko.',
-        },
-      },
-      {
-        q: { es: '¿Puedo vender fuera de España?', en: 'Can I sell outside Spain?', eu: 'Espainiatik kanpo sal dezaket?' },
-        a: {
-          es: 'Sí. Se configuran los países, los impuestos y las tarifas de envío de cada zona, y la tienda puede estar en varios idiomas.',
-          en: 'Yes. Countries, taxes and shipping rates are set up per zone, and the shop can be in several languages.',
-          eu: 'Bai. Herrialdeak, zergak eta eremu bakoitzeko bidalketa-tarifak konfiguratzen dira, eta denda hainbat hizkuntzatan egon daiteke.',
         },
       },
       {
@@ -918,8 +910,187 @@ export const servicePages: Record<string, ServicePage> = {
       },
     },
   },
-  'ux-ui': { related: ['apps-moviles', 'diseno-web'] },
-  'apps-moviles': { related: ['ux-ui', 'agentes-ia'] },
+  'ux-ui': {
+    related: ['apps-moviles', 'diseno-web'],
+    // EU: revisar
+    faqs: [
+      {
+        q: {
+          es: '¿Diseñáis también si la app la programa otro equipo?',
+          en: 'Do you design even if another team builds the app?',
+          eu: 'Appa beste talde batek programatzen badu ere diseinatzen duzue?',
+        },
+        a: {
+          es: 'Sí. Entregamos los diseños y el prototipo, y resolvemos las dudas de tu equipo mientras programa. Si prefieres que la desarrollemos nosotros, también podemos.',
+          en: 'Yes. We hand over the designs and the prototype, and answer your team’s questions while they build. If you would rather we developed it, we can do that too.',
+          eu: 'Bai. Diseinuak eta prototipoa entregatzen ditugu, eta zure taldearen zalantzak argitzen ditugu programatzen duen bitartean. Guk garatzea nahiago baduzu, hori ere egin dezakegu.',
+        },
+      },
+      {
+        q: {
+          es: '¿Podéis rediseñar una app que ya está en uso?',
+          en: 'Can you redesign an app that is already in use?',
+          eu: 'Erabiltzen ari den app bat birdiseina dezakezue?',
+        },
+        a: {
+          es: 'Sí. Empezamos por ver cómo se usa hoy y qué tareas dan problemas. Se puede cambiar por partes, pantalla a pantalla, para no obligar a nadie a aprenderlo todo de golpe.',
+          en: 'Yes. We start by looking at how it is used today and which tasks cause trouble. It can be changed in stages, screen by screen, so nobody has to relearn everything at once.',
+          eu: 'Bai. Gaur nola erabiltzen den eta zein zereginek ematen dituzten arazoak ikusten hasten gara. Zatika alda daiteke, pantailaz pantaila, inor dena kolpetik ikastera ez behartzeko.',
+        },
+      },
+      {
+        q: {
+          es: '¿Cómo trabajáis el diseño y con qué me quedo?',
+          en: 'How do you work on the design, and what do I keep?',
+          eu: 'Nola lantzen duzue diseinua, eta zer geratzen zait niri?',
+        },
+        a: {
+          es: 'Diseñamos las pantallas y las probamos como prototipo navegable antes de programar nada. Al terminar, los diseños son tuyos: te los entregamos completos.',
+          en: 'We design the screens and test them as a clickable prototype before any code is written. When we finish, the designs are yours: we hand them over in full.',
+          eu: 'Pantailak diseinatzen ditugu, eta prototipo nabigagarri gisa probatzen ditugu ezer programatu aurretik. Amaitzean, diseinuak zureak dira: osorik ematen dizkizugu.',
+        },
+      },
+      {
+        q: {
+          es: '¿Cómo se revisa el diseño?',
+          en: 'How is the design reviewed?',
+          eu: 'Nola berrikusten da diseinua?',
+        },
+        a: {
+          es: 'Revisamos el diseño contigo y con quien vaya a usarlo, sobre el prototipo. Anotamos dónde surgen dudas y lo corregimos antes de programar.',
+          en: 'We review the design with you and with whoever is going to use it, on the prototype. We note where doubts come up and fix them before anything is built.',
+          eu: 'Diseinua zurekin eta erabiliko duenarekin berrikusten dugu, prototipoaren gainean. Zalantzak non sortzen diren idatzi eta programatu aurretik zuzentzen dugu.',
+        },
+      },
+      {
+        q: {
+          es: '¿Tenéis en cuenta la accesibilidad?',
+          en: 'Do you take accessibility into account?',
+          eu: 'Irisgarritasuna kontuan hartzen duzue?',
+        },
+        a: {
+          es: 'Sí, desde el principio: contraste suficiente, tamaños de toque cómodos, orden de lectura y uso con teclado y lector de pantalla. Es mucho más fácil diseñarlo así que corregirlo después.',
+          en: 'Yes, from the start: sufficient contrast, comfortable touch targets, reading order, and use with a keyboard and a screen reader. It is far easier to design it that way than to fix it later.',
+          eu: 'Bai, hasieratik: kontraste nahikoa, ukitzeko tamaina erosoak, irakurketa-ordena eta teklatuarekin eta pantaila-irakurgailuarekin erabiltzea. Askoz errazagoa da horrela diseinatzea gero zuzentzea baino.',
+        },
+      },
+      {
+        q: {
+          es: '¿Cuánto tarda?',
+          en: 'How long does it take?',
+          eu: 'Zenbat denbora behar da?',
+        },
+        a: {
+          es: 'Depende del número de pantallas y de cuántas rondas de revisión hagan falta. Tras la primera conversación te damos un calendario por fases, con qué se entrega en cada una.',
+          en: 'It depends on the number of screens and how many rounds of review are needed. After the first conversation we give you a schedule in phases, with what is delivered in each one.',
+          eu: 'Pantaila kopuruaren eta behar diren berrikuspen-txanden araberakoa da. Lehen elkarrizketaren ondoren faseka antolatutako egutegi bat ematen dizugu, bakoitzean zer entregatzen den adierazita.',
+        },
+      },
+    ],
+    // EU: revisar
+    closing: {
+      title: {
+        es: '¿Ordenamos tu aplicación?',
+        en: 'Shall we sort out your application?',
+        eu: 'Zure aplikazioa ordenatuko dugu?',
+      },
+      text: {
+        es: 'Cuéntanos qué hace y quién la usa, y te decimos por dónde empezaríamos.',
+        en: 'Tell us what it does and who uses it, and we will tell you where we would start.',
+        eu: 'Kontaiguzu zer egiten duen eta nork erabiltzen duen, eta nondik hasiko ginatekeen esango dizugu.',
+      },
+    },
+  },
+  // EU: revisar
+  'apps-moviles': {
+    related: ['ux-ui', 'agentes-ia'],
+    faqs: [
+      {
+        q: {
+          es: '¿Hacéis la app para iOS y Android a la vez?',
+          en: 'Do you build the app for iOS and Android at the same time?',
+          eu: 'Appa iOS eta Androiderako batera egiten al duzue?',
+        },
+        a: {
+          es: 'Sí. Hacemos la app para iPhone y Android, y salen a la vez o una detrás de otra según lo que acordemos en el plan.',
+          en: 'Yes. We build the app for iPhone and Android, and they are released together or one after the other, depending on what we agree in the plan.',
+          eu: 'Bai. Appa iPhone eta Androiderako egiten dugu, eta batera edo bata bestearen atzetik ateratzen dira, planean adosten dugunaren arabera.',
+        },
+      },
+      {
+        q: {
+          es: '¿Cuánto se tarda en hacer una app?',
+          en: 'How long does it take to build an app?',
+          eu: 'Zenbat denbora behar da app bat egiteko?',
+        },
+        a: {
+          es: 'Depende de lo que haga. El plazo te lo damos por escrito antes de empezar; la revisión de las tiendas no depende de nosotros.',
+          en: 'It depends on what it does. We give you the timeline in writing before we start; the stores’ review is not in our hands.',
+          eu: 'Egiten duenaren araberakoa da. Epea idatziz ematen dizugu hasi aurretik; denden berrikuspena ez dago gure esku.',
+        },
+      },
+      {
+        q: {
+          es: '¿De quién es la app?',
+          en: 'Who owns the app?',
+          eu: 'Norena da appa?',
+        },
+        a: {
+          es: 'Tuya. Se publica con tus cuentas de desarrollador de Apple y Google, que te ayudamos a abrir, y el código queda a tu nombre al terminar.',
+          en: 'You do. It is published under your own Apple and Google developer accounts, which we help you open, and the code is yours once we finish.',
+          eu: 'Zurea. Zure Apple eta Googleko garatzaile-kontuekin argitaratzen da, eta guk laguntzen dizugu horiek irekitzen; amaitzean, kodea zure izenean geratzen da.',
+        },
+      },
+      {
+        q: {
+          es: '¿Pueden rechazarla Apple o Google?',
+          en: 'Can Apple or Google reject it?',
+          eu: 'Applek edo Googlek atzera bota al dezakete?',
+        },
+        a: {
+          es: 'Sí. Cada tienda revisa las apps con sus normas y puede pedir cambios. Preparamos el envío para cumplirlas y, si piden algo, lo corregimos y la volvemos a enviar. No podemos garantizar la aprobación ni el plazo.',
+          en: 'Yes. Each store reviews apps against its own rules and may ask for changes. We prepare the submission to meet them and, if they ask for something, we fix it and resubmit. We cannot guarantee approval or how long it takes.',
+          eu: 'Bai. Denda bakoitzak bere arauekin berrikusten ditu appak, eta aldaketak eska ditzake. Bidalketa arau horiek betetzeko prestatzen dugu eta, zerbait eskatzen badute, zuzendu eta berriro bidaltzen dugu. Ezin dugu onarpena ez epea bermatu.',
+        },
+      },
+      {
+        q: {
+          es: '¿Qué pasa después de publicarla?',
+          en: 'What happens after it is published?',
+          eu: 'Zer gertatzen da argitaratu ondoren?',
+        },
+        a: {
+          es: 'Una app necesita mantenimiento: los sistemas cambian cada año y hay que adaptarla. Te explicamos qué supone antes de empezar, para que no sea una sorpresa.',
+          en: 'An app needs maintenance: the systems change every year and it has to be adapted. We explain what that involves before we start, so it does not come as a surprise.',
+          eu: 'App batek mantentzea behar du: sistemak urtero aldatzen dira eta egokitu egin behar da. Hasi aurretik azaltzen dizugu horrek zer dakarren, ezustekorik izan ez dadin.',
+        },
+      },
+      {
+        q: {
+          es: 'Ya tengo una web. ¿Se puede aprovechar?',
+          en: 'I already have a website. Can it be reused?',
+          eu: 'Badut web bat. Aprobetxa al daiteke?',
+        },
+        a: {
+          es: 'Sí. Los contenidos, los usuarios y los pedidos pueden ser los mismos: la app y la web leen de la misma base de datos.',
+          en: 'Yes. The content, users and orders can be the same: the app and the website read from the same database.',
+          eu: 'Bai. Edukiak, erabiltzaileak eta eskaerak berdinak izan daitezke: appak eta webak datu-base beretik irakurtzen dute.',
+        },
+      },
+    ],
+    closing: {
+      title: {
+        es: '¿Tienes una app en la cabeza?',
+        en: 'Got an app in mind?',
+        eu: 'App bat duzu buruan?',
+      },
+      text: {
+        es: 'Cuéntanos la idea y te decimos si es una app, una web o las dos cosas.',
+        en: 'Tell us the idea and we will tell you whether it is an app, a website or both.',
+        eu: 'Kontaiguzu ideia eta esango dizugu app bat, web bat edo biak diren.',
+      },
+    },
+  },
   seo: { related: ['diseno-web', 'landing-pages', 'mantenimiento'] },
   mantenimiento: { related: ['diseno-web', 'seo', 'agentes-ia'] },
 };
@@ -1345,9 +1516,9 @@ export const SVC_AGENTS = {
       {
         title: { es: 'Dónde se guardan', en: 'Where it is stored', eu: 'Non gordetzen diren' },
         desc: {
-          es: 'Te explicamos por escrito qué datos usa el agente, dónde se guardan y durante cuánto tiempo. Solo los necesarios para su tarea.',
-          en: 'We explain in writing which data the agent uses, where it is stored and for how long. Only what it needs for its task.',
-          eu: 'Idatziz azaltzen dizugu agenteak zer datu erabiltzen dituen, non gordetzen diren eta zenbat denboran. Bere zereginerako beharrezkoak bakarrik.',
+          es: 'Cuidamos qué datos usa el agente y dónde se guardan. Solo los necesarios para su tarea.',
+          en: 'We take care over which data the agent uses and where it is stored. Only what it needs for its task.',
+          eu: 'Agenteak zer datu erabiltzen dituen eta non gordetzen diren zaintzen dugu. Bere zereginerako beharrezkoak bakarrik.',
         },
       },
       {
@@ -1356,14 +1527,6 @@ export const SVC_AGENTS = {
           es: 'Tú y las personas de tu equipo que tú decidas. No usamos los datos de tus clientes para nada más.',
           en: 'You and the people on your team you choose. We don’t use your customers’ data for anything else.',
           eu: 'Zuk eta zuk erabakitzen dituzun zure taldeko pertsonek. Ez ditugu zure bezeroen datuak beste ezertarako erabiltzen.',
-        },
-      },
-      {
-        title: { es: 'RGPD', en: 'GDPR', eu: 'DBEO' },
-        desc: {
-          es: 'Lo montamos conforme al RGPD: el cliente sabe que habla con un asistente automático y el encargo de tratamiento queda por escrito.',
-          en: 'We set it up in line with the GDPR: the customer knows they are talking to an automated assistant and the data processing agreement is put in writing.',
-          eu: 'DBEOren arabera muntatzen dugu: bezeroak badaki laguntzaile automatiko batekin ari dela hizketan, eta tratamendu-enkargua idatziz jasota geratzen da.',
         },
       },
       {
@@ -1848,11 +2011,11 @@ export const SVC_BRAND = {
         },
       },
       {
-        title: { es: 'Tres caminos', en: 'Three routes', eu: 'Hiru bide' },
+        title: { es: 'Varias propuestas', en: 'Several proposals', eu: 'Hainbat proposamen' },
         desc: {
-          es: 'Te enseñamos tres direcciones distintas, aplicadas a casos de tu negocio y no solo el logo suelto.',
-          en: 'We show you three different directions, applied to situations from your business and not just the logo on its own.',
-          eu: 'Hiru norabide desberdin erakusten dizkizugu, zure negozioko kasuetan aplikatuta eta ez logoa soilik.',
+          es: 'Te enseñamos varias propuestas distintas, aplicadas a casos de tu negocio y no solo el logo suelto.',
+          en: 'We show you several different proposals, applied to situations from your business and not just the logo on its own.',
+          eu: 'Hainbat proposamen desberdin erakusten dizkizugu, zure negozioko kasuetan aplikatuta eta ez logoa soilik.',
         },
       },
       {
@@ -2047,16 +2210,15 @@ export const SVC_SHOP = {
       eu: 'Bakoitzak lehendik ordaintzen duen moduan ordain dezala',
     } as Bi,
     intro: {
-      es: 'Conectamos la tienda con una pasarela de pago y activamos los métodos que usan tus clientes. Los envíos se calculan solos según el peso y el destino.',
-      en: 'We connect the shop to a payment gateway and switch on the methods your customers use. Shipping is worked out automatically by weight and destination.',
-      eu: 'Denda ordainketa-pasabide batekin lotzen dugu eta zure bezeroek erabiltzen dituzten moduak aktibatzen ditugu. Bidalketak bere kabuz kalkulatzen dira, pisuaren eta helmugaren arabera.',
+      es: 'Adaptamos la tienda a las formas de pago y envío que necesites. El cobro pasa por una pasarela de pago y el coste del envío se calcula en la cesta.',
+      en: 'We adapt the shop to the payment and shipping options you need. Payment goes through a payment gateway and the shipping cost is worked out in the basket.',
+      eu: 'Denda behar dituzun ordainketa- eta bidalketa-moduetara egokitzen dugu. Kobrantza ordainketa-pasabide batetik igarotzen da, eta bidalketaren kostua saskian kalkulatzen da.',
     } as Bi,
+    /** Rótulos del pago de la demo. */
     methods: [
-      { label: { es: 'Tarjeta', en: 'Card', eu: 'Txartela' }, desc: { es: 'Débito y crédito', en: 'Debit and credit', eu: 'Zordunketa eta kreditua' }, icon: 'card' },
-      { label: { es: 'Bizum', en: 'Bizum', eu: 'Bizum' }, desc: { es: 'Desde el móvil', en: 'From a phone', eu: 'Mugikorretik' }, icon: 'phone' },
-      { label: { es: 'Apple Pay', en: 'Apple Pay', eu: 'Apple Pay' }, desc: { es: 'Con un toque', en: 'With one tap', eu: 'Ukitu batekin' }, icon: 'tap' },
-      { label: { es: 'Google Pay', en: 'Google Pay', eu: 'Google Pay' }, desc: { es: 'Con un toque', en: 'With one tap', eu: 'Ukitu batekin' }, icon: 'tap' },
-    ] as { label: Bi; desc: Bi; icon: 'card' | 'phone' | 'tap' }[],
+      { es: 'Tarjeta', en: 'Card', eu: 'Txartela' },
+      { es: 'Pago con el móvil', en: 'Pay by phone', eu: 'Mugikorrarekin ordaindu' },
+    ] as Bi[],
     ship: [
       {
         title: { es: 'Tarifas por peso y zona', en: 'Rates by weight and zone', eu: 'Tarifak pisuaren eta eremuaren arabera' },
@@ -2072,14 +2234,6 @@ export const SVC_SHOP = {
           es: 'Trabajamos con la que ya uses, o te ayudamos a elegir una.',
           en: 'We work with the one you already use, or help you choose one.',
           eu: 'Lehendik erabiltzen duzunarekin lan egiten dugu, edo bat aukeratzen laguntzen dizugu.',
-        },
-      },
-      {
-        title: { es: 'Recogida en tienda', en: 'Collect in store', eu: 'Dendan jasotzea' },
-        desc: {
-          es: 'Si tienes local, el cliente puede pagar online y pasar a recoger.',
-          en: 'If you have premises, the customer can pay online and come to collect.',
-          eu: 'Lokala baduzu, bezeroak online ordaindu eta jasotzera etor daiteke.',
         },
       },
     ] as { title: Bi; desc: Bi }[],
@@ -2323,71 +2477,6 @@ export const SVC_LANDING = {
     ] as Bi[],
   },
   // EU: revisar
-  ab: {
-    kicker: { es: 'Versión A y B', en: 'Version A and B', eu: 'A eta B bertsioak' } as Bi,
-    h2: {
-      es: 'Dos titulares, y que decidan las visitas',
-      en: 'Two headlines, and the visitors decide',
-      eu: 'Bi titular, eta bisitek erabaki dezatela',
-    } as Bi,
-    intro: {
-      es: 'Cuando hay dudas entre dos formas de decirlo, no se discute: se prueba. La misma página con un solo cambio, y se mira cuál recibe más formularios.',
-      en: 'When there is doubt between two ways of saying it, you don’t argue: you test. The same page with a single change, and you see which one gets more forms.',
-      eu: 'Gauza bera esateko bi moduren artean zalantza dagoenean, ez da eztabaidatzen: probatu egiten da. Orri bera aldaketa bakar batekin, eta zeinek formulario gehiago jasotzen dituen begiratzen da.',
-    } as Bi,
-    visits: { es: 'Visitas', en: 'Visits', eu: 'Bisitak' } as Bi,
-    versions: [
-      {
-        label: { es: 'Versión A', en: 'Version A', eu: 'A bertsioa' },
-        title: {
-          es: 'Tu primera clase de pilates, esta semana',
-          en: 'Your first pilates class, this week',
-          eu: 'Zure lehen pilates-klasea, aste honetan',
-        },
-      },
-      {
-        label: { es: 'Versión B', en: 'Version B', eu: 'B bertsioa' },
-        title: {
-          es: 'Prueba el pilates antes de apuntarte',
-          en: 'Try pilates before you sign up',
-          eu: 'Probatu pilatesa izena eman aurretik',
-        },
-      },
-    ] as { label: Bi; title: Bi }[],
-    forms: { es: 'Formularios enviados', en: 'Forms sent', eu: 'Bidalitako formularioak' } as Bi,
-    note: {
-      es: 'Las barras son un dibujo de ejemplo, no datos reales.',
-      en: 'The bars are a sample drawing, not real data.',
-      eu: 'Barrak adibideko marrazki bat dira, ez benetako datuak.',
-    } as Bi,
-    steps: [
-      {
-        title: { es: 'Un solo cambio', en: 'A single change', eu: 'Aldaketa bakarra' },
-        desc: {
-          es: 'Las dos versiones son iguales salvo en una cosa: el titular, la foto o el texto del botón. Así se sabe a qué se debe la diferencia.',
-          en: 'The two versions are identical except for one thing: the headline, the photo or the button text. That way you know what the difference is down to.',
-          eu: 'Bi bertsioak berdinak dira gauza batean izan ezik: titularra, argazkia edo botoiaren testua. Horrela badakigu aldea zeri zor zaion.',
-        },
-      },
-      {
-        title: { es: 'Visitas a partes iguales', en: 'Visits split evenly', eu: 'Bisitak erdibana' },
-        desc: {
-          es: 'La mitad de las personas ve una versión y la otra mitad, la otra. Al mismo tiempo y con los mismos anuncios.',
-          en: 'Half the people see one version and the other half see the other. At the same time and from the same ads.',
-          eu: 'Pertsonen erdiak bertsio bat ikusten du, eta beste erdiak bestea. Aldi berean eta iragarki berberekin.',
-        },
-      },
-      {
-        title: { es: 'Se decide con datos', en: 'Decided with data', eu: 'Datuekin erabakitzen da' },
-        desc: {
-          es: 'Se cuentan los formularios de cada una. Con pocas visitas la diferencia puede ser casualidad, y te lo decimos antes de sacar conclusiones.',
-          en: 'We count the forms from each one. With few visits the difference can be chance, and we tell you so before drawing conclusions.',
-          eu: 'Bakoitzaren formularioak zenbatzen dira. Bisita gutxirekin aldea kasualitatea izan daiteke, eta hala esaten dizugu ondorioak atera aurretik.',
-        },
-      },
-    ] as { title: Bi; desc: Bi }[],
-  },
-  // EU: revisar
   uses: {
     kicker: { es: 'Para qué se usa', en: 'What it is for', eu: 'Zertarako erabiltzen den' } as Bi,
     h2: {
@@ -2532,6 +2621,646 @@ export const SVC_LANDING = {
   },
 };
 
+/**
+ * Página «UX / UI de apps». La app de las demos («Pádel Ribera») y las
+ * personas que aparecen son ficticias y van rotuladas como «Ejemplo».
+ */
+export const SVC_UX = {
+  /** Nombre de la app de ejemplo: no se traduce. */
+  app: 'Pádel Ribera',
+  // EU: revisar
+  hero: {
+    h1: [
+      { es: 'Del caos', en: 'From chaos', eu: 'Kaosetik' },
+      { es: 'al flujo', en: 'to flow', eu: 'fluxura' },
+    ] as [Bi, Bi],
+    lead: {
+      es: 'Diseñamos la interfaz de tu aplicación antes de programarla: qué pantallas hay, en qué orden y qué se toca en cada una. Lo pruebas en un prototipo antes de que se programe nada.',
+      en: 'We design your application’s interface before it is built: which screens there are, in what order and what you tap on each one. You try it in a prototype before anything is built.',
+      eu: 'Zure aplikazioaren interfazea programatu aurretik diseinatzen dugu: zer pantaila dauden, zein ordenatan eta bakoitzean zer ukitzen den. Prototipo batean probatzen duzu, ezer programatu aurretik.',
+    } as Bi,
+    hint: {
+      es: 'Baja y mira cómo se ordena el mapa de pantallas',
+      en: 'Scroll down and watch the screen map sort itself out',
+      eu: 'Jaitsi eta ikusi pantailen mapa nola ordenatzen den',
+    } as Bi,
+    demoLabel: {
+      es: 'Demostración: el mapa de pantallas de una app de ejemplo que se ordena en un flujo',
+      en: 'Demo: the screen map of a sample app sorting itself into a flow',
+      eu: 'Erakustaldia: adibideko app baten pantailen mapa, fluxu batean ordenatzen',
+    } as Bi,
+    mapTitle: { es: 'Mapa de pantallas', en: 'Screen map', eu: 'Pantailen mapa' } as Bi,
+    before: {
+      es: 'Antes: desde cada pantalla se llega a cualquier otra',
+      en: 'Before: every screen leads to every other screen',
+      eu: 'Lehen: pantaila bakoitzetik beste edozeinetara iristen da',
+    } as Bi,
+    after: {
+      es: 'Después: un solo camino, seis pasos',
+      en: 'After: a single path, six steps',
+      eu: 'Orain: bide bakarra, sei urrats',
+    } as Bi,
+    nodes: [
+      { es: 'Inicio', en: 'Home', eu: 'Hasiera' },
+      { es: 'Elegir pista', en: 'Choose a court', eu: 'Pista aukeratu' },
+      { es: 'Elegir hora', en: 'Choose a time', eu: 'Ordua aukeratu' },
+      { es: 'Resumen', en: 'Summary', eu: 'Laburpena' },
+      { es: 'Pago', en: 'Payment', eu: 'Ordainketa' },
+      { es: 'Confirmación', en: 'Confirmation', eu: 'Berrespena' },
+    ] as Bi[],
+  },
+  // EU: revisar
+  proto: {
+    kicker: { es: 'Prototipo navegable', en: 'Clickable prototype', eu: 'Prototipo nabigagarria' } as Bi,
+    h2: { es: 'Tócalo antes de que exista', en: 'Try it before it exists', eu: 'Ukitu existitu aurretik' } as Bi,
+    intro: {
+      es: 'Antes de escribir código montamos un prototipo que se usa como la app de verdad. Este es de ejemplo: reserva una pista en tres toques.',
+      en: 'Before any code is written we build a prototype you use just like the real app. This one is an example: book a court in three taps.',
+      eu: 'Koderik idatzi aurretik, benetako appa bezala erabiltzen den prototipo bat muntatzen dugu. Hau adibide bat da: erreserbatu pista bat hiru ukitutan.',
+    } as Bi,
+    label: {
+      es: 'Prototipo de ejemplo: reserva de pista en tres pantallas',
+      en: 'Sample prototype: booking a court in three screens',
+      eu: 'Adibideko prototipoa: pista-erreserba hiru pantailatan',
+    } as Bi,
+    /** `{n}` es la pantalla en la que se está. */
+    status: { es: 'Pantalla {n} de 3', en: 'Screen {n} of 3', eu: '3 pantailatik {n}.a' } as Bi,
+    home: {
+      name: { es: 'Inicio', en: 'Home', eu: 'Hasiera' } as Bi,
+      hello: { es: 'Hola, Marta', en: 'Hello, Marta', eu: 'Kaixo, Marta' } as Bi,
+      empty: {
+        es: 'No tienes pistas reservadas',
+        en: 'You have no courts booked',
+        eu: 'Ez duzu pistarik erreserbatuta',
+      } as Bi,
+      next: { es: 'Tu próxima pista', en: 'Your next court', eu: 'Zure hurrengo pista' } as Bi,
+      cta: { es: 'Reservar pista', en: 'Book a court', eu: 'Pista erreserbatu' } as Bi,
+    },
+    slots: {
+      name: { es: 'Elegir hora', en: 'Choose a time', eu: 'Ordua aukeratu' } as Bi,
+      title: { es: '¿A qué hora?', en: 'What time?', eu: 'Zer ordutan?' } as Bi,
+      day: { es: 'Hoy · Pista 3', en: 'Today · Court 3', eu: 'Gaur · 3. pista' } as Bi,
+      free: { es: 'Libre', en: 'Free', eu: 'Libre' } as Bi,
+    },
+    done: {
+      name: { es: 'Confirmación', en: 'Confirmation', eu: 'Berrespena' } as Bi,
+      title: { es: 'Pista reservada', en: 'Court booked', eu: 'Pista erreserbatuta' } as Bi,
+      /** `{h}` es la hora elegida. */
+      detail: {
+        es: 'Pista 3 · hoy a las {h}',
+        en: 'Court 3 · today at {h}',
+        eu: '3. pista · gaur {h}etan',
+      } as Bi,
+      back: { es: 'Volver al inicio', en: 'Back to home', eu: 'Itzuli hasierara' } as Bi,
+    },
+    notes: [
+      {
+        title: { es: 'Una acción principal', en: 'One main action', eu: 'Ekintza nagusi bat' },
+        desc: {
+          es: 'La pantalla de inicio tiene un botón que destaca. Lo demás espera.',
+          en: 'The home screen has one button that stands out. Everything else waits.',
+          eu: 'Hasierako pantailak nabarmentzen den botoi bat du. Gainerakoak itxaron egiten du.',
+        },
+      },
+      {
+        title: { es: 'Opciones a la vista', en: 'Options in plain sight', eu: 'Aukerak begi-bistan' },
+        desc: {
+          es: 'Las horas libres se eligen con un toque, sin desplegables ni teclado.',
+          en: 'Free slots are chosen with one tap, with no drop-downs and no keyboard.',
+          eu: 'Ordu libreak ukitu batez aukeratzen dira, zabalgarririk eta teklaturik gabe.',
+        },
+      },
+      {
+        title: { es: 'Confirmación clara', en: 'A clear confirmation', eu: 'Berrespen argia' },
+        desc: {
+          es: 'Al terminar, la app dice qué has reservado y cómo volver.',
+          en: 'At the end, the app says what you have booked and how to go back.',
+          eu: 'Amaitzean, appak esaten du zer erreserbatu duzun eta nola itzuli.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+    after: {
+      es: 'Con un prototipo así revisamos el diseño contigo y con quien vaya a usarlo. Corregir aquí es rápido; con la app ya programada, mucho más lento.',
+      en: 'With a prototype like this we review the design with you and with whoever is going to use it. Fixing things here is quick; once the app is built, far slower.',
+      eu: 'Horrelako prototipo batekin diseinua zurekin eta erabiliko duenarekin berrikusten dugu. Hemen zuzentzea azkarra da; appa programatuta dagoenean, askoz motelagoa.',
+    } as Bi,
+  },
+  // EU: revisar
+  compare: {
+    kicker: { es: 'Antes y después', en: 'Before and after', eu: 'Lehen eta orain' } as Bi,
+    h2: {
+      es: 'La misma pantalla, con menos ruido',
+      en: 'The same screen, with less noise',
+      eu: 'Pantaila bera, zarata gutxiagorekin',
+    } as Bi,
+    intro: {
+      es: 'Si tu aplicación ya existe, la rediseñamos sin cambiar lo que hace. Arrastra la barra, o usa las flechas del teclado, para comparar.',
+      en: 'If your application already exists, we redesign it without changing what it does. Drag the bar, or use the arrow keys, to compare.',
+      eu: 'Zure aplikazioa lehendik badago, egiten duena aldatu gabe birdiseinatzen dugu. Arrastatu barra, edo erabili teklatuko geziak, alderatzeko.',
+    } as Bi,
+    range: {
+      es: 'Comparar la pantalla de antes con la rediseñada',
+      en: 'Compare the old screen with the redesigned one',
+      eu: 'Alderatu lehengo pantaila birdiseinatuarekin',
+    } as Bi,
+    before: { es: 'Antes', en: 'Before', eu: 'Lehen' } as Bi,
+    after: { es: 'Después', en: 'After', eu: 'Orain' } as Bi,
+    old: {
+      nav: [
+        { es: 'Inicio', en: 'Home', eu: 'Hasiera' },
+        { es: 'Pistas', en: 'Courts', eu: 'Pistak' },
+        { es: 'Clases', en: 'Lessons', eu: 'Eskolak' },
+        { es: 'Torneos', en: 'Tournaments', eu: 'Txapelketak' },
+        { es: 'Tienda', en: 'Shop', eu: 'Denda' },
+        { es: 'Perfil', en: 'Profile', eu: 'Profila' },
+      ] as Bi[],
+      banner: {
+        es: 'Torneo de verano: ¡inscríbete ya!',
+        en: 'Summer tournament: sign up now!',
+        eu: 'Udako txapelketa: eman izena orain!',
+      } as Bi,
+      tiles: [
+        { es: 'Reservar', en: 'Book', eu: 'Erreserbatu' },
+        { es: 'Ver pistas', en: 'See courts', eu: 'Pistak ikusi' },
+        { es: 'Mis reservas', en: 'My bookings', eu: 'Nire erreserbak' },
+        { es: 'Clases', en: 'Lessons', eu: 'Eskolak' },
+        { es: 'Ranking', en: 'Ranking', eu: 'Rankinga' },
+        { es: 'Tienda', en: 'Shop', eu: 'Denda' },
+        { es: 'Ajustes', en: 'Settings', eu: 'Ezarpenak' },
+        { es: 'Ayuda', en: 'Help', eu: 'Laguntza' },
+      ] as Bi[],
+      update: {
+        es: 'Descarga la nueva versión',
+        en: 'Download the new version',
+        eu: 'Deskargatu bertsio berria',
+      } as Bi,
+      foot: {
+        es: 'Síguenos en redes · Invita a un amigo · Valóranos',
+        en: 'Follow us · Invite a friend · Rate us',
+        eu: 'Jarraitu sareetan · Gonbidatu lagun bat · Baloratu gaitzazu',
+      } as Bi,
+    },
+    fresh: {
+      booked: { es: 'Hoy 19:30 · Pista 3', en: 'Today 19:30 · Court 3', eu: 'Gaur 19:30 · 3. pista' } as Bi,
+      links: [
+        { es: 'Mis reservas', en: 'My bookings', eu: 'Nire erreserbak' },
+        { es: 'Clases', en: 'Lessons', eu: 'Eskolak' },
+      ] as Bi[],
+    },
+    points: [
+      {
+        title: { es: 'Una jerarquía', en: 'A hierarchy', eu: 'Hierarkia bat' },
+        desc: {
+          es: 'Ocho botones iguales pasan a ser uno principal y dos secundarios.',
+          en: 'Eight identical buttons become one main button and two secondary ones.',
+          eu: 'Zortzi botoi berdin zirenak botoi nagusi bat eta bigarren mailako bi bihurtzen dira.',
+        },
+      },
+      {
+        title: { es: 'Menos texto, más grande', en: 'Less text, larger', eu: 'Testu gutxiago, handiagoa' },
+        desc: {
+          es: 'Lo que queda se lee de un vistazo y se toca con el pulgar.',
+          en: 'What is left reads at a glance and sits under your thumb.',
+          eu: 'Geratzen dena begirada batez irakurtzen da eta erpuruarekin ukitzen da.',
+        },
+      },
+      {
+        title: { es: 'Lo mismo por debajo', en: 'The same underneath', eu: 'Azpian, gauza bera' },
+        desc: {
+          es: 'Las funciones siguen ahí, ordenadas en el menú. No se pierde nada.',
+          en: 'The features are still there, tidied into the menu. Nothing is lost.',
+          eu: 'Funtzioek hor jarraitzen dute, menuan ordenatuta. Ez da ezer galtzen.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+  },
+  // EU: revisar
+  system: {
+    kicker: { es: 'Sistema de diseño', en: 'Design system', eu: 'Diseinu-sistema' } as Bi,
+    h2: { es: 'Un botón, despiezado', en: 'One button, taken apart', eu: 'Botoi bat, piezaka' } as Bi,
+    intro: {
+      es: 'Cada pieza de la interfaz se define una vez: color, tipografía, forma y estados. Así todas las pantallas se parecen entre sí y quien programa no tiene que adivinar nada.',
+      en: 'Every piece of the interface is defined once: colour, typography, shape and states. That way all the screens look alike and whoever builds it never has to guess.',
+      eu: 'Interfazearen pieza bakoitza behin definitzen da: kolorea, tipografia, forma eta egoerak. Horrela pantaila guztiek elkarren antza dute, eta programatzen duenak ez du ezer asmatu behar.',
+    } as Bi,
+    dark: { es: 'Tema oscuro', en: 'Dark theme', eu: 'Gai iluna' } as Bi,
+    colours: {
+      title: { es: 'Colores', en: 'Colours', eu: 'Koloreak' } as Bi,
+      names: [
+        { es: 'Fondo', en: 'Background', eu: 'Hondoa' },
+        { es: 'Texto', en: 'Text', eu: 'Testua' },
+        { es: 'Foco', en: 'Focus', eu: 'Fokua' },
+      ] as Bi[],
+    },
+    type: {
+      title: { es: 'Tipografía', en: 'Typography', eu: 'Tipografia' } as Bi,
+      spec: { es: 'Inter · seminegrita · 16 px', en: 'Inter · semibold · 16 px', eu: 'Inter · erdi-lodia · 16 px' } as Bi,
+    },
+    shape: {
+      title: { es: 'Forma', en: 'Shape', eu: 'Forma' } as Bi,
+      spec: {
+        es: 'Radio 12 px · relleno 14 × 22 px',
+        en: 'Radius 12 px · padding 14 × 22 px',
+        eu: 'Erradioa 12 px · betegarria 14 × 22 px',
+      } as Bi,
+    },
+    states: {
+      title: { es: 'Estados', en: 'States', eu: 'Egoerak' } as Bi,
+      names: [
+        { es: 'Normal', en: 'Default', eu: 'Arrunta' },
+        { es: 'Con foco', en: 'Focused', eu: 'Fokuarekin' },
+        { es: 'Pulsado', en: 'Pressed', eu: 'Sakatuta' },
+        { es: 'Desactivado', en: 'Disabled', eu: 'Desgaituta' },
+      ] as Bi[],
+    },
+    note: {
+      es: 'Con el tema claro y el oscuro definidos desde el principio, pasar de uno a otro es cambiar unas variables, no rehacer pantallas.',
+      en: 'With light and dark themes defined from the start, switching between them means changing a few variables, not redoing screens.',
+      eu: 'Gai argia eta iluna hasieratik definituta, batetik bestera pasatzea aldagai batzuk aldatzea da, ez pantailak berriz egitea.',
+    } as Bi,
+  },
+  // EU: revisar
+  process: {
+    kicker: { es: 'Proceso', en: 'Process', eu: 'Prozesua' } as Bi,
+    h2: {
+      es: 'Seis pasos, del problema a la entrega',
+      en: 'Six steps, from problem to handover',
+      eu: 'Sei urrats, arazotik entregara',
+    } as Bi,
+    items: [
+      {
+        title: { es: 'Investigar', en: 'Research', eu: 'Ikertu' },
+        desc: {
+          es: 'Hablamos contigo y con quien usa la app. Miramos qué hacen hoy y dónde se atascan.',
+          en: 'We talk to you and to the people who use the app. We look at what they do today and where they get stuck.',
+          eu: 'Zurekin eta appa erabiltzen dutenekin hitz egiten dugu. Gaur zer egiten duten eta non trabatzen diren begiratzen dugu.',
+        },
+      },
+      {
+        title: { es: 'Flujos', en: 'Flows', eu: 'Fluxuak' },
+        desc: {
+          es: 'Dibujamos el camino de cada tarea y quitamos los pasos que sobran.',
+          en: 'We draw the path for each task and remove the steps that are not needed.',
+          eu: 'Zeregin bakoitzaren bidea marrazten dugu eta soberan dauden urratsak kentzen ditugu.',
+        },
+      },
+      {
+        title: { es: 'Wireframes', en: 'Wireframes', eu: 'Wireframeak' },
+        desc: {
+          es: 'Pantallas en blanco y negro, sin diseño, para acordar qué va en cada una.',
+          en: 'Black-and-white screens, with no styling, to agree what goes on each one.',
+          eu: 'Zuri-beltzeko pantailak, diseinurik gabe, bakoitzean zer doan adosteko.',
+        },
+      },
+      {
+        title: { es: 'Prototipo', en: 'Prototype', eu: 'Prototipoa' },
+        desc: {
+          es: 'Le damos el aspecto final y lo hacemos navegable.',
+          en: 'We give it its final look and make it clickable.',
+          eu: 'Azken itxura ematen diogu eta nabigagarri egiten dugu.',
+        },
+      },
+      {
+        title: { es: 'Revisión', en: 'Review', eu: 'Berrikuspena' },
+        desc: {
+          es: 'Revisamos el diseño contigo y con quien vaya a usarlo, y corregimos lo que haga falta.',
+          en: 'We review the design with you and with whoever is going to use it, and fix what needs fixing.',
+          eu: 'Diseinua zurekin eta erabiliko duenarekin berrikusten dugu, eta behar dena zuzentzen dugu.',
+        },
+      },
+      {
+        title: { es: 'Entrega a desarrollo', en: 'Handover to development', eu: 'Garapenari entregatzea' },
+        desc: {
+          es: 'Te entregamos los diseños y el prototipo. Si lo programamos nosotros, seguimos sin traspaso.',
+          en: 'We hand over the designs and the prototype. If we build it ourselves, we carry on with no handover.',
+          eu: 'Diseinuak eta prototipoa entregatzen dizkizugu. Guk programatzen badugu, eskualdatzerik gabe jarraitzen dugu.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+  },
+};
+
+/**
+ * Página «Aplicaciones móviles». La app «Ribera», el club y la usuaria son
+ * ficticios y van rotulados como «Ejemplo».
+ */
+export const SVC_APPS = {
+  // EU: revisar
+  hero: {
+    h1: [
+      { es: 'Del icono', en: 'From the icon', eu: 'Ikonotik' },
+      { es: 'a la tienda', en: 'to the store', eu: 'dendara' },
+    ] as [Bi, Bi],
+    lead: {
+      es: 'Diseñamos y programamos apps para iOS y Android, y las publicamos en las tiendas de Apple y Google. Nos encargamos de todo el camino, y antes de empezar te decimos por escrito qué se hace y cuándo.',
+      en: 'We design and build apps for iOS and Android, and publish them on the Apple and Google stores. We handle the whole journey, and before we start we tell you in writing what gets done and when.',
+      eu: 'iOS eta Androiderako appak diseinatu eta programatzen ditugu, eta Apple eta Googleren dendetan argitaratzen ditugu. Bide osoaz arduratzen gara, eta hasi aurretik idatziz esaten dizugu zer egingo den eta noiz.',
+    } as Bi,
+    cta: { es: 'Cuéntanos tu app', en: 'Tell us about your app', eu: 'Kontaiguzu zure appa' } as Bi,
+    hint: {
+      es: 'Baja: el icono cae en el móvil y la app se abre',
+      en: 'Scroll down: the icon drops onto the phone and the app opens',
+      eu: 'Jaitsi: ikonoa mugikorrera erortzen da eta appa ireki egiten da',
+    } as Bi,
+    demoLabel: {
+      es: 'Demostración: el icono de una app de ejemplo cae en la pantalla de inicio de un móvil y la app se abre',
+      en: 'Demo: the icon of a sample app drops onto a phone’s home screen and the app opens',
+      eu: 'Erakustaldia: adibideko app baten ikonoa mugikor baten hasierako pantailara erortzen da eta appa ireki egiten da',
+    } as Bi,
+    /** Las tres fases de la pieza, bajo el móvil. */
+    stages: [
+      { es: 'El móvil', en: 'The phone', eu: 'Mugikorra' },
+      { es: 'El icono', en: 'The icon', eu: 'Ikonoa' },
+      { es: 'La app', en: 'The app', eu: 'Appa' },
+    ] as Bi[],
+  },
+
+  // EU: revisar
+  /** Textos de la app de ejemplo: un club de pádel donde se reserva pista. */
+  app: {
+    name: 'Ribera',
+    club: { es: 'Club de pádel', en: 'Padel club', eu: 'Padel kluba' } as Bi,
+    hello: { es: 'Hola, Marta', en: 'Hi, Marta', eu: 'Kaixo, Marta' } as Bi,
+    next: { es: 'Tu próxima pista', en: 'Your next court', eu: 'Zure hurrengo pista' } as Bi,
+    slot: { es: 'Hoy · 18:00 · Pista 2', en: 'Today · 18:00 · Court 2', eu: 'Gaur · 18:00 · 2. pista' } as Bi,
+    free: { es: 'Pistas libres', en: 'Free courts', eu: 'Pista libreak' } as Bi,
+    court: { es: 'Pista', en: 'Court', eu: 'pista' } as Bi,
+    book: { es: 'Reservar pista', en: 'Book a court', eu: 'Pista erreserbatu' } as Bi,
+    tabs: [
+      { es: 'Inicio', en: 'Home', eu: 'Hasiera' },
+      { es: 'Reservas', en: 'Bookings', eu: 'Erreserbak' },
+      { es: 'Perfil', en: 'Profile', eu: 'Profila' },
+    ] as Bi[],
+  },
+
+  // EU: revisar
+  os: {
+    kicker: { es: 'iOS y Android', en: 'iOS and Android', eu: 'iOS eta Android' } as Bi,
+    h2: {
+      es: 'La misma app, a la manera de cada sistema',
+      en: 'The same app, each system’s way',
+      eu: 'App bera, sistema bakoitzaren erara',
+    } as Bi,
+    intro: {
+      es: 'Un iPhone y un Android no se manejan igual. Adaptamos la app a cada uno para que se comporte como espera quien lo usa a diario. Cambia de uno a otro y fíjate en qué se mueve.',
+      en: 'An iPhone and an Android phone are not used the same way. We adapt the app to each one so it behaves the way its everyday users expect. Switch between the two and watch what moves.',
+      eu: 'iPhone bat eta Android bat ez dira berdin erabiltzen. Appa bakoitzera egokitzen dugu, egunero erabiltzen duenak espero duen bezala joka dezan. Aldatu batetik bestera eta erreparatu zer mugitzen den.',
+    } as Bi,
+    label: {
+      es: 'Sistema de la app de ejemplo',
+      en: 'System of the sample app',
+      eu: 'Adibideko apparen sistema',
+    } as Bi,
+    diffs: [
+      {
+        title: { es: 'El menú', en: 'The menu', eu: 'Menua' },
+        ios: {
+          es: 'Pestañas abajo, con icono y texto.',
+          en: 'Tabs at the bottom, with icon and label.',
+          eu: 'Fitxak behean, ikonoarekin eta testuarekin.',
+        },
+        android: {
+          es: 'Barra inferior con la pestaña activa marcada en una píldora.',
+          en: 'A bottom bar with the active tab marked by a pill.',
+          eu: 'Beheko barra, fitxa aktiboa pilula batekin markatuta.',
+        },
+      },
+      {
+        title: { es: 'La acción principal', en: 'The main action', eu: 'Ekintza nagusia' },
+        ios: {
+          es: 'Un botón ancho dentro de la pantalla.',
+          en: 'A wide button within the screen.',
+          eu: 'Botoi zabal bat pantailaren barruan.',
+        },
+        android: {
+          es: 'Un botón flotante en la esquina, siempre a mano.',
+          en: 'A floating button in the corner, always within reach.',
+          eu: 'Botoi flotatzaile bat izkinan, beti eskura.',
+        },
+      },
+      {
+        title: { es: 'Volver atrás', en: 'Going back', eu: 'Atzera egitea' },
+        ios: {
+          es: 'Deslizando desde el borde izquierdo o con la flecha de arriba.',
+          en: 'By swiping from the left edge or with the arrow at the top.',
+          eu: 'Ezkerreko ertzetik irristatuz edo goiko geziarekin.',
+        },
+        android: {
+          es: 'Con el gesto o el botón «atrás» del propio sistema.',
+          en: 'With the system’s own back gesture or button.',
+          eu: 'Sistemaren beraren «atzera» keinuarekin edo botoiarekin.',
+        },
+      },
+      {
+        title: { es: 'Los avisos', en: 'Notifications', eu: 'Abisuak' },
+        ios: {
+          es: 'La app pide permiso la primera vez, con la ventana del sistema.',
+          en: 'The app asks for permission the first time, in the system’s own dialogue.',
+          eu: 'Appak baimena eskatzen du lehen aldian, sistemaren leihoarekin.',
+        },
+        android: {
+          es: 'Se agrupan por tipos que el usuario puede silenciar uno a uno.',
+          en: 'They are grouped into types the user can mute one by one.',
+          eu: 'Motaka multzokatzen dira, eta erabiltzaileak banan-banan isilarazi ditzake.',
+        },
+      },
+    ] as { title: Bi; ios: Bi; android: Bi }[],
+    note: {
+      es: 'Lo que no cambia: tu marca, tus contenidos y los datos, que son los mismos en los dos.',
+      en: 'What does not change: your brand, your content and the data, which are the same on both.',
+      eu: 'Aldatzen ez dena: zure marka, zure edukiak eta datuak, bietan berdinak baitira.',
+    } as Bi,
+  },
+
+  // EU: revisar
+  inside: {
+    kicker: { es: 'Lo que va dentro', en: 'What goes inside', eu: 'Barruan doana' } as Bi,
+    h2: {
+      es: 'Lo que hace que una app sea una app',
+      en: 'What makes an app an app',
+      eu: 'App bat app egiten duena',
+    } as Bi,
+    intro: {
+      es: 'Una app usa el teléfono entero, no solo la pantalla. Estas son las piezas que más se piden; ponemos las que tu negocio necesite, no todas por si acaso.',
+      en: 'An app uses the whole phone, not just the screen. These are the parts people ask for most; we include the ones your business needs, not all of them just in case.',
+      eu: 'App batek telefono osoa erabiltzen du, ez pantaila bakarrik. Hauek dira gehien eskatzen diren piezak; zure negozioak behar dituenak jartzen ditugu, ez denak badaezpada.',
+    } as Bi,
+    items: [
+      {
+        key: 'notif',
+        title: { es: 'Notificaciones', en: 'Notifications', eu: 'Jakinarazpenak' },
+        desc: {
+          es: 'Avisos que llegan aunque la app esté cerrada: una cita, un pedido listo, un cambio de horario.',
+          en: 'Alerts that arrive even when the app is closed: an appointment, an order that is ready, a change of hours.',
+          eu: 'Appa itxita egon arren iristen diren abisuak: hitzordu bat, prest dagoen eskaera bat, ordutegi-aldaketa bat.',
+        },
+        ui: { es: 'Tu pista es en 1 hora', en: 'Your court is in 1 hour', eu: 'Zure pista ordubete barru da' },
+      },
+      {
+        key: 'pay',
+        title: { es: 'Pagos', en: 'Payments', eu: 'Ordainketak' },
+        desc: {
+          es: 'Cobro dentro de la app con los métodos del propio móvil, sin teclear la tarjeta cada vez.',
+          en: 'Payment inside the app using the phone’s own methods, without typing the card in every time.',
+          eu: 'Apparen barruko kobrantza, mugikorraren beraren metodoekin, aldi bakoitzean txartela idatzi gabe.',
+        },
+        ui: { es: 'Pago hecho', en: 'Payment made', eu: 'Ordainketa eginda' },
+      },
+      {
+        key: 'map',
+        title: { es: 'Mapa', en: 'Map', eu: 'Mapa' },
+        desc: {
+          es: 'Ubicación, rutas y lo que hay cerca, con el GPS del teléfono y el permiso del usuario.',
+          en: 'Location, routes and what is nearby, using the phone’s GPS and the user’s permission.',
+          eu: 'Kokapena, ibilbideak eta gertu dagoena, telefonoaren GPSarekin eta erabiltzailearen baimenarekin.',
+        },
+        ui: { es: 'A 350 m', en: '350 m away', eu: '350 m-ra' },
+      },
+      {
+        key: 'cam',
+        title: { es: 'Cámara', en: 'Camera', eu: 'Kamera' },
+        desc: {
+          es: 'Fotos, documentos o códigos QR leídos desde la propia app.',
+          en: 'Photos, documents or QR codes read from within the app itself.',
+          eu: 'Argazkiak, dokumentuak edo QR kodeak, appetik bertatik irakurrita.',
+        },
+        ui: { es: 'Código leído', en: 'Code read', eu: 'Kodea irakurrita' },
+      },
+      {
+        key: 'off',
+        title: { es: 'Modo sin conexión', en: 'Offline mode', eu: 'Konexiorik gabeko modua' },
+        desc: {
+          es: 'Lo importante se consulta sin cobertura, y lo que se haga se envía al volver la red.',
+          en: 'The essentials can be viewed with no signal, and anything done is sent once the network is back.',
+          eu: 'Garrantzitsuena estaldurarik gabe kontsulta daiteke, eta egindakoa sarea itzultzean bidaltzen da.',
+        },
+        ui: { es: 'Guardado · se enviará luego', en: 'Saved · will send later', eu: 'Gordeta · gero bidaliko da' },
+      },
+    ] as { key: string; title: Bi; desc: Bi; ui: Bi }[],
+  },
+
+  // EU: revisar
+  road: {
+    kicker: { es: 'El camino a la tienda', en: 'The road to the store', eu: 'Dendarako bidea' } as Bi,
+    h2: {
+      es: 'De la idea a publicada, en siete pasos',
+      en: 'From idea to published, in seven steps',
+      eu: 'Ideiatik argitaratzera, zazpi urratsetan',
+    } as Bi,
+    intro: {
+      es: 'Hacer una app es un proyecto largo. Por eso va en orden, con una persona que te lo cuenta en cada paso y nada empezado sin tu visto bueno.',
+      en: 'Building an app is a long project. That is why it runs in order, with one person keeping you informed at every step and nothing started without your approval.',
+      eu: 'App bat egitea proiektu luzea da. Horregatik doa ordenan, urrats bakoitzean azaltzen dizun pertsona batekin eta zure oniritzirik gabe ezer hasi gabe.',
+    } as Bi,
+    stops: [
+      {
+        title: { es: 'Idea', en: 'Idea', eu: 'Ideia' },
+        desc: {
+          es: 'Nos cuentas qué problema resuelve y para quién. Si con una web basta, te lo decimos aquí.',
+          en: 'You tell us what problem it solves and for whom. If a website is enough, this is where we say so.',
+          eu: 'Zer arazo konpontzen duen eta norentzat kontatzen diguzu. Web batekin nahikoa bada, hemen esaten dizugu.',
+        },
+      },
+      {
+        title: { es: 'Plan y presupuesto cerrado', en: 'Plan and fixed quote', eu: 'Plana eta aurrekontu itxia' },
+        desc: {
+          es: 'Definimos qué hace la primera versión y te lo damos por escrito, con su plazo, antes de empezar.',
+          en: 'We define what the first version does and give it to you in writing, with its timeline, before we start.',
+          eu: 'Lehen bertsioak zer egiten duen zehazten dugu eta idatziz ematen dizugu, bere epearekin, hasi aurretik.',
+        },
+      },
+      {
+        title: { es: 'Diseño', en: 'Design', eu: 'Diseinua' },
+        desc: {
+          es: 'Dibujamos las pantallas y un prototipo que puedes tocar en tu móvil.',
+          en: 'We draw the screens and a prototype you can tap through on your own phone.',
+          eu: 'Pantailak marrazten ditugu, eta zure mugikorrean uki dezakezun prototipo bat.',
+        },
+      },
+      {
+        title: { es: 'Desarrollo', en: 'Development', eu: 'Garapena' },
+        desc: {
+          es: 'Programamos la app para iPhone y Android.',
+          en: 'We build the app for iPhone and Android.',
+          eu: 'Appa iPhone eta Androiderako programatzen dugu.',
+        },
+      },
+      {
+        title: { es: 'Pruebas', en: 'Testing', eu: 'Probak' },
+        desc: {
+          es: 'La probamos en teléfonos reales y corregimos lo que falle.',
+          en: 'We test it on real phones and fix whatever fails.',
+          eu: 'Benetako telefonoetan probatzen dugu, eta huts egiten duena zuzentzen dugu.',
+        },
+      },
+      {
+        title: {
+          es: 'Revisión de Apple y Google',
+          en: 'Apple and Google review',
+          eu: 'Apple eta Googleren berrikuspena',
+        },
+        desc: {
+          es: 'Preparamos las fichas, las capturas y los textos legales, y la enviamos. Cada tienda decide si la aprueba y cuánto tarda.',
+          en: 'We prepare the listings, screenshots and legal texts, and submit it. Each store decides whether to approve it and how long that takes.',
+          eu: 'Fitxak, pantaila-argazkiak eta lege-testuak prestatzen ditugu, eta bidali egiten dugu. Denda bakoitzak erabakitzen du onartzen duen eta zenbat behar duen.',
+        },
+      },
+      {
+        title: { es: 'Publicada', en: 'Published', eu: 'Argitaratuta' },
+        desc: {
+          es: 'Ya se puede descargar. A partir de aquí vienen las actualizaciones y las mejoras.',
+          en: 'It can now be downloaded. From here on come the updates and improvements.',
+          eu: 'Dagoeneko deskarga daiteke. Hemendik aurrera eguneratzeak eta hobekuntzak datoz.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+    /** Rótulo de la ficha de tienda de ejemplo que cierra el camino. */
+    store: { es: 'Disponible en las tiendas', en: 'Available on the stores', eu: 'Dendetan eskuragarri' } as Bi,
+    get: { es: 'Obtener', en: 'Get', eu: 'Lortu' } as Bi,
+  },
+
+  // EU: revisar
+  fit: {
+    kicker: { es: 'Antes de empezar', en: 'Before you start', eu: 'Hasi aurretik' } as Bi,
+    h2: {
+      es: '¿De verdad necesitas una app?',
+      en: 'Do you really need an app?',
+      eu: 'Benetan behar al duzu app bat?',
+    } as Bi,
+    intro: {
+      es: 'Una app lleva más trabajo de hacer y de mantener que una web. Preferimos decírtelo antes de empezar.',
+      en: 'An app takes more work to build and to maintain than a website. We would rather tell you before we start.',
+      eu: 'App batek web batek baino lan gehiago eskatzen du egiteko eta mantentzeko. Nahiago dugu hasi aurretik esan.',
+    } as Bi,
+    items: [
+      {
+        title: { es: 'Tiene sentido una app', en: 'An app makes sense', eu: 'App batek zentzua du' },
+        desc: {
+          es: 'Si tus clientes la van a abrir a menudo, o si necesitas avisos, cámara, GPS o que funcione sin cobertura.',
+          en: 'If your customers will open it often, or if you need alerts, the camera, GPS or for it to work with no signal.',
+          eu: 'Zure bezeroek maiz irekiko badute, edo abisuak, kamera, GPSa edo estaldurarik gabe ibiltzea behar baduzu.',
+        },
+      },
+      {
+        title: { es: 'Te basta una web', en: 'A website is enough', eu: 'Web batekin nahikoa duzu' },
+        desc: {
+          es: 'Si es para informar, recibir contactos o vender de vez en cuando. Una buena web se abre en cualquier móvil sin instalar nada.',
+          en: 'If it is to inform, receive enquiries or sell now and then. A good website opens on any phone with nothing to install.',
+          eu: 'Informatzeko, kontaktuak jasotzeko edo noizean behin saltzeko bada. Web on bat edozein mugikorretan irekitzen da, ezer instalatu gabe.',
+        },
+      },
+      {
+        title: { es: 'El punto intermedio', en: 'The middle ground', eu: 'Erdibidea' },
+        desc: {
+          es: 'Una web que se añade a la pantalla de inicio y se comporta casi como una app. Menos trabajo y una sola versión que mantener.',
+          en: 'A website that can be added to the home screen and behaves almost like an app. Less work and a single version to maintain.',
+          eu: 'Hasierako pantailara gehitzen den eta ia app batek bezala jokatzen duen web bat. Lan gutxiago eta mantendu beharreko bertsio bakarra.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+  },
+};
+
 /** Páginas que aún usan la plantilla de tres tarjetas. */
 export type ServiceDetail = {
   slug: string;
@@ -2541,108 +3270,6 @@ export type ServiceDetail = {
 };
 
 export const serviceDetails: ServiceDetail[] = [
-  {
-    slug: 'ux-ui',
-    intro: {
-      es: 'Interfaces claras para aplicaciones web y móviles — desde el primer boceto hasta la pantalla final, pensando en cómo la usa alguien de verdad, no en cómo queda en una presentación.',
-      en: 'Clear interfaces for web and mobile apps — from the first sketch to the final screen, designed around how someone actually uses it, not how it looks in a slide.',
-      eu: 'Interfaze argiak web eta mugikorreko aplikazioetarako — lehen zirriborrotik azken pantailaraino, norbaitek benetan nola erabiltzen duen pentsatuz, ez aurkezpen batean nola gelditzen den.',
-    },
-    bullets: [
-      {
-        title: {
-          es: 'Flujos de principio a fin',
-          en: 'End-to-end flows',
-          eu: 'Fluxuak hasieratik amaierara',
-        },
-        desc: {
-          es: 'Cada pantalla resuelve un paso concreto del usuario, sin fricción de más.',
-          en: 'Every screen solves one concrete user step, with no extra friction.',
-          eu: 'Pantaila bakoitzak erabiltzailearen urrats zehatz bat ebazten du, gehiegizko marruskadurarik gabe.',
-        },
-      },
-      {
-        title: {
-          es: 'Sistemas de diseño reutilizables',
-          en: 'Reusable design systems',
-          eu: 'Berrerabil daitezkeen diseinu-sistemak',
-        },
-        desc: {
-          es: 'Componentes consistentes que escalan cuando la aplicación crece.',
-          en: 'Consistent components that scale as the application grows.',
-          eu: 'Osagai koherenteak, aplikazioa hazten denean eskalatzen direnak.',
-        },
-      },
-      {
-        title: {
-          es: 'Prototipos navegables',
-          en: 'Clickable prototypes',
-          eu: 'Prototipo nabigagarriak',
-        },
-        desc: {
-          es: 'Pruebas la aplicación antes de que se escriba una sola línea de código de producción.',
-          en: 'You try the app before a single line of production code is written.',
-          eu: 'Aplikazioa probatzen duzu produkzioko kode-lerro bakar bat idatzi aurretik.',
-        },
-      },
-    ],
-    exampleNote: {
-      es: 'Cada interfaz se diseña a medida. Cuéntanos qué producto tienes entre manos y te proponemos por dónde empezar.',
-      en: "Every interface is custom-designed. Tell us about the product you're working on and we'll suggest where to start.",
-      eu: 'Interfaze bakoitza neurrira diseinatzen da. Kontaiguzu zer produktu duzun esku artean eta nondik hasi proposatuko dizugu.',
-    },
-  },
-  {
-    slug: 'apps-moviles',
-    intro: {
-      es: 'Desarrollamos aplicaciones nativas para iOS y Android: el diseño, la programación y la publicación en App Store y Google Play. Cada app se plantea aparte, porque no se parece en nada a la anterior: te damos un plan y un presupuesto por escrito antes de empezar.',
-      en: 'We build native apps for iOS and Android: the design, the development and the release on the App Store and Google Play. Each app is scoped separately, because no two are alike: you get a written plan and quote before we start.',
-      eu: 'iOS eta Androiderako aplikazio natiboak garatzen ditugu: diseinua, programazioa eta App Store eta Google Play-n argitaratzea. App bakoitza aparte planteatzen da, bata ez baita bestearen antzekoa: hasi aurretik plan bat eta aurrekontu bat ematen dizugu idatziz.',
-    },
-    bullets: [
-      {
-        title: {
-          es: 'Nativas en las dos plataformas',
-          en: 'Native on both platforms',
-          eu: 'Natiboak bi plataformetan',
-        },
-        desc: {
-          es: 'iOS y Android desarrolladas en su lenguaje propio, no una web metida dentro de una app.',
-          en: 'iOS and Android built in their own languages, not a website wrapped inside an app.',
-          eu: 'iOS eta Android bakoitza bere hizkuntzan garatuak, ez app baten barruan sartutako web bat.',
-        },
-      },
-      {
-        title: {
-          es: 'Del boceto a la tienda',
-          en: 'From sketch to store',
-          eu: 'Zirriborrotik dendara',
-        },
-        desc: {
-          es: 'Nos encargamos también de las fichas, capturas y del proceso de revisión de Apple y Google.',
-          en: 'We also handle store listings, screenshots and the Apple and Google review process.',
-          eu: 'Fitxak, pantaila-argazkiak eta Apple eta Googleren berrikuspen-prozesua ere gure gain hartzen ditugu.',
-        },
-      },
-      {
-        title: {
-          es: 'Presupuesto cerrado antes de empezar',
-          en: 'A closed quote before we start',
-          eu: 'Aurrekontu itxia hasi aurretik',
-        },
-        desc: {
-          es: 'Analizamos qué necesita la app y te damos un precio y un plazo por escrito, sin sorpresas a mitad.',
-          en: 'We analyse what the app needs and give you a written price and timeline, with no surprises halfway.',
-          eu: 'Appak zer behar duen aztertzen dugu eta prezioa eta epea idatziz ematen dizkizugu, erdibidean ezustekorik gabe.',
-        },
-      },
-    ],
-    exampleNote: {
-      es: 'Cada app se desarrolla a medida. Cuéntanos tu idea y te proponemos por dónde empezar.',
-      en: "Every app is custom-built. Tell us your idea and we'll suggest where to start.",
-      eu: 'App bakoitza neurrira garatzen da. Kontaiguzu zure ideia eta nondik hasi proposatuko dizugu.',
-    },
-  },
   {
     slug: 'seo',
     intro: {

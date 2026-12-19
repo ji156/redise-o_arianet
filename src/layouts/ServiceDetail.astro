@@ -13,6 +13,8 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import AgentesIa from '../components/servicios/AgentesIa.astro';
 import DisenoWeb from '../components/servicios/DisenoWeb.astro';
+import AppsMoviles from '../components/servicios/AppsMoviles.astro';
+import UxUi from '../components/servicios/UxUi.astro';
 import LandingPages from '../components/servicios/LandingPages.astro';
 import TiendasOnline from '../components/servicios/TiendasOnline.astro';
 import Branding from '../components/servicios/Branding.astro';
@@ -30,6 +32,8 @@ const lang = langOf(Astro.currentLocale);
 const BODIES: Record<string, typeof AgentesIa> = {
   'agentes-ia': AgentesIa,
   'diseno-web': DisenoWeb,
+  'apps-moviles': AppsMoviles,
+  'ux-ui': UxUi,
   'landing-pages': LandingPages,
   'tiendas-online': TiendasOnline,
   branding: Branding,
