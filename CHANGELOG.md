@@ -18,8 +18,11 @@ cambios se agrupan por fecha, a partir del historial de Git.
 - «UX / UI de apps» y «Aplicaciones móviles» también: un mapa de pantallas
   que se ordena, un prototipo que se puede tocar y un comparador de antes y
   después; y un móvil en el que cae el icono y se abre la app, con las
-  diferencias entre iOS y Android. Quedan con la plantilla anterior «SEO» y
-  «Mantenimiento».
+  diferencias entre iOS y Android.
+- «SEO y posicionamiento» y «Mantenimiento web» cierran la serie: una web
+  pasada por un escáner para ver lo que lee Google, y un panel de estado con
+  una copia de seguridad a la que volver. Con las nueve páginas hechas se
+  retira la plantilla anterior de tres tarjetas.
 - Títulos y descripciones de los nueve servicios, de ámbito nacional en los
   tres idiomas.
 

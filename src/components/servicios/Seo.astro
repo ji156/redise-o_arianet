@@ -1,0 +1,1264 @@
+---
+/**
+ * Cuerpo de la página «SEO y posicionamiento».
+ *
+ * Concepto: cómo te ve Google. En el hero, una web de ejemplo pasa por un
+ * escáner que deja ver lo que lee un buscador (título, descripción,
+ * encabezados, textos alternativos, datos estructurados y velocidad).
+ * Después: las partes de un resultado, el mapa con la ficha de empresa, las
+ * preguntas de clientes que se agrupan en páginas y un informe de ejemplo.
+ *
+ * Ninguna demo enseña cifras de resultados. Sin JavaScript (o con movimiento
+ * reducido) cada pieza se ve en su estado final.
+ */
+import { SERVICE_PAGE, SVC_SEO as C, type services } from '../../data/copy.ts';
+import { langOf, startPath, t } from '../../data/i18n.ts';
+
+interface Props {
+  service: (typeof services)[number];
+}
+
+const { service } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const example = t(SERVICE_PAGE.example, lang);
+const M = C.mock;
+/** Avance del escáner (0 a 1) a partir del cual se enciende cada rótulo. */
+const AT = [0.1, 0.17, 0.3, 0.44, 0.84, 0.93];
+---
+
+<section class="sx-hero" data-sx-hero>
+  <div class="sv-hero sx-hero__pin">
+    <div>
+      <span class="sv-kicker">{service.num} · {t(service.title, lang)}</span>
+      <h1 class="sv-h1">
+        <span>{t(C.hero.h1[0], lang)}</span>
+        <span>{t(C.hero.h1[1], lang)}</span>
+      </h1>
+      <p class="sv-lead">{t(C.hero.lead, lang)}</p>
+      <div class="sv-hero__cta">
+        <a href={startPath(lang)} class="btn btn--blue">{t(C.hero.cta, lang)}</a>
+      </div>
+      <p class="sv-hint">{t(C.hero.hint, lang)}</p>
+    </div>
+
+    <div class="sx-stage" data-sx-stage data-nosnippet role="group" aria-label={t(C.hero.demoLabel, lang)}>
+      <div class="sx-stage__pin">
+        <div class="sx-frame sv-glass">
+          <span class="sv-badge sx-frame__badge">{example}</span>
+
+          {/* La web, como la ve una persona. */}
+          <div class="sx-layer sx-web">
+            <div class="sx-web__bar">
+              <div class="sx-web__tab">
+                <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+                <b>{M.name}</b>
+              </div>
+              <div class="sx-web__nav">
+                {M.nav.map((n) => <span>{t(n, lang)}</span>)}
+              </div>
+            </div>
+            <div class="sx-web__hero">
+              <div>
+                <strong>{t(M.h1, lang)}</strong>
+                <p>{t(M.sub, lang)}</p>
+                <span class="sx-web__btn">{t(M.button, lang)}</span>
+              </div>
+              <div class="sx-web__img" aria-hidden="true"></div>
+            </div>
+            <div class="sx-web__svc">
+              {
+                M.services.map((s) => (
+                  <div>
+                    <i aria-hidden="true" />
+                    <span>{t(s, lang)}</span>
+                  </div>
+                ))
+              }
+            </div>
+            <div class="sx-web__foot">
+              <span>{M.address}</span>
+              <span>{t(M.hours, lang)}</span>
+            </div>
+          </div>
+
+          {/* La misma web, como la lee un buscador. */}
+          <div class="sx-layer sx-ray" data-sx-ray>
+            <div class="sx-ray__head">
+              <p><code>&lt;title&gt;</code>{t(M.title, lang)}</p>
+              <p><code>description</code>{t(M.description, lang)}</p>
+            </div>
+            <div class="sx-ray__hero">
+              <p><code>&lt;h1&gt;</code>{t(M.h1, lang)}</p>
+              <p class="sx-ray__alt"><code>alt</code>{t(M.alt, lang)}</p>
+            </div>
+            <div class="sx-ray__svc">
+              {
+                M.services.map((s) => (
+                  <p>
+                    <code>&lt;h2&gt;</code>
+                    {t(s, lang)}
+                  </p>
+                ))
+              }
+            </div>
+            <div class="sx-ray__foot">
+              <p>
+                <code>schema</code>
+                {t(M.kind, lang)} · {M.address}
+              </p>
+              <p class="sx-ray__speed">
+                <code>{t(M.speed, lang)}</code>
+                <i aria-hidden="true"></i>
+                {t(M.light, lang)}
+              </p>
+            </div>
+          </div>
+
+          <i class="sx-line" data-sx-line aria-hidden="true"></i>
+        </div>
+
+        <ul class="sx-reads">
+          {
+            C.hero.reads.map((r, i) => (
+              <li data-sx-read data-at={AT[i]}>
+                {t(r, lang)}
+              </li>
+            ))
+          }
+        </ul>
+        <p class="sx-cap" data-sx-cap data-human={t(C.hero.human, lang)} data-robot={t(C.hero.robot, lang)}>
+          {t(C.hero.robot, lang)}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* Anatomía de un resultado: cada parte se pulsa y se explica al lado. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.result.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.result.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.result.intro, lang)}</p>
+  </div>
+
+  <div class="sr" data-sx-result>
+    <div class="sr-card" data-nosnippet role="group" aria-label={t(C.result.label, lang)}>
+      <span class="sv-badge sr-card__badge">{example}</span>
+      <button type="button" class="sr-part sr-part--site" aria-pressed="true">
+        <b class="sr-n" aria-hidden="true">1</b>
+        <span class="sr-site">
+          <i aria-hidden="true">F</i>
+          <span>
+            <strong>{M.name}</strong>
+            <small>{M.url} › {t(C.result.path, lang)}</small>
+          </span>
+        </span>
+        <span class="sv-sr">{t(C.result.parts[0].title, lang)}</span>
+      </button>
+      <button type="button" class="sr-part sr-part--title" aria-pressed="false">
+        <b class="sr-n" aria-hidden="true">2</b>
+        <span>{t(M.title, lang)}</span>
+        <span class="sv-sr">{t(C.result.parts[1].title, lang)}</span>
+      </button>
+      <button type="button" class="sr-part sr-part--desc" aria-pressed="false">
+        <b class="sr-n" aria-hidden="true">3</b>
+        <span>{t(M.description, lang)}</span>
+        <span class="sv-sr">{t(C.result.parts[2].title, lang)}</span>
+      </button>
+      <button type="button" class="sr-part sr-part--links" aria-pressed="false">
+        <b class="sr-n" aria-hidden="true">4</b>
+        <span class="sr-links">
+          {M.nav.slice(1).map((n) => <span>{t(n, lang)}</span>)}
+        </span>
+        <span class="sv-sr">{t(C.result.parts[3].title, lang)}</span>
+      </button>
+    </div>
+
+    <ol class="sr-list">
+      {
+        C.result.parts.map((p, i) => (
+          <li class:list={[i === 0 && 'on']} data-sx-part>
+            <b aria-hidden="true">{i + 1}</b>
+            <div>
+              <h3>{t(p.title, lang)}</h3>
+              <p>{t(p.desc, lang)}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+{/* SEO local: el mapa con su chincheta y la ficha de empresa. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.local.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.local.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.local.intro, lang)}</p>
+  </div>
+
+  <div class="sl" data-sx-local>
+    <div class="sl-map sv-glass" data-nosnippet role="img" aria-label={t(C.local.mapLabel, lang)}>
+      <span class="sv-badge sl-map__badge">{example}</span>
+      <svg class="sl-streets" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path class="sl-park" d="M250 30h110v70H250z" />
+        <path class="sl-river" d="M-10 250C80 220 140 280 230 250S360 220 410 246" />
+        <path d="M0 80h400M0 170h400M90 0v300M210 0v300M320 0v300" />
+        <path class="sl-thin" d="M0 125h400M0 215h210M150 0v170M265 100v200M30 170l60 130" />
+      </svg>
+      <span class="sl-pin" aria-hidden="true">
+        <svg viewBox="0 0 24 32" width="34" height="46">
+          <path d="M12 1C5.900 1 1 5.800 1 11.800 1 20 12 31 12 31s11-11 11-19.200C23 5.800 18.100 1 12 1z" />
+          <circle cx="12" cy="12" r="4.200" />
+        </svg>
+      </span>
+      <div class="sl-card" aria-hidden="true">
+        <strong>{M.name}</strong>
+        <small>{t(M.kind, lang)}</small>
+        <p>{M.address}</p>
+        <p class="sl-card__open">{t(M.open, lang)}</p>
+        <div class="sl-card__acts">
+          {M.actions.map((a) => <span>{t(a, lang)}</span>)}
+        </div>
+      </div>
+    </div>
+
+    <ul class="sl-points">
+      {
+        C.local.points.map((p) => (
+          <li>
+            <h3>{t(p.title, lang)}</h3>
+            <p>{t(p.desc, lang)}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+{/* Contenido: las preguntas sueltas se agrupan y cada grupo es una página. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.content.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.content.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.content.intro, lang)}</p>
+  </div>
+
+  <div class="sq sv-glass" data-sx-q data-nosnippet role="group" aria-label={t(C.content.demoLabel, lang)}>
+    <div class="sq-top">
+      <span class="sv-badge">{example}</span>
+      <button
+        type="button"
+        class="sq-btn"
+        data-sx-mix
+        data-mix={t(C.content.mix, lang)}
+        data-group={t(C.content.group, lang)}
+        hidden
+      >
+        {t(C.content.mix, lang)}
+      </button>
+    </div>
+    <div class="sq-groups">
+      {
+        C.content.groups.map((g) => (
+          <div class="sq-g">
+            <h3>
+              <small>{t(C.content.page, lang)}</small>
+              {t(g.title, lang)}
+            </h3>
+            <ul>
+              {g.questions.map((q) => <li>{t(q, lang)}</li>)}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+{/* Seguimiento: un informe de ejemplo, sin cifras. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.track.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.track.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.track.intro, lang)}</p>
+  </div>
+
+  <div class="st">
+    <figure class="st-report sv-glass" data-sx-report data-nosnippet>
+      <div class="st-report__top">
+        <b>{t(C.track.report, lang)}</b>
+        <span class="sv-badge">{example}</span>
+      </div>
+      <div class="st-legend">
+        <span class="st-legend__line">{t(C.track.series, lang)}</span>
+        <span class="st-legend__dot">{t(C.track.mark, lang)}</span>
+      </div>
+      <svg class="st-chart" viewBox="0 0 320 150" aria-hidden="true">
+        <path class="st-grid" d="M10 30h300M10 70h300M10 110h300" />
+        <path class="st-axis" d="M10 140h300" />
+        <path class="st-mark" d="M92 20v120M196 20v120" />
+        <path
+          class="st-line"
+          pathLength="1"
+          d="M10 112C26 104 36 120 54 110S78 124 92 110s24-18 40-6 22 20 36 4 18-20 28-26 26 22 40 6 20-30 34-20 22 14 40-14"
+        />
+        <circle class="st-dot" cx="92" cy="110" r="5" />
+        <circle class="st-dot" cx="196" cy="82" r="5" />
+      </svg>
+      <span class="st-axis-label">{t(C.track.axis, lang)} →</span>
+      <figcaption>{t(C.track.note, lang)}</figcaption>
+    </figure>
+
+    <ul class="st-items">
+      {
+        C.track.items.map((it) => (
+          <li>
+            <h3>{t(it.title, lang)}</h3>
+            <p>{t(it.desc, lang)}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+{/* Lo que no hacemos. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.honest.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.honest.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.honest.intro, lang)}</p>
+  </div>
+
+  <div class="sh">
+    <div class="sh-col sh-col--no">
+      <h3>{t(C.honest.noTitle, lang)}</h3>
+      <ul>
+        {C.honest.no.map((n) => <li>{t(n, lang)}</li>)}
+      </ul>
+    </div>
+    <div class="sh-col sh-col--yes">
+      <h3>{t(C.honest.yesTitle, lang)}</h3>
+      <ul>
+        {C.honest.yes.map((y) => <li>{t(y, lang)}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initSeo } from '../../scripts/servicios/seo.ts';
+  initSeo();
+</script>
+
+<style>
+  /* ---------- Hero: rayos X ---------- */
+  .sx-stage__pin {
+    display: grid;
+    gap: 14px;
+  }
+  .sx-frame {
+    position: relative;
+    overflow: hidden;
+    container-type: inline-size;
+    padding: 0;
+  }
+  .sx-frame__badge {
+    position: absolute;
+    z-index: 4;
+    top: 10px;
+    right: 10px;
+  }
+  .sx-layer {
+    display: grid;
+    grid-template-rows: 19% 37% 22% 22%;
+    aspect-ratio: 1 / 0.92;
+    font-size: clamp(9px, 2.7cqw, 14px);
+    line-height: 1.3;
+  }
+  .sx-layer > div {
+    min-height: 0;
+    padding: 0 5%;
+  }
+
+  .sx-web {
+    background: #f6f3ee;
+    color: #1d2430;
+  }
+  .sx-web__bar {
+    display: grid;
+    align-content: center;
+    gap: 0.6em;
+    background: #e9e4dc;
+  }
+  .sx-web__tab {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+  .sx-web__tab i {
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    background: #b9b2a6;
+  }
+  .sx-web__tab b {
+    margin-left: 0.5em;
+    font-weight: 700;
+  }
+  .sx-web__nav {
+    display: flex;
+    gap: 1.2em;
+    font-size: 0.85em;
+    color: #4a5260;
+  }
+  .sx-web__hero {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 5%;
+    align-items: center;
+  }
+  .sx-web__hero strong {
+    display: block;
+    font-size: 1.7em;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .sx-web__hero p {
+    margin-top: 0.5em;
+    font-size: 0.85em;
+    color: #4a5260;
+  }
+  .sx-web__btn {
+    display: inline-block;
+    margin-top: 0.7em;
+    padding: 0.45em 1em;
+    border-radius: 999px;
+    background: #1f6f62;
+    color: #fff;
+    font-size: 0.85em;
+    font-weight: 700;
+  }
+  .sx-web__img {
+    height: 78%;
+    border-radius: 0.8em;
+    background:
+      linear-gradient(#fff, #fff) 22% 72% / 56% 9% no-repeat,
+      linear-gradient(#1f6f62, #1f6f62) 26% 82% / 4% 14% no-repeat,
+      linear-gradient(#1f6f62, #1f6f62) 70% 82% / 4% 14% no-repeat,
+      linear-gradient(160deg, #cfe3dc, #9cc4b8);
+  }
+  .sx-web__svc {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3%;
+    align-items: center;
+  }
+  .sx-web__svc div {
+    display: grid;
+    gap: 0.4em;
+    padding: 0.7em;
+    border-radius: 0.7em;
+    background: #fff;
+    font-size: 0.82em;
+    font-weight: 700;
+  }
+  .sx-web__svc i {
+    width: 1.3em;
+    height: 1.3em;
+    border-radius: 50%;
+    background: #cfe3dc;
+  }
+  .sx-web__foot {
+    display: grid;
+    align-content: center;
+    gap: 0.2em;
+    background: #1d2430;
+    color: #e8eaee;
+    font-size: 0.82em;
+  }
+
+  .sx-ray {
+    background:
+      repeating-linear-gradient(0deg, rgba(var(--svc-rgb), 0.05) 0 1px, transparent 1px 22px), #07090f;
+    color: #e8eaee;
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: clamp(8.5px, 2.45cqw, 13px);
+  }
+  .sx-ray > div {
+    display: grid;
+    align-content: center;
+    gap: 0.5em;
+    border-bottom: 1px dashed rgba(var(--svc-rgb), 0.3);
+  }
+  .sx-ray > div:last-child {
+    border-bottom: 0;
+  }
+  .sx-ray p {
+    overflow-wrap: anywhere;
+  }
+  .sx-ray code {
+    display: inline-block;
+    margin-right: 0.6em;
+    padding: 0.1em 0.45em;
+    border-radius: 0.35em;
+    background: rgba(var(--svc-rgb), 0.16);
+    color: var(--svc-accent);
+    font: inherit;
+    font-weight: 700;
+  }
+  .sx-ray .sx-ray__head {
+    padding-right: 24%;
+  }
+  .sx-ray .sx-ray__svc {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3%;
+    align-items: center;
+  }
+  .sx-ray__svc p {
+    padding: 0.6em;
+    border: 1px dashed rgba(var(--svc-rgb), 0.45);
+    border-radius: 0.6em;
+  }
+  .sx-ray__svc code {
+    display: block;
+    width: fit-content;
+    margin-bottom: 0.3em;
+  }
+  .sx-ray__alt {
+    width: fit-content;
+    padding: 0.4em 0.6em;
+    border: 1px dashed rgba(var(--svc-rgb), 0.45);
+    border-radius: 0.6em;
+  }
+  .sx-ray__speed i {
+    display: inline-block;
+    width: 22%;
+    height: 0.5em;
+    margin-right: 0.6em;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--svc-accent) 82%, rgba(var(--svc-rgb), 0.2) 82%);
+  }
+  .sx-line {
+    display: none;
+  }
+
+  .sx-reads {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sx-reads li {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(var(--svc-rgb), 0.5);
+    background: rgba(var(--svc-rgb), 0.12);
+    color: var(--svc-accent);
+    font-size: 13px;
+    font-weight: 600;
+    transition:
+      background 0.3s,
+      color 0.3s,
+      border-color 0.3s;
+  }
+  .sx-cap {
+    color: var(--svc-accent);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* Con script: la capa de código va encima y el escáner la descubre. */
+  .sx-stage.live .sx-ray {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    clip-path: inset(0 0 100% 0);
+  }
+  .sx-stage.live .sx-line {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: var(--svc-accent);
+    box-shadow:
+      0 0 18px 3px rgba(var(--svc-rgb), 0.8),
+      0 -26px 40px 6px rgba(var(--svc-rgb), 0.16);
+  }
+  .sx-stage.live .sx-reads li:not(.on) {
+    border-color: var(--edge);
+    background: transparent;
+    color: var(--mute);
+  }
+  .sx-stage.live .sx-cap:not(.on) {
+    color: var(--grey-body);
+  }
+  @media (min-width: 900px) {
+    .sx-hero.live {
+      height: 220vh;
+    }
+    .sx-hero.live .sx-hero__pin {
+      position: sticky;
+      top: var(--nav-h);
+      min-height: calc(100vh - var(--nav-h) - 40px);
+    }
+  }
+  @media (max-width: 899px) {
+    /* En móvil se fija solo la demo, bajo la cabecera, mientras se escanea. */
+    .sx-stage.live {
+      height: 170vh;
+    }
+    .sx-stage.live .sx-stage__pin {
+      position: sticky;
+      top: calc(var(--nav-h) + 10px);
+    }
+    .sx-layer {
+      grid-template-rows: 19% 33% 22% 26%;
+      aspect-ratio: 1 / 1.1;
+      font-size: clamp(9px, 3.1cqw, 14px);
+    }
+    .sx-ray {
+      font-size: clamp(8.5px, 2.85cqw, 13px);
+    }
+    .sx-reads li {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+  }
+
+  /* ---------- Anatomía de un resultado ---------- */
+  .sr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 64px);
+    align-items: center;
+  }
+  .sr-card {
+    position: relative;
+    display: grid;
+    gap: 4px;
+    padding: 44px 18px 22px 34px;
+    border-radius: var(--r-lg);
+    background: #fff;
+    color: #202124;
+    box-shadow: 0 30px 80px -40px rgba(var(--svc-rgb), 0.5);
+  }
+  .sr-card__badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+  }
+  .sr-part {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 8px 10px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      border-color 0.2s;
+  }
+  .sr-part:hover {
+    background: #f3f5f0;
+  }
+  .sr-part[aria-pressed='true'] {
+    border-color: #05060a;
+    background: #eef8cf;
+  }
+  .sr-part:focus-visible {
+    outline: 3px solid #1558d6;
+    outline-offset: 2px;
+  }
+  .sr-n,
+  .sr-list b {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .sr-n {
+    position: absolute;
+    left: -30px;
+    top: 50%;
+    margin-top: -11px;
+    background: #05060a;
+    color: #fff;
+  }
+  .sr-site {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sr-site i {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #1f6f62;
+    color: #fff;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .sr-site strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .sr-site small {
+    display: block;
+    color: #4d5156;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .sr-part--title {
+    color: #1a0dab;
+    font-size: clamp(17px, 1.6vw, 20px);
+    line-height: 1.3;
+  }
+  .sr-part--desc {
+    color: #4d5156;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .sr-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    color: #1a0dab;
+    font-size: 14px;
+  }
+  .sr-list {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+  .sr-list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--edge);
+    background: var(--glass);
+    transition:
+      border-color 0.25s,
+      opacity 0.25s;
+  }
+  .sr-list b {
+    margin-top: 2px;
+    background: var(--svc-accent);
+    color: #05060a;
+  }
+  .sr-list h3 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .sr-list p {
+    margin-top: 4px;
+    color: var(--grey-body);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .sr.live .sr-list li:not(.on) {
+    opacity: 0.75;
+  }
+  .sr.live .sr-list li.on {
+    border-color: var(--svc-accent);
+  }
+
+  /* ---------- SEO local ---------- */
+  .sl {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 64px);
+    align-items: center;
+  }
+  .sl-map {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    background: #0d1118;
+  }
+  .sl-map__badge {
+    position: absolute;
+    z-index: 3;
+    top: 12px;
+    right: 12px;
+  }
+  .sl-streets {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: #232b38;
+    stroke-width: 12;
+    stroke-linecap: round;
+  }
+  .sl-streets .sl-thin {
+    stroke-width: 5;
+    stroke: #1b222d;
+  }
+  .sl-streets .sl-park {
+    fill: rgba(var(--svc-rgb), 0.12);
+    stroke: none;
+  }
+  .sl-streets .sl-river {
+    stroke: #16324a;
+    stroke-width: 16;
+  }
+  .sl-pin {
+    position: absolute;
+    z-index: 2;
+    left: 52.500%;
+    top: 56.700%;
+    width: 34px;
+    height: 46px;
+    margin: -46px 0 0 -17px;
+    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.5));
+  }
+  .sl-pin::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -7px;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    border-radius: 50%;
+    border: 2px solid var(--svc-accent);
+    opacity: 0;
+  }
+  .sl-pin svg {
+    display: block;
+  }
+  .sl-pin path {
+    fill: var(--svc-accent);
+  }
+  .sl-pin circle {
+    fill: #05060a;
+  }
+  .sl-card {
+    position: absolute;
+    z-index: 2;
+    left: 14px;
+    bottom: 14px;
+    width: min(250px, calc(100% - 28px));
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: #fff;
+    color: #202124;
+    font-size: 13px;
+    line-height: 1.45;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  }
+  .sl-card strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .sl-card small {
+    display: block;
+    color: #4d5156;
+    font-size: 12px;
+  }
+  .sl-card p {
+    margin-top: 4px;
+  }
+  .sl-card__open {
+    color: #18794e;
+    font-weight: 600;
+  }
+  .sl-card__acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .sl-card__acts span {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid #d6dae0;
+    color: #1a0dab;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .sl-points {
+    list-style: none;
+    display: grid;
+    gap: 22px;
+  }
+  .sl-points li {
+    padding-left: 18px;
+    border-left: 2px solid rgba(var(--svc-rgb), 0.5);
+  }
+  .sl-points h3,
+  .st-items h3 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .sl-points p,
+  .st-items p {
+    margin-top: 6px;
+    color: var(--grey-body);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  /* Con script: la chincheta cae al llegar y la ficha aparece después. */
+  .sl.live .sl-pin {
+    transition:
+      transform 0.7s cubic-bezier(0.3, 1.6, 0.5, 1),
+      opacity 0.2s;
+  }
+  .sl.live .sl-card {
+    transition:
+      transform 0.5s 0.55s,
+      opacity 0.5s 0.55s;
+  }
+  .sl.live:not(.on) .sl-pin {
+    transform: translateY(-220px);
+    opacity: 0;
+  }
+  .sl.live:not(.on) .sl-card {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  .sl.live.on .sl-pin::after {
+    animation: sl-ring 2.4s 0.7s ease-out infinite;
+  }
+  @keyframes sl-ring {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.9;
+    }
+    70%,
+    100% {
+      transform: scale(4.5);
+      opacity: 0;
+    }
+  }
+
+  /* ---------- Contenido: de preguntas a páginas ---------- */
+  .sq {
+    padding: clamp(16px, 3vw, 28px);
+    overflow: hidden;
+  }
+  .sq-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 40px;
+    margin-bottom: 18px;
+  }
+  .sq-btn {
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(var(--svc-rgb), 0.6);
+    background: transparent;
+    color: var(--svc-accent);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sq-btn:hover {
+    background: rgba(var(--svc-rgb), 0.12);
+  }
+  .sq-groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .sq-g {
+    padding: 16px;
+    border-radius: var(--r-md);
+    border: 1px solid rgba(var(--svc-rgb), 0.4);
+    background: rgba(var(--svc-rgb), 0.05);
+    transition:
+      border-color 0.5s 0.5s,
+      background 0.5s 0.5s;
+  }
+  .sq-g h3 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    transition: opacity 0.4s 0.7s;
+  }
+  .sq-g h3 small {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--svc-accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .sq-g ul {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .sq-g li {
+    --k: 1;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: #12151d;
+    border: 1px solid var(--edge);
+    color: #e8eaee;
+    font-size: 14px;
+    line-height: 1.4;
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .sq-g li:nth-child(2) {
+    transition-delay: 0.08s;
+  }
+  .sq-g li:nth-child(3) {
+    transition-delay: 0.16s;
+  }
+  /* Mezcladas: cada pregunta se va al hueco de otro grupo. */
+  .sq.live.mix .sq-g {
+    border-color: transparent;
+    background: transparent;
+    transition-delay: 0s;
+  }
+  .sq.live.mix .sq-g h3 {
+    opacity: 0;
+    transition-delay: 0s;
+  }
+  .sq.live.mix .sq-g li {
+    transform: translate(calc(var(--x) * var(--k)), var(--y)) rotate(var(--r));
+  }
+  .sq-g:nth-child(1) li:nth-child(1) { --x: 105%; --y: 100px; --r: -2deg; }
+  .sq-g:nth-child(1) li:nth-child(2) { --x: 210%; --y: -56px; --r: 2deg; }
+  .sq-g:nth-child(1) li:nth-child(3) { --x: 105%; --y: -104px; --r: 1.5deg; }
+  .sq-g:nth-child(2) li:nth-child(1) { --x: -105%; --y: 56px; --r: 2deg; }
+  .sq-g:nth-child(2) li:nth-child(2) { --x: 105%; --y: 50px; --r: -2.5deg; }
+  .sq-g:nth-child(2) li:nth-child(3) { --x: -105%; --y: -104px; --r: -1.5deg; }
+  .sq-g:nth-child(3) li:nth-child(1) { --x: -210%; --y: 104px; --r: -2deg; }
+  .sq-g:nth-child(3) li:nth-child(2) { --x: -105%; --y: 0px; --r: 2.5deg; }
+  .sq-g:nth-child(3) li:nth-child(3) { --x: 0%; --y: -52px; --r: -2deg; }
+
+  /* ---------- Seguimiento ---------- */
+  .st {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 64px);
+    align-items: center;
+  }
+  .st-report {
+    margin: 0;
+    padding: clamp(16px, 2.6vw, 26px);
+  }
+  .st-report__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 17px;
+  }
+  .st-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: 12px;
+    color: var(--grey-body);
+    font-size: 13px;
+  }
+  .st-legend span::before {
+    content: '';
+    display: inline-block;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  .st-legend__line::before {
+    width: 18px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--svc-accent);
+  }
+  .st-legend__dot::before {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--svc-accent);
+    background: #05060a;
+  }
+  .st-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 12px;
+    fill: none;
+  }
+  .st-grid {
+    stroke: rgba(255, 255, 255, 0.07);
+  }
+  .st-axis {
+    stroke: rgba(255, 255, 255, 0.3);
+  }
+  .st-mark {
+    stroke: rgba(var(--svc-rgb), 0.35);
+    stroke-dasharray: 3 4;
+  }
+  .st-line {
+    stroke: var(--svc-accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  .st-dot {
+    fill: #05060a;
+    stroke: var(--svc-accent);
+    stroke-width: 2.5;
+  }
+  .st-axis-label {
+    display: block;
+    text-align: right;
+    color: var(--mute);
+    font-size: 12px;
+  }
+  .st-report figcaption {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--edge);
+    color: var(--grey-body);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .st-items {
+    list-style: none;
+    display: grid;
+    gap: 20px;
+  }
+  .st-report.live .st-line {
+    transition: stroke-dashoffset 2.2s ease-out;
+  }
+  .st-report.live .st-dot {
+    transition: opacity 0.4s 1.2s;
+  }
+  .st-report.live:not(.on) .st-line {
+    stroke-dashoffset: 1;
+  }
+  .st-report.live:not(.on) .st-dot {
+    opacity: 0;
+  }
+
+  /* ---------- Lo que no hacemos ---------- */
+  .sh {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .sh-col {
+    padding: 24px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--edge);
+    background: var(--glass);
+  }
+  .sh-col--yes {
+    border-color: rgba(var(--svc-rgb), 0.5);
+  }
+  .sh-col h3 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .sh-col ul {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .sh-col li {
+    position: relative;
+    padding-left: 30px;
+    color: var(--grey-body);
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .sh-col li::before {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 20px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .sh-col--no li::before {
+    content: '✕';
+    color: #ff9a8a;
+  }
+  .sh-col--yes li {
+    color: #e8eaee;
+  }
+  .sh-col--yes li::before {
+    content: '✓';
+    color: var(--svc-accent);
+  }
+
+  @media (max-width: 899px) {
+    .sr,
+    .sl,
+    .st,
+    .sh {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sl-map {
+      aspect-ratio: 1 / 1.05;
+    }
+    .sl-pin {
+      top: 40%;
+    }
+    .sq-groups {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    /* En columna las preguntas cambian de grupo en vertical. */
+    .sq-g:nth-child(1) li:nth-child(1) { --x: 3%; --y: 274px; }
+    .sq-g:nth-child(1) li:nth-child(2) { --x: -3%; --y: 548px; }
+    .sq-g:nth-child(1) li:nth-child(3) { --x: 2%; --y: -6px; }
+    .sq-g:nth-child(2) li:nth-child(1) { --x: -2%; --y: -274px; }
+    .sq-g:nth-child(2) li:nth-child(2) { --x: 3%; --y: -274px; }
+    .sq-g:nth-child(2) li:nth-child(3) { --x: -3%; --y: 274px; }
+    .sq-g:nth-child(3) li:nth-child(1) { --x: 2%; --y: 4px; }
+    .sq-g:nth-child(3) li:nth-child(2) { --x: -2%; --y: -274px; }
+    .sq-g:nth-child(3) li:nth-child(3) { --x: 3%; --y: -274px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sq-g,
+    .sq-g h3,
+    .sq-g li,
+    .sr-list li,
+    .sx-reads li {
+      transition: none;
+    }
+  }
+</style>

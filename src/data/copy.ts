@@ -1091,8 +1091,146 @@ export const servicePages: Record<string, ServicePage> = {
       },
     },
   },
-  seo: { related: ['diseno-web', 'landing-pages', 'mantenimiento'] },
-  mantenimiento: { related: ['diseno-web', 'seo', 'agentes-ia'] },
+  // EU: revisar
+  seo: {
+    related: ['diseno-web', 'landing-pages', 'mantenimiento'],
+    faqs: [
+      {
+        q: { es: '¿Cuánto tarda en notarse?', en: 'How long before it shows?', eu: 'Zenbat denbora behar da nabaritzeko?' },
+        a: {
+          es: 'No hay una fecha. Depende de cómo esté tu web, de la competencia y de lo que busque tu cliente. Los cambios técnicos se leen antes; el contenido tarda más. Te lo explicamos con tu caso antes de empezar.',
+          en: 'There is no set date. It depends on the state of your website, the competition and what your customers search for. Technical changes are picked up sooner; content takes longer. We explain it with your case before we start.',
+          eu: 'Ez dago data jakinik. Zure weba nola dagoen, lehia eta zure bezeroak zer bilatzen duen dira gakoak. Aldaketa teknikoak lehenago irakurtzen dira; edukiak gehiago behar du. Zure kasuarekin azaltzen dizugu hasi aurretik.',
+        },
+      },
+      {
+        q: { es: '¿Podéis garantizarme el primer puesto?', en: 'Can you guarantee me first place?', eu: 'Lehen postua berma diezadakezue?' },
+        a: {
+          es: 'No. Nadie puede: el orden lo decide Google. Lo que hacemos es trabajar lo que sí depende de la web y enseñarte cómo evoluciona.',
+          en: 'No. Nobody can: Google decides the order. What we do is work on what does depend on the website and show you how it evolves.',
+          eu: 'Ez. Inork ezin du: ordena Googlek erabakitzen du. Guk webaren esku dagoena lantzen dugu, eta nola aldatzen den erakusten dizugu.',
+        },
+      },
+      {
+        q: { es: '¿Qué diferencia hay entre SEO y anuncios?', en: 'What is the difference between SEO and ads?', eu: 'Zer alde dago SEOaren eta iragarkien artean?' },
+        a: {
+          es: 'Los anuncios se pagan y dejan de salir cuando dejas de pagar. El SEO trabaja los resultados que no son anuncios. Se pueden combinar.',
+          en: 'Ads are paid for and stop showing when you stop paying. SEO works on the results that are not ads. The two can be combined.',
+          eu: 'Iragarkiak ordaindu egiten dira, eta ordaintzeari uzten diozunean desagertzen dira. SEOak iragarki ez diren emaitzak lantzen ditu. Biak konbina daitezke.',
+        },
+      },
+      {
+        q: { es: 'Mi web no la hicisteis vosotros. ¿Podéis trabajarla?', en: 'You did not build my website. Can you work on it?', eu: 'Nire weba ez zenuten zuek egin. Landu dezakezue?' },
+        a: {
+          es: 'Lo primero es revisarla. Hay webs en las que se puede trabajar tal cual y otras en las que la base lo impide. Te decimos cuál es tu caso antes de proponerte nada.',
+          en: 'The first step is to review it. Some websites can be worked on as they are; in others the foundations get in the way. We tell you which is your case before proposing anything.',
+          eu: 'Lehenik, berrikusi egin behar da. Web batzuk dauden bezala landu daitezke; beste batzuetan oinarriak eragozten du. Zure kasua zein den esaten dizugu ezer proposatu aurretik.',
+        },
+      },
+      {
+        q: { es: '¿Tengo que escribir yo los textos?', en: 'Do I have to write the copy myself?', eu: 'Nik idatzi behar ditut testuak?' },
+        a: {
+          es: 'Nadie conoce tu negocio como tú, así que necesitamos que nos lo cuentes. Con eso preparamos los textos y tú los revisas antes de publicarlos.',
+          en: 'Nobody knows your business as you do, so we need you to tell us about it. From that we prepare the copy and you review it before it is published.',
+          eu: 'Inork ez du zure negozioa zuk bezala ezagutzen; beraz, kontatu egin behar diguzu. Horrekin testuak prestatzen ditugu, eta zuk berrikusten dituzu argitaratu aurretik.',
+        },
+      },
+      {
+        q: { es: 'Solo trabajo en mi ciudad. ¿Me sirve?', en: 'I only work in my own town. Is it for me?', eu: 'Nire hirian bakarrik egiten dut lan. Balio dit?' },
+        a: {
+          es: 'Sí. Es el caso del SEO local: importa tu ficha de empresa en el mapa y que tu web deje claro dónde estás y a quién atiendes.',
+          en: 'Yes. That is what local SEO is for: what matters is your business profile on the map and a website that makes clear where you are and who you serve.',
+          eu: 'Bai. Hori da tokiko SEOaren kasua: mapako zure enpresa-fitxak du garrantzia, eta zure webak argi uzteak non zauden eta nor artatzen duzun.',
+        },
+      },
+    ],
+    closing: {
+      title: {
+        es: '¿Sabes cómo te ve Google ahora?',
+        en: 'Do you know how Google sees you today?',
+        eu: 'Badakizu Googlek nola ikusten zaituen orain?',
+      },
+      text: {
+        es: 'Cuéntanos tu web y te decimos por dónde empezaríamos.',
+        en: 'Tell us about your website and we’ll let you know where we would start.',
+        eu: 'Kontaiguzu zure weba, eta nondik hasiko ginatekeen esango dizugu.',
+      },
+    },
+  },
+  // EU: revisar
+  mantenimiento: {
+    related: ['diseno-web', 'seo', 'agentes-ia'],
+    faqs: [
+      {
+        q: { es: '¿Qué incluye el mantenimiento?', en: 'What does maintenance include?', eu: 'Zer sartzen da mantentze-lanetan?' },
+        a: {
+          es: 'Actualizaciones, copias de seguridad y cambios. Qué incluye exactamente en tu caso y los plazos te los damos por escrito antes de empezar.',
+          en: 'Updates, backups and changes. Exactly what it includes in your case, and the timescales, we give you in writing before we start.',
+          eu: 'Eguneratzeak, segurtasun-kopiak eta aldaketak. Zure kasuan zehazki zer sartzen den eta epeak idatziz ematen dizkizugu hasi aurretik.',
+        },
+      },
+      {
+        q: {
+          es: '¿Por qué hay que actualizar una web que ya funciona?',
+          en: 'Why update a website that already works?',
+          eu: 'Zergatik eguneratu behar da jada funtzionatzen duen web bat?',
+        },
+        a: {
+          es: 'Porque lo que la hace funcionar va publicando correcciones, muchas de seguridad. Una web sin actualizar sigue viéndose igual, pero cada vez es más fácil que falle o que alguien entre donde no debe.',
+          en: 'Because the software it runs on keeps releasing fixes, many of them for security. A website left without updates looks the same, but it becomes easier and easier for it to fail or for someone to get in where they should not.',
+          eu: 'Funtzionarazten duen softwareak zuzenketak argitaratzen dituelako, asko segurtasunekoak. Eguneratu gabeko web batek itxura bera du, baina gero eta errazagoa da huts egitea edo norbait behar ez duen lekuan sartzea.',
+        },
+      },
+      {
+        q: { es: '¿Qué pasa si algo se rompe?', en: 'What happens if something breaks?', eu: 'Zer gertatzen da zerbait hausten bada?' },
+        a: {
+          es: 'Para eso están las copias: se hace una cada día y se puede recuperar la versión anterior. No podemos prometer que nunca falle nada; sí que haya una vuelta atrás.',
+          en: 'That is what the backups are for: one is made every day and the previous version can be brought back. We cannot promise that nothing will ever fail; we can make sure there is a way back.',
+          eu: 'Horretarako daude kopiak: egunero bat egiten da, eta aurreko bertsioa berreskura daiteke. Ezin dugu agindu inoiz ezer ez dela hutsik egingo; bai, ordea, atzera egiteko bidea egongo dela.',
+        },
+      },
+      {
+        q: { es: '¿Cómo pido un cambio?', en: 'How do I ask for a change?', eu: 'Nola eskatzen dut aldaketa bat?' },
+        a: {
+          es: 'Nos escribes por WhatsApp o por correo y nos dices qué hay que cambiar. Lo hacemos nosotros, sin que tengas que entrar en ningún panel.',
+          en: 'You write to us by WhatsApp or by email and tell us what needs changing. We do it, without you having to log in to any panel.',
+          eu: 'WhatsAppez edo posta elektronikoz idazten diguzu, eta zer aldatu behar den esaten diguzu. Guk egiten dugu, zuk inongo paneletan sartu beharrik gabe.',
+        },
+      },
+      {
+        q: {
+          es: '¿De quién es el dominio y dónde se aloja la web?',
+          en: 'Who owns the domain and where is the website hosted?',
+          eu: 'Norena da domeinua, eta non ostatatzen da weba?',
+        },
+        a: {
+          es: 'El dominio es siempre tuyo. Del alojamiento nos ocupamos nosotros.',
+          en: 'The domain is always yours. We take care of the hosting.',
+          eu: 'Domeinua beti zurea da. Ostatatzeaz gu arduratzen gara.',
+        },
+      },
+      {
+        q: {
+          es: '¿Mantenéis webs que no habéis hecho vosotros?',
+          en: 'Do you maintain websites you did not build?',
+          eu: 'Zuek egin ez dituzuen webak mantentzen dituzue?',
+        },
+        a: {
+          es: 'Depende de cómo esté hecha. La miramos primero y te decimos con franqueza si podemos hacernos cargo de ella.',
+          en: 'It depends on how it is built. We look at it first and tell you frankly whether we can take it on.',
+          eu: 'Nola eginda dagoen, horren araberakoa da. Lehenik begiratu egiten dugu, eta zintzoki esaten dizugu gure gain har dezakegun.',
+        },
+      },
+    ],
+    closing: {
+      title: { es: '¿Cómo está tu web hoy?', en: 'How is your website doing today?', eu: 'Nola dago zure weba gaur?' },
+      text: {
+        es: 'Cuéntanos qué web tienes y qué te preocupa de ella, y te decimos por dónde empezaríamos.',
+        en: 'Tell us what website you have and what worries you about it, and we will tell you where we would start.',
+        eu: 'Kontaiguzu zer web duzun eta zerk kezkatzen zaituen, eta nondik hasiko ginatekeen esango dizugu.',
+      },
+    },
+  },
 };
 
 /**
@@ -3261,112 +3399,602 @@ export const SVC_APPS = {
   },
 };
 
-/** Páginas que aún usan la plantilla de tres tarjetas. */
-export type ServiceDetail = {
-  slug: string;
-  intro: Bi;
-  bullets: { title: Bi; desc: Bi }[];
-  exampleNote: Bi;
+/** Página «SEO y posicionamiento» (components/servicios/Seo.astro). */
+export const SVC_SEO = {
+  // EU: revisar
+  hero: {
+    h1: [
+      { es: 'Cómo te ve', en: 'How Google', eu: 'Nola ikusten zaituen' },
+      { es: 'Google', en: 'sees you', eu: 'Googlek' },
+    ] as [Bi, Bi],
+    lead: {
+      es: 'Google no ve tu web como la ves tú: lee su código. Trabajamos lo que lee, desde los títulos y los textos hasta la estructura y la velocidad, para que entienda qué ofreces y a quién.',
+      en: 'Google does not see your website the way you do: it reads its code. We work on what it reads, from titles and copy to structure and speed, so it understands what you offer and to whom.',
+      eu: 'Googlek ez du zure weba zuk bezala ikusten: haren kodea irakurtzen du. Irakurtzen duena lantzen dugu, izenburuetatik eta testuetatik egiturara eta abiadurara, zer eskaintzen duzun eta nori ulertu dezan.',
+    } as Bi,
+    cta: { es: 'Empezar un proyecto', en: 'Start a project', eu: 'Proiektu bat hasi' } as Bi,
+    hint: {
+      es: 'Baja y pasa la web de ejemplo por rayos X',
+      en: 'Scroll down and X-ray the sample website',
+      eu: 'Jaitsi eta pasatu adibideko weba X izpietatik',
+    } as Bi,
+    demoLabel: {
+      es: 'Demostración: una web de ejemplo y, debajo, lo que Google lee en ella',
+      en: 'Demo: a sample website and, underneath, what Google reads in it',
+      eu: 'Erakustaldia: adibideko web bat eta, azpian, Googlek bertan irakurtzen duena',
+    } as Bi,
+    human: { es: 'Así la ve una persona', en: 'How a person sees it', eu: 'Horrela ikusten du pertsona batek' } as Bi,
+    robot: { es: 'Así la lee Google', en: 'How Google reads it', eu: 'Horrela irakurtzen du Googlek' } as Bi,
+    /** Lo que deja ver el escáner, en el orden en que aparece. */
+    reads: [
+      { es: 'Título', en: 'Title', eu: 'Izenburua' },
+      { es: 'Descripción', en: 'Description', eu: 'Deskribapena' },
+      { es: 'Encabezados', en: 'Headings', eu: 'Goiburuak' },
+      { es: 'Textos alternativos', en: 'Alt text', eu: 'Testu alternatiboak' },
+      { es: 'Datos estructurados', en: 'Structured data', eu: 'Datu egituratuak' },
+      { es: 'Velocidad', en: 'Speed', eu: 'Abiadura' },
+    ] as Bi[],
+  },
+  // EU: revisar
+  /** Negocio ficticio de las demos. */
+  mock: {
+    name: 'Fisioterapia Llorente',
+    url: 'fisiollorente.example',
+    nav: [
+      { es: 'Inicio', en: 'Home', eu: 'Hasiera' },
+      { es: 'Tratamientos', en: 'Treatments', eu: 'Tratamenduak' },
+      { es: 'Equipo', en: 'Team', eu: 'Taldea' },
+      { es: 'Contacto', en: 'Contact', eu: 'Kontaktua' },
+    ] as Bi[],
+    h1: { es: 'Fisioterapia en Valladolid', en: 'Physiotherapy in Valladolid', eu: 'Fisioterapia Valladoliden' } as Bi,
+    sub: {
+      es: 'Tratamos el dolor de espalda, las lesiones deportivas y el suelo pélvico.',
+      en: 'We treat back pain, sports injuries and the pelvic floor.',
+      eu: 'Bizkarreko mina, kirol-lesioak eta zoru pelbikoa tratatzen ditugu.',
+    } as Bi,
+    button: { es: 'Pedir cita', en: 'Book a visit', eu: 'Hitzordua eskatu' } as Bi,
+    services: [
+      { es: 'Dolor de espalda', en: 'Back pain', eu: 'Bizkarreko mina' },
+      { es: 'Lesiones deportivas', en: 'Sports injuries', eu: 'Kirol-lesioak' },
+      { es: 'Suelo pélvico', en: 'Pelvic floor', eu: 'Zoru pelbikoa' },
+    ] as Bi[],
+    address: 'Calle del Olmo 14 · Valladolid',
+    hours: {
+      es: 'Lunes a viernes, de 9:00 a 20:00',
+      en: 'Monday to Friday, 9:00 to 20:00',
+      eu: 'Astelehenetik ostiralera, 9:00etatik 20:00etara',
+    } as Bi,
+    title: {
+      es: 'Fisioterapia en Valladolid | Fisioterapia Llorente',
+      en: 'Physiotherapy in Valladolid | Fisioterapia Llorente',
+      eu: 'Fisioterapia Valladoliden | Fisioterapia Llorente',
+    } as Bi,
+    description: {
+      es: 'Fisioterapeutas en Valladolid. Dolor de espalda, lesiones deportivas y suelo pélvico. Pide cita.',
+      en: 'Physiotherapists in Valladolid. Back pain, sports injuries and pelvic floor. Book a visit.',
+      eu: 'Fisioterapeutak Valladoliden. Bizkarreko mina, kirol-lesioak eta zoru pelbikoa. Eskatu hitzordua.',
+    } as Bi,
+    alt: {
+      es: 'Sala de tratamiento con una camilla',
+      en: 'Treatment room with a couch',
+      eu: 'Tratamendu-gela, ohatila batekin',
+    } as Bi,
+    kind: { es: 'Fisioterapeuta', en: 'Physiotherapist', eu: 'Fisioterapeuta' } as Bi,
+    speed: { es: 'velocidad', en: 'speed', eu: 'abiadura' } as Bi,
+    light: { es: 'Página ligera', en: 'Lightweight page', eu: 'Orri arina' } as Bi,
+    open: { es: 'Abierto · Cierra a las 20:00', en: 'Open · Closes at 20:00', eu: 'Irekita · 20:00etan ixten du' } as Bi,
+    actions: [
+      { es: 'Cómo llegar', en: 'Directions', eu: 'Nola iritsi' },
+      { es: 'Llamar', en: 'Call', eu: 'Deitu' },
+      { es: 'Sitio web', en: 'Website', eu: 'Webgunea' },
+    ] as Bi[],
+  },
+  // EU: revisar
+  result: {
+    kicker: { es: 'Anatomía de un resultado', en: 'Anatomy of a result', eu: 'Emaitza baten anatomia' } as Bi,
+    h2: {
+      es: 'Lo que se lee antes de entrar en tu web',
+      en: 'What people read before they visit your site',
+      eu: 'Zure webera sartu aurretik irakurtzen dena',
+    } as Bi,
+    intro: {
+      es: 'Antes de visitarte, la gente te lee en la página de resultados. Cada parte sale de algo que se puede trabajar. Pulsa cada una.',
+      en: 'Before they visit you, people read you on the results page. Each part comes from something that can be worked on. Select each one.',
+      eu: 'Zu bisitatu aurretik, jendeak emaitzen orrian irakurtzen zaitu. Zati bakoitza landu daitekeen zerbaitetik dator. Sakatu bakoitza.',
+    } as Bi,
+    label: { es: 'Partes del resultado', en: 'Parts of the result', eu: 'Emaitzaren zatiak' } as Bi,
+    path: { es: 'tratamientos', en: 'treatments', eu: 'tratamenduak' } as Bi,
+    parts: [
+      {
+        title: { es: 'Nombre y dirección', en: 'Name and address', eu: 'Izena eta helbidea' },
+        desc: {
+          es: 'El nombre del sitio y la ruta de la página. Una dirección corta y legible dice de qué va antes de pulsar.',
+          en: 'The site name and the page path. A short, readable address says what the page is about before anyone clicks.',
+          eu: 'Gunearen izena eta orriaren bidea. Helbide labur eta irakurgarri batek orria zertaz den esaten du sakatu aurretik.',
+        },
+      },
+      {
+        title: { es: 'Título', en: 'Title', eu: 'Izenburua' },
+        desc: {
+          es: 'Es lo primero que se lee y lo que se pulsa. Sale del título de la página: uno por página, distinto en cada una.',
+          en: 'It is the first thing people read and the thing they click. It comes from the page title: one per page, different on each.',
+          eu: 'Irakurtzen den lehen gauza da, eta sakatzen dena. Orriaren izenburutik dator: orri bakoitzeko bat, bakoitzean desberdina.',
+        },
+      },
+      {
+        title: { es: 'Descripción', en: 'Description', eu: 'Deskribapena' },
+        desc: {
+          es: 'El resumen de debajo. Google puede usar la que escribimos o elegir otro fragmento de la página, así que el texto también tiene que estar bien.',
+          en: 'The summary underneath. Google may use the one we write or pick another fragment of the page, so the copy itself has to be good too.',
+          eu: 'Azpiko laburpena. Googlek guk idatzitakoa erabil dezake, edo orriko beste zati bat aukeratu; beraz, testuak ere ondo egon behar du.',
+        },
+      },
+      {
+        title: { es: 'Enlaces del sitio', en: 'Site links', eu: 'Guneko estekak' },
+        desc: {
+          es: 'Los accesos a otras páginas. Google decide si los muestra; una web con una estructura clara se lo pone fácil.',
+          en: 'Shortcuts to other pages. Google decides whether to show them; a website with a clear structure makes that easy.',
+          eu: 'Beste orrietarako sarbideak. Googlek erabakitzen du erakutsi ala ez; egitura argia duen web batek erraz jartzen dio.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+  },
+  // EU: revisar
+  local: {
+    kicker: { es: 'SEO local', en: 'Local SEO', eu: 'Tokiko SEOa' } as Bi,
+    h2: { es: 'Que te encuentren en el mapa', en: 'Being found on the map', eu: 'Mapan aurki zaitzaten' } as Bi,
+    intro: {
+      es: 'Si atiendes en un sitio, parte de las búsquedas se resuelven en el mapa. Ahí cuenta tu ficha de empresa, y que diga lo mismo que tu web.',
+      en: 'If you serve customers at a location, some searches are answered on the map. What counts there is your business profile, and that it says the same as your website.',
+      eu: 'Leku jakin batean artatzen baduzu, bilaketa batzuk mapan ebazten dira. Han zure enpresa-fitxak balio du, eta zure webak dioen gauza bera esateak.',
+    } as Bi,
+    mapLabel: {
+      es: 'Mapa de ejemplo con una chincheta y la ficha de empresa',
+      en: 'Sample map with a pin and the business profile',
+      eu: 'Adibideko mapa, txintxeta batekin eta enpresa-fitxarekin',
+    } as Bi,
+    points: [
+      {
+        title: { es: 'Los mismos datos en todas partes', en: 'The same details everywhere', eu: 'Datu berak leku guztietan' },
+        desc: {
+          es: 'Nombre, dirección, teléfono y horario iguales en la web, en la ficha y en los directorios.',
+          en: 'Name, address, phone and opening hours identical on the website, the profile and directories.',
+          eu: 'Izena, helbidea, telefonoa eta ordutegia berdinak webean, fitxan eta direktorioetan.',
+        },
+      },
+      {
+        title: { es: 'Una ficha completa', en: 'A complete profile', eu: 'Fitxa osoa' },
+        desc: {
+          es: 'Categoría, servicios, fotos y horario al día. Te explicamos qué rellenar y cómo mantenerla.',
+          en: 'Category, services, photos and up-to-date hours. We explain what to fill in and how to keep it current.',
+          eu: 'Kategoria, zerbitzuak, argazkiak eta ordutegia egunean. Zer bete eta nola mantendu azaltzen dizugu.',
+        },
+      },
+      {
+        title: { es: 'Reseñas de verdad', en: 'Genuine reviews', eu: 'Benetako iritziak' },
+        desc: {
+          es: 'Las escriben tus clientes, no nosotros. Te contamos cómo pedirlas sin saltarte las normas.',
+          en: 'Your customers write them, not us. We tell you how to ask for them without breaking the rules.',
+          eu: 'Zure bezeroek idazten dituzte, ez guk. Arauak hautsi gabe nola eskatu kontatzen dizugu.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+  },
+  // EU: revisar
+  content: {
+    kicker: { es: 'Contenido', en: 'Content', eu: 'Edukia' } as Bi,
+    h2: {
+      es: 'De las preguntas de tus clientes a las páginas de tu web',
+      en: 'From your customers’ questions to the pages of your site',
+      eu: 'Zure bezeroen galderetatik zure webeko orrietara',
+    } as Bi,
+    intro: {
+      es: 'La gente no busca con tus palabras, busca con las suyas. Recogemos las preguntas que te hacen, las agrupamos por tema y cada grupo se convierte en una página que las responde.',
+      en: 'People do not search in your words, they search in their own. We collect the questions you are asked, group them by topic, and each group becomes a page that answers them.',
+      eu: 'Jendeak ez du zure hitzekin bilatzen, bereekin baizik. Egiten dizkizuten galderak biltzen ditugu, gaika multzokatzen ditugu, eta multzo bakoitza haiei erantzuten dien orri bihurtzen da.',
+    } as Bi,
+    demoLabel: {
+      es: 'Demostración: preguntas de clientes agrupadas en tres páginas',
+      en: 'Demo: customer questions grouped into three pages',
+      eu: 'Erakustaldia: bezeroen galderak hiru orritan multzokatuta',
+    } as Bi,
+    page: { es: 'Página', en: 'Page', eu: 'Orria' } as Bi,
+    mix: { es: 'Volver a mezclar', en: 'Shuffle again', eu: 'Berriro nahastu' } as Bi,
+    group: { es: 'Agrupar', en: 'Group', eu: 'Multzokatu' } as Bi,
+    groups: [
+      {
+        title: { es: 'Dolor de espalda', en: 'Back pain', eu: 'Bizkarreko mina' },
+        questions: [
+          { es: '¿Qué hago si me duele la espalda al levantarme?', en: 'What do I do if my back hurts when I get up?', eu: 'Zer egin dezaket jaikitzean bizkarra mintzen bazait?' },
+          { es: '¿Fisio o médico para una contractura?', en: 'Physio or doctor for a muscle knot?', eu: 'Fisioa ala medikua kontraktura baterako?' },
+          { es: '¿Sirve el calor para la lumbalgia?', en: 'Does heat help with lower back pain?', eu: 'Beroak balio du lunbalgiarako?' },
+        ],
+      },
+      {
+        title: { es: 'Lesiones deportivas', en: 'Sports injuries', eu: 'Kirol-lesioak' },
+        questions: [
+          { es: '¿Cuándo puedo volver a correr tras un esguince?', en: 'When can I run again after a sprain?', eu: 'Noiz has naiteke berriro korrika bihurritu baten ondoren?' },
+          { es: '¿Tratáis lesiones de pádel?', en: 'Do you treat padel injuries?', eu: 'Padel-lesioak tratatzen dituzue?' },
+          { es: '¿Vendaje o reposo?', en: 'Strapping or rest?', eu: 'Bendajea ala atsedena?' },
+        ],
+      },
+      {
+        title: { es: 'Primera visita', en: 'First visit', eu: 'Lehen bisita' },
+        questions: [
+          { es: '¿Hace falta volante del médico?', en: 'Do I need a doctor’s referral?', eu: 'Medikuaren bolantea behar da?' },
+          { es: '¿Qué ropa llevo?', en: 'What should I wear?', eu: 'Zer arropa eraman behar dut?' },
+          { es: '¿Se puede aparcar cerca?', en: 'Is there parking nearby?', eu: 'Gertu aparka daiteke?' },
+        ],
+      },
+    ] as { title: Bi; questions: Bi[] }[],
+  },
+  // EU: revisar
+  track: {
+    kicker: { es: 'Seguimiento', en: 'Tracking', eu: 'Jarraipena' } as Bi,
+    h2: { es: 'Qué se mira y cómo se lee', en: 'What we look at and how to read it', eu: 'Zer begiratzen den eta nola irakurtzen den' } as Bi,
+    intro: {
+      es: 'El SEO no se nota de un día para otro, así que hay que medirlo. Te enseñamos los datos de las herramientas de medición y te explicamos qué significan.',
+      en: 'SEO does not show overnight, so it has to be measured. We show you the data from the measurement tools and explain what it means.',
+      eu: 'SEOa ez da egun batetik bestera nabaritzen; beraz, neurtu egin behar da. Neurketa-tresnen datuak erakusten dizkizugu, eta zer esan nahi duten azaltzen dizugu.',
+    } as Bi,
+    report: { es: 'Informe de ejemplo', en: 'Sample report', eu: 'Adibideko txostena' } as Bi,
+    series: { es: 'Visitas desde buscadores', en: 'Visits from search', eu: 'Bilatzaileetatik datozen bisitak' } as Bi,
+    mark: { es: 'Cambio publicado', en: 'Change published', eu: 'Argitaratutako aldaketa' } as Bi,
+    axis: { es: 'Tiempo', en: 'Time', eu: 'Denbora' } as Bi,
+    note: {
+      es: 'Dibujo de ejemplo, sin datos reales. Las visitas suben y bajan: se mira la tendencia, no un día suelto.',
+      en: 'Sample drawing, no real data. Visits go up and down: what matters is the trend, not a single day.',
+      eu: 'Adibideko marrazkia, benetako daturik gabe. Bisitak igo eta jaitsi egiten dira: joerari begiratzen zaio, ez egun solte bati.',
+    } as Bi,
+    items: [
+      {
+        title: { es: 'Por qué búsquedas apareces', en: 'Which searches you appear for', eu: 'Zein bilaketatan agertzen zaren' },
+        desc: {
+          es: 'Las palabras con las que la gente llega a verte en los resultados.',
+          en: 'The words people use when you show up in the results.',
+          eu: 'Jendeak erabiltzen dituen hitzak, emaitzetan agertzen zarenean.',
+        },
+      },
+      {
+        title: { es: 'Cuántas veces te pulsan', en: 'How often you get clicked', eu: 'Zenbat aldiz sakatzen zaituzten' },
+        desc: {
+          es: 'Aparecer no basta: se mira cuánta gente entra.',
+          en: 'Appearing is not enough: we look at how many people come in.',
+          eu: 'Agertzea ez da nahikoa: zenbat jende sartzen den begiratzen da.',
+        },
+      },
+      {
+        title: { es: 'Qué páginas reciben visitas', en: 'Which pages get visits', eu: 'Zein orrik jasotzen dituzten bisitak' },
+        desc: {
+          es: 'Para saber qué contenido funciona y cuál hay que mejorar.',
+          en: 'To know which content works and which needs improving.',
+          eu: 'Zein edukik funtzionatzen duen eta zein hobetu behar den jakiteko.',
+        },
+      },
+      {
+        title: { es: 'Qué hace quien llega', en: 'What visitors do', eu: 'Zer egiten duen iristen denak' },
+        desc: {
+          es: 'Si llama, escribe o pide cita. Es lo que le importa al negocio.',
+          en: 'Whether they call, write or book. That is what matters to the business.',
+          eu: 'Deitzen duen, idazten duen edo hitzordua eskatzen duen. Hori da negozioari axola zaiona.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+  },
+  // EU: revisar
+  honest: {
+    kicker: { es: 'Lo que no hacemos', en: 'What we don’t do', eu: 'Egiten ez duguna' } as Bi,
+    h2: { es: 'Sin número uno prometido', en: 'No promised number one', eu: 'Lehen posturik agindu gabe' } as Bi,
+    intro: {
+      es: 'Nadie controla los resultados de Google. Quien te garantice una posición o un plazo te está vendiendo algo que no depende de él.',
+      en: 'Nobody controls Google’s results. Anyone who guarantees you a position or a deadline is selling something that is not theirs to give.',
+      eu: 'Inork ez ditu Googleren emaitzak kontrolatzen. Postu bat edo epe bat bermatzen dizunak bere esku ez dagoen zerbait saltzen dizu.',
+    } as Bi,
+    noTitle: { es: 'Lo que no vas a oírnos', en: 'What you won’t hear from us', eu: 'Guri entzungo ez diguzuna' } as Bi,
+    yesTitle: { es: 'Lo que sí hacemos', en: 'What we do', eu: 'Egiten duguna' } as Bi,
+    no: [
+      { es: 'Prometer el primer puesto', en: 'Promising first place', eu: 'Lehen postua agintzea' },
+      { es: 'Dar plazos mágicos', en: 'Giving magic deadlines', eu: 'Epe magikoak ematea' },
+      { es: 'Comprar enlaces o usar trucos que Google penaliza', en: 'Buying links or using tricks Google penalises', eu: 'Estekak erostea edo Googlek zigortzen dituen trikimailuak erabiltzea' },
+      { es: 'Escribir textos de relleno para robots', en: 'Writing filler copy for robots', eu: 'Robotentzako betegarri-testuak idaztea' },
+    ] as Bi[],
+    yes: [
+      { es: 'Explicarte qué se va a trabajar y por qué', en: 'Explaining what will be worked on and why', eu: 'Zer landuko den eta zergatik azaltzea' },
+      { es: 'Dejar la web técnicamente en orden', en: 'Getting the website technically in order', eu: 'Weba teknikoki txukun uztea' },
+      { es: 'Escribir contenido útil para quien busca', en: 'Writing content that is useful to the person searching', eu: 'Bilatzen duenarentzat eduki erabilgarria idaztea' },
+      { es: 'Enseñarte los datos y decirte qué significan', en: 'Showing you the data and telling you what it means', eu: 'Datuak erakustea eta zer esan nahi duten esatea' },
+    ] as Bi[],
+  },
 };
 
-export const serviceDetails: ServiceDetail[] = [
-  {
-    slug: 'seo',
-    intro: {
-      es: 'De poco sirve una web bonita si nadie la encuentra. Trabajamos la parte técnica y el contenido para que aparezcas cuando tu cliente te busca.',
-      en: "A beautiful website is not much use if nobody finds it. We work the technical side and the content so you show up when your customer searches for you.",
-      eu: 'Web polit batek ez du ezertarako balio inork aurkitzen ez badu. Alde teknikoa eta edukia lantzen ditugu, zure bezeroak bilatzen zaituenean ager zaitezen.',
-    },
-    bullets: [
+/**
+ * «Mantenimiento web»: la sala de máquinas. El negocio de las demos es
+ * ficticio (una clínica veterinaria) y va siempre rotulado como ejemplo.
+ */
+export const SVC_CARE = {
+  /** Nombre y dirección del negocio de las demos. */
+  site: { name: 'Clínica Veterinaria Robledo', url: 'clinicarobledo.example' },
+  // EU: revisar
+  hero: {
+    h1: [
+      { es: 'La sala de máquinas', en: 'The engine room', eu: 'Zure webaren' },
+      { es: 'de tu web', en: 'of your website', eu: 'atzealdea' },
+    ] as [Bi, Bi],
+    lead: {
+      es: 'Una web no se acaba el día que se publica. Nos ocupamos de las actualizaciones, las copias de seguridad y los cambios, para que siga funcionando sin que tengas que estar pendiente.',
+      en: 'A website is not finished the day it goes live. We look after the updates, the backups and the changes, so it keeps working without you having to watch over it.',
+      eu: 'Web bat ez da argitaratzen den egunean amaitzen. Eguneratzeez, segurtasun-kopiez eta aldaketez arduratzen gara, zu adi egon beharrik gabe funtzionatzen jarrai dezan.',
+    } as Bi,
+    cta: { es: 'Cuéntanos cómo está tu web', en: 'Tell us how your website is doing', eu: 'Kontaiguzu zure weba nola dagoen' } as Bi,
+    hint: {
+      es: 'Mira cómo se encienden las luces del panel de ejemplo',
+      en: 'Watch the lights come on in the example panel',
+      eu: 'Begiratu nola pizten diren adibideko paneleko argiak',
+    } as Bi,
+    demoLabel: { es: 'Panel de estado de ejemplo', en: 'Example status panel', eu: 'Adibideko egoera-panela' } as Bi,
+    title: { es: 'Panel de estado', en: 'Status panel', eu: 'Egoera-panela' } as Bi,
+    pulse: { es: 'Pulso de la web', en: 'Website pulse', eu: 'Webaren pultsua' } as Bi,
+    lights: [
       {
-        title: { es: 'SEO técnico', en: 'Technical SEO', eu: 'SEO teknikoa' },
-        desc: {
-          es: 'Velocidad, estructura y metadatos — la base que Google necesita para entenderte.',
-          en: 'Speed, structure and metadata — the foundation Google needs to understand you.',
-          eu: 'Abiadura, egitura eta metadatuak — Googlek zu ulertzeko behar duen oinarria.',
-        },
+        label: { es: 'Web en línea', en: 'Website online', eu: 'Weba linean' },
+        state: { es: 'Responde', en: 'Responding', eu: 'Erantzuten du' },
       },
       {
-        title: {
-          es: 'Contenido pensado para buscar',
-          en: 'Content built for search',
-          eu: 'Bilaketarako pentsatutako edukia',
-        },
-        desc: {
-          es: 'Textos escritos para las preguntas reales que hace tu cliente, no solo para sonar bien.',
-          en: 'Copy written for the real questions your customers ask, not just to sound good.',
-          eu: 'Zure bezeroak egiten dituen benetako galderetarako idatzitako testuak, ez soilik ondo entzuteko.',
-        },
+        label: { es: 'Certificado SSL', en: 'SSL certificate', eu: 'SSL ziurtagiria' },
+        state: { es: 'Válido', en: 'Valid', eu: 'Baliozkoa' },
       },
       {
-        title: {
-          es: 'Seguimiento de posiciones',
-          en: 'Ranking tracking',
-          eu: 'Posizioen jarraipena',
-        },
-        desc: {
-          es: 'Medimos si subes en Google, no solo si publicamos contenido.',
-          en: 'We measure whether you climb in Google, not just whether content gets published.',
-          eu: 'Googlen igotzen ari zaren neurtzen dugu, ez soilik edukia argitaratzen dugun.',
-        },
+        label: { es: 'Copia de seguridad', en: 'Backup', eu: 'Segurtasun-kopia' },
+        state: { es: 'Hecha a las 03:00', en: 'Done at 03:00', eu: '03:00etan egina' },
       },
-    ],
-    exampleNote: {
-      es: 'Cada estrategia de SEO se plantea a medida. Cuéntanos a quién quieres llegar y te proponemos por dónde empezar.',
-      en: "Every SEO strategy is tailored. Tell us who you want to reach and we'll suggest where to start.",
-      eu: 'SEO estrategia bakoitza neurrira planteatzen da. Kontaiguzu norengana iritsi nahi duzun eta nondik hasi proposatuko dizugu.',
-    },
+      {
+        label: { es: 'Actualizaciones', en: 'Updates', eu: 'Eguneratzeak' },
+        state: { es: 'Al día', en: 'Up to date', eu: 'Egunean' },
+      },
+    ] as { label: Bi; state: Bi }[],
+    foot: { es: 'Todo en orden', en: 'All in order', eu: 'Dena ondo' } as Bi,
   },
-  {
-    slug: 'mantenimiento',
+  // EU: revisar
+  back: {
+    kicker: { es: 'Volver a ayer', en: 'Back to yesterday', eu: 'Atzora itzuli' } as Bi,
+    h2: {
+      es: 'Si algo se rompe, hay una copia a la que volver',
+      en: 'If something breaks, there is a copy to go back to',
+      eu: 'Zerbait hausten bada, bada itzultzeko kopia bat',
+    } as Bi,
     intro: {
-      es: 'Una web no se acaba el día del lanzamiento. Nos encargamos de que siga funcionando, segura y actualizada — para que no tengas que pensar en ello.',
-      en: "A website isn't finished on launch day. We make sure it keeps running, secure and up to date — so you don't have to think about it.",
-      eu: 'Web bat ez da abiarazteko egunean amaitzen. Guk zaintzen dugu funtzionatzen jarrai dezan, segurua eta eguneratua — zuk horretan pentsatu behar ez izateko.',
-    },
-    bullets: [
+      es: 'Hacemos una copia de seguridad de tu web cada día. Si un cambio sale mal, se recupera la versión anterior. Pruébalo con la web de ejemplo: arrastra el tiempo hacia atrás, o usa las flechas del teclado.',
+      en: 'We back up your website every day. If a change goes wrong, the previous version is brought back. Try it with the example website: drag time backwards, or use the arrow keys.',
+      eu: 'Zure webaren segurtasun-kopia bat egiten dugu egunero. Aldaketa bat gaizki ateratzen bada, aurreko bertsioa berreskuratzen da. Probatu adibideko webarekin: eraman denbora atzera, edo erabili teklatuko geziak.',
+    } as Bi,
+    tag: { es: 'Urgencias y consulta diaria', en: 'Emergencies and daily appointments', eu: 'Larrialdiak eta eguneroko kontsulta' } as Bi,
+    headline: { es: 'Cuidamos de quien te espera en casa', en: 'We care for whoever is waiting at home', eu: 'Etxean zain duzuna zaintzen dugu' } as Bi,
+    btn: { es: 'Pedir cita', en: 'Book an appointment', eu: 'Hitzordua eskatu' } as Bi,
+    tiles: [
+      { es: 'Vacunas', en: 'Vaccinations', eu: 'Txertoak' },
+      { es: 'Cirugía', en: 'Surgery', eu: 'Kirurgia' },
+      { es: 'Peluquería', en: 'Grooming', eu: 'Ile-apaindegia' },
+    ] as Bi[],
+    error: {
+      es: 'Error: no se ha podido cargar la página',
+      en: 'Error: the page could not be loaded',
+      eu: 'Errorea: ezin izan da orria kargatu',
+    } as Bi,
+    slider: { es: 'Momento del día', en: 'Time of day', eu: 'Eguneko unea' } as Bi,
+    stops: [
+      { time: '03:00', label: { es: 'Copia de anoche', en: 'Last night’s backup', eu: 'Bart gaueko kopia' } },
+      { time: '08:30', label: { es: 'Todo funciona', en: 'Everything works', eu: 'Dena dabil' } },
+      { time: '10:15', label: { es: 'Todo funciona', en: 'Everything works', eu: 'Dena dabil' } },
+      { time: '11:40', label: { es: 'Un cambio rompe la portada', en: 'A change breaks the home page', eu: 'Aldaketa batek azala hausten du' } },
+      { time: '12:05', label: { es: 'Ahora: la web está rota', en: 'Now: the website is broken', eu: 'Orain: weba hautsita dago' } },
+    ] as { time: string; label: Bi }[],
+    restore: { es: 'Restaurar la copia de anoche', en: 'Restore last night’s backup', eu: 'Berreskuratu bart gaueko kopia' } as Bi,
+    restored: {
+      es: 'Web restaurada con la copia de anoche',
+      en: 'Website restored from last night’s backup',
+      eu: 'Weba bart gaueko kopiarekin berreskuratu da',
+    } as Bi,
+    note: {
+      es: 'No podemos prometer que nunca falle nada. Sí que haya una vuelta atrás.',
+      en: 'We cannot promise that nothing will ever fail. We can make sure there is a way back.',
+      eu: 'Ezin dugu agindu inoiz ezer ez dela hutsik egingo. Bai, ordea, atzera egiteko bidea egongo dela.',
+    } as Bi,
+  },
+  // EU: revisar
+  change: {
+    kicker: { es: 'Cómo pides un cambio', en: 'How you ask for a change', eu: 'Nola eskatu aldaketa bat' } as Bi,
+    h2: {
+      es: 'Nos lo escribes y lo cambiamos nosotros',
+      en: 'You write to us and we make the change',
+      eu: 'Idatzi iezaguzu, eta guk aldatuko dugu',
+    } as Bi,
+    intro: {
+      es: 'No tienes que aprender a manejar ningún programa. Nos dices qué hay que cambiar, por WhatsApp o por correo, y lo dejamos hecho en la web.',
+      en: 'You do not have to learn any software. You tell us what needs changing, by WhatsApp or by email, and we get it done on the website.',
+      eu: 'Ez duzu programarik erabiltzen ikasi behar. Esaguzu zer aldatu behar den, WhatsAppez edo posta elektronikoz, eta webean eginda utziko dugu.',
+    } as Bi,
+    msgTitle: { es: 'Tu mensaje', en: 'Your message', eu: 'Zure mezua' } as Bi,
+    msg: {
+      es: 'Hola. Los sábados de agosto cerramos. ¿Podéis ponerlo en la web?',
+      en: 'Hi. We are closed on Saturdays in August. Could you put that on the website?',
+      eu: 'Kaixo. Abuztuko larunbatetan itxita egongo gara. Jar dezakezue webean?',
+    } as Bi,
+    reply: { es: 'Hecho. Ya está cambiado.', en: 'Done. It has been changed.', eu: 'Eginda. Aldatuta dago.' } as Bi,
+    webTitle: { es: 'En la web', en: 'On the website', eu: 'Webean' } as Bi,
+    hours: { es: 'Horario', en: 'Opening hours', eu: 'Ordutegia' } as Bi,
+    rows: [
       {
-        title: {
-          es: 'Actualizaciones y seguridad',
-          en: 'Updates and security',
-          eu: 'Eguneratzeak eta segurtasuna',
-        },
+        day: { es: 'Lunes a viernes', en: 'Monday to Friday', eu: 'Astelehenetik ostiralera' },
+        hours: { es: '9:30 – 20:00', en: '9:30 – 20:00', eu: '9:30 – 20:00' },
+      },
+      {
+        day: { es: 'Sábados', en: 'Saturdays', eu: 'Larunbatak' },
+        hours: { es: '10:00 – 14:00', en: '10:00 – 14:00', eu: '10:00 – 14:00' },
+      },
+      {
+        day: { es: 'Sábados de agosto', en: 'Saturdays in August', eu: 'Abuztuko larunbatak' },
+        hours: { es: 'Cerrado', en: 'Closed', eu: 'Itxita' },
+      },
+    ] as { day: Bi; hours: Bi }[],
+    changed: { es: 'Cambiado', en: 'Changed', eu: 'Aldatuta' } as Bi,
+  },
+  // EU: revisar
+  watch: {
+    kicker: { es: 'Qué revisamos', en: 'What we check', eu: 'Zer berrikusten dugun' } as Bi,
+    h2: {
+      es: 'Lo que tiene que seguir funcionando',
+      en: 'What has to keep working',
+      eu: 'Funtzionatzen jarraitu behar duena',
+    } as Bi,
+    intro: {
+      es: 'Casi nada de esto se ve desde fuera, hasta que falla. Por eso conviene que alguien lo revise.',
+      en: 'Almost none of this is visible from outside, until it fails. That is why someone should check it.',
+      eu: 'Honetatik ia ezer ez da kanpotik ikusten, huts egin arte. Horregatik komeni da norbaitek berrikustea.',
+    } as Bi,
+    items: [
+      {
+        icon: 'globe',
+        title: { es: 'Que la web responda', en: 'That the website responds', eu: 'Webak erantzutea' },
         desc: {
-          es: 'Parcheamos y actualizamos por ti, sin que tengas que estar pendiente.',
-          en: 'We patch and update on your behalf, without you needing to keep watch.',
-          eu: 'Guk adabakitzen eta eguneratzen dugu zure ordez, zu adi egon beharrik gabe.',
+          es: 'Una web caída no avisa: quien entra ve un error y se va a otra.',
+          en: 'A website that is down gives no warning: visitors see an error and go elsewhere.',
+          eu: 'Eroritako web batek ez du abisatzen: sartzen denak errore bat ikusi eta beste batera joaten da.',
+        },
+      },
+      {
+        icon: 'lock',
+        title: { es: 'El certificado', en: 'The certificate', eu: 'Ziurtagiria' },
+        desc: {
+          es: 'Es el candado del navegador. Si caduca, la web aparece como «no segura».',
+          en: 'It is the padlock in the browser. If it expires, the website shows as “not secure”.',
+          eu: 'Nabigatzaileko giltzarrapoa da. Iraungitzen bada, weba «ez segurua» gisa agertzen da.',
+        },
+      },
+      {
+        icon: 'copy',
+        title: { es: 'Las copias de seguridad', en: 'The backups', eu: 'Segurtasun-kopiak' },
+        desc: {
+          es: 'Una copia cada día, para poder volver atrás si algo sale mal.',
+          en: 'A copy every day, so there is a way back if something goes wrong.',
+          eu: 'Kopia bat egunero, zerbait gaizki ateratzen bada atzera egin ahal izateko.',
+        },
+      },
+      {
+        icon: 'update',
+        title: { es: 'Las actualizaciones', en: 'The updates', eu: 'Eguneratzeak' },
+        desc: {
+          es: 'Lo que hace funcionar la web publica correcciones de seguridad. Hay que aplicarlas.',
+          en: 'The software a website runs on releases security fixes. They need to be applied.',
+          eu: 'Weba dabilen softwareak segurtasun-zuzenketak argitaratzen ditu. Aplikatu egin behar dira.',
+        },
+      },
+      {
+        icon: 'form',
+        title: { es: 'Los formularios', en: 'The forms', eu: 'Formularioak' },
+        desc: {
+          es: 'Un formulario que deja de enviar no da error a la vista: simplemente dejan de llegarte contactos.',
+          en: 'A form that stops sending shows no visible error: enquiries simply stop arriving.',
+          eu: 'Bidaltzeari uzten dion formulario batek ez du errore ikusgarririk ematen: kontaktuak iristeari uzten diote, besterik gabe.',
+        },
+      },
+      {
+        icon: 'domain',
+        title: { es: 'El dominio', en: 'The domain', eu: 'Domeinua' },
+        desc: {
+          es: 'Es siempre tuyo. Si no se renueva a tiempo, la web y el correo dejan de funcionar.',
+          en: 'It is always yours. If it is not renewed in time, the website and the email stop working.',
+          eu: 'Beti zurea da. Garaiz berritzen ez bada, webak eta posta elektronikoak funtzionatzeari uzten diote.',
+        },
+      },
+    ] as { icon: 'globe' | 'lock' | 'copy' | 'update' | 'form' | 'domain'; title: Bi; desc: Bi }[],
+  },
+  // EU: revisar
+  report: {
+    kicker: { es: 'El informe', en: 'The report', eu: 'Txostena' } as Bi,
+    h2: {
+      es: 'Sabes qué se ha hecho en tu web',
+      en: 'You know what has been done on your website',
+      eu: 'Badakizu zer egin den zure webean',
+    } as Bi,
+    intro: {
+      es: 'El mantenimiento que funciona no se nota, y por eso te lo contamos: un resumen claro de lo que se ha hecho, sin jerga.',
+      en: 'Maintenance that works goes unnoticed, which is why we tell you about it: a clear summary of what has been done, without jargon.',
+      eu: 'Ondo dabilen mantentze-lana ez da nabaritzen, eta horregatik kontatzen dizugu: egindakoaren laburpen argia, hizkera teknikorik gabe.',
+    } as Bi,
+    title: { es: 'Informe de mantenimiento', en: 'Maintenance report', eu: 'Mantentze-txostena' } as Bi,
+    rows: [
+      {
+        k: { es: 'Copias de seguridad', en: 'Backups', eu: 'Segurtasun-kopiak' },
+        v: { es: 'Hechas todos los días', en: 'Done every day', eu: 'Egunero eginak' },
+      },
+      {
+        k: { es: 'Actualizaciones', en: 'Updates', eu: 'Eguneratzeak' },
+        v: { es: 'Aplicadas y comprobadas', en: 'Applied and checked', eu: 'Aplikatuta eta egiaztatuta' },
+      },
+      {
+        k: { es: 'Cambios pedidos', en: 'Changes requested', eu: 'Eskatutako aldaketak' },
+        v: { es: 'Horario de agosto, foto del equipo', en: 'August opening hours, team photo', eu: 'Abuztuko ordutegia, taldearen argazkia' },
+      },
+      {
+        k: { es: 'Incidencias', en: 'Incidents', eu: 'Gorabeherak' },
+        v: { es: 'Ninguna', en: 'None', eu: 'Bat ere ez' },
+      },
+    ] as { k: Bi; v: Bi }[],
+  },
+  // EU: revisar
+  includes: {
+    kicker: { es: 'Qué incluye', en: 'What it includes', eu: 'Zer sartzen den' } as Bi,
+    h2: {
+      es: 'Cuatro trabajos que dejas de tener en la cabeza',
+      en: 'Four jobs you can stop carrying in your head',
+      eu: 'Buruan izateari utziko diozun lau lan',
+    } as Bi,
+    items: [
+      {
+        title: { es: 'Actualizaciones', en: 'Updates', eu: 'Eguneratzeak' },
+        desc: {
+          es: 'Las aplicamos nosotros y comprobamos después que la web sigue funcionando.',
+          en: 'We apply them and then check that the website still works.',
+          eu: 'Guk aplikatzen ditugu, eta gero webak funtzionatzen jarraitzen duela egiaztatzen dugu.',
         },
       },
       {
         title: { es: 'Copias de seguridad', en: 'Backups', eu: 'Segurtasun-kopiak' },
         desc: {
-          es: 'Si algo falla, hay una versión anterior a la que volver.',
-          en: 'If something breaks, there is a previous version to fall back to.',
-          eu: 'Zerbaitek huts eginez gero, aurreko bertsio batera itzul daiteke.',
+          es: 'Una cada día. Si hace falta, se recupera la versión anterior.',
+          en: 'One every day. If needed, the previous version is brought back.',
+          eu: 'Bat egunero. Behar izanez gero, aurreko bertsioa berreskuratzen da.',
         },
       },
       {
-        title: { es: 'Soporte real', en: 'Real support', eu: 'Benetako laguntza' },
+        title: { es: 'Cambios', en: 'Changes', eu: 'Aldaketak' },
         desc: {
-          es: 'Nos escribes, te respondemos — no un ticket que desaparece en un buzón.',
-          en: "You write to us, we reply — not a ticket that disappears into an inbox.",
-          eu: 'Zuk idatzi, guk erantzun — ez postontzi batean desagertzen den txartel bat.',
+          es: 'Un horario, una foto, un texto, un servicio nuevo. Nos lo dices y lo hacemos.',
+          en: 'Opening hours, a photo, some copy, a new service. You tell us and we do it.',
+          eu: 'Ordutegi bat, argazki bat, testu bat, zerbitzu berri bat. Esan, eta egingo dugu.',
         },
       },
-    ],
-    exampleNote: {
-      es: 'El mantenimiento se ajusta a la web que tienes. Cuéntanos cómo está la tuya y te proponemos por dónde empezar.',
-      en: "Maintenance is tailored to the website you have. Tell us what state yours is in and we'll suggest where to start.",
-      eu: 'Mantentze-lanak duzun webaren arabera egokitzen dira. Kontaiguzu zurea nola dagoen eta nondik hasi proposatuko dizugu.',
-    },
+      {
+        title: { es: 'Alojamiento', en: 'Hosting', eu: 'Ostatatzea' },
+        desc: {
+          es: 'Nos ocupamos del alojamiento de la web. El dominio es siempre tuyo.',
+          en: 'We take care of hosting the website. The domain is always yours.',
+          eu: 'Webaren ostatatzeaz arduratzen gara. Domeinua beti zurea da.',
+        },
+      },
+    ] as { title: Bi; desc: Bi }[],
+    note: {
+      es: 'Qué incluye en tu caso y los plazos te los damos por escrito antes de empezar.',
+      en: 'What it includes in your case, and the timescales, we give you in writing before we start.',
+      eu: 'Zure kasuan zer sartzen den eta epeak idatziz ematen dizkizugu hasi aurretik.',
+    } as Bi,
   },
-];
+};
 
 /** Textos de interfaz compartidos por las páginas de detalle de servicio. */
 export const SERVICE_PAGE = {
   crumbs: { es: 'Migas de pan', en: 'Breadcrumbs', eu: 'Ogi-apurrak' },
   index: { es: 'Servicios', en: 'Services', eu: 'Zerbitzuak' },
-  includes: { es: 'Qué incluye', en: "What's included", eu: 'Zer sartzen den' },
   example: { es: 'Ejemplo', en: 'Example', eu: 'Adibidea' },
   faqTitle: { es: 'Preguntas frecuentes', en: 'Frequently asked questions', eu: 'Ohiko galderak' },
   relatedTitle: { es: 'Servicios relacionados', en: 'Related services', eu: 'Lotutako zerbitzuak' },

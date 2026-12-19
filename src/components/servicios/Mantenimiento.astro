@@ -1,0 +1,1035 @@
+---
+/**
+ * Cuerpo de la página «Mantenimiento web».
+ *
+ * Concepto: la sala de máquinas de la web. En el hero, un panel de estado de
+ * ejemplo con una línea de pulso y cuatro luces que se encienden. Después:
+ * un deslizador de tiempo que devuelve una web rota a la copia de anoche, un
+ * mensaje con el cambio ya hecho al lado, lo que se revisa, el informe y lo
+ * que incluye.
+ *
+ * Sin JavaScript todo se ve en su estado final: las luces encendidas, la web
+ * de ejemplo sana y el cambio ya aplicado. Con movimiento reducido no hay
+ * animaciones y el deslizador de tiempo sigue funcionando.
+ */
+import { SERVICE_PAGE, SVC_CARE as C, type services } from '../../data/copy.ts';
+import { langOf, startPath, t } from '../../data/i18n.ts';
+
+interface Props {
+  service: (typeof services)[number];
+}
+
+const { service } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const example = t(SERVICE_PAGE.example, lang);
+const B = C.back;
+const last = B.stops.length - 1;
+
+/** Trazo de la línea de pulso (dos latidos). */
+const PULSE =
+  'M0 30H86l7-7 7 7h14l6-22 10 44 8-30 6 8H246l7-7 7 7h14l6-22 10 44 8-30 6 8H400';
+
+const ICONS: Record<(typeof C.watch.items)[number]['icon'], string> = {
+  globe: 'M12 3.5a8.500 8.500 0 1 0 0 17a8.500 8.500 0 0 0 0-17zM3.500 12h17M12 3.500c2.500 2.300 2.500 14.700 0 17M12 3.500c-2.500 2.300-2.500 14.700 0 17',
+  lock: 'M7 10.500V8a5 5 0 0 1 10 0v2.500M6 10.500h12a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1zM12 14v2.500',
+  copy: 'M8.500 8.500h10a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM5 15.500a1 1 0 0 1-.500-.900V5.500a1 1 0 0 1 1-1h9.500a1 1 0 0 1 .900.500',
+  update: 'M19.500 12a7.500 7.500 0 0 1-13.200 4.900M4.500 12a7.500 7.500 0 0 1 13.200-4.900M17.900 3.500v3.800h-3.800M6.100 20.500v-3.800h3.800',
+  form: 'M5 4.500h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1zM7.500 9h9M7.500 12.500h9M7.500 16h4',
+  domain: 'M4 6.500h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM6.500 10.500h.100M9.500 10.500h8M6.500 13.500h11',
+};
+---
+
+{/* Hero: el panel de estado. */}
+<section class="sv-hero ma-hero">
+  <div>
+    <span class="sv-kicker">{service.num} · {t(service.title, lang)}</span>
+    <h1 class="sv-h1">
+      <span>{t(C.hero.h1[0], lang)}</span>
+      <span>{t(C.hero.h1[1], lang)}</span>
+    </h1>
+    <p class="sv-lead">{t(C.hero.lead, lang)}</p>
+    <div class="sv-hero__cta">
+      <a href={startPath(lang)} class="btn btn--blue">{t(C.hero.cta, lang)}</a>
+    </div>
+    <p class="sv-hint">{t(C.hero.hint, lang)}</p>
+  </div>
+
+  <div class="ma-panel sv-glass" data-ma-panel data-nosnippet role="group" aria-label={t(C.hero.demoLabel, lang)}>
+    <div class="ma-panel__top">
+      <div>
+        <b>{t(C.hero.title, lang)}</b>
+        <span>{C.site.url}</span>
+      </div>
+      <span class="sv-badge">{example}</span>
+    </div>
+
+    <div class="ma-pulse">
+      <span class="ma-pulse__label">{t(C.hero.pulse, lang)}</span>
+      <svg viewBox="0 0 400 60" aria-hidden="true">
+        <path class="ma-pulse__base" d={PULSE}></path>
+        <path class="ma-pulse__run" pathLength="1" d={PULSE}></path>
+      </svg>
+    </div>
+
+    <ul class="ma-lights">
+      {
+        C.hero.lights.map((l) => (
+          <li class="ma-light" data-ma-light>
+            <i aria-hidden="true" />
+            <b>{t(l.label, lang)}</b>
+            <span>{t(l.state, lang)}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="ma-panel__foot" data-ma-foot>{t(C.hero.foot, lang)}</p>
+  </div>
+</section>
+
+{/* Volver a ayer: el deslizador de tiempo. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(B.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(B.h2, lang)}</h2>
+    <p class="sv-intro">{t(B.intro, lang)}</p>
+  </div>
+
+  <div class="ma-back" data-ma-back data-nosnippet>
+    <div class="ma-web" data-ma-web>
+      <span class="sv-badge ma-web__badge">{example}</span>
+      <div class="ma-web__bar" aria-hidden="true">
+        <i></i><i></i><i></i>
+        <span>{C.site.url}</span>
+      </div>
+      <div class="ma-web__page">
+        <p class="ma-web__error" data-ma-error hidden>{t(B.error, lang)}</p>
+        <div class="ma-web__nav">
+          <b>{C.site.name}</b>
+          <span>{t(B.btn, lang)}</span>
+        </div>
+        <div class="ma-web__hero">
+          <small>{t(B.tag, lang)}</small>
+          <strong>{t(B.headline, lang)}</strong>
+          <span class="ma-web__btn">{t(B.btn, lang)}</span>
+        </div>
+        <ul class="ma-web__tiles">
+          {B.tiles.map((x) => <li>{t(x, lang)}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="ma-time">
+      <label class="ma-time__label" for="ma-range">{t(B.slider, lang)}</label>
+      <p class="ma-time__now" data-ma-now aria-hidden="true">
+        <b>{B.stops[0].time}</b>
+        <span>{t(B.restored, lang)}</span>
+      </p>
+      <input
+        id="ma-range"
+        class="ma-time__range"
+        type="range"
+        min="0"
+        max={last}
+        step="1"
+        value="0"
+        data-ma-range
+      />
+      <ol class="ma-time__stops" aria-hidden="true">
+        {
+          B.stops.map((s, i) => (
+            <li data-ma-stop data-time={s.time} data-label={t(s.label, lang)} data-bad={i >= last - 1 ? '' : undefined}>
+              {s.time}
+            </li>
+          ))
+        }
+      </ol>
+      <button type="button" class="ma-time__btn" data-ma-restore>{t(B.restore, lang)}</button>
+      <p class="sv-sr" role="status" data-ma-live data-restored={t(B.restored, lang)}></p>
+      <p class="ma-time__note">{t(B.note, lang)}</p>
+    </div>
+  </div>
+</section>
+
+{/* Cómo pides un cambio. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.change.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.change.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.change.intro, lang)}</p>
+  </div>
+
+  <div class="ma-change" data-ma-seen data-nosnippet>
+    <div class="ma-change__col sv-glass">
+      <div class="ma-change__top">
+        <b>{t(C.change.msgTitle, lang)}</b>
+        <span class="sv-badge">{example}</span>
+      </div>
+      <p class="ma-msg ma-msg--out">{t(C.change.msg, lang)}</p>
+      <p class="ma-msg ma-msg--in">{t(C.change.reply, lang)}</p>
+    </div>
+
+    <span class="ma-change__arrow" aria-hidden="true"></span>
+
+    <div class="ma-change__col ma-change__col--web">
+      <div class="ma-change__top">
+        <b>{t(C.change.webTitle, lang)}</b>
+        <span class="sv-badge">{example}</span>
+      </div>
+      <div class="ma-hours">
+        <strong>{t(C.change.hours, lang)}</strong>
+        <dl>
+          {
+            C.change.rows.map((r, i) => (
+              <div class:list={[i === C.change.rows.length - 1 && 'ma-hours__new']}>
+                <dt>{t(r.day, lang)}</dt>
+                <dd>
+                  {t(r.hours, lang)}
+                  {i === C.change.rows.length - 1 && <em>{t(C.change.changed, lang)}</em>}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* Qué revisamos. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.watch.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.watch.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.watch.intro, lang)}</p>
+  </div>
+
+  <ul class="ma-watch" data-ma-seen>
+    {
+      C.watch.items.map((w) => (
+        <li class="ma-gauge">
+          <span class="ma-gauge__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <path d={ICONS[w.icon]} />
+            </svg>
+            <i />
+          </span>
+          <h3>{t(w.title, lang)}</h3>
+          <p>{t(w.desc, lang)}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+{/* El informe. */}
+<section class="sv-sec ma-report">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.report.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.report.h2, lang)}</h2>
+    <p class="sv-intro">{t(C.report.intro, lang)}</p>
+  </div>
+
+  <div class="ma-doc" data-ma-seen data-nosnippet>
+    <span class="sv-badge ma-doc__badge">{example}</span>
+    <b>{t(C.report.title, lang)}</b>
+    <span class="ma-doc__site">{C.site.name}</span>
+    <dl>
+      {
+        C.report.rows.map((r) => (
+          <div>
+            <dt>{t(r.k, lang)}</dt>
+            <dd>{t(r.v, lang)}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+{/* Qué incluye. */}
+<section class="sv-sec">
+  <div class="sv-head">
+    <span class="sv-kicker">{t(C.includes.kicker, lang)}</span>
+    <h2 class="sv-h2">{t(C.includes.h2, lang)}</h2>
+  </div>
+  <ul class="sv-cards sv-cards--2">
+    {
+      C.includes.items.map((it) => (
+        <li class="sv-card">
+          <h3>{t(it.title, lang)}</h3>
+          <p>{t(it.desc, lang)}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="ma-note">{t(C.includes.note, lang)}</p>
+</section>
+
+<script>
+  import { initMantenimiento } from '../../scripts/servicios/mantenimiento.ts';
+  initMantenimiento();
+</script>
+
+<style>
+  /* ---------- Hero: panel de estado ---------- */
+  .ma-panel {
+    padding: clamp(18px, 2.4vw, 28px);
+    display: grid;
+    gap: 18px;
+  }
+  .ma-panel__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .ma-panel__top b {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .ma-panel__top span:not(.sv-badge) {
+    font-size: 13px;
+    color: var(--mute);
+  }
+  .ma-pulse {
+    position: relative;
+    padding: 12px 14px 8px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--edge);
+    background:
+      linear-gradient(rgba(var(--svc-rgb), 0.06) 1px, transparent 1px) 0 0 / 100% 14px,
+      linear-gradient(90deg, rgba(var(--svc-rgb), 0.06) 1px, transparent 1px) 0 0 / 14px 100%,
+      rgba(5, 6, 10, 0.5);
+  }
+  .ma-pulse__label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--mute);
+  }
+  .ma-pulse svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ma-pulse__base {
+    stroke: rgba(var(--svc-rgb), 0.75);
+    stroke-width: 2;
+  }
+  .ma-pulse__run {
+    display: none;
+    stroke: #fff;
+    stroke-width: 2.5;
+    stroke-dasharray: 0.12 1;
+    stroke-dashoffset: 0.12;
+  }
+  .ma-lights {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .ma-light {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 10px;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: var(--r-md);
+    border: 1px solid rgba(var(--svc-rgb), 0.4);
+    background: rgba(var(--svc-rgb), 0.07);
+    transition:
+      border-color 0.4s,
+      background-color 0.4s;
+  }
+  .ma-light i {
+    grid-row: span 2;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--svc-accent);
+    box-shadow: 0 0 14px rgba(var(--svc-rgb), 0.9);
+    transition:
+      background-color 0.4s,
+      box-shadow 0.4s;
+  }
+  .ma-light b {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .ma-light span {
+    font-size: 13px;
+    color: var(--grey-body);
+    transition: opacity 0.4s;
+  }
+  .ma-panel__foot {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--svc-accent);
+    transition: opacity 0.4s;
+  }
+  /* Con script: las luces empiezan apagadas y se encienden una a una. */
+  .ma-panel.live .ma-pulse__base {
+    stroke: rgba(var(--svc-rgb), 0.35);
+  }
+  .ma-panel.live .ma-pulse__run {
+    display: block;
+    animation: ma-beat 2.6s linear infinite;
+  }
+  @keyframes ma-beat {
+    0% {
+      stroke-dashoffset: 0.12;
+    }
+    100% {
+      stroke-dashoffset: -1;
+    }
+  }
+  .ma-panel.live .ma-light:not(.on) {
+    border-color: var(--edge);
+    background: transparent;
+  }
+  .ma-panel.live .ma-light:not(.on) i {
+    background: #3a3f4d;
+    box-shadow: none;
+  }
+  .ma-panel.live .ma-light:not(.on) span,
+  .ma-panel.live:not(.done) .ma-panel__foot {
+    opacity: 0;
+  }
+
+  /* ---------- Volver a ayer ---------- */
+  .ma-back {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+  }
+  .ma-web {
+    position: relative;
+    container-type: inline-size;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    border: 1px solid var(--edge);
+    box-shadow: 0 30px 80px -40px rgba(var(--svc-rgb), 0.5);
+    background: #f4f1ea;
+    color: #1d2420;
+  }
+  .ma-web__badge {
+    position: absolute;
+    z-index: 2;
+    top: 8px;
+    right: 10px;
+  }
+  .ma-web__bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: #16181f;
+    color: #b6bbc8;
+    font-size: 12px;
+  }
+  .ma-web__bar i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3a3f4d;
+  }
+  .ma-web__bar span {
+    margin-left: 8px;
+  }
+  .ma-web__page {
+    padding: 4cqw;
+    display: grid;
+    gap: 3.5cqw;
+    font-size: clamp(11px, 2.6cqw, 15px);
+    min-height: 62cqw;
+    align-content: start;
+  }
+  .ma-web__nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .ma-web__nav span {
+    padding: 0.4em 0.9em;
+    border-radius: 999px;
+    border: 1px solid #1f6a5c;
+    color: #175246;
+    font-weight: 600;
+    font-size: 0.85em;
+    white-space: nowrap;
+  }
+  .ma-web__hero {
+    display: grid;
+    justify-items: start;
+    gap: 0.7em;
+    padding: 6cqw 5cqw;
+    border-radius: 3cqw;
+    background: linear-gradient(135deg, #1f6a5c, #124a40);
+    color: #fff;
+  }
+  .ma-web__hero small {
+    font-size: 0.8em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #cfeee6;
+  }
+  .ma-web__hero strong {
+    font-size: 1.75em;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    max-width: 14em;
+  }
+  .ma-web__btn {
+    padding: 0.6em 1.2em;
+    border-radius: 999px;
+    background: #fff;
+    color: #124a40;
+    font-weight: 700;
+  }
+  .ma-web__tiles {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5cqw;
+  }
+  .ma-web__tiles li {
+    padding: 1.1em 0.6em;
+    border-radius: 2cqw;
+    background: #fff;
+    border: 1px solid #ddd8cc;
+    text-align: center;
+    font-weight: 600;
+  }
+  .ma-web__error {
+    padding: 0.7em 1em;
+    background: #fde3df;
+    border: 1px solid #b3261e;
+    color: #7a1610;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.9em;
+  }
+  .ma-web__nav,
+  .ma-web__hero,
+  .ma-web__tiles li,
+  .ma-web__hero strong {
+    transition:
+      transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      background 0.4s,
+      color 0.4s;
+  }
+  /* La web rota: sin estilos, con las piezas fuera de sitio. */
+  .ma-web.broken .ma-web__page {
+    font-family: 'Times New Roman', Times, serif;
+    background: #fff;
+  }
+  .ma-web.broken .ma-web__nav span {
+    border: 0;
+    padding: 0;
+    color: #1a0dab;
+    text-decoration: underline;
+  }
+  .ma-web.broken .ma-web__hero {
+    background: none;
+    color: #000;
+    padding: 0;
+    transform: translateX(-3cqw);
+  }
+  .ma-web.broken .ma-web__hero small {
+    color: #000;
+  }
+  .ma-web.broken .ma-web__btn {
+    background: none;
+    padding: 0;
+    color: #1a0dab;
+    text-decoration: underline;
+    font-weight: 400;
+  }
+  .ma-web.broken .ma-web__tiles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3em;
+  }
+  .ma-web.broken .ma-web__tiles li {
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    font-weight: 400;
+    color: #1a0dab;
+    text-decoration: underline;
+  }
+  .ma-web.broken .ma-web__tiles li:nth-child(2) {
+    transform: translateX(22cqw) rotate(-2deg);
+  }
+  .ma-web.broken .ma-web__tiles li:nth-child(3) {
+    transform: translateX(8cqw) rotate(1.5deg);
+  }
+
+  .ma-time {
+    display: grid;
+    gap: 14px;
+  }
+  .ma-time__label,
+  .ma-time__now,
+  .ma-time__range,
+  .ma-time__stops,
+  .ma-time__btn {
+    display: none;
+  }
+  .ma-back.live .ma-time__label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--svc-accent);
+  }
+  .ma-back.live .ma-time__now {
+    display: grid;
+    gap: 2px;
+  }
+  .ma-time__now b {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .ma-time__now span {
+    font-size: 16px;
+    color: var(--grey-body);
+    min-height: 1.5em;
+  }
+  .ma-back.bad .ma-time__now b {
+    color: #ff8f85;
+  }
+  .ma-back.live .ma-time__range {
+    display: block;
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    background: transparent;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: ew-resize;
+  }
+  .ma-time__range::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--svc-accent) 0 62%, #ff8f85 62% 100%);
+  }
+  .ma-time__range::-moz-range-track {
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--svc-accent) 0 62%, #ff8f85 62% 100%);
+  }
+  .ma-time__range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 30px;
+    height: 30px;
+    margin-top: -12px;
+    border-radius: 50%;
+    background: #fff;
+    border: 4px solid #05060a;
+    box-shadow: 0 0 0 2px var(--svc-accent);
+  }
+  .ma-time__range::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    border: 4px solid #05060a;
+    box-shadow: 0 0 0 2px var(--svc-accent);
+  }
+  .ma-time__range:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  .ma-back.live .ma-time__stops {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    margin-top: -10px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: var(--mute);
+  }
+  .ma-time__stops li.is {
+    color: #fff;
+    font-weight: 700;
+  }
+  .ma-back.live .ma-time__btn {
+    display: inline-flex;
+    justify-self: start;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(var(--svc-rgb), 0.6);
+    background: rgba(var(--svc-rgb), 0.14);
+    color: var(--svc-accent);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ma-time__btn:hover {
+    background: rgba(var(--svc-rgb), 0.24);
+  }
+  .ma-time__btn:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+  .ma-time__btn[disabled] {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .ma-time__note,
+  .ma-note {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--grey-body);
+  }
+  .ma-note {
+    margin-top: 24px;
+    padding-left: 14px;
+    border-left: 2px solid var(--svc-accent);
+    max-width: 640px;
+  }
+
+  /* ---------- Cómo pides un cambio ---------- */
+  .ma-change {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: clamp(14px, 2.4vw, 28px);
+    align-items: center;
+  }
+  .ma-change__col {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    padding: clamp(18px, 2.4vw, 26px);
+  }
+  .ma-change__col--web {
+    border-radius: var(--r-lg);
+    background: #f4f1ea;
+    color: #1d2420;
+    border: 1px solid var(--edge);
+  }
+  .ma-change__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .ma-change__col--web .sv-badge {
+    background: rgba(5, 6, 10, 0.78);
+  }
+  .ma-msg {
+    max-width: 88%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .ma-msg--out {
+    justify-self: end;
+    border-bottom-right-radius: 6px;
+    background: rgba(var(--svc-rgb), 0.2);
+    border: 1px solid rgba(var(--svc-rgb), 0.45);
+    color: #fff;
+  }
+  .ma-msg--in {
+    justify-self: start;
+    border-bottom-left-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--edge);
+    color: #fff;
+  }
+  .ma-change__arrow {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(var(--svc-rgb), 0.5);
+    background:
+      linear-gradient(var(--svc-accent), var(--svc-accent)) 50% 50% / 16px 2px no-repeat,
+      rgba(var(--svc-rgb), 0.12);
+    position: relative;
+  }
+  .ma-change__arrow::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin: -5px 0 0 0;
+    border-top: 2px solid var(--svc-accent);
+    border-right: 2px solid var(--svc-accent);
+    transform: rotate(45deg);
+  }
+  .ma-hours strong {
+    display: block;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .ma-hours dl > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 15px;
+  }
+  .ma-hours dd {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .ma-hours__new {
+    background: #d9f3ec;
+    box-shadow: inset 0 0 0 2px #1f6a5c;
+  }
+  .ma-hours em {
+    font-style: normal;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #124a40;
+    color: #fff;
+  }
+  /* Con script: primero el mensaje, luego la respuesta y el cambio. */
+  .ma-msg,
+  .ma-hours__new,
+  .ma-hours em {
+    transition:
+      opacity 0.5s,
+      transform 0.5s,
+      background-color 0.5s,
+      box-shadow 0.5s;
+  }
+  .ma-change.pre .ma-msg {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .ma-change.pre .ma-hours__new {
+    background: transparent;
+    box-shadow: none;
+    opacity: 0;
+  }
+  .ma-change.live .ma-msg--in {
+    transition-delay: 0.9s;
+  }
+  .ma-change.live .ma-hours__new {
+    transition-delay: 1.5s;
+  }
+
+  /* ---------- Qué revisamos ---------- */
+  .ma-watch {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .ma-gauge {
+    padding: 22px;
+    border-radius: var(--r-lg);
+    background: var(--glass);
+    border: 1px solid var(--edge);
+  }
+  .ma-gauge__icon {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(var(--svc-rgb), 0.12);
+    border: 1px solid rgba(var(--svc-rgb), 0.4);
+    margin-bottom: 14px;
+  }
+  .ma-gauge__icon svg {
+    fill: none;
+    stroke: var(--svc-accent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ma-gauge__icon i {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--svc-accent);
+    border: 2px solid #0b0d14;
+    box-shadow: 0 0 12px rgba(var(--svc-rgb), 0.9);
+    transition:
+      background-color 0.4s,
+      box-shadow 0.4s;
+  }
+  .ma-gauge h3 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .ma-gauge p {
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--grey-body);
+  }
+  .ma-watch.pre .ma-gauge__icon i {
+    background: #3a3f4d;
+    box-shadow: none;
+  }
+  .ma-watch.live .ma-gauge:nth-child(2) i { transition-delay: 0.15s; }
+  .ma-watch.live .ma-gauge:nth-child(3) i { transition-delay: 0.3s; }
+  .ma-watch.live .ma-gauge:nth-child(4) i { transition-delay: 0.45s; }
+  .ma-watch.live .ma-gauge:nth-child(5) i { transition-delay: 0.6s; }
+  .ma-watch.live .ma-gauge:nth-child(6) i { transition-delay: 0.75s; }
+
+  /* ---------- El informe ---------- */
+  .ma-report {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+  }
+  .ma-report .sv-head {
+    margin-bottom: 0;
+  }
+  .ma-doc {
+    position: relative;
+    padding: clamp(22px, 3vw, 34px);
+    border-radius: 10px;
+    background: #f7f5f0;
+    color: #1d2420;
+    box-shadow: 0 30px 80px -40px rgba(var(--svc-rgb), 0.6);
+    transform: rotate(-1.2deg);
+  }
+  .ma-doc__badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(5, 6, 10, 0.78);
+  }
+  .ma-doc > b {
+    display: block;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    padding-right: 80px;
+  }
+  .ma-doc__site {
+    font-size: 14px;
+    color: #55605a;
+  }
+  .ma-doc dl {
+    margin-top: 18px;
+    border-top: 2px solid #1d2420;
+  }
+  .ma-doc dl > div {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    column-gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #d8d3c6;
+    transition:
+      opacity 0.45s,
+      transform 0.45s;
+  }
+  .ma-doc dl > div::before {
+    content: '';
+    grid-row: span 2;
+    width: 9px;
+    height: 16px;
+    margin: 1px 0 0 5px;
+    border-right: 3px solid #1f6a5c;
+    border-bottom: 3px solid #1f6a5c;
+    transform: rotate(40deg);
+  }
+  .ma-doc dt {
+    font-size: 13px;
+    font-weight: 600;
+    color: #55605a;
+  }
+  .ma-doc dd {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .ma-doc.pre dl > div {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  .ma-doc.live dl > div:nth-child(2) { transition-delay: 0.15s; }
+  .ma-doc.live dl > div:nth-child(3) { transition-delay: 0.3s; }
+  .ma-doc.live dl > div:nth-child(4) { transition-delay: 0.45s; }
+
+  /* ---------- Móvil ---------- */
+  @media (max-width: 899px) {
+    .ma-back,
+    .ma-report {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ma-change {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ma-change__arrow {
+      justify-self: center;
+      transform: rotate(90deg);
+    }
+    .ma-watch {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ma-report .sv-head {
+      margin-bottom: 8px;
+    }
+    .ma-doc {
+      transform: none;
+    }
+  }
+  @media (min-width: 600px) and (max-width: 899px) {
+    .ma-watch {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 380px) {
+    .ma-lights {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ma-panel.live .ma-pulse__run {
+      display: none;
+    }
+    .ma-panel.live .ma-pulse__base {
+      stroke: rgba(var(--svc-rgb), 0.75);
+    }
+    .ma-web__nav,
+    .ma-web__hero,
+    .ma-web__tiles li,
+    .ma-web__hero strong,
+    .ma-light,
+    .ma-light i,
+    .ma-light span {
+      transition: none;
+    }
+  }
+</style>
